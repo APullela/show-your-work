@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "logo": "node scripts/make-logo.mjs",
     "credits:pdf": "node scripts/credits-pdf.mjs",
     "check:questions": "node --env-file=.env.local scripts/check-questions.mjs",
     "dev": "next dev",

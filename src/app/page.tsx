@@ -4,6 +4,7 @@ import { AccountPrompt } from "@/components/account-prompt";
 import { Avatar } from "@/components/avatar";
 import { MagneticLink } from "@/components/effects";
 import { Doodles } from "@/components/doodles";
+import { Logo3D } from "@/components/logo-3d";
 import { HeroSlider } from "@/components/hero-slider";
 import { Logo } from "@/components/nav";
 import { PopOut } from "@/components/pop-out";
@@ -132,7 +133,11 @@ export default async function Home() {
 
       <section className="dots bg-desk">
         <div className="wrap grid gap-10 py-16 md:grid-cols-2 lg:py-20">
-          <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
+          <div>
+            <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
+            <div className="flex justify-center pt-12"><Logo3D width={270} /></div>
+            <p className="pt-8 text-center font-bold">Grab the books and spin them</p>
+          </div>
           <div className="space-y-4 text-lg">
             <p>Every question is saved with its answer key: which line is wrong, and why. That&apos;s what your diagnosis is scored against.</p>
             <p>The misconceptions you miss come back more often, and the mistakes get harder to see as you improve. Your weak spots page keeps each one until you&apos;ve fixed it.</p>

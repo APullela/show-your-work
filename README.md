@@ -89,6 +89,7 @@ Then add **one** key: `GROQ_API_KEY` from [Groq](https://console.groq.com/keys) 
 | `npm run dev` | Start the app |
 | `npm test` | Test the scoring, adaptive logic and answer keys |
 | `npm run lint` | Check the code |
+| `npm run logo` | Put `brand/logo.png` everywhere: the 3D logo, the browser tab, the phone icon and the link preview |
 | `npm run build` | Production build (also sets up the database if `DATABASE_URL` is set) |
 
 ## Working on a fork

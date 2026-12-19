@@ -53,11 +53,12 @@ const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
     ],
   },
   {
-    title: "Open-source software",
+    title: "Software and inspiration",
     color: "#7fdfae",
     items: [
       { name: "Next.js and React", url: "https://nextjs.org", what: "The website itself. By Vercel and Meta. MIT License." },
       { name: "Tailwind CSS", url: "https://tailwindcss.com", what: "Styling. MIT License." },
+      { name: "ReactDrops", url: "https://reactdrops.dev", what: "Inspired the glossy color buttons and the 3D logo. The code for both was written for this app." },
       { name: "Motion", url: "https://motion.dev", what: "Animation. MIT License." },
       { name: "Better Auth and node-rs/argon2", url: "https://better-auth.com", what: "Secure login and password hashing. MIT License." },
       { name: "PostgreSQL, PGlite, node-postgres and Drizzle ORM", url: "https://www.postgresql.org", what: "Saving accounts and scores. PostgreSQL, Apache 2.0 and MIT Licenses." },
@@ -74,7 +75,7 @@ const NOTES = [
   "Every student is made up. Their names, work and replies don't come from real people.",
   "The starter questions and misconception lists were written by AI and haven't been reviewed by subject experts. If something looks wrong, trust your own knowledge.",
   "Diagnosis is scored against a saved answer key. AI judges only the written feedback, and whether a misconception in your own words matches the key.",
-  "The student portraits and icons were drawn in code for this app.",
+  "The logo was supplied by APullela. The student portraits and icons were drawn in code for this app.",
 ];
 
 export default async function Credits() {
@@ -93,7 +94,7 @@ export default async function Credits() {
               <h1 className="text-5xl font-bold">Credits</h1>
               <p className="max-w-[50ch] pt-3 text-lg">The people, companies and open-source projects behind Wrong on Purpose. Thank you to all of them.</p>
             </div>
-            <a href="/wrong-on-purpose-credits.pdf" download className="btn no-print">Download as PDF</a>
+            <a href="/wrong-on-purpose-credits.pdf" download className="btn glow no-print">Download as PDF</a>
           </div>
         </div>
         <div className="wrap space-y-12 py-12 print:space-y-7 print:py-7">

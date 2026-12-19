@@ -4,24 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { HoldButton } from "./effects";
+import { Logo3D } from "./logo-3d";
 import { authClient } from "@/lib/auth-client";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold whitespace-nowrap">
-      <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden className="shrink-0">
-  <rect width="64" height="64" rx="15" fill="#1c1d3b"/>
-  <path d="M15 17c9 8 24 22 34 31" stroke="#ff5470" strokeWidth="10" strokeLinecap="round" fill="none"/>
-  <g transform="rotate(45 32 32)">
-    <rect x="25" y="4" width="14" height="50" fill="#1c1d3b"/>
-    <path d="M27 13V9a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v4z" fill="#ff9fb8"/>
-    <path d="M27 13h10v4H27z" fill="#dfe3ec"/>
-    <path d="M27 17h10v28H27z" fill="#ffd23f"/>
-    <path d="M33.500 17H37v28h-3.500z" fill="#f2b705"/>
-    <path d="M27 45h10l-5 12z" fill="#ffe3bd"/>
-    <path d="M30.300 53h3.400L32 57z" fill="#fff"/>
-  </g>
-      </svg>
+    <Link href="/" draggable={false} className="flex items-center gap-2 font-display text-lg font-bold whitespace-nowrap">
+<Logo3D width={compact ? 50 : 56} className="mr-1" />
       <span className={compact ? "max-[480px]:sr-only" : ""}>Wrong on Purpose</span>
     </Link>
   );
