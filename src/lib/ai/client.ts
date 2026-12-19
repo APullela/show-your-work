@@ -5,8 +5,10 @@ import { and, count, eq, gte } from "drizzle-orm";
 import type { z } from "zod";
 import { getDb } from "../db";
 import { aiCall } from "../schema";
+import { askGroq } from "./groq";
 
-export const aiEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY);
+/** Claude is used if its key is set, otherwise Groq, which has a free plan. */
+export const aiEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY || process.env.GROQ_API_KEY);
 
 export class AiUnavailable extends Error {}
 
@@ -39,6 +41,12 @@ export async function ask<T extends z.ZodType>(options: {
     if (mine.n >= limit("AI_DAILY_LIMIT_PER_USER", 120)) throw new AiUnavailable("Your daily AI limit has been reached.");
   }
   await db.insert(aiCall).values({ userId: options.userId, kind: options.kind });
+
+  if (!process.env.ANTHROPIC_API_KEY) {
+    const answer = await askGroq({ ...options, effort: options.effort ?? "low" });
+    if (answer === null) throw new AiUnavailable("The AI is busy right now. Try again in a minute.");
+    return answer;
+  }
 
   client ??= new Anthropic({ timeout: 50_000, maxRetries: 1 });
   try {

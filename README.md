@@ -54,7 +54,7 @@ To turn on coaching, student replies and newly written questions for every cours
 cp .env.example .env.local
 ```
 
-Then add your own `ANTHROPIC_API_KEY` from the [Claude Console](https://platform.claude.com). Never commit `.env.local`. It's already in `.gitignore`.
+Then add **one** key: `GROQ_API_KEY` from [Groq](https://console.groq.com/keys) (free plan, about 100 requests a day per model) or `ANTHROPIC_API_KEY` from the [Claude Console](https://platform.claude.com) (paid). Never commit `.env.local`. It's already in `.gitignore`.
 
 | Command | What it does |
 |---|---|
@@ -80,7 +80,7 @@ Where things are:
 
 ## Deploy
 
-Import the repo in Vercel, connect a Postgres database (which sets `DATABASE_URL`), and add `ANTHROPIC_API_KEY` and `BETTER_AUTH_SECRET`. Tables and starter questions are created during the build.
+Import the repo in Vercel, connect a Postgres database (which sets `DATABASE_URL`), and add `BETTER_AUTH_SECRET` plus `GROQ_API_KEY` or `ANTHROPIC_API_KEY`. Tables and starter questions are created during the build.
 
 ## Security
 
@@ -91,7 +91,7 @@ Import the repo in Vercel, connect a Postgres database (which sets `DATABASE_URL
 
 ## Built with
 
-Next.js, React, Tailwind CSS, Motion, Better Auth, Drizzle, Postgres and the Claude API.
+Next.js, React, Tailwind CSS, Motion, Better Auth, Drizzle, Postgres, and either Groq (open models) or the Claude API.
 
 ## Data
 
