@@ -144,11 +144,18 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
   const { past, order } = await courseHistory(userId, run.courseId);
   const bank = await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber));
   const seen = new Set(order);
-  let chosen = pick(bank.filter((q) => !seen.has(q.id)), past) as QuestionRow | undefined;
+  // Hand-checked starter questions come before AI-written ones.
+  const unseen = bank.filter((q) => !seen.has(q.id));
+  const starters = unseen.filter((q) => q.source === "seed");
+  let chosen = pick(starters.length ? starters : unseen, past) as QuestionRow | undefined;
 
   if (!chosen && aiEnabled()) {
     try {
-      for (let tries = 0; tries < 2 && !chosen; tries++) chosen = await createQuestion(userId, course, run.unitNumber, past);
+      // The second check is strict, so allow a few tries within a time limit.
+      const deadline = Date.now() + 45_000;
+      for (let tries = 0; tries < 5 && !chosen && Date.now() < deadline; tries++) {
+        chosen = await createQuestion(userId, course, run.unitNumber, past);
+      }
     } catch (error) {
       if (!(error instanceof AiUnavailable)) throw error;
     }
