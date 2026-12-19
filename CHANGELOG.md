@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **8 more whole classes,** in physics, environmental science, human geography, world history, government, precalculus, English and Spanish. 20 in total.
 - **Fewer AI requests.** When the feedback is good, one request writes both the coaching and the student's reply, so the free AI limit lasts longer.
 - **Weak spots.** A new tab with two parts. Fix my mistakes brings back the misconceptions a teacher missed until they solve them. New questions made for you has AI write 3 students aimed at their lowest units.
 - **A fully correct student in every course.** 36 new starter questions where nothing is wrong, so teachers don't see errors that aren't there.

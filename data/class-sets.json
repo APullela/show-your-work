@@ -751,5 +751,517 @@
     "issue": "group"
    }
   ]
+ },
+ {
+  "id": "physics-toss",
+  "courseId": "ap-physics-1-algebra-based",
+  "unitNumber": 1,
+  "prompt": "A ball is thrown straight up. What is its acceleration at the very top?",
+  "wrongLine": 1,
+  "misconception": "Thinks acceleration is zero whenever velocity is zero",
+  "options": [
+   "Thinks acceleration is zero whenever velocity is zero",
+   "Thinks gravity switches off at the top",
+   "Thinks acceleration always points the way the object moves",
+   "Thinks heavier balls have a larger acceleration in free fall",
+   "Thinks the force of the throw stays with the ball"
+  ],
+  "explanation": "Nadia, Cruz and Hope all go from v = 0 straight to a = 0. Felix gets 9.8 but says the direction flips at the top, so his trouble is direction.",
+  "correction": "The velocity is 0 but the acceleration is still 9.8 m/s² down.",
+  "students": [
+   {
+    "name": "Nadia",
+    "lines": [
+     "At the top the ball stops for a moment.",
+     "It's not moving, so the acceleration is 0.",
+     "Then it starts falling."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Felix",
+    "lines": [
+     "It's 9.8 m/s² the whole time.",
+     "It points up on the way up and flips to down at the top.",
+     "So at the top it's changing direction."
+    ],
+    "issue": "Thinks acceleration points the way the ball moves"
+   },
+   {
+    "name": "Cruz",
+    "lines": [
+     "v = 0 at the top.",
+     "If v = 0 then a = 0 too.",
+     "So the answer is zero."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Bianca",
+    "lines": [
+     "The velocity is 0 for an instant.",
+     "Gravity is still pulling, so a is 9.8 m/s² down.",
+     "That's why it comes back."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Hope",
+    "lines": [
+     "I think the top is the turning point.",
+     "Nothing is speeding up there, so there's no acceleration.",
+     "I got 0 m/s²."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "apes-ozone",
+  "courseId": "ap-environmental-science",
+  "unitNumber": 9,
+  "prompt": "Is the hole in the ozone layer the main cause of global warming? Explain.",
+  "wrongLine": 1,
+  "misconception": "Thinks ozone loss lets in the heat that causes global warming",
+  "options": [
+   "Thinks ozone loss lets in the heat that causes global warming",
+   "Thinks the greenhouse effect is entirely harmful",
+   "Confuses weather with climate",
+   "Thinks carbon dioxide destroys the ozone layer",
+   "Thinks all ozone is helpful wherever it is"
+  ],
+  "explanation": "Yara and Colt both think the hole lets extra heat in. Petra blames carbon dioxide for the ozone hole, which is a different mix-up.",
+  "correction": "Ozone loss lets in more UV. Warming comes mostly from greenhouse gases trapping heat.",
+  "students": [
+   {
+    "name": "Yara",
+    "lines": [
+     "Yes.",
+     "The hole lets more of the sun's heat in.",
+     "So the planet warms up."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Jude",
+    "lines": [
+     "No, they're two problems.",
+     "Ozone blocks UV, and greenhouse gases trap heat.",
+     "Warming is mostly from the gases."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Petra",
+    "lines": [
+     "Not the main cause.",
+     "Carbon dioxide from cars is what makes the hole in the ozone.",
+     "The same gas traps heat too."
+    ],
+    "issue": "Thinks carbon dioxide makes the ozone hole"
+   },
+   {
+    "name": "Colt",
+    "lines": [
+     "I'd say it is.",
+     "Ozone is like a roof, and with a hole the heat comes through.",
+     "Fix the hole and warming stops."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Mina",
+    "lines": [
+     "No.",
+     "Ozone loss means more UV reaches us, which can harm skin and crops.",
+     "The warming comes from things like CO₂ and methane."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "geo-density",
+  "courseId": "ap-human-geography",
+  "unitNumber": 2,
+  "prompt": "Egypt has far more people per square kilometer of farmland than per square kilometer of land. What does that suggest?",
+  "wrongLine": 1,
+  "misconception": "Confuses arithmetic density with physiological density",
+  "options": [
+   "Confuses arithmetic density with physiological density",
+   "Thinks a high density always means a country is poor",
+   "Thinks density shows where people live inside a country",
+   "Confuses population density with population growth",
+   "Thinks arable land means all land without buildings"
+  ],
+  "explanation": "Samir, Dalia and Kent all treat people per farmland as ordinary density. Brook reads it correctly but assumes it means the country is growing fast.",
+  "correction": "People per unit of farmland is physiological density. It's high because little of Egypt can be farmed.",
+  "students": [
+   {
+    "name": "Samir",
+    "lines": [
+     "There are a lot of people per square kilometer.",
+     "People per farmland is just the normal population density.",
+     "So Egypt is crowded everywhere."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Brook",
+    "lines": [
+     "People per farmland is physiological density.",
+     "A high number means the population is growing very fast.",
+     "So births must be high."
+    ],
+    "issue": "Confuses density with growth"
+   },
+   {
+    "name": "Dalia",
+    "lines": [
+     "Density is people divided by land.",
+     "Both numbers are the same kind of density, so one must be a mistake.",
+     "I'd use the bigger one."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Tomas",
+    "lines": [
+     "Most of Egypt is desert.",
+     "So little land can be farmed, and each piece has to support many people.",
+     "That's a high physiological density."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Kent",
+    "lines": [
+     "Arithmetic density uses farmland.",
+     "So the farmland number is the arithmetic density.",
+     "It shows the whole country is packed."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "world-columbian",
+  "courseId": "ap-world-history-modern",
+  "unitNumber": 4,
+  "prompt": "How did crops from the Americas affect Europe, Africa and Asia after 1500?",
+  "wrongLine": 1,
+  "misconception": "Thinks the Columbian Exchange only changed the Americas",
+  "options": [
+   "Thinks the Columbian Exchange only changed the Americas",
+   "Thinks all crops moved from Europe to the Americas",
+   "Thinks potatoes and maize came from Europe",
+   "Thinks the exchange happened without human movement",
+   "Thinks populations fell everywhere after 1500"
+  ],
+  "explanation": "Vera and Otis both think the effects went one way. Lucia knows the crops spread but thinks the potato began in Ireland.",
+  "correction": "Crops such as maize and potatoes spread to other continents and helped populations grow there.",
+  "students": [
+   {
+    "name": "Vera",
+    "lines": [
+     "The Columbian Exchange was about the Americas.",
+     "The other continents stayed mostly the same.",
+     "The big changes were all in the New World."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Lucia",
+    "lines": [
+     "Crops moved in both directions.",
+     "Potatoes went from Ireland to the Americas and fed people there.",
+     "Maize went the other way to Africa."
+    ],
+    "issue": "Thinks potatoes came from Europe"
+   },
+   {
+    "name": "Nikhil",
+    "lines": [
+     "Maize and potatoes grew well in new places.",
+     "They gave more calories per acre, so populations grew in parts of Europe, Africa and China.",
+     "Diets changed for good."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Otis",
+    "lines": [
+     "Europeans brought things over to the Americas.",
+     "Not much went back, so farming in Asia and Africa didn't change.",
+     "The effect was one way."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Marta",
+    "lines": [
+     "New crops were a big deal.",
+     "Cassava and maize became important foods in parts of Africa.",
+     "Potatoes did the same in northern Europe."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "gov-veto",
+  "courseId": "ap-united-states-government-and-politics",
+  "unitNumber": 2,
+  "prompt": "The president vetoes a bill. Is the bill dead?",
+  "wrongLine": 1,
+  "misconception": "Thinks a presidential veto can't be overridden",
+  "options": [
+   "Thinks a presidential veto can't be overridden",
+   "Thinks the Supreme Court must approve vetoes",
+   "Thinks a simple majority can override a veto",
+   "Thinks the president can veto only part of a bill",
+   "Thinks a veto sends the bill to the states"
+  ],
+  "explanation": "Asha, Rory and Glen all say a veto is final. Simone knows about overrides but gets the number of votes wrong.",
+  "correction": "Congress can override the veto with two thirds of each chamber.",
+  "students": [
+   {
+    "name": "Asha",
+    "lines": [
+     "The president has the last word on laws.",
+     "Once it's vetoed, it's over.",
+     "Congress has to start a new bill."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Simone",
+    "lines": [
+     "No, Congress can override it.",
+     "It needs more than half of each chamber to vote yes again.",
+     "Then it becomes law."
+    ],
+    "issue": "Thinks a simple majority can override a veto"
+   },
+   {
+    "name": "Rory",
+    "lines": [
+     "Yes, it's dead.",
+     "A veto cancels the bill and nobody can change that.",
+     "That's how checks and balances work."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Glen",
+    "lines": [
+     "The president said no.",
+     "Congress can't vote on it again after that.",
+     "So the bill is gone."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Paloma",
+    "lines": [
+     "Not always.",
+     "If two thirds of the House and two thirds of the Senate vote for it, it passes anyway.",
+     "That doesn't happen often."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "precalc-log",
+  "courseId": "ap-precalculus",
+  "unitNumber": 2,
+  "prompt": "Write log(x) + log(5) as a single logarithm.",
+  "wrongLine": 1,
+  "misconception": "Thinks the log of a sum is the sum of the logs",
+  "options": [
+   "Thinks the log of a sum is the sum of the logs",
+   "Thinks log means multiply by a number called log",
+   "Thinks logs can only be added with the same input",
+   "Swaps the product rule and the quotient rule",
+   "Thinks the base changes when logs are combined"
+  ],
+  "explanation": "Enzo, Kira and Dante all add the inputs. Tilly uses the quotient rule, so she knows there's a rule but picks the wrong one.",
+  "correction": "log(x) + log(5) = log(5x)",
+  "students": [
+   {
+    "name": "Enzo",
+    "lines": [
+     "Both are logs, so I can combine them.",
+     "log(x) + log(5) = log(x + 5)",
+     "That's one log."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Tilly",
+    "lines": [
+     "There's a rule for combining logs.",
+     "log(x) + log(5) = log(x/5)",
+     "So it's log(x/5)."
+    ],
+    "issue": "Swaps the product and quotient rules"
+   },
+   {
+    "name": "Kira",
+    "lines": [
+     "Same base, so it's fine to combine.",
+     "I add what's inside and get log(x + 5).",
+     "Done."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Bram",
+    "lines": [
+     "Adding logs means multiplying inside.",
+     "log(x) + log(5) = log(5x)",
+     "I tested x = 2 and both sides are 1."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Dante",
+    "lines": [
+     "I pulled log out front like factoring.",
+     "log(x) + log(5) = log(x + 5)",
+     "It's like the distributive property."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "lang-thesis",
+  "courseId": "ap-english-language-and-composition",
+  "unitNumber": 1,
+  "prompt": "Write a claim about school uniforms that you could defend, and say why it works.",
+  "wrongLine": 1,
+  "misconception": "Confuses a statement of fact with a claim that can be argued",
+  "options": [
+   "Confuses a statement of fact with a claim that can be argued",
+   "Thinks a claim must avoid taking a side",
+   "Thinks a claim should list every reason",
+   "Thinks a question can stand in for a claim",
+   "Thinks a claim is stronger without any limits"
+  ],
+  "explanation": "Piper and Shane both give a fact nobody would argue with. Joelle has a real position but writes it as a question.",
+  "correction": "Our school should drop uniforms, because they cost families money and don't improve grades.",
+  "students": [
+   {
+    "name": "Piper",
+    "lines": [
+     "I wanted something nobody can prove wrong.",
+     "My claim is that some schools in the US require uniforms.",
+     "It works because it's true."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Joelle",
+    "lines": [
+     "I think uniforms are unfair to some families.",
+     "My claim is, should schools really make families pay for uniforms?",
+     "It works because it makes people think."
+    ],
+    "issue": "Uses a question in place of a claim"
+   },
+   {
+    "name": "Arjun",
+    "lines": [
+     "I picked a side.",
+     "My claim is that uniforms should be optional, because the cost falls hardest on poorer families.",
+     "Someone could disagree, so I have to defend it."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Shane",
+    "lines": [
+     "I looked up a solid fact first.",
+     "My claim is that uniforms are clothes that all students wear.",
+     "Nobody can argue with it, so it's strong."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Willa",
+    "lines": [
+     "I narrowed it to my own school.",
+     "My claim is that our school should keep uniforms, since they cut down on morning arguments about dress code.",
+     "I'd need evidence from our school to back it up."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "spanish-ser",
+  "courseId": "ap-spanish-language-and-culture",
+  "unitNumber": 1,
+  "prompt": "Describe a tu hermana y di cómo se siente hoy. (Describe your sister and say how she feels today.)",
+  "wrongLine": 1,
+  "misconception": "Uses ser for feelings and temporary states",
+  "options": [
+   "Uses ser for feelings and temporary states",
+   "Uses estar for permanent traits",
+   "Uses tener with adjectives",
+   "Leaves adjectives in the masculine form",
+   "Puts every adjective before the noun"
+  ],
+  "explanation": "Reid, Nell and Joss all use es for how their sister feels today. Opal uses estar correctly, but her adjectives don't agree with hermana.",
+  "correction": "Mi hermana es alta. Hoy está cansada.",
+  "students": [
+   {
+    "name": "Reid",
+    "lines": [
+     "Mi hermana es alta.",
+     "Hoy es cansada.",
+     "Va a dormir temprano."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Opal",
+    "lines": [
+     "Mi hermana es alto y simpático.",
+     "Hoy está cansado.",
+     "Trabajó mucho ayer."
+    ],
+    "issue": "Doesn't make adjectives agree with hermana"
+   },
+   {
+    "name": "Nell",
+    "lines": [
+     "Mi hermana es inteligente.",
+     "Hoy ella es muy triste porque perdió su perro.",
+     "Quiero ayudarla."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Imran",
+    "lines": [
+     "Mi hermana es alta y divertida.",
+     "Hoy está contenta.",
+     "Sacó una buena nota."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Joss",
+    "lines": [
+     "Mi hermana es simpática.",
+     "Hoy es enferma y no va a la escuela.",
+     "Mi mamá está con ella."
+    ],
+    "issue": "group"
+   }
+  ]
  }
 ]
