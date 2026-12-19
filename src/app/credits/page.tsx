@@ -84,7 +84,7 @@ export default async function Credits() {
       {teacher ? (
         <Nav teacher={teacher} />
       ) : (
-        <header className="no-print border-b-2 border-line bg-white"><div className="wrap flex h-16 items-center justify-between"><Logo /><Link href="/login" className="link py-3">Log in</Link></div></header>
+        <header className="no-print border-b-2 border-line bg-white"><div className="wrap flex h-16 items-center justify-between"><Logo /><Link href="/login?mode=login" className="link py-3">Log in</Link></div></header>
       )}
       <main>
         <div className="dots bg-desk">

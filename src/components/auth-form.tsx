@@ -4,8 +4,8 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { BusyButton } from "./busy-button";
 
-export function AuthForm({ saving, next }: { saving: boolean; next: string }) {
-  const [mode, setMode] = useState<"login" | "signup">(saving ? "signup" : "login");
+export function AuthForm({ saving, next, start }: { saving: boolean; next: string; start: "login" | "signup" }) {
+  const [mode, setMode] = useState(start);
   const [busy, setBusy] = useState<"form" | "guest" | null>(null);
   const [error, setError] = useState("");
   const signup = mode === "signup";
@@ -14,7 +14,10 @@ export function AuthForm({ saving, next }: { saving: boolean; next: string }) {
     setBusy(which);
     setError("");
     const { error } = await request.catch(() => ({ error: { message: undefined, status: 0 } }));
-    if (!error) return window.location.assign(next);
+    if (!error) {
+      if (which === "form") document.cookie = "has_account=1; path=/; max-age=31536000; samesite=lax";
+      return window.location.assign(next);
+    }
     setBusy(null);
     if (error.status === 429) setError("Too many tries. Wait a minute, then try again.");
     else if (error.status === 401) setError("That email and password don't match.");
@@ -23,8 +26,8 @@ export function AuthForm({ saving, next }: { saving: boolean; next: string }) {
 
   return (
     <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl sm:p-9">
-      <h1 className="text-3xl font-bold">{saving ? "Get your score report" : signup ? "Create your account" : "Welcome back"}</h1>
-      <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "It's free, and your reports are private to you." : "Log in to pick up where you left off."}</p>
+      <h1 className="text-3xl font-bold">{saving ? "Get your score report" : signup ? "Create your free account" : "Welcome back"}</h1>
+      <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "Save your scores and get a report after every session. Only you can see it." : "Log in to pick up where you left off."}</p>
       <form
         className="space-y-4 pt-6"
         onSubmit={(e) => {

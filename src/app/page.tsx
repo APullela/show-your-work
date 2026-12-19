@@ -44,7 +44,7 @@ export default async function Home() {
       <div className="dots bg-desk">
         <header className="wrap flex h-18 items-center justify-between">
           <Logo />
-          <Link href={teacher ? "/dashboard" : "/login"} className="link py-3">{teacher ? "My score report" : "Log in"}</Link>
+          <Link href={teacher ? "/dashboard" : "/login?mode=login"} className="link py-3">{teacher ? "My score report" : "Log in"}</Link>
         </header>
         <main className="wrap grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
           <div>
