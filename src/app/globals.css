@@ -81,6 +81,9 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   /* Graph-paper dots on colored backgrounds */
   .dots { background-image: radial-gradient(rgb(28 29 59 / 0.13) 1.5px, transparent 1.6px); background-size: 22px 22px; }
 
+  /* A bright card with a solid shadow, like a sticker */
+  .pop-card { border: 2px solid var(--color-ink); border-radius: 1.25rem; padding: 1.5rem; box-shadow: 6px 6px 0 var(--color-ink); }
+
   .tiles { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.5rem; }
   .tiles > div { flex: 1 1 8.5rem; padding: 1rem 1.25rem; border-radius: 1rem; background: #ffab73; }
   .tiles > div:nth-child(2) { background: #8ec5ff; }

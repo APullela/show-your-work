@@ -55,6 +55,8 @@ The 178 starter questions were written with AI ahead of time and cover all 42 co
 
 **Whole class:** five students answer the same question. The teacher finds the ones who share a wrong idea, names it and writes one message for all of them. Sorting the students is worth 35 points and is checked against a saved key, with the same 35 for the misconception and 30 for the message.
 
+**Grand score report:** a teacher can share a code so another account can add their scores to one combined report. It shows names and scores, never what anyone wrote. Either side can end it.
+
 **How it adapts:** misconceptions and units you miss are weighted to come back more often, with some review mixed in. Difficulty rises from clear mistakes, to subtle ones, to right answers with wrong reasoning, to work with no mistake at all. The logic is in [`src/lib/adaptive.ts`](src/lib/adaptive.ts).
 
 ## Run it on your computer

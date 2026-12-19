@@ -19,7 +19,7 @@ export default async function Account() {
             <div><dt className="text-base text-soft">Name</dt><dd className="font-bold">{teacher.name}</dd></div>
             <div><dt className="text-base text-soft">Email</dt><dd className="font-bold wrap-anywhere">{teacher.email}</dd></div>
           </dl>
-          <p className="pt-6">We keep your name, email, answers and scores, and nobody else who uses the site can see them. Your feedback is sent to an AI service for coaching, without your name or email.</p>
+          <p className="pt-6">We keep your name, email, answers and scores, and no other teacher can see them unless you share your score report code. Your feedback is sent to an AI service for coaching, without your name or email.</p>
           <DeleteAccount />
         </div>
       </main>

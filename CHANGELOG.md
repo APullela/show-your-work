@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Grand score report.** One account shares a code, another account adds it, and the scores are combined. Only names and scores are shared, and sharing can be stopped at any time.
 - **Improve my message.** Whole-class messages can be rewritten after the coaching too.
 - **Reads the room badge,** for sorting three whole classes.
 - **Your account page.** Teachers can see what's kept about them and delete their account with everything in it.

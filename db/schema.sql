@@ -148,3 +148,16 @@ create table if not exists class_attempt (
 );
 alter table class_attempt add column if not exists retries integer not null default 0;
 create index if not exists class_attempt_user on class_attempt (user_id, created_at);
+
+-- Grand score report: a teacher shares a code, and another account uses it to add their scores.
+create table if not exists report_share (
+  owner_id text primary key references "user"(id) on delete cascade,
+  code text not null unique,
+  created_at timestamptz not null default now()
+);
+create table if not exists report_link (
+  viewer_id text not null references "user"(id) on delete cascade,
+  owner_id text not null references "user"(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (viewer_id, owner_id)
+);

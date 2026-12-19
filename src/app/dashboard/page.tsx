@@ -27,6 +27,7 @@ export default async function Dashboard() {
           <h1 className="text-4xl font-bold">Your score report will show up here</h1>
           <p className="py-5 text-lg text-soft">Answer a few questions and you&apos;ll see your strongest units and what to work on next.</p>
           <Link href="/setup" className="btn">Start practicing</Link>
+          <p className="pt-5"><Link href="/dashboard/grand" className="link">Grand score report</Link></p>
           {classes.length > 0 && <div className="pt-14 text-left"><Classes rows={classes} /></div>}
         </main>
       </>
@@ -56,11 +57,14 @@ export default async function Dashboard() {
                 <Stat label="Streak" value={`${days} ${days === 1 ? "day" : "days"}`} />
               </dl>
             </div>
-            {units[0].value < 80 ? (
-              <AgainButton courseId={weakest.courseId} unitNumber={weakest.unitNumber}>Practice my weakest unit</AgainButton>
-            ) : (
-              <Link href="/setup" className="btn">Practice now</Link>
-            )}
+            <div className="flex flex-wrap items-center gap-3">
+              {units[0].value < 80 ? (
+                <AgainButton courseId={weakest.courseId} unitNumber={weakest.unitNumber}>Practice my weakest unit</AgainButton>
+              ) : (
+                <Link href="/setup" className="btn">Practice now</Link>
+              )}
+              <Link href="/dashboard/grand" className="btn btn-quiet">Grand score report</Link>
+            </div>
           </div>
         </div>
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">

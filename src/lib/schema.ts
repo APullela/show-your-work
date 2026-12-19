@@ -143,3 +143,19 @@ export const classAttempt = pgTable("class_attempt", {
   retries: integer("retries").notNull().default(0),
   createdAt: created(),
 });
+
+export const reportShare = pgTable("report_share", {
+  ownerId: text("owner_id").primaryKey(),
+  code: text("code").notNull(),
+  createdAt: created(),
+});
+
+export const reportLink = pgTable(
+  "report_link",
+  {
+    viewerId: text("viewer_id").notNull(),
+    ownerId: text("owner_id").notNull(),
+    createdAt: created(),
+  },
+  (t) => [primaryKey({ columns: [t.viewerId, t.ownerId] })],
+);

@@ -29,7 +29,7 @@ export function AuthForm({ saving, next, start }: { saving: boolean; next: strin
   return (
     <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl sm:p-9">
       <h1 className="text-3xl font-bold">{saving ? "Get your score report" : signup ? "Create your free account" : "Welcome back"}</h1>
-      <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "Save your scores and get a report after every session. Only you can see it." : "Log in to pick up where you left off."}</p>
+      <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "Save your scores and get a report after every session. Only you can see it, unless you share it." : "Log in to pick up where you left off."}</p>
       <form
         className="space-y-4 pt-6"
         onSubmit={(e) => {
