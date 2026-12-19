@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-const FRAME_MS = 130;
+const FRAME_MS = 85;
 
 /** The pencil cursor slowly rolls around its own length. The lead stays on the same spot, so pointing stays exact. */
 export function PencilCursor() {
