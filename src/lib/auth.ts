@@ -3,12 +3,14 @@ import { hash, verify } from "@node-rs/argon2";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { anonymous } from "better-auth/plugins";
+import { anonymous, emailOTP } from "better-auth/plugins";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { cache } from "react";
 import { getDb, type Db } from "./db";
+import { emailEnabled, isCodeFor, sendCode } from "./email";
 import * as schema from "./schema";
 
 function baseURL() {
@@ -26,6 +28,8 @@ function createAuth(db: Db) {
       enabled: true,
       minPasswordLength: 10,
       maxPasswordLength: 128,
+      // A new password logs out every other device.
+      revokeSessionsOnPasswordReset: true,
       password: {
         hash: (password) => hash(password),
         verify: ({ hash: stored, password }) => verify(stored, password),
@@ -35,6 +39,10 @@ function createAuth(db: Db) {
       // Answers, reports and sessions go with the account (on delete cascade). AI usage rows have no link, so clear them here.
       deleteUser: { enabled: true, afterDelete: async (user) => { await db.delete(schema.aiCall).where(eq(schema.aiCall.userId, user.id)); } },
     },
+    // Emails go out after the response, so its timing doesn't reveal who has an account.
+    advanced: { backgroundTasks: { handler: (task) => after(() => task) } },
+    // Codes confirm emails and reset passwords. They can't be used to log in.
+    disabledPaths: ["/sign-in/email-otp"],
     rateLimit: {
       enabled: true,
       storage: "database",
@@ -44,6 +52,7 @@ function createAuth(db: Db) {
         "/sign-in/email": { window: 60, max: 5 },
         "/sign-up/email": { window: 60, max: 5 },
         "/delete-user": { window: 60, max: 5 },
+        "/email-otp/*": { window: 60, max: 5 },
         "/sign-in/anonymous": { window: 60, max: 5 },
         "/get-session": false,
       },
@@ -62,6 +71,21 @@ function createAuth(db: Db) {
           if (flags.length) await db.insert(schema.questionFlag).values(flags.map((f) => ({ ...f, userId: to }))).onConflictDoNothing();
         },
       }),
+      ...(emailEnabled()
+        ? [
+            emailOTP({
+              expiresIn: 600,
+              allowedAttempts: 5,
+              storeOTP: "hashed",
+              disableSignUp: true,
+              sendVerificationOnSignUp: true,
+              sendVerificationOTP: async ({ email, otp, type }) => {
+                if (!isCodeFor(type)) return;
+                await sendCode(email, otp, type).catch((error) => console.error("Email failed:", error instanceof Error ? error.message : error));
+              },
+            }),
+          ]
+        : []),
       nextCookies(),
     ],
   });
@@ -78,14 +102,14 @@ export function getAuth() {
   return instance;
 }
 
-export type Teacher = { id: string; name: string; email: string; isGuest: boolean };
+export type Teacher = { id: string; name: string; email: string; isGuest: boolean; confirmed: boolean };
 
 export const getTeacher = cache(async (): Promise<Teacher | null> => {
   const requestHeaders = await headers();
   const session = await (await getAuth()).api.getSession({ headers: requestHeaders });
   if (!session) return null;
-  const { id, name, email, isAnonymous } = session.user;
-  return { id, name, email, isGuest: Boolean(isAnonymous) };
+  const { id, name, email, isAnonymous, emailVerified } = session.user;
+  return { id, name, email, isGuest: Boolean(isAnonymous), confirmed: emailVerified };
 });
 
 export async function requireTeacher(): Promise<Teacher> {

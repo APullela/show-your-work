@@ -104,7 +104,7 @@ Where things are:
 
 ## Deploy
 
-Import the repo in Vercel, connect a Postgres database (which sets `DATABASE_URL`), and add `BETTER_AUTH_SECRET` plus `GROQ_API_KEY` or `ANTHROPIC_API_KEY`. Tables and starter questions are created during the build.
+Import the repo in Vercel, connect a Postgres database (which sets `DATABASE_URL`), and add `BETTER_AUTH_SECRET` plus `GROQ_API_KEY` or `ANTHROPIC_API_KEY`. Tables and starter questions are created during the build. To turn on confirmation codes and password resets, also add `EMAIL_USER` and `EMAIL_APP_PASSWORD` (see `.env.example`).
 
 ## Security
 

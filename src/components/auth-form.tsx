@@ -4,26 +4,48 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { JUST_CHOSE_GUEST } from "./account-prompt";
 import { BusyButton } from "./busy-button";
+import { ConfirmEmail, ResetPassword } from "./code-forms";
 
-export function AuthForm({ saving, next, start }: { saving: boolean; next: string; start: "login" | "signup" }) {
+export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; next: string; start: "login" | "signup"; emailOn: boolean }) {
   const [mode, setMode] = useState(start);
   const [busy, setBusy] = useState<"form" | "guest" | null>(null);
   const [error, setError] = useState("");
+  const [step, setStep] = useState<"form" | "code" | "reset">("form");
+  const [address, setAddress] = useState("");
   const signup = mode === "signup";
+
+  const remember = () => { document.cookie = "has_account=1; path=/; max-age=31536000; samesite=lax"; };
+  const leave = () => window.location.assign(next);
 
   async function finish(which: "form" | "guest", request: Promise<{ error: { message?: string; status: number } | null }>) {
     setBusy(which);
     setError("");
     const { error } = await request.catch(() => ({ error: { message: undefined, status: 0 } }));
     if (!error) {
-      if (which === "form") document.cookie = "has_account=1; path=/; max-age=31536000; samesite=lax";
-      else sessionStorage.setItem(JUST_CHOSE_GUEST, "1");
-      return window.location.assign(next);
+      if (which === "form") remember();
+      if (which === "form" && signup && emailOn) return setStep("code");
+      if (which === "guest") sessionStorage.setItem(JUST_CHOSE_GUEST, "1");
+      return leave();
     }
     setBusy(null);
     if (error.status === 429) setError("Too many tries. Wait a minute, then try again.");
     else if (error.status === 401) setError("That email and password don't match.");
     else setError(error.message || "We couldn't connect. Please try again.");
+  }
+
+  if (step !== "form") {
+    return (
+      <div className="pop-card w-full max-w-md bg-white sm:p-9">
+        {step === "reset" ? <ResetPassword onDone={() => { remember(); leave(); }} onBack={() => setStep("form")} /> : (
+          <>
+            <h1 className="text-3xl font-bold">Check your email</h1>
+            <p className="pt-2 text-soft">Your account is ready. We sent a code to <b className="wrap-anywhere">{address}</b> to make sure it&apos;s yours.</p>
+            <ConfirmEmail email={address} onDone={leave} />
+            <p className="pt-5 text-center"><button className="link" onClick={leave}>Do this later</button></p>
+          </>
+        )}
+      </div>
+    );
   }
 
   return (
@@ -37,6 +59,7 @@ export function AuthForm({ saving, next, start }: { saving: boolean; next: strin
           const data = new FormData(e.currentTarget);
           const email = String(data.get("email"));
           const password = String(data.get("password"));
+          setAddress(email);
           finish("form", signup ? authClient.signUp.email({ name: String(data.get("name")), email, password }) : authClient.signIn.email({ email, password }));
         }}
       >
@@ -57,6 +80,7 @@ export function AuthForm({ saving, next, start }: { saving: boolean; next: strin
           <input name="password" type="password" required minLength={signup ? 10 : undefined} maxLength={128} autoComplete={signup ? "new-password" : "current-password"} className="field" />
           {signup && <span className="block pt-1 text-base text-soft">At least 10 characters</span>}
         </label>
+        {!signup && emailOn && <button type="button" className="link" onClick={() => { setError(""); setStep("reset"); }}>Forgot password?</button>}
         {error && <p role="alert" className="rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
         <BusyButton busy={busy === "form"} disabled={busy !== null} className="w-full">{signup ? "Create account" : "Log in"}</BusyButton>
       </form>

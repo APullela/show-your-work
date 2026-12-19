@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { ConfirmLater } from "@/components/confirm-later";
 import { DeleteAccount } from "@/components/delete-account";
 import { Nav } from "@/components/nav";
 import { requireTeacher } from "@/lib/auth";
+import { emailEnabled } from "@/lib/email";
 
 export const metadata: Metadata = { title: "Your account" };
 
@@ -17,8 +19,9 @@ export default async function Account() {
           <h1 className="text-4xl font-bold">Your account</h1>
           <dl className="space-y-3 pt-6 text-lg">
             <div><dt className="text-base text-soft">Name</dt><dd className="font-bold">{teacher.name}</dd></div>
-            <div><dt className="text-base text-soft">Email</dt><dd className="font-bold wrap-anywhere">{teacher.email}</dd></div>
+            <div><dt className="text-base text-soft">Email</dt><dd className="font-bold wrap-anywhere">{teacher.email}{teacher.confirmed && <span className="ml-2 rounded-full bg-goodwash px-3 py-1 text-base text-good">Confirmed</span>}</dd></div>
           </dl>
+          {emailEnabled() && !teacher.confirmed && <ConfirmLater email={teacher.email} />}
           <p className="pt-6">We keep your name, email, answers and scores, and no other teacher can see them unless you share your score report code. Your feedback is sent to an AI service for coaching, without your name or email.</p>
           <DeleteAccount />
         </div>
