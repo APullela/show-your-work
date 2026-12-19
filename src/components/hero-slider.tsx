@@ -109,7 +109,7 @@ export function HeroSlider() {
         </motion.div>
         <motion.div className="pointer-events-none absolute inset-0 will-change-transform" style={{ x }}>
           <div className="absolute inset-y-0 left-0 w-1 -translate-x-1/2 bg-ink">
-            <span className="absolute top-1/2 left-1/2 grid size-12 -translate-1/2 place-items-center rounded-full bg-ink text-white shadow-lg">
+            <span className="absolute top-1/2 left-1/2 grid size-14 -translate-1/2 glow place-items-center rounded-full border-[3px] border-ink text-ink shadow-lg">
               <svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
               </svg>

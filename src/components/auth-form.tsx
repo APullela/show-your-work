@@ -90,7 +90,7 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
       </p>
       {!saving && (
         <div className="mt-6 border-t-2 border-line pt-6">
-          <BusyButton quiet busy={busy === "guest"} disabled={busy !== null} className="w-full" onClick={() => finish("guest", authClient.signIn.anonymous())}>
+          <BusyButton busy={busy === "guest"} disabled={busy !== null} className="glow w-full" onClick={() => finish("guest", authClient.signIn.anonymous())}>
             Try it as a guest
           </BusyButton>
           <p className="pt-3 text-center text-base text-soft">Guests can practice, but we can&apos;t create or save a score report without a free account.</p>
