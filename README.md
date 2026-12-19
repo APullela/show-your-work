@@ -114,7 +114,8 @@ Import the repo in Vercel, connect a Postgres database (which sets `DATABASE_URL
 
 - Login uses [Better Auth](https://better-auth.com), with Argon2 password hashing, httpOnly cookies and rate-limited sign-in.
 - Answer keys stay on the server until an answer is submitted.
-- Every query for a teacher's work is limited to the signed-in teacher.
+- Every query for a teacher's work is limited to the signed-in teacher. The one exception is the admin page.
+- `/admin` lists every registered account with its scores and progress. It opens only for emails in `ADMIN_EMAILS` (or `EMAIL_USER` if that's empty) that have been confirmed with a code. Everyone else gets "page not found". It never loads passwords, feedback or chats.
 - Daily caps on AI requests, per person and overall, limit spending.
 
 ## Built with

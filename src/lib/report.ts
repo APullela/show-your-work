@@ -4,15 +4,21 @@ import { average, percent, scoreOf } from "./score";
 
 export type Bar = { key: string; label: string; detail: string; value: number; count: number };
 
+/** The parts of a result the sums need, so the admin page doesn't have to load what teachers wrote. */
+type Scored = {
+  attempt: Pick<Result["attempt"], "lineCorrect" | "misconceptionCorrect" | "feedbackScore">;
+  question: Pick<Result["question"], "courseId" | "unitNumber">;
+};
+
 const solved = (r: Result) => Boolean(r.attempt.lineCorrect && r.attempt.misconceptionCorrect);
 
-function group(results: Result[], keyOf: (r: Result) => string) {
-  const groups = new Map<string, Result[]>();
+function group<T>(results: T[], keyOf: (r: T) => string) {
+  const groups = new Map<string, T[]>();
   for (const r of results) groups.set(keyOf(r), [...(groups.get(keyOf(r)) ?? []), r]);
   return groups;
 }
 
-export function byUnit(results: Result[]): Bar[] {
+export function byUnit(results: Scored[]): Bar[] {
   return [...group(results, (r) => `${r.question.courseId}/${r.question.unitNumber}`)]
     .map(([key, rows]) => {
       const course = getCourse(rows[0].question.courseId)!;
@@ -34,7 +40,7 @@ export function missedMisconceptions(results: Result[]) {
     .sort((a, b) => b.missed - a.missed || b.missed / b.seen - a.missed / a.seen);
 }
 
-export function summary(results: Result[]) {
+export function summary(results: Scored[]) {
   const coached = results.filter((r) => r.attempt.feedbackScore !== null);
   return {
     score: average(results.map((r) => scoreOf(r.attempt))),

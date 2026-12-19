@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Admin page.** `/admin` shows every registered account and its progress, for the admin's confirmed email only. Resetting a password by code now also logs out every other device.
 - **Guests get the starter questions.** The ones AI writes, and "New questions made for you", come with a free account. Checked on the server. Coaching still works for guests.
 - **Comeback badge** for fixing 5 mistakes, and the session report says how many were fixed.
 - **8 more whole classes,** in physics, environmental science, human geography, world history, government, precalculus, English and Spanish. 20 in total.

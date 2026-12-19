@@ -6,9 +6,10 @@ import { nextCookies } from "better-auth/next-js";
 import { anonymous, emailOTP } from "better-auth/plugins";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { after } from "next/server";
 import { cache } from "react";
+import { isAdmin } from "./access";
 import { getDb, type Db } from "./db";
 import { emailEnabled, isCodeFor, sendCode } from "./email";
 import * as schema from "./schema";
@@ -30,6 +31,8 @@ function createAuth(db: Db) {
       maxPasswordLength: 128,
       // A new password logs out every other device.
       revokeSessionsOnPasswordReset: true,
+      // Resets by code too, so whoever signed up with someone else's email is out once the owner resets it.
+      onPasswordReset: async ({ user }) => { await db.delete(schema.session).where(eq(schema.session.userId, user.id)); },
       password: {
         hash: (password) => hash(password),
         verify: ({ hash: stored, password }) => verify(stored, password),
@@ -103,18 +106,26 @@ export function getAuth() {
   return instance;
 }
 
-export type Teacher = { id: string; name: string; email: string; isGuest: boolean; confirmed: boolean };
+export type Teacher = { id: string; name: string; email: string; isGuest: boolean; confirmed: boolean; isAdmin: boolean };
 
 export const getTeacher = cache(async (): Promise<Teacher | null> => {
   const requestHeaders = await headers();
   const session = await (await getAuth()).api.getSession({ headers: requestHeaders });
   if (!session) return null;
   const { id, name, email, isAnonymous, emailVerified } = session.user;
-  return { id, name, email, isGuest: Boolean(isAnonymous), confirmed: emailVerified };
+  const teacher = { id, name, email, isGuest: Boolean(isAnonymous), confirmed: emailVerified };
+  return { ...teacher, isAdmin: isAdmin(teacher, process.env.ADMIN_EMAILS || process.env.EMAIL_USER) };
 });
 
 export async function requireTeacher(): Promise<Teacher> {
   const teacher = await getTeacher();
   if (!teacher) redirect("/login");
+  return teacher;
+}
+
+/** Everyone else gets "page not found", so the admin page doesn't give itself away. */
+export async function requireAdmin(): Promise<Teacher> {
+  const teacher = await requireTeacher();
+  if (!teacher.isAdmin) notFound();
   return teacher;
 }

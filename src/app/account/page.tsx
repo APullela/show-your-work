@@ -22,7 +22,7 @@ export default async function Account() {
             <div><dt className="text-base text-soft">Email</dt><dd className="font-bold wrap-anywhere">{teacher.email}{teacher.confirmed && <span className="ml-2 rounded-full bg-goodwash px-3 py-1 text-base text-good">Confirmed</span>}</dd></div>
           </dl>
           {emailEnabled() && !teacher.confirmed && <ConfirmLater email={teacher.email} />}
-          <p className="pt-6">We keep your name, email, answers and scores, and no other teacher can see them unless you share your score report code. Your feedback is sent to an AI service for coaching, without your name or email.</p>
+          <p className="pt-6">We keep your name, email, answers and scores, and no other teacher can see them unless you share your score report code. The person who runs this site can see your name, email and scores, and the site doesn&apos;t show them what you wrote. Your feedback is sent to an AI service for coaching, without your name or email.</p>
           <DeleteAccount />
         </div>
       </main>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mayUse } from "../src/lib/access";
+import { isAdmin, mayUse } from "../src/lib/access";
 import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
 import { courses, getCourse, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
@@ -143,4 +143,13 @@ test("guests only get starter questions", () => {
   assert.equal(mayUse({ source: "seed" }, true), true);
   assert.equal(mayUse({ source: "ai" }, true), false);
   assert.equal(mayUse({ source: "ai" }, false), true);
+});
+
+test("only a confirmed email on the list is an admin", () => {
+  const who = { email: "Boss@Example.com", isGuest: false, confirmed: true };
+  assert.equal(isAdmin(who, "other@example.com, boss@example.com"), true);
+  assert.equal(isAdmin({ ...who, confirmed: false }, "boss@example.com"), false);
+  assert.equal(isAdmin({ ...who, isGuest: true }, "boss@example.com"), false);
+  assert.equal(isAdmin({ ...who, email: "boss@example.co" }, "boss@example.com"), false);
+  for (const list of [undefined, "", " , "]) assert.equal(isAdmin({ ...who, email: "" }, list), false);
 });
