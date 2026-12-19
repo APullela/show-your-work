@@ -2,6 +2,8 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Faster pencil.** The cursor rolls about twice a second.
+- **Cleaner navbar.** One pill holds all the tabs, and Wrong on Purpose is now the tab for the front page.
 - **One navbar on every page,** which stays at the top while scrolling.
 - **New logo in 3D.** The stack of books turns slowly and can be grabbed and spun. To change it, replace `brand/logo.png` and run `npm run logo`.
 - **Glossy yellow buttons** for Start practicing, the slider grip, guest practice and the credits download.
