@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "credits:pdf": "node scripts/credits-pdf.mjs",
+    "check:questions": "node --env-file=.env.local scripts/check-questions.mjs",
     "dev": "next dev",
     "build": "node --env-file-if-exists=.env.local scripts/db-setup.mjs && next build",
     "start": "next start",

@@ -2,6 +2,7 @@
 // Does nothing when DATABASE_URL is missing (local development uses PGlite).
 import { readFileSync } from "node:fs";
 import pg from "pg";
+import { isChecked, readChecks } from "./seed-checks.mjs";
 
 const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!url) {
@@ -22,5 +23,9 @@ for (const q of seeds) {
     [q.id, q.courseId, q.unitNumber, q.difficulty, q.studentName, q.personality, q.prompt, JSON.stringify(q.lines), q.wrongLine, q.misconception, JSON.stringify(q.options), q.explanation, q.correction],
   );
 }
+// Questions that already passed the check don't need one while a teacher waits.
+const checks = readChecks();
+const passed = seeds.filter((q) => isChecked(q, checks) && checks[q.id].ok).map((q) => q.id);
+await client.query("update question set checked = 'ok' where id = any($1)", [passed]);
 await client.end();
-console.log(`Database ready with ${seeds.length} starter questions.`);
+console.log(`Database ready with ${seeds.length} starter questions, ${passed.length} already checked.`);
