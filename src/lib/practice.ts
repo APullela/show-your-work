@@ -9,12 +9,14 @@ import { getCourse, getMisconceptions, getUnit, unitName, type Course } from "./
 import { getDb } from "./db";
 import { attempt, practice, question, questionFlag, user } from "./schema";
 import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Focus, type Personality, type PracticeMode, type PublicQuestion, type QuestionNote, type Retry } from "./types";
+import { mayUse, NEEDS_ACCOUNT } from "./access";
 import { mistakes, shuffle } from "./weak-spots";
 
 export class Problem extends Error {
   constructor(
     message: string,
     readonly status = 400,
+    readonly code?: string,
   ) {
     super(message);
   }
@@ -24,13 +26,22 @@ export const QUESTIONS_PER_SESSION = 5;
 export const FRESH_PER_SESSION = 3;
 type QuestionRow = typeof question.$inferSelect;
 
+/** Looked up here, not passed in, so no page or route can forget the guest limit. */
+async function isGuest(userId: string) {
+  const [row] = await (await getDb()).select({ guest: user.isAnonymous }).from(user).where(eq(user.id, userId));
+  return !row || Boolean(row.guest);
+}
+
 export async function startPractice(userId: string, courseId: string, unitNumber: number | null, mode?: PracticeMode) {
   const course = getCourse(courseId);
   if (!course || (unitNumber !== null && !getUnit(course, unitNumber))) throw new Problem("That course or unit doesn't exist.", 404);
   const id = randomUUID();
   let total = QUESTIONS_PER_SESSION;
   let focus: Focus[] | null = null;
-  if (mode === "fresh") total = FRESH_PER_SESSION;
+  if (mode === "fresh") {
+    if (await isGuest(userId)) throw new Problem("New questions made for you come with a free account.", 403, NEEDS_ACCOUNT);
+    total = FRESH_PER_SESSION;
+  }
   if (mode === "fix") {
     const open = (await getMistakes(userId, courseId)).filter((m) => !m.fixed);
     if (!open.length) throw new Problem("There's nothing left to fix in this course.", 409);
@@ -44,7 +55,8 @@ export async function startPractice(userId: string, courseId: string, unitNumber
 
 /** What this teacher missed, in one course or all of them. Questions they reported don't count. */
 export async function getMistakes(userId: string, courseId?: string) {
-  const results = (await getResults(userId)).filter((r) => !courseId || r.question.courseId === courseId);
+  const guest = await isGuest(userId);
+  const results = (await getResults(userId)).filter((r) => (!courseId || r.question.courseId === courseId) && mayUse(r.question, guest));
   const flags = await (await getDb()).select({ id: questionFlag.questionId }).from(questionFlag).where(eq(questionFlag.userId, userId));
   return mistakes(results, new Set(flags.map((f) => f.id)));
 }
@@ -150,6 +162,7 @@ const withPlant = (list: string[] | undefined, plant?: { misconception: string; 
 
 /** Write a new question aimed at this teacher's weak spots. Saved only if the second check agrees. */
 export async function createQuestion(userId: string | null, course: Course, unitNumber: number | null, past: Past[], plant?: { misconception: string; options: string[] }) {
+  if (userId && (await isGuest(userId))) return undefined;
   const unit = getUnit(
     course,
     unitNumber ?? mostNeeded(course.units, (u) => missRate(past.filter((p) => p.unitNumber === u.number))).number,
@@ -220,23 +233,27 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
     const special = await chooseForMode(userId, run, course, position, past, order);
     if (special) return save(special.question.id, special.note);
   }
-  const hidden = await hiddenQuestions(userId, run.courseId);
-  const bank = (await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber))).filter((q) => !hidden.has(q.id) && q.checked !== "bad");
+  const guest = await isGuest(userId);
+  const all = await inCourse(userId, run.courseId);
+  const bank = all.filter((q) => run.unitNumber === null || q.unitNumber === run.unitNumber);
   const seen = new Set(order);
   // Starter questions come before AI-written ones.
   const unseen = bank.filter((q) => !seen.has(q.id));
   const starters = unseen.filter((q) => q.source === "seed");
   let chosen = await pickChecked(starters.length ? starters : unseen, past, course, userId);
 
-  if (!chosen && aiEnabled()) {
+  if (!chosen && aiEnabled() && !guest) {
     // The second check is strict, so allow a few tries within a time limit.
     chosen = await tryToCreate(5, 45_000, () => createQuestion(userId, course, run.unitNumber, past));
   }
   if (!chosen) {
     // AI can't help right now: use an unseen question from another unit, then the one seen longest ago.
     const lastSeen = (id: string) => order.lastIndexOf(id);
-    const wholeCourse = await db.select().from(question).where(eq(question.courseId, run.courseId));
-    chosen = wholeCourse.filter((q) => !hidden.has(q.id) && q.checked !== "bad").sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
+    chosen = [...all].sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
+    // The session stays open, so it carries on with new questions if the guest signs up.
+    if (guest && !run.mode && (!chosen || seen.has(chosen.id))) {
+      throw new Problem(`You've met every starter student in ${course.name}. A free account gets you new ones.`, 403, NEEDS_ACCOUNT);
+    }
     // Every question left was already in this session, so finish early instead of repeating a student.
     if (chosen && position > 1 && order.slice(1 - position).includes(chosen.id)) {
       await db.update(practice).set({ finishedAt: new Date() }).where(eq(practice.id, run.id));
@@ -253,9 +270,12 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
 type Chosen = { question: QuestionRow; note: QuestionNote } | undefined;
 type Run = typeof practice.$inferSelect;
 
+/** The questions in a course that this teacher may get. */
 const inCourse = async (userId: string, courseId: string) => {
   const hidden = await hiddenQuestions(userId, courseId);
-  return (await (await getDb()).select().from(question).where(eq(question.courseId, courseId))).filter((q) => !hidden.has(q.id) && q.checked !== "bad");
+  const guest = await isGuest(userId);
+  const rows = await (await getDb()).select().from(question).where(eq(question.courseId, courseId));
+  return rows.filter((q) => !hidden.has(q.id) && q.checked !== "bad" && mayUse(q, guest));
 };
 
 /** A few tries at a new question, within a time limit. Undefined if the AI is busy. */
@@ -294,7 +314,7 @@ async function chooseForMode(userId: string, run: Run, course: Course, position:
     const same = (q: QuestionRow) => q.unitNumber === f.unitNumber && q.misconception === f.misconception;
     const ready = await pickChecked(unseen.filter(same), past, course, userId);
     if (ready) return { question: ready, note: noteOf(ready) };
-    const made = aiEnabled() ? await tryToCreate(2, 30_000, () => plantAgain(userId, course, f, past, all)) : undefined;
+    const made = aiEnabled() && !(await isGuest(userId)) ? await tryToCreate(2, 30_000, () => plantAgain(userId, course, f, past, all)) : undefined;
     if (made) return { question: made, note: "new" };
     const again = all.find((q) => q.id === f.questionId) ?? all.find(same);
     return again && { question: again, note: "again" };
@@ -325,7 +345,7 @@ async function prepareForMode(userId: string, run: Run, course: Course) {
 
 /** Runs after a response is sent, so fresh questions are ready before they're needed. */
 export async function topUpBank(userId: string, practiceId: string) {
-  if (!aiEnabled()) return;
+  if (!aiEnabled() || (await isGuest(userId))) return;
   const run = await getPractice(userId, practiceId);
   if (!run || run.finishedAt) return;
   if (run.mode) return prepareForMode(userId, run, getCourse(run.courseId)!);

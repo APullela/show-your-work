@@ -67,7 +67,17 @@ export default async function WeakSpots() {
                 )}
               </section>
 
-              {aiEnabled() && (
+              {teacher.isGuest && (
+                <section className="pt-14">
+                  <h2 className="text-3xl font-bold">New questions made for you</h2>
+                  <div className="pop-card mt-6 max-w-xl bg-white">
+                    <p className="text-lg">With a free account, AI writes new students aimed at your lowest units. As a guest you get the starter questions.</p>
+                    <Link href="/login?save=1" className="btn mt-5">Create a free account</Link>
+                  </div>
+                </section>
+              )}
+
+              {aiEnabled() && !teacher.isGuest && (
                 <section className="pt-14">
                   <h2 className="text-3xl font-bold">New questions made for you</h2>
                   <p className="max-w-2xl pt-2 text-lg">AI writes {FRESH_PER_SESSION} new students aimed at your lowest units. Each one can take up to a minute. If the AI is busy, you get one from the question bank.</p>

@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Guests get the starter questions.** The ones AI writes, and "New questions made for you", come with a free account. Checked on the server. Coaching still works for guests.
 - **Comeback badge** for fixing 5 mistakes, and the session report says how many were fixed.
 - **8 more whole classes,** in physics, environmental science, human geography, world history, government, precalculus, English and Spanish. 20 in total.
 - **Fewer AI requests.** When the feedback is good, one request writes both the coaching and the student's reply, so the free AI limit lasts longer.

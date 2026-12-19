@@ -1,8 +1,10 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { post } from "@/lib/client";
+import { NEEDS_ACCOUNT } from "@/lib/access";
+import { post, PostError } from "@/lib/client";
 import { MAX_RETRIES, type AnswerResult, type ChatMessage, type Coaching, type PublicQuestion, type QuestionNote, type Retry, type StudentReply } from "@/lib/types";
 import { Avatar } from "./avatar";
 import { Chat } from "./chat";
@@ -38,6 +40,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
   const [hint, setHint] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [needsAccount, setNeedsAccount] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const started = useRef(false);
 
@@ -61,6 +64,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
       setQuestion(next);
       window.scrollTo({ top: 0 });
     } catch (e) {
+      setNeedsAccount(e instanceof PostError && e.code === NEEDS_ACCOUNT);
       setError((e as Error).message);
     }
   }, [practiceId, router]);
@@ -149,6 +153,20 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
     await load();
   }
 
+  if (!question && error && needsAccount) {
+    return (
+      <div className="mx-auto max-w-lg pop-card bg-white text-center sm:p-10">
+        <div className="flex justify-center -space-x-3 pb-5" aria-hidden>
+          {["Maya", "Jordan", "Owen"].map((n) => <span key={n} className="rounded-full border-4 border-white"><Avatar name={n} mood="happy" size={64} /></span>)}
+        </div>
+        <h1 className="text-3xl font-bold">That&apos;s all the starters here</h1>
+        <p role="alert" className="pt-4 text-lg">{error}</p>
+        <p className="pt-2 text-soft">Your practice so far comes with you.</p>
+        <Link href="/login?save=1" className="btn mt-7 w-full text-lg">Create a free account</Link>
+        <p className="pt-5"><Link href="/setup" className="link">Choose another course</Link></p>
+      </div>
+    );
+  }
   if (!question) {
     return error ? (
       <div className="mx-auto max-w-lg py-16 text-center">

@@ -51,6 +51,8 @@ The 214 starter questions were written with AI ahead of time and cover all 42 co
 
 **Weak spots:** every missed misconception is kept on a list until the teacher solves a problem with that same idea. "Fix my mistakes" mixes them into one session, using a new problem where it can and the original one if not. "New questions made for you" has AI write three students aimed at the teacher's lowest units.
 
+**Guests and free accounts:** guests can practice with every starter question, with coaching and student replies. Questions written by AI, and score reports, come with a free account. The limit is in `src/lib/access.ts` and is enforced on the server.
+
 **When the AI is busy:** a small rule-based coach checks the same four goals (does it name the right line, ask a question, sound kind and leave the fix to the student?), and the student still answers. The page says when this happens.
 
 **Improving feedback:** after the coaching, a teacher can rewrite their feedback up to two times. A better version replaces the old one, the student answers it, and the report shows both.

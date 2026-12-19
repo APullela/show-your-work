@@ -11,7 +11,7 @@ export async function handle<T>(work: (teacher: Teacher) => Promise<T>) {
     if (!teacher) return Response.json({ error: "Please log in again." }, { status: 401 });
     return Response.json(await work(teacher));
   } catch (error) {
-    if (error instanceof Problem) return Response.json({ error: error.message }, { status: error.status });
+    if (error instanceof Problem) return Response.json({ error: error.message, code: error.code }, { status: error.status });
     if (error instanceof AiUnavailable) return Response.json({ error: error.message }, { status: 503 });
     console.error(error);
     return Response.json({ error: "Something went wrong. Please try again." }, { status: 500 });

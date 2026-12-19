@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { mayUse } from "../src/lib/access";
 import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
 import { courses, getCourse, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
@@ -136,4 +137,10 @@ test("missed ideas stay open until the latest try solves them", () => {
   assert.equal(mistakes([r("1", "a", false), r("2", "a", true, 2)])[0].fixed, false);
   assert.deepEqual(mistakes([r("1", "a", false)], new Set(["1"])), []);
   assert.deepEqual(shuffle([1, 2, 3, 4]).sort(), [1, 2, 3, 4]);
+});
+
+test("guests only get starter questions", () => {
+  assert.equal(mayUse({ source: "seed" }, true), true);
+  assert.equal(mayUse({ source: "ai" }, true), false);
+  assert.equal(mayUse({ source: "ai" }, false), true);
 });

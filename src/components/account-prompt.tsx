@@ -32,7 +32,7 @@ export function AccountPrompt({ isGuest, known }: { isGuest: boolean; known: boo
         {["Maya", "Jordan", "Owen"].map((n) => <span key={n} className="rounded-full border-4 border-white"><Avatar name={n} mood="happy" size={60} /></span>)}
       </div>
       <h2 id="account-prompt" className="text-3xl font-bold">{known ? "Welcome back" : "Create your free account"}</h2>
-      <p className="pt-3 text-lg">{known ? "Log in to see your score reports and pick up where you left off." : "We can't create or save a score report without one."}</p>
+      <p className="pt-3 text-lg">{known ? "Log in to see your score reports and pick up where you left off." : "It gets you new questions written by AI, and saves your score report. We can't do either without one."}</p>
       {isGuest && !known && <p className="pt-1 text-soft">Your guest practice will come with you.</p>}
       <Link href={known ? logIn : signUp} className="btn mt-6 w-full text-lg">{known ? "Log in" : "Create a free account"}</Link>
       <div className="flex flex-wrap justify-center gap-3 pt-4">
