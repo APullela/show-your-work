@@ -310,6 +310,7 @@ const toCase = (row: typeof attempt.$inferSelect, q: QuestionRow): Case => ({
   studentName: q.studentName,
   personality: q.personality as Personality,
   feedback: row.feedback ?? "",
+  correction: q.correction,
 });
 
 export const goalsMet = (coaching: Coaching) => Object.values(coaching.rubric).filter((r) => r.met).length;

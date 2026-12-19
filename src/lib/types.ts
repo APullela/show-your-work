@@ -6,6 +6,8 @@ export type RubricKey = "withholdsAnswer" | "pointsToStep" | "asksQuestion" | "e
 export type Coaching = {
   rubric: Record<RubricKey, { met: boolean; why: string }>;
   tip: string;
+  /** True when simple rules wrote this because the AI was busy */
+  quick?: boolean;
 };
 export type StudentReply = { text: string; understood: boolean };
 /** The feedback a teacher wrote before improving it. */

@@ -47,6 +47,8 @@ After five students you get a printable report. The Score report page tracks you
 
 The 178 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 3 for every other course. After those, AI writes new ones.
 
+**When the AI is busy:** a small rule-based coach checks the same four goals (does it name the right line, ask a question, sound kind and leave the fix to the student?), and the student still answers. The page says when this happens.
+
 **Improving feedback:** after the coaching, a teacher can rewrite their feedback up to two times. A better version replaces the old one, the student answers it, and the report shows both.
 
 **Whole class:** five students answer the same question. The teacher finds the ones who share a wrong idea, names it and writes one message for all of them. Sorting the students is worth 35 points and is checked against a saved key, with the same 35 for the misconception and 30 for the message.

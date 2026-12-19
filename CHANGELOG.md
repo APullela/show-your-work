@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Backup coach.** When the AI is busy or out of free requests, simple rules check the same four goals and the student still answers. The page says when this happens.
 - **Gentler coaching.** Clearer instructions for the AI coach, so it credits short feedback fairly and stays kind.
 - **Whole class.** Five students answer the same question, and the teacher finds the ones who share a misunderstanding. 12 sets across 8 courses, in `data/class-sets.json`.
 - **Improve my feedback.** After the coaching, a teacher can rewrite their feedback up to two times. A better version replaces the old one, the student answers it, and the report shows both.

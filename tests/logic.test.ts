@@ -3,6 +3,7 @@ import test from "node:test";
 import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
 import { courses, getCourse, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
+import { quickCoach, quickReply } from "../src/lib/quick-coach";
 import { recheck } from "../src/lib/recheck";
 import { streak } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
@@ -107,4 +108,17 @@ test("class scores use the same weights", () => {
   assert.equal(classScoreOf({ sorted: 5, misconceptionCorrect: true, feedbackScore: null }), 100);
   assert.equal(classScoreOf({ sorted: 0, misconceptionCorrect: false, feedbackScore: 0 }), 0);
   assert.equal(classScoreOf({ sorted: 3, misconceptionCorrect: false, feedbackScore: 2 }), 36);
+});
+
+test("the backup coach reads feedback sensibly without AI", () => {
+  const work = { lines: ["I plug in x = 3 first.", "Top and bottom are both 0.", "0/0 means the limit does not exist.", "Answer: does not exist."], wrongLine: 2, correction: "0/0 means I need to simplify: x + 3 \u2192 6.", studentName: "Maya", personality: "rushed" as const };
+  const met = (feedback: string, w: object = {}) => { const { rubric: r } = quickCoach({ ...work, ...w, feedback }); return [r.withholdsAnswer.met, r.pointsToStep.met, r.asksQuestion.met, r.encouraging.met]; };
+  assert.deepEqual(met("Nice start. Look at line 3. What else could 0/0 mean?"), [true, true, true, true]);
+  assert.deepEqual(met("Fix this."), [true, false, false, false]);
+  assert.deepEqual(met("Good work, but check line 1 again."), [true, false, false, true]);
+  assert.deepEqual(met("You need to simplify it to get x + 3 and then 6"), [false, false, false, false]);
+  assert.deepEqual(met("Great job, no mistakes. How did you pick x = 3 on line 1?", { wrongLine: null, correction: null }), [true, true, true, true]);
+  assert.equal(met("There is a mistake here", { wrongLine: null, correction: null })[0], false);
+  assert.equal(quickReply({ ...work, feedback: "" }, true).understood, true);
+  assert.equal(quickReply({ ...work, feedback: "" }, false).understood, false);
 });

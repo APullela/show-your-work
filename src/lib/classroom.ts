@@ -76,6 +76,7 @@ export async function coachClass(userId: string, attemptId: string) {
       studentName: names.format(group.map((x) => x.name)),
       personality: "careful",
       feedback: row.feedback,
+      correction: s.correction,
     },
     userId,
   );

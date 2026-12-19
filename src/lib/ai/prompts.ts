@@ -3,7 +3,8 @@ import { z } from "zod";
 import type { Course, Unit } from "../courses";
 import type { ChatMessage, Coaching, Personality, StudentReply } from "../types";
 import { plain } from "../plain";
-import { ask } from "./client";
+import { quickCoach, quickReply } from "../quick-coach";
+import { AiUnavailable, ask } from "./client";
 import type { Quick } from "./groq";
 
 /** How every student writes, in their work and in their replies. */
@@ -205,6 +206,7 @@ export type Case = {
   studentName: string;
   personality: Personality;
   feedback: string;
+  correction: string | null;
 };
 
 const describe = (c: Case) => `Course: ${c.course}
@@ -218,7 +220,13 @@ Why: ${c.explanation}
 const criterion = (text: string) =>
   z.object({ met: z.boolean(), why: z.string().describe("One short, friendly sentence to the teacher. If met, say what worked. If not met, start with 'Next time' or 'Try' and say what to add. Never write 'you didn't', 'fails', 'lacks' or 'unkind'") }).describe(text);
 
-export async function grade(c: Case, userId: string): Promise<Coaching> {
+/** Falls back to simple rules when the AI is busy, so a teacher is never left without coaching. */
+export const grade = (c: Case, userId: string) => aiGrade(c, userId).catch((error) => {
+  if (error instanceof AiUnavailable) return quickCoach(c);
+  throw error;
+});
+
+async function aiGrade(c: Case, userId: string): Promise<Coaching> {
   const clean = c.wrongLine === null;
   const result = await ask({
     kind: "grade",
@@ -246,9 +254,16 @@ export async function grade(c: Case, userId: string): Promise<Coaching> {
   return { ...result, tip: plain(result.tip) };
 }
 
-export async function reply(c: Case, coaching: Coaching, userId: string): Promise<StudentReply> {
-  const met = Object.values(coaching.rubric).filter((r) => r.met).length;
-  const helpful = c.wrongLine === null ? coaching.rubric.withholdsAnswer.met : coaching.rubric.pointsToStep.met && met >= 2;
+const isHelpful = (c: Case, { rubric }: Coaching) =>
+  c.wrongLine === null ? rubric.withholdsAnswer.met : rubric.pointsToStep.met && Object.values(rubric).filter((r) => r.met).length >= 2;
+
+export const reply = (c: Case, coaching: Coaching, userId: string) => aiReply(c, coaching, userId).catch((error) => {
+  if (error instanceof AiUnavailable) return quickReply(c, isHelpful(c, coaching));
+  throw error;
+});
+
+async function aiReply(c: Case, coaching: Coaching, userId: string): Promise<StudentReply> {
+  const helpful = isHelpful(c, coaching);
   const result = await ask({
     kind: "reply",
     userId,
