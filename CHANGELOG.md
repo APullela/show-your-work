@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Weak spots.** A new tab with two parts. Fix my mistakes brings back the misconceptions a teacher missed until they solve them. New questions made for you has AI write 3 students aimed at their lowest units.
 - **A fully correct student in every course.** 36 new starter questions where nothing is wrong, so teachers don't see errors that aren't there.
 - **Smoother front page.** The slider follows the pointer exactly, the 3D paper moved up, and the strip of mistakes is slower and near the bottom.
 - **More pop.** Chunky buttons, sticker-style cards, doodles around the front page headline and a moving strip of real student mistakes.

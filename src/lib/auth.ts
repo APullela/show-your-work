@@ -67,6 +67,7 @@ function createAuth(db: Db) {
           await db.update(schema.practice).set({ userId: to }).where(eq(schema.practice.userId, from));
           await db.update(schema.attempt).set({ userId: to }).where(eq(schema.attempt.userId, from));
           await db.update(schema.classAttempt).set({ userId: to }).where(eq(schema.classAttempt.userId, from));
+          await db.update(schema.question).set({ madeFor: to }).where(eq(schema.question.madeFor, from));
           const flags = await db.select().from(schema.questionFlag).where(eq(schema.questionFlag.userId, from));
           if (flags.length) await db.insert(schema.questionFlag).values(flags.map((f) => ({ ...f, userId: to }))).onConflictDoNothing();
         },

@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { level, missRate, pick, type Past } from "./adaptive";
 import { aiEnabled, AiUnavailable } from "./ai/client";
 import { chat, generate, grade, keyLooksRight, reply, sameMeaning, verify, type Case } from "./ai/prompts";
@@ -8,7 +8,8 @@ import { recheck, RECHECK_MS } from "./recheck";
 import { getCourse, getMisconceptions, getUnit, unitName, type Course } from "./courses";
 import { getDb } from "./db";
 import { attempt, practice, question, questionFlag, user } from "./schema";
-import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Personality, type PublicQuestion, type Retry } from "./types";
+import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Focus, type Personality, type PracticeMode, type PublicQuestion, type QuestionNote, type Retry } from "./types";
+import { mistakes, shuffle } from "./weak-spots";
 
 export class Problem extends Error {
   constructor(
@@ -20,14 +21,32 @@ export class Problem extends Error {
 }
 
 export const QUESTIONS_PER_SESSION = 5;
+export const FRESH_PER_SESSION = 3;
 type QuestionRow = typeof question.$inferSelect;
 
-export async function startPractice(userId: string, courseId: string, unitNumber: number | null) {
+export async function startPractice(userId: string, courseId: string, unitNumber: number | null, mode?: PracticeMode) {
   const course = getCourse(courseId);
   if (!course || (unitNumber !== null && !getUnit(course, unitNumber))) throw new Problem("That course or unit doesn't exist.", 404);
   const id = randomUUID();
-  await (await getDb()).insert(practice).values({ id, userId, courseId, unitNumber, total: QUESTIONS_PER_SESSION });
+  let total = QUESTIONS_PER_SESSION;
+  let focus: Focus[] | null = null;
+  if (mode === "fresh") total = FRESH_PER_SESSION;
+  if (mode === "fix") {
+    const open = (await getMistakes(userId, courseId)).filter((m) => !m.fixed);
+    if (!open.length) throw new Problem("There's nothing left to fix in this course.", 409);
+    // Mixed up, so the order doesn't give the answers away.
+    focus = shuffle(open.slice(0, total)).map(({ unitNumber, misconception, questionId }) => ({ unitNumber, misconception, questionId }));
+    total = focus.length;
+  }
+  await (await getDb()).insert(practice).values({ id, userId, courseId, unitNumber: mode ? null : unitNumber, total, mode, focus });
   return id;
+}
+
+/** What this teacher missed, in one course or all of them. Questions they reported don't count. */
+export async function getMistakes(userId: string, courseId?: string) {
+  const results = (await getResults(userId)).filter((r) => !courseId || r.question.courseId === courseId);
+  const flags = await (await getDb()).select({ id: questionFlag.questionId }).from(questionFlag).where(eq(questionFlag.userId, userId));
+  return mistakes(results, new Set(flags.map((f) => f.id)));
 }
 
 /** Every lookup is filtered by the signed-in teacher, so nobody can open someone else's work. */
@@ -125,24 +144,29 @@ function mostNeeded<T>(items: T[], need: (item: T) => number) {
   return items.find((_, i) => (roll -= weights[i]) <= 0) ?? items[items.length - 1];
 }
 
+/** The unit's own list, unless the planted idea isn't on it. Then the options come from the question it was missed on. */
+const withPlant = (list: string[] | undefined, plant?: { misconception: string; options: string[] }) =>
+  plant && !list?.includes(plant.misconception) ? plant.options : list;
+
 /** Write a new question aimed at this teacher's weak spots. Saved only if the second check agrees. */
-export async function createQuestion(userId: string | null, course: Course, unitNumber: number | null, past: Past[]) {
+export async function createQuestion(userId: string | null, course: Course, unitNumber: number | null, past: Past[], plant?: { misconception: string; options: string[] }) {
   const unit = getUnit(
     course,
     unitNumber ?? mostNeeded(course.units, (u) => missRate(past.filter((p) => p.unitNumber === u.number))).number,
   )!;
   const inUnit = past.filter((p) => p.unitNumber === unit.number);
-  const options = getMisconceptions(course.id, unit.number);
+  const options = withPlant(getMisconceptions(course.id, unit.number), plant);
   const known = options ?? [...new Set(inUnit.flatMap((p) => p.misconception ?? []))];
-  const target = known.length ? mostNeeded(known, (m) => missRate(inUnit.filter((p) => p.misconception === m))) : undefined;
-  const difficulty = Math.round(level(inUnit));
+  const target = plant ? plant.misconception : known.length ? mostNeeded(known, (m) => missRate(inUnit.filter((p) => p.misconception === m))) : undefined;
+  // Level 4 has no mistake, so it can't hold a planted one.
+  const difficulty = Math.min(plant ? 3 : 4, Math.round(level(inUnit)));
   const personality = oneOf(PERSONALITIES);
 
   const draft = await generate({ course, unit, difficulty, personality, target, options, userId });
-  if (!draft || !(await verify(draft, course, userId))) return undefined;
+  if (!draft || (plant && draft.misconception !== plant.misconception) || !(await verify(draft, course, userId))) return undefined;
   const [saved] = await (await getDb())
     .insert(question)
-    .values({ ...draft, id: randomUUID(), courseId: course.id, unitNumber: unit.number, difficulty, personality, source: "ai", checked: "ok" })
+    .values({ ...draft, id: randomUUID(), courseId: course.id, unitNumber: unit.number, difficulty, personality, source: "ai", checked: "ok", madeFor: userId })
     .returning();
   return saved;
 }
@@ -160,6 +184,7 @@ function toPublic(row: typeof attempt.$inferSelect, q: QuestionRow, total: numbe
     lines: q.lines,
     options: [...q.options].sort(),
     isCode: q.courseId.includes("computer-science"),
+    note: row.note,
   };
 }
 
@@ -181,6 +206,20 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
 
   const course = getCourse(run.courseId)!;
   const { past, order } = await courseHistory(userId, run.courseId);
+  const save = async (questionId: string, note: QuestionNote | null = null) => {
+    await db.insert(attempt).values({ id: randomUUID(), practiceId: run.id, userId, questionId, position, note }).onConflictDoNothing();
+    // Read it back: if two requests raced, both get the same question.
+    const [row] = await db
+      .select({ attempt, question })
+      .from(attempt)
+      .innerJoin(question, eq(attempt.questionId, question.id))
+      .where(and(eq(attempt.practiceId, run.id), eq(attempt.position, position)));
+    return toPublic(row.attempt, row.question, run.total);
+  };
+  if (run.mode) {
+    const special = await chooseForMode(userId, run, course, position, past, order);
+    if (special) return save(special.question.id, special.note);
+  }
   const hidden = await hiddenQuestions(userId, run.courseId);
   const bank = (await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber))).filter((q) => !hidden.has(q.id) && q.checked !== "bad");
   const seen = new Set(order);
@@ -190,15 +229,8 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
   let chosen = await pickChecked(starters.length ? starters : unseen, past, course, userId);
 
   if (!chosen && aiEnabled()) {
-    try {
-      // The second check is strict, so allow a few tries within a time limit.
-      const deadline = Date.now() + 45_000;
-      for (let tries = 0; tries < 5 && !chosen && Date.now() < deadline; tries++) {
-        chosen = await createQuestion(userId, course, run.unitNumber, past);
-      }
-    } catch (error) {
-      if (!(error instanceof AiUnavailable)) throw error;
-    }
+    // The second check is strict, so allow a few tries within a time limit.
+    chosen = await tryToCreate(5, 45_000, () => createQuestion(userId, course, run.unitNumber, past));
   }
   if (!chosen) {
     // AI can't help right now: use an unseen question from another unit, then the one seen longest ago.
@@ -215,17 +247,80 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
     throw new Problem("We couldn't find a question for this course just now. Try again in a moment.", 503);
   }
 
-  await db
-    .insert(attempt)
-    .values({ id: randomUUID(), practiceId: run.id, userId, questionId: chosen.id, position })
-    .onConflictDoNothing();
-  // Read it back: if two requests raced, both get the same question.
-  const [row] = await db
-    .select({ attempt, question })
-    .from(attempt)
-    .innerJoin(question, eq(attempt.questionId, question.id))
-    .where(and(eq(attempt.practiceId, run.id), eq(attempt.position, position)));
-  return toPublic(row.attempt, row.question, run.total);
+  return save(chosen.id);
+}
+
+type Chosen = { question: QuestionRow; note: QuestionNote } | undefined;
+type Run = typeof practice.$inferSelect;
+
+const inCourse = async (userId: string, courseId: string) => {
+  const hidden = await hiddenQuestions(userId, courseId);
+  return (await (await getDb()).select().from(question).where(eq(question.courseId, courseId))).filter((q) => !hidden.has(q.id) && q.checked !== "bad");
+};
+
+/** A few tries at a new question, within a time limit. Undefined if the AI is busy. */
+async function tryToCreate(tries: number, ms: number, create: () => Promise<QuestionRow | undefined>) {
+  const deadline = Date.now() + ms;
+  try {
+    for (let i = 0; i < tries && Date.now() < deadline; i++) {
+      const made = await create();
+      if (made) return made;
+    }
+  } catch (error) {
+    if (!(error instanceof AiUnavailable)) throw error;
+  }
+}
+
+/** Plants one missed idea in a new problem. */
+const plantAgain = (userId: string, course: Course, f: Focus, past: Past[], all: QuestionRow[]) => {
+  const original = all.find((q) => q.id === f.questionId) ?? all.find((q) => q.unitNumber === f.unitNumber && q.misconception === f.misconception);
+  return createQuestion(userId, course, f.unitNumber, past, { misconception: f.misconception, options: original?.options ?? [f.misconception] });
+};
+
+/** Weakest units come first, but only ones this teacher has tried. */
+const weakUnit = (past: Past[]) => {
+  const units = [...new Set(past.map((p) => p.unitNumber))];
+  return units.length ? mostNeeded(units, (u) => missRate(past.filter((p) => p.unitNumber === u))) : null;
+};
+
+/** The next question of a weak-spots session. */
+async function chooseForMode(userId: string, run: Run, course: Course, position: number, past: Past[], order: string[]): Promise<Chosen> {
+  const all = await inCourse(userId, run.courseId);
+  const unseen = all.filter((q) => !order.includes(q.id));
+  const noteOf = (q: QuestionRow): QuestionNote => (q.madeFor === userId ? "new" : "bank");
+  if (run.mode === "fix") {
+    const f = run.focus?.[position - 1];
+    if (!f) return undefined;
+    const same = (q: QuestionRow) => q.unitNumber === f.unitNumber && q.misconception === f.misconception;
+    const ready = await pickChecked(unseen.filter(same), past, course, userId);
+    if (ready) return { question: ready, note: noteOf(ready) };
+    const made = aiEnabled() ? await tryToCreate(2, 30_000, () => plantAgain(userId, course, f, past, all)) : undefined;
+    if (made) return { question: made, note: "new" };
+    const again = all.find((q) => q.id === f.questionId) ?? all.find(same);
+    return again && { question: again, note: "again" };
+  }
+  const mine = unseen.filter((q) => q.madeFor === userId);
+  if (mine.length) return { question: pick(mine, past) as QuestionRow, note: "new" };
+  const made = aiEnabled() ? await tryToCreate(3, 40_000, () => createQuestion(userId, course, weakUnit(past), past)) : undefined;
+  if (made) return { question: made, note: "new" };
+  const ready = await pickChecked(unseen, past, course, userId);
+  return ready && { question: ready, note: "bank" };
+}
+
+/** Writes the next question of a weak-spots session while the teacher works on this one. */
+async function prepareForMode(userId: string, run: Run, course: Course) {
+  const [{ n }] = await (await getDb()).select({ n: count() }).from(attempt).where(eq(attempt.practiceId, run.id));
+  if (n >= run.total) return;
+  const { past, order } = await courseHistory(userId, run.courseId);
+  const all = await inCourse(userId, run.courseId);
+  const unseen = all.filter((q) => !order.includes(q.id));
+  const f = run.focus?.[n];
+  if (run.mode === "fix") {
+    if (!f || unseen.some((q) => q.unitNumber === f.unitNumber && q.misconception === f.misconception)) return;
+    await tryToCreate(1, 1, () => plantAgain(userId, course, f, past, all));
+  } else if (!unseen.some((q) => q.madeFor === userId)) {
+    await tryToCreate(1, 1, () => createQuestion(userId, course, weakUnit(past), past));
+  }
 }
 
 /** Runs after a response is sent, so fresh questions are ready before they're needed. */
@@ -233,6 +328,7 @@ export async function topUpBank(userId: string, practiceId: string) {
   if (!aiEnabled()) return;
   const run = await getPractice(userId, practiceId);
   if (!run || run.finishedAt) return;
+  if (run.mode) return prepareForMode(userId, run, getCourse(run.courseId)!);
   const { past, order } = await courseHistory(userId, run.courseId);
   const bank = await (await getDb()).select({ id: question.id }).from(question).where(scopeOf(run.courseId, run.unitNumber));
   if (bank.filter((q) => !order.includes(q.id)).length >= 3) return;

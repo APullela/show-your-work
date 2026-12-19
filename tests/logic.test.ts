@@ -7,6 +7,7 @@ import { quickCoach, quickReply } from "../src/lib/quick-coach";
 import { recheck } from "../src/lib/recheck";
 import { streak } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
+import { mistakes, shuffle } from "../src/lib/weak-spots";
 import classSets from "../data/class-sets.json";
 import seeds from "../data/seed-questions.json";
 
@@ -121,4 +122,18 @@ test("the backup coach reads feedback sensibly without AI", () => {
   assert.equal(met("There is a mistake here", { wrongLine: null, correction: null })[0], false);
   assert.equal(quickReply({ ...work, feedback: "" }, true).understood, true);
   assert.equal(quickReply({ ...work, feedback: "" }, false).understood, false);
+});
+
+test("missed ideas stay open until the latest try solves them", () => {
+  const r = (id: string, misconception: string | null, ok: boolean, unitNumber = 1) => ({
+    attempt: { lineCorrect: ok, misconceptionCorrect: ok },
+    question: { id, courseId: "ap-biology", unitNumber, misconception },
+  });
+  const list = mistakes([r("1", "a", false), r("2", "b", true), r("3", "a", true), r("4", "c", false), r("5", null, false), r("6", "b", false)]);
+  assert.deepEqual(list.map((m) => [m.misconception, m.fixed, m.missed]), [["b", false, 1], ["c", false, 1], ["a", true, 1]]);
+  // Missing it again opens it again, and the same words in another unit are a separate idea.
+  assert.equal(mistakes([r("1", "a", false), r("2", "a", true), r("3", "a", false)])[0].fixed, false);
+  assert.equal(mistakes([r("1", "a", false), r("2", "a", true, 2)])[0].fixed, false);
+  assert.deepEqual(mistakes([r("1", "a", false)], new Set(["1"])), []);
+  assert.deepEqual(shuffle([1, 2, 3, 4]).sort(), [1, 2, 3, 4]);
 });

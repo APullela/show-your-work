@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { post } from "@/lib/client";
-import { MAX_RETRIES, type AnswerResult, type ChatMessage, type Coaching, type PublicQuestion, type Retry, type StudentReply } from "@/lib/types";
+import { MAX_RETRIES, type AnswerResult, type ChatMessage, type Coaching, type PublicQuestion, type QuestionNote, type Retry, type StudentReply } from "@/lib/types";
 import { Avatar } from "./avatar";
 import { Chat } from "./chat";
 import { Confetti } from "./confetti";
@@ -12,6 +12,12 @@ import { CoachingCard, Tick } from "./coaching-card";
 import { FlagButton } from "./flag-button";
 import { TryAgain } from "./try-again";
 import { SheetSkeleton, WorkSheet } from "./work-sheet";
+
+const NOTES: Record<QuestionNote, string> = {
+  new: "Written for you",
+  bank: "From the question bank",
+  again: "You've met this student before",
+};
 
 type Step = "line" | "name" | "feedback" | "result";
 
@@ -163,7 +169,10 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-6">
-        <p className="font-bold">{question.context}</p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className="font-bold">{question.context}</p>
+          {question.note && <p className="rounded-full border-2 border-ink bg-white px-3 py-0.5 text-base font-bold">{NOTES[question.note]}</p>}
+        </div>
         <div className="flex items-center gap-1.5" role="img" aria-label={`Question ${question.position} of ${question.total}`}>
           {Array.from({ length: question.total }, (_, i) => (
             <span key={i} className={`h-2.5 rounded-full transition-all duration-300 ${i + 1 === question.position ? "w-8 bg-ink" : i + 1 < question.position ? "w-2.5 bg-ink" : "w-2.5 bg-white"}`} />

@@ -36,7 +36,7 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
     window.location.assign("/");
   };
   const tabs = [
-    { href: "/setup", label: "Practice", active: /^\/(setup|practice|class)/.test(path) },
+    { href: "/setup", label: "Practice", active: /^\/(setup|practice|class|weak-spots)/.test(path) },
     { href: "/dashboard", label: "Score report", active: /^\/(dashboard|report)/.test(path) },
     { href: "/credits", label: "Credits", active: path === "/credits", wide: true },
   ];

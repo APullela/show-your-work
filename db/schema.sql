@@ -161,3 +161,10 @@ create table if not exists report_link (
   created_at timestamptz not null default now(),
   primary key (viewer_id, owner_id)
 );
+
+-- Weak spots: sessions that fix missed ideas ('fix') or use questions written for one teacher ('fresh').
+alter table practice add column if not exists mode text;
+alter table practice add column if not exists focus jsonb;
+alter table question add column if not exists made_for text references "user"(id) on delete set null;
+alter table attempt add column if not exists note text;
+create index if not exists question_made_for on question (made_for);

@@ -1,5 +1,5 @@
 import { bigint, bigserial, boolean, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
-import type { ChatMessage, Coaching, StudentReply, FirstTry } from "./types";
+import type { ChatMessage, Coaching, StudentReply, FirstTry, Focus, PracticeMode, QuestionNote } from "./types";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true });
 const created = () => ts("created_at").notNull().defaultNow();
@@ -75,6 +75,7 @@ export const question = pgTable("question", {
   correction: text("correction"),
   source: text("source").notNull().default("ai"),
   checked: text("checked").$type<"ok" | "bad">(),
+  madeFor: text("made_for"),
   createdAt: created(),
 });
 
@@ -84,6 +85,8 @@ export const practice = pgTable("practice", {
   courseId: text("course_id").notNull(),
   unitNumber: integer("unit_number"),
   total: integer("total").notNull().default(5),
+  mode: text("mode").$type<PracticeMode>(),
+  focus: jsonb("focus").$type<Focus[]>(),
   createdAt: created(),
   finishedAt: ts("finished_at"),
 });
@@ -107,6 +110,7 @@ export const attempt = pgTable("attempt", {
   hintUsed: boolean("hint_used").notNull().default(false),
   chat: jsonb("chat").$type<ChatMessage[]>().notNull().default([]),
   createdAt: created(),
+  note: text("note").$type<QuestionNote>(),
   submittedAt: ts("submitted_at"),
 });
 
