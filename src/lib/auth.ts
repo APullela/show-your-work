@@ -31,6 +31,10 @@ function createAuth(db: Db) {
         verify: ({ hash: stored, password }) => verify(stored, password),
       },
     },
+    user: {
+      // Answers, reports and sessions go with the account (on delete cascade). AI usage rows have no link, so clear them here.
+      deleteUser: { enabled: true, afterDelete: async (user) => { await db.delete(schema.aiCall).where(eq(schema.aiCall.userId, user.id)); } },
+    },
     rateLimit: {
       enabled: true,
       storage: "database",
@@ -39,6 +43,7 @@ function createAuth(db: Db) {
       customRules: {
         "/sign-in/email": { window: 60, max: 5 },
         "/sign-up/email": { window: 60, max: 5 },
+        "/delete-user": { window: 60, max: 5 },
         "/sign-in/anonymous": { window: 60, max: 5 },
         "/get-session": false,
       },

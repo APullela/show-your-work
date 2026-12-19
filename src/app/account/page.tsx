@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { DeleteAccount } from "@/components/delete-account";
+import { Nav } from "@/components/nav";
+import { requireTeacher } from "@/lib/auth";
+
+export const metadata: Metadata = { title: "Your account" };
+
+export default async function Account() {
+  const teacher = await requireTeacher();
+  if (teacher.isGuest) redirect("/login?save=1");
+  return (
+    <>
+      <Nav teacher={teacher} />
+      <main className="dots grow bg-mark px-5 py-10 sm:py-14">
+        <div className="mx-auto max-w-xl rounded-3xl bg-white p-6 shadow-[0_16px_34px_-14px_rgb(28_29_59/0.35)] sm:p-9">
+          <h1 className="text-4xl font-bold">Your account</h1>
+          <dl className="space-y-3 pt-6 text-lg">
+            <div><dt className="text-base text-soft">Name</dt><dd className="font-bold">{teacher.name}</dd></div>
+            <div><dt className="text-base text-soft">Email</dt><dd className="font-bold wrap-anywhere">{teacher.email}</dd></div>
+          </dl>
+          <p className="pt-6">We keep your name, email, answers and scores, and nobody else who uses the site can see them. Your feedback is sent to an AI service for coaching, without your name or email.</p>
+          <DeleteAccount />
+        </div>
+      </main>
+    </>
+  );
+}

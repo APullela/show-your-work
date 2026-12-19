@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Your account page.** Teachers can see what's kept about them and delete their account with everything in it.
 - **Confused students stay confused.** A student who still needs help no longer sees the answer key, so they can't give the answer away.
 - **Easier to read.** Dimmed lines on the practice page have more contrast, and every page passes an automatic accessibility check.
 - **Front page section for whole classes.**

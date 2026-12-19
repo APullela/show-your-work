@@ -92,6 +92,7 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
                   {teacher.isGuest && (
                     <Link href="/login?save=1" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark">Create a free account</Link>
                   )}
+                  {!teacher.isGuest && <Link href="/account" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark">Your account</Link>}
                   {teacher.isGuest ? (
                     <HoldButton onConfirm={leave} className="block w-full rounded-lg border-2 border-ink px-3 py-2 text-left font-bold hover:bg-mark">
                       Hold to end session
