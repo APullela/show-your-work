@@ -47,7 +47,7 @@ async function check(batch) {
       response_format: { type: "json_schema", json_schema: { name: "checks", strict: true, schema } },
     }),
   });
-  if (response.status === 429) return { wait: Number(response.headers.get("retry-after")) || 60 };
+  if (response.status === 429) return { wait: 60 }; // Look often: the live site shares this limit and may take the next free request
   if (!response.ok) return { wait: 60, error: `${response.status} ${(await response.text()).slice(0, 200)}` };
   try {
     const { results } = JSON.parse((await response.json()).choices[0].message.content);

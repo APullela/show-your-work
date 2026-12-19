@@ -38,6 +38,14 @@ const PICTURES = [
   </div>,
 ];
 
+const CLASS: [name: string, line: string, shared: boolean][] = [
+  ["Maya", "4(3x² + 1)³", true],
+  ["Priya", "24x(3x² + 1)³", false],
+  ["Leo", "4(3x² + 1)³", true],
+  ["Zoe", "4(3x² + 1)³", true],
+  ["Dev", "24x(3x² + 1)³", false],
+];
+
 export default async function Home() {
   const teacher = await getTeacher();
   const known = (await cookies()).has("has_account");
@@ -83,6 +91,25 @@ export default async function Home() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="dots bg-[#ff9fb8]">
+        <div className="wrap grid items-center gap-10 py-16 md:grid-cols-2 lg:py-20">
+          <div>
+            <h2 className="text-4xl font-bold">Then take on a whole class</h2>
+            <p className="pt-4 text-lg">Five students answer the same question. Some of them share one wrong idea. Find them, and help them all with one message.</p>
+            <Link href={teacher ? "/class" : "/login"} className="btn btn-quiet mt-6">See the classes</Link>
+          </div>
+          <ul className="grid grid-cols-6 gap-3" aria-hidden>
+            {CLASS.map(([name, line, shared], i) => (
+              <li key={name} className={`col-span-2 rounded-2xl border-2 border-ink p-3 sm:p-4 ${i === 3 ? "col-start-2" : ""} ${shared ? "bg-mark shadow-[0_0_0_4px_var(--color-desk)]" : "bg-white"}`}>
+                <Avatar name={name} size={40} mood={shared ? "confused" : "happy"} />
+                <b className="block pt-1">{name}</b>
+                <span className="hand-neat block leading-snug">{line}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="dots bg-desk">
