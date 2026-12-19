@@ -10,8 +10,6 @@ const lists = misconceptionsFile.courses as Record<string, Record<string, string
 export const getCourse = (id: string) => courses.find((c) => c.id === id);
 export const getUnit = (course: Course, number: number) => course.units.find((u) => u.number === number);
 export const getMisconceptions = (courseId: string, unit: number) => lists[courseId]?.[String(unit)];
-/** Courses with a ready-made misconception list and starter questions. */
-export const isReady = (courseId: string) => courseId in lists;
 
 export function unitName(course: Course, number: number) {
   const unit = getUnit(course, number);

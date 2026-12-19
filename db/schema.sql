@@ -105,6 +105,8 @@ create table if not exists attempt (
   submitted_at timestamptz,
   unique (practice_id, position)
 );
+-- The conversation after the first reply.
+alter table attempt add column if not exists chat jsonb not null default '[]'::jsonb;
 create index if not exists attempt_user on attempt (user_id, submitted_at);
 
 -- One row per AI request, used to cap spending.

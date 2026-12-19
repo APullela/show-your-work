@@ -3,8 +3,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { post } from "@/lib/client";
-import type { AnswerResult, Coaching, PublicQuestion, StudentReply } from "@/lib/types";
+import type { AnswerResult, ChatMessage, Coaching, PublicQuestion, StudentReply } from "@/lib/types";
 import { Avatar } from "./avatar";
+import { Chat } from "./chat";
+import { Confetti } from "./confetti";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
 import { SheetSkeleton, WorkSheet } from "./work-sheet";
@@ -21,7 +23,7 @@ export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; ai
   const [feedback, setFeedback] = useState("");
   const [result, setResult] = useState<AnswerResult | null>(null);
   const [coaching, setCoaching] = useState<Coaching | null>(null);
-  const [reply, setReply] = useState<StudentReply | null>(null);
+  const [chat, setChat] = useState<ChatMessage[]>([]);
   const [coachError, setCoachError] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -40,7 +42,7 @@ export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; ai
       setFeedback("");
       setResult(null);
       setCoaching(null);
-      setReply(null);
+      setChat([]);
       setCoachError("");
       setQuestion(next);
       window.scrollTo({ top: 0 });
@@ -69,7 +71,8 @@ export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; ai
     setCoachError("");
     try {
       setCoaching(await post<Coaching>(`/api/attempts/${attemptId}/coach`));
-      setReply(await post<StudentReply>(`/api/attempts/${attemptId}/reply`));
+      const reply = await post<StudentReply>(`/api/attempts/${attemptId}/reply`);
+      setChat([{ from: "student", ...reply }]);
     } catch (e) {
       setCoachError((e as Error).message);
     }
@@ -117,29 +120,31 @@ export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; ai
 
   const name = question.studentName;
   const clean = result?.wrongLine === null;
+  const solved = Boolean(result?.lineCorrect && result.misconceptionCorrect);
+  const latest = chat.findLast((m) => m.from === "student");
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-6">
         <p className="font-bold">{question.context}</p>
         <div className="flex items-center gap-1.5" role="img" aria-label={`Question ${question.position} of ${question.total}`}>
           {Array.from({ length: question.total }, (_, i) => (
-            <span key={i} className={`h-2.5 rounded-full transition-all duration-300 ${i + 1 === question.position ? "w-8 bg-ink" : i + 1 < question.position ? "w-2.5 bg-ink" : "w-2.5 bg-line"}`} />
+            <span key={i} className={`h-2.5 rounded-full transition-all duration-300 ${i + 1 === question.position ? "w-8 bg-ink" : i + 1 < question.position ? "w-2.5 bg-ink" : "w-2.5 bg-white"}`} />
           ))}
         </div>
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <motion.div key={question.attemptId} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="min-w-0">
+        <motion.div key={question.attemptId} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="min-w-0 lg:sticky lg:top-6">
           <WorkSheet
             {...question}
-            mood={reply ? (reply.understood ? "happy" : "confused") : "neutral"}
+            mood={latest ? (latest.understood ? "happy" : "confused") : "neutral"}
             selected={line}
             result={result}
             onSelect={step === "result" || busy ? undefined : (i) => { setLine(i); go(misconception ? "feedback" : "name"); }}
           />
         </motion.div>
 
-        <div ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-4 outline-none" aria-live="polite">
+        <div ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-4 rounded-2xl bg-white p-5 shadow-[0_16px_34px_-14px_rgb(28_29_59/0.35)] outline-none sm:p-7" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.section key={step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
               {step === "line" && (
@@ -191,13 +196,14 @@ export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; ai
 
               {step === "result" && result && (
                 <div className="space-y-7">
-                  <div>
+                  <div className="relative">
+                    {solved && <Confetti />}
                     <h1 className="text-3xl font-bold">
-                      {result.lineCorrect && result.misconceptionCorrect ? (clean ? "Right, it's all correct" : "You found it") : result.lineCorrect ? "Right line, different reason" : clean ? "This one had no mistake" : result.misconceptionCorrect ? "Right idea, different line" : "Not quite this time"}
+                      {solved ? (clean ? "Yes, it's all correct!" : "You found it!") : result.lineCorrect ? "You found the right line" : clean ? "Surprise, this one was all correct" : result.misconceptionCorrect ? "You named the right idea" : "This one was tricky"}
                     </h1>
                     <ul className="space-y-2 pt-4">
-                      <li className="flex gap-3"><Tick ok={result.lineCorrect} label={result.lineCorrect ? "Correct" : "Missed"} /><span><b>{clean ? "There was no wrong line." : `The wrong line was line ${result.wrongLine! + 1}.`}</b></span></li>
-                      {!clean && <li className="flex gap-3"><Tick ok={result.misconceptionCorrect} label={result.misconceptionCorrect ? "Correct" : "Missed"} /><span><b>{result.misconception}.</b></span></li>}
+                      <li className="flex gap-3"><Tick ok={result.lineCorrect} label={result.lineCorrect ? "Correct" : "Worth another look"} /><span><b>{clean ? "Every line holds up." : `The mistake was on line ${result.wrongLine! + 1}.`}</b></span></li>
+                      {!clean && <li className="flex gap-3"><Tick ok={result.misconceptionCorrect} label={result.misconceptionCorrect ? "Correct" : "Worth another look"} /><span><b>{result.misconception}.</b></span></li>}
                     </ul>
                     <p className="pt-3">{result.explanation}</p>
                   </div>
@@ -212,12 +218,12 @@ export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; ai
                           <div className="space-y-3" role="status" aria-label="Reading your feedback">{[90, 75, 82, 60].map((w) => <div key={w} className="flex items-center gap-3"><div className="skeleton size-7 rounded-full" /><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>)}</div>
                         )}
                       </div>
-                      {(coaching || reply) && (!coachError || reply) && (
+                      {chat.length > 0 ? (
+                        <Chat attemptId={question.attemptId} name={name} messages={chat} onChange={setChat} />
+                      ) : coaching && !coachError && (
                         <div className="flex items-start gap-3">
-                          <Avatar name={name} size={44} mood={reply ? (reply.understood ? "happy" : "confused") : "neutral"} />
-                          <div className="min-h-12 rounded-2xl rounded-tl-sm bg-wash px-4 py-3">
-                            {reply ? <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}><b className="sr-only">{name} says: </b>{reply.text}</motion.p> : <p className="text-soft">{name} is writing back…</p>}
-                          </div>
+                          <Avatar name={name} size={44} />
+                          <p className="rounded-2xl rounded-tl-sm bg-wash px-4 py-3 text-soft">{name} is writing back…</p>
                         </div>
                       )}
                       {coachError && <p role="alert" className="rounded-lg bg-penwash px-4 py-3">{coachError} <button className="link" onClick={() => coach(question.attemptId)}>Try again</button></p>}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { AgainButton } from "@/components/again-button";
 import { CoachingCard, Tick } from "@/components/coaching-card";
+import { ChatLog } from "@/components/chat";
 import { CountUp } from "@/components/effects";
 import { Nav } from "@/components/nav";
 import { PrintButton } from "@/components/print-button";
@@ -35,14 +36,14 @@ export default async function Report({ params }: { params: Promise<{ id: string 
     <>
       <Nav teacher={teacher} />
       <main>
-        <div className="bg-desk">
+        <div className="dots bg-desk">
           <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-end md:gap-16">
             <div>
               <h1 className="text-xl font-bold">{course.name}: session report</h1>
               <p className="pt-2 font-display text-8xl leading-none font-extrabold"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p>
               <p className="pt-2">{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long" })}</p>
             </div>
-            <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3 [&_dt]:text-ink">
+            <dl className="tiles">
               <Stat label="Found the line" value={`${total.line}%`} />
               <Stat label="Named the misconception" value={`${total.misconception}%`} />
               {total.feedback !== null && <Stat label="Feedback quality" value={`${total.feedback}%`} />}
@@ -53,7 +54,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
         <section className="wrap"><div className="flex flex-wrap items-center justify-between gap-6 border-b-2 border-line py-8">
           <div className="max-w-xl">
             <h2 className="text-2xl font-bold">What to practice next</h2>
-            <p className="pt-1">{focus === null ? "You did well across the board. Keep going and the mistakes will get harder to spot." : `${unitName(course, focus)} was your toughest area this time.`}</p>
+            <p className="pt-1">{focus === null ? "You did well across the board. Keep going and the mistakes will get harder to spot." : `${unitName(course, focus)} is a good place to focus next.`}</p>
           </div>
           <div className="no-print flex flex-wrap items-center gap-6">
             <AgainButton courseId={course.id} unitNumber={focus ?? run.unitNumber}>{focus === null ? "Keep practicing" : "Practice this unit"}</AgainButton>
@@ -64,7 +65,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
 
         <section className="wrap grid gap-12 py-10 md:grid-cols-2">
           <div><h2 className="pb-5 text-2xl font-bold">Score by {course.unitLabel.toLowerCase()}</h2><Bars rows={units} /></div>
-          <div><h2 className="pb-5 text-2xl font-bold">Misconceptions you missed</h2><Missed rows={missed} /></div>
+          <div><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} /></div>
         </section>
 
         <section className="wrap pb-16">
@@ -72,7 +73,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           {results.map(({ attempt: a, question: q }) => (
             <details key={a.id} className="group border-b-2 border-line">
               <summary className="flex min-h-16 list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
-                <Tick ok={Boolean(a.lineCorrect && a.misconceptionCorrect)} label={a.lineCorrect && a.misconceptionCorrect ? "Solved" : "Missed"} />
+                <Tick ok={Boolean(a.lineCorrect && a.misconceptionCorrect)} label={a.lineCorrect && a.misconceptionCorrect ? "Solved" : "Worth another look"} />
                 <span className="min-w-0 grow"><b>{q.studentName}</b><span className="block text-base text-soft">{q.misconception ?? "No mistake"}</span></span>
                 <b>{scoreOf(a)}</b>
                 <span className="no-print text-soft transition-transform group-open:rotate-180" aria-hidden>▾</span>
@@ -84,7 +85,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
                   <p><b>Your answer:</b> {a.lineGuess === null ? "No mistake" : `Line ${a.lineGuess + 1}. ${a.misconceptionGuess}`}</p>
                   <p><b>Your feedback:</b> {a.feedback}</p>
                   {a.coaching && <CoachingCard coaching={a.coaching} clean={q.wrongLine === null} />}
-                  {a.studentReply && <p><b>{q.studentName} replied:</b> {a.studentReply.text}</p>}
+                  {a.studentReply && <ChatLog name={q.studentName} messages={[{ from: "student", ...a.studentReply }, ...a.chat]} />}
                 </div>
               </div>
             </details>

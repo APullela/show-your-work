@@ -40,10 +40,10 @@ export default async function Home() {
   const start = teacher ? "/setup" : "/login";
   return (
     <>
-      <div className="bg-desk">
+      <div className="dots bg-desk">
         <header className="wrap flex h-18 items-center justify-between">
           <Logo />
-          <Link href={teacher ? "/dashboard" : "/login"} className="link py-3">{teacher ? "My progress" : "Log in"}</Link>
+          <Link href={teacher ? "/dashboard" : "/login"} className="link py-3">{teacher ? "My score report" : "Log in"}</Link>
         </header>
         <main className="wrap grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
           <div>
@@ -72,7 +72,7 @@ export default async function Home() {
         <ol className="grid gap-10 pt-10 md:grid-cols-3">
           {ROUND.map((step, i) => (
             <li key={step.title}>
-              <div className="flex h-60 items-center rounded-2xl p-6" style={{ background: ["#bcd6f2", "#ffc9a3", "#bfe8cf"][i] }} aria-hidden>{PICTURES[i]}</div>
+              <div className="flex h-60 items-center rounded-2xl p-6" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
               <h3 className="pt-4 text-2xl font-bold">{step.title}</h3>
               <p className="pt-2 text-soft">{step.text}</p>
             </li>
@@ -80,7 +80,7 @@ export default async function Home() {
         </ol>
       </section>
 
-      <section className="bg-desk">
+      <section className="dots bg-desk">
         <div className="wrap grid gap-10 py-16 md:grid-cols-2 lg:py-20">
           <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
           <div className="space-y-4 text-lg">

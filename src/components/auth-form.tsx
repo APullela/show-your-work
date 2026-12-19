@@ -23,7 +23,7 @@ export function AuthForm({ saving }: { saving: boolean }) {
 
   return (
     <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl sm:p-9">
-      <h1 className="text-3xl font-bold">{saving ? "Save your progress" : signup ? "Create your account" : "Welcome back"}</h1>
+      <h1 className="text-3xl font-bold">{saving ? "Save your scores" : signup ? "Create your account" : "Welcome back"}</h1>
       <p className="pt-2 text-soft">{signup ? "Your reports are private to you." : "Log in to pick up where you left off."}</p>
       <form
         className="space-y-4 pt-6"

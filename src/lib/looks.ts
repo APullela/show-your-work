@@ -1,13 +1,13 @@
 /** A color per subject area and a small "sign" per course, used on the course cards. */
 export const CATEGORY_COLOR: Record<string, string> = {
-  "AP Capstone": "#b5e8e6",
-  "AP Career Kickstart": "#dfe3ec",
-  Arts: "#ffe27a",
-  English: "#ffc2d1",
-  "History and Social Sciences": "#ffc9a3",
-  "Math and Computer Science": "#bcd6f2",
-  Sciences: "#bfe8cf",
-  "World Languages and Cultures": "#d8ccff",
+  "AP Capstone": "#74ddd9",
+  "AP Career Kickstart": "#b7c4ff",
+  Arts: "#ffd23f",
+  English: "#ff9fb8",
+  "History and Social Sciences": "#ffab73",
+  "Math and Computer Science": "#8ec5ff",
+  Sciences: "#7fdfae",
+  "World Languages and Cultures": "#c0aaff",
 };
 
 export const COURSE_SIGN: Record<string, string> = {

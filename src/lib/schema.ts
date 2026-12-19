@@ -1,5 +1,5 @@
 import { bigint, bigserial, boolean, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
-import type { Coaching, StudentReply } from "./types";
+import type { ChatMessage, Coaching, StudentReply } from "./types";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true });
 const created = () => ts("created_at").notNull().defaultNow();
@@ -101,6 +101,7 @@ export const attempt = pgTable("attempt", {
   feedbackScore: integer("feedback_score"),
   coaching: jsonb("coaching").$type<Coaching>(),
   studentReply: jsonb("student_reply").$type<StudentReply>(),
+  chat: jsonb("chat").$type<ChatMessage[]>().notNull().default([]),
   createdAt: created(),
   submittedAt: ts("submitted_at"),
 });

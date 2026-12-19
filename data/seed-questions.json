@@ -1687,5 +1687,2969 @@
   ],
   "explanation": "It works for 4, but fact(0) skips past 1 and recurses forever, causing a StackOverflowError. The base case has to cover 0.",
   "correction": "    if (n <= 1) { return 1; }"
+ },
+ {
+  "id": "seed-ap-research-1",
+  "courseId": "ap-research",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Lena",
+  "personality": "rushed",
+  "prompt": "Write a research question about teens and sleep.",
+  "lines": [
+   "I want to study teens and sleep.",
+   "My question is: Is sleep important?",
+   "I can survey students at my school.",
+   "Then I'll compare their answers."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks any broad topic works as a research question",
+  "options": [
+   "Confuses a hypothesis with a conclusion",
+   "Thinks a question must already have a known answer",
+   "Thinks a survey can't be used in research",
+   "Thinks any broad topic works as a research question",
+   "Thinks only lab experiments count as research"
+  ],
+  "explanation": "This question is too broad and has an obvious answer. A research question needs a specific group and something that can be measured.",
+  "correction": "Does phone use after 10 p.m. change how long 11th graders at my school sleep?"
+ },
+ {
+  "id": "seed-ap-research-2",
+  "courseId": "ap-research",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Omid",
+  "personality": "overconfident",
+  "prompt": "A study of 900 adults finds that people who own more books report less stress. What can you conclude?",
+  "lines": [
+   "The study looked at 900 adults, which is a decent sample.",
+   "It found a link between owning books and lower stress.",
+   "So buying books lowers a person's stress.",
+   "A follow-up study could look at reading habits."
+  ],
+  "wrongLine": 2,
+  "misconception": "Treats a correlation as proof of cause",
+  "options": [
+   "Confuses a sample with a population",
+   "Thinks a large sample removes all bias",
+   "Thinks one study settles a question",
+   "Thinks self-reported data can never be used",
+   "Treats a correlation as proof of cause"
+  ],
+  "explanation": "The study only shows that the two go together. Income or free time could explain both, and nothing was changed or controlled.",
+  "correction": "The link doesn't show that books cause lower stress. Something else could explain both."
+ },
+ {
+  "id": "seed-ap-research-3",
+  "courseId": "ap-research",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Tam",
+  "personality": "careful",
+  "prompt": "Draft the limitations section for a study that surveyed 40 students at one school.",
+  "lines": [
+   "My sample was 40 students from one school.",
+   "The results may not apply to other schools.",
+   "I will leave these limits out because they make the paper look weak.",
+   "Future research could include more schools."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks admitting limitations weakens a paper",
+  "options": [
+   "Confuses limitations with the method section",
+   "Thinks a small sample makes a study worthless",
+   "Thinks admitting limitations weakens a paper",
+   "Thinks future research should repeat the same sample",
+   "Thinks results from one school apply everywhere"
+  ],
+  "explanation": "Stating limits makes research more credible. It shows readers how far the conclusions can go.",
+  "correction": "I will state these limits so readers know how far my results apply."
+ },
+ {
+  "id": "seed-ap-seminar-1",
+  "courseId": "ap-seminar",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Cora",
+  "personality": "rushed",
+  "prompt": "Decide if a website article is a credible source on vaccines.",
+  "lines": [
+   "The article is about vaccine safety.",
+   "The site ends in .org, so it's credible.",
+   "It was updated this year.",
+   "I'll use it in my report."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks a .org address makes a source credible",
+  "options": [
+   "Confuses relevance with credibility",
+   "Thinks a .org address makes a source credible",
+   "Thinks a source with a viewpoint can't be used",
+   "Thinks newer sources are always better",
+   "Thinks only printed books are credible"
+  ],
+  "explanation": "Anyone can register a .org address. Credibility comes from the author's expertise, the evidence and whether other sources agree.",
+  "correction": "I need to check who wrote it and what evidence they cite."
+ },
+ {
+  "id": "seed-ap-seminar-2",
+  "courseId": "ap-seminar",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Dante",
+  "personality": "overconfident",
+  "prompt": "An article says cities should build bike lanes, and cites a 12% drop in crashes after one city added them. Identify the claim and the evidence.",
+  "lines": [
+   "The topic is bike lanes in cities.",
+   "The author's main claim is that crashes dropped 12%.",
+   "The number comes from one city.",
+   "One city might not represent every city."
+  ],
+  "wrongLine": 1,
+  "misconception": "Confuses an author's evidence with the author's claim",
+  "options": [
+   "Confuses an author's evidence with the author's claim",
+   "Confuses the topic with the audience",
+   "Thinks a claim can't be debated",
+   "Thinks one example proves a claim for every case",
+   "Thinks statistics are always neutral"
+  ],
+  "explanation": "The 12% drop is the evidence. The claim is what the author wants readers to accept: cities should build bike lanes.",
+  "correction": "The main claim is that cities should build bike lanes."
+ },
+ {
+  "id": "seed-ap-seminar-3",
+  "courseId": "ap-seminar",
+  "unitNumber": 3,
+  "difficulty": 3,
+  "studentName": "Yuki",
+  "personality": "careful",
+  "prompt": "Compare two perspectives on a four-day school week.",
+  "lines": [
+   "A teachers' group supports it because it helps keep staff.",
+   "A parents' group opposes it because child care costs more.",
+   "The two groups disagree, so one of them must be using false facts.",
+   "Their views reflect different priorities, staffing and family cost."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks disagreement means one side has the facts wrong",
+  "options": [
+   "Confuses a perspective with a source",
+   "Thinks disagreement means one side has the facts wrong",
+   "Thinks evaluating perspectives means picking the popular one",
+   "Thinks personal stakes make an argument useless",
+   "Thinks two perspectives can't share any common ground"
+  ],
+  "explanation": "Both groups can be right about their facts and still disagree, because they care about different effects.",
+  "correction": "Both can have accurate facts and still weigh them differently."
+ },
+ {
+  "id": "seed-ap-business-personal-finance-1",
+  "courseId": "ap-business-personal-finance",
+  "unitNumber": 4,
+  "difficulty": 1,
+  "studentName": "Rosie",
+  "personality": "rushed",
+  "prompt": "A food cart takes in $5,000 in a month and spends $3,800. How much profit did it make?",
+  "lines": [
+   "Revenue is the money coming in, $5,000.",
+   "Costs were $3,800.",
+   "So the profit is $5,000.",
+   "That's a good month."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses revenue with profit",
+  "options": [
+   "Confuses assets with expenses",
+   "Confuses revenue with profit",
+   "Thinks cash on hand always equals profit",
+   "Thinks fixed costs change with each sale",
+   "Treats a loan as income"
+  ],
+  "explanation": "Profit is what's left after costs. $5,000 minus $3,800 is $1,200.",
+  "correction": "So the profit is $5,000 − $3,800 = $1,200."
+ },
+ {
+  "id": "seed-ap-business-personal-finance-2",
+  "courseId": "ap-business-personal-finance",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Malik",
+  "personality": "overconfident",
+  "prompt": "You owe $1,000 on a credit card at 24% yearly interest and pay only the minimum. What happens?",
+  "lines": [
+   "The card charges about 2% interest a month.",
+   "The minimum payment keeps the account in good standing.",
+   "Paying the minimum means no interest gets added.",
+   "Paying more than the minimum clears the debt sooner."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks paying the minimum stops interest from building up",
+  "options": [
+   "Confuses a credit limit with available income",
+   "Thinks a credit score measures wealth",
+   "Thinks debit and credit cards both create debt",
+   "Thinks interest is only charged once a year",
+   "Thinks paying the minimum stops interest from building up"
+  ],
+  "explanation": "Interest is charged on the balance that's left. Paying the minimum avoids late fees, but the rest of the debt keeps growing interest.",
+  "correction": "Interest still gets added to whatever balance is left."
+ },
+ {
+  "id": "seed-ap-business-personal-finance-3",
+  "courseId": "ap-business-personal-finance",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Petra",
+  "personality": "chatty",
+  "prompt": "A bakery wants to improve its marketing. What should it look at?",
+  "lines": [
+   "First I'd find out who buys from the bakery now.",
+   "Marketing just means advertising, so it only needs better ads.",
+   "I'd check what nearby bakeries charge too.",
+   "Then I'd ask customers what they want more of."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks marketing only means advertising",
+  "options": [
+   "Confuses a target market with all customers",
+   "Thinks a brand is the same thing as a logo",
+   "Thinks lower prices always raise profit",
+   "Thinks market research only works for big companies",
+   "Thinks marketing only means advertising"
+  ],
+  "explanation": "Marketing also covers the product, the price and where it's sold. Advertising is one part of promotion.",
+  "correction": "Marketing includes the product, price, place and promotion, and ads are one piece."
+ },
+ {
+  "id": "seed-ap-cybersecurity-1",
+  "courseId": "ap-cybersecurity",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Gabe",
+  "personality": "overconfident",
+  "prompt": "Choose a strong password for a school account and explain it.",
+  "lines": [
+   "A strong password should be hard to guess.",
+   "P@ssw0rd1 is strong because it swaps letters for symbols.",
+   "I'd also turn on two-factor login.",
+   "And I wouldn't reuse it on other sites."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks swapping in symbols makes a common password strong",
+  "options": [
+   "Confuses a username with a password",
+   "Thinks attackers only guess passwords by hand",
+   "Thinks changing a password daily is required",
+   "Thinks swapping in symbols makes a common password strong",
+   "Thinks two-factor login replaces a password"
+  ],
+  "explanation": "Attack tools try common words with the usual swaps first. A long, unique passphrase is much harder to crack.",
+  "correction": "A long random passphrase is strong because it isn't based on a common word."
+ },
+ {
+  "id": "seed-ap-cybersecurity-2",
+  "courseId": "ap-cybersecurity",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Nell",
+  "personality": "careful",
+  "prompt": "A school installs a firewall. What does it protect against?",
+  "lines": [
+   "A firewall checks traffic using a set of rules.",
+   "It can block connections to ports the school doesn't use.",
+   "With a firewall in place, phishing emails can no longer cause harm.",
+   "Staff should still review the firewall logs."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a firewall stops every kind of attack",
+  "options": [
+   "Confuses a firewall with a backup",
+   "Thinks a firewall encrypts all network traffic",
+   "Thinks a firewall stops every kind of attack",
+   "Thinks firewalls only work on wireless networks",
+   "Thinks logs are only useful after a breach"
+  ],
+  "explanation": "A phishing email arrives through allowed traffic and tricks a person. A firewall filters connections, so training and email filtering still matter.",
+  "correction": "Phishing can still get through, because email is allowed traffic."
+ },
+ {
+  "id": "seed-ap-cybersecurity-3",
+  "courseId": "ap-cybersecurity",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Ari",
+  "personality": "rushed",
+  "prompt": "How should a website store passwords?",
+  "lines": [
+   "It shouldn't keep them as plain text.",
+   "It should hash each one with a random salt.",
+   "Then it can decrypt the hash to check a login.",
+   "If the database leaks, the passwords are harder to steal."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses hashing with encryption",
+  "options": [
+   "Confuses authentication with authorization",
+   "Confuses hashing with encryption",
+   "Thinks a salt has to be kept secret",
+   "Thinks hashing makes a short password impossible to guess",
+   "Thinks plain text is safe behind a login page"
+  ],
+  "explanation": "A hash is one-way and can't be decrypted. The site hashes the password someone types and compares the two hashes.",
+  "correction": "It hashes the typed password the same way and compares the results."
+ },
+ {
+  "id": "seed-ap-2-d-art-and-design-1",
+  "courseId": "ap-2-d-art-and-design",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Ingrid",
+  "personality": "rushed",
+  "prompt": "Explain how your poster uses balance.",
+  "lines": [
+   "My poster has one large shape on the left.",
+   "Three small bright shapes sit on the right.",
+   "It isn't balanced because the sides don't match.",
+   "The bright color pulls your eye to the right."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks balance requires matching sides",
+  "options": [
+   "Confuses contrast with balance",
+   "Confuses the focal point with the center",
+   "Thinks balance requires matching sides",
+   "Thinks bright colors always feel lighter",
+   "Thinks empty space is a mistake"
+  ],
+  "explanation": "This is asymmetrical balance. Small bright shapes can carry as much visual weight as one large shape.",
+  "correction": "It has asymmetrical balance, since the bright shapes offset the large one."
+ },
+ {
+  "id": "seed-ap-2-d-art-and-design-2",
+  "courseId": "ap-2-d-art-and-design",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Bram",
+  "personality": "overconfident",
+  "prompt": "Describe how inquiry guided your sustained investigation.",
+  "lines": [
+   "I asked how city light changes the way streets feel.",
+   "I photographed the same corner at four times of day.",
+   "I kept my first plan the whole time, because changing it would mean the inquiry failed.",
+   "My last pieces focus on reflections in wet pavement."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks changing direction means an inquiry failed",
+  "options": [
+   "Confuses a question with a title",
+   "Thinks an investigation needs only one finished piece",
+   "Thinks changing direction means an inquiry failed",
+   "Thinks inquiry only happens in writing",
+   "Thinks materials should be chosen last"
+  ],
+  "explanation": "Inquiry is supposed to change as you learn from the work. Revising the question is evidence of a real investigation.",
+  "correction": "I changed my plan as the photos raised new questions."
+ },
+ {
+  "id": "seed-ap-2-d-art-and-design-3",
+  "courseId": "ap-2-d-art-and-design",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Suri",
+  "personality": "careful",
+  "prompt": "Write a statement about the choices in your collage.",
+  "lines": [
+   "I used torn newspaper for the background.",
+   "The collage shows a girl, a bus and a tall building.",
+   "Listing what is in the picture explains my choices.",
+   "The torn edges suggest how rushed the morning feels."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks describing the subject explains the artistic choices",
+  "options": [
+   "Confuses materials with processes",
+   "Thinks a statement should avoid naming materials",
+   "Thinks describing the subject explains the artistic choices",
+   "Thinks only realistic work has meaning",
+   "Thinks viewers should never be told the idea"
+  ],
+  "explanation": "A list says what is there. Explaining choices means connecting a material or process to an idea, as the line about torn edges does.",
+  "correction": "I need to say why I chose each material and what it does for the idea."
+ },
+ {
+  "id": "seed-ap-3-d-art-and-design-1",
+  "courseId": "ap-3-d-art-and-design",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Otto",
+  "personality": "rushed",
+  "prompt": "Explain how your wire sculpture uses space.",
+  "lines": [
+   "The wire forms the outline of a bird.",
+   "The open area inside the wire is just leftover space.",
+   "The wings stretch out past the base.",
+   "The shadow on the wall changes as you move."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks negative space is leftover space",
+  "options": [
+   "Confuses mass with weight",
+   "Confuses texture with color",
+   "Thinks a base is always required",
+   "Thinks negative space is leftover space",
+   "Thinks sculpture must be solid"
+  ],
+  "explanation": "Negative space is part of the design. The open area gives the bird its body and makes it feel light.",
+  "correction": "The open area inside the wire shapes the body of the bird."
+ },
+ {
+  "id": "seed-ap-3-d-art-and-design-2",
+  "courseId": "ap-3-d-art-and-design",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Wendy",
+  "personality": "overconfident",
+  "prompt": "How did you develop your clay figure?",
+  "lines": [
+   "I built it around a wire armature for support.",
+   "I hollowed the thick parts so they would dry evenly.",
+   "I only worked on the front, since that's the side people see.",
+   "I revised the pose after my first small model."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a sculpture only needs to work from the front",
+  "options": [
+   "Confuses a small model with the final work",
+   "Thinks a sculpture only needs to work from the front",
+   "Thinks an armature is only decoration",
+   "Thinks revision means starting over",
+   "Thinks thick clay fires more safely than thin clay"
+  ],
+  "explanation": "Work in the round is seen from many angles, so each view should be considered during the process.",
+  "correction": "I kept turning it and worked on every side."
+ },
+ {
+  "id": "seed-ap-3-d-art-and-design-3",
+  "courseId": "ap-3-d-art-and-design",
+  "unitNumber": 3,
+  "difficulty": 4,
+  "studentName": "Ezra",
+  "personality": "careful",
+  "prompt": "Explain how the material supports the idea in your sculpture about repair.",
+  "lines": [
+   "I joined broken ceramic pieces with visible gold seams.",
+   "I left the seams showing because the piece is about repair.",
+   "The cracks map where the bowl broke.",
+   "The material and the idea support each other."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Confuses process with subject",
+   "Thinks an idea must be stated in the title",
+   "Thinks found objects can't be used in sculpture",
+   "Thinks materials carry no meaning",
+   "Thinks visible joins are always a flaw"
+  ],
+  "explanation": "This response is sound. It names a process, explains why it was chosen and links it to the idea.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-art-history-1",
+  "courseId": "ap-art-history",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Phoebe",
+  "personality": "rushed",
+  "prompt": "Identify the order of a Greek column with scroll shapes on its capital.",
+  "lines": [
+   "The capital is the top part of the column.",
+   "This capital has scroll shapes called volutes.",
+   "So the column is Doric.",
+   "The shaft has vertical grooves called fluting."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses the Ionic order with the Doric order",
+  "options": [
+   "Confuses a frieze with a column",
+   "Confuses the Ionic order with the Doric order",
+   "Confuses the capital with the pediment",
+   "Thinks all Greek temples use one order",
+   "Thinks fluting only appears on Roman columns"
+  ],
+  "explanation": "Volutes mark the Ionic order. A Doric capital is plain, with a simple rounded shape under a flat block.",
+  "correction": "So the column is Ionic."
+ },
+ {
+  "id": "seed-ap-art-history-2",
+  "courseId": "ap-art-history",
+  "unitNumber": 8,
+  "difficulty": 1,
+  "studentName": "Nikhil",
+  "personality": "overconfident",
+  "prompt": "Explain the purpose of the Taj Mahal.",
+  "lines": [
+   "It stands in Agra, India.",
+   "Shah Jahan had it built in the 1600s.",
+   "He built it as his palace.",
+   "Its gardens and inlaid stone suggest paradise."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the Taj Mahal was built as a palace",
+  "options": [
+   "Confuses the Mughal and Ottoman empires",
+   "Thinks Islamic art avoids all decoration",
+   "Thinks its garden was added in modern times",
+   "Thinks the Taj Mahal is a Hindu temple",
+   "Thinks the Taj Mahal was built as a palace"
+  ],
+  "explanation": "It is a mausoleum. Shah Jahan built it as a tomb for his wife Mumtaz Mahal.",
+  "correction": "He built it as a tomb for his wife Mumtaz Mahal."
+ },
+ {
+  "id": "seed-ap-art-history-3",
+  "courseId": "ap-art-history",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Greta",
+  "personality": "careful",
+  "prompt": "Describe how Caravaggio creates drama in The Calling of Saint Matthew.",
+  "lines": [
+   "The scene takes place in a dark room.",
+   "A beam of light falls across the faces from the right.",
+   "This strong contrast of light and dark is called linear perspective.",
+   "The light leads the eye toward Matthew."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses linear perspective with strong light and dark contrast",
+  "options": [
+   "Confuses linear perspective with strong light and dark contrast",
+   "Confuses tempera with fresco",
+   "Confuses the Baroque with the Gothic",
+   "Thinks Baroque artists avoided emotion",
+   "Thinks religious scenes never show ordinary people"
+  ],
+  "explanation": "Strong contrast of light and dark is tenebrism, a dramatic form of chiaroscuro. Linear perspective creates depth with lines that meet at a vanishing point.",
+  "correction": "This strong contrast of light and dark is called tenebrism."
+ },
+ {
+  "id": "seed-ap-drawing-1",
+  "courseId": "ap-drawing",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Levi",
+  "personality": "rushed",
+  "prompt": "Explain how you made a sphere look three-dimensional.",
+  "lines": [
+   "I picked a light source at the top left.",
+   "I drew a darker outline all the way around, and that makes it look round.",
+   "I added a cast shadow at the bottom right.",
+   "I left a small highlight near the light."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks a dark outline creates the look of volume",
+  "options": [
+   "Confuses a highlight with a cast shadow",
+   "Thinks a dark outline creates the look of volume",
+   "Thinks only color can show depth",
+   "Thinks shading should be the same everywhere",
+   "Thinks shadows fall toward the light source"
+  ],
+  "explanation": "An even outline flattens a form. Gradual changes in value from light to dark make a surface look like it curves.",
+  "correction": "I blended from light to dark across the surface so it looks like it curves."
+ },
+ {
+  "id": "seed-ap-drawing-2",
+  "courseId": "ap-drawing",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Anya",
+  "personality": "overconfident",
+  "prompt": "Explain the composition of your street drawing.",
+  "lines": [
+   "I put the street lamp off to one side.",
+   "The curb lines lead toward a distant figure.",
+   "The figure is small, so it can't be the focal point.",
+   "The darkest values sit near the figure."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the focal point must be the largest object",
+  "options": [
+   "Confuses composition with subject matter",
+   "Confuses proportion with perspective",
+   "Thinks empty areas weaken a drawing",
+   "Thinks leading lines must be straight",
+   "Thinks the focal point must be the largest object"
+  ],
+  "explanation": "Lines and contrast can make a small shape the focal point. Here the curb and the dark values both point to the figure.",
+  "correction": "The figure is small, but the lines and contrast make it the focal point."
+ },
+ {
+  "id": "seed-ap-drawing-3",
+  "courseId": "ap-drawing",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Cyrus",
+  "personality": "careful",
+  "prompt": "Write about the role of mark making in your portfolio.",
+  "lines": [
+   "I used short, scratchy marks in the early drawings.",
+   "I changed to long, smooth marks in the later ones.",
+   "The kind of mark has no effect on the mood of a drawing.",
+   "The series moves from tense scenes to calm ones."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the kind of mark does not affect meaning",
+  "options": [
+   "Confuses mark making with signing a work",
+   "Thinks a portfolio should use one technique only",
+   "Thinks charcoal can't show detail",
+   "Thinks erased marks should always be hidden",
+   "Thinks the kind of mark does not affect meaning"
+  ],
+  "explanation": "Marks carry feeling. The scratchy marks help the early scenes feel tense, and the smooth ones calm the later scenes.",
+  "correction": "The scratchy marks add tension and the smooth ones feel calm."
+ },
+ {
+  "id": "seed-ap-music-theory-1",
+  "courseId": "ap-music-theory",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Opal",
+  "personality": "rushed",
+  "prompt": "Name the major key with three sharps.",
+  "lines": [
+   "The sharps are F, C and G.",
+   "The last sharp is G sharp.",
+   "The last sharp names the key, so it's G sharp major.",
+   "I'd write the sharps in that order on the staff."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the last sharp names the major key",
+  "options": [
+   "Confuses a key signature with a time signature",
+   "Thinks every key has the same number of sharps",
+   "Thinks sharps can be written in any order",
+   "Thinks sharps lower a note by a half step",
+   "Thinks the last sharp names the major key"
+  ],
+  "explanation": "The major key is a half step above the last sharp. A half step above G sharp is A.",
+  "correction": "The key is a half step above the last sharp, so it's A major."
+ },
+ {
+  "id": "seed-ap-music-theory-2",
+  "courseId": "ap-music-theory",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Dario",
+  "personality": "overconfident",
+  "prompt": "Find the relative minor of C major.",
+  "lines": [
+   "C major has no sharps or flats.",
+   "The relative minor shares its key signature.",
+   "It starts on the same note, so it's C minor.",
+   "The relative minor uses the same seven notes."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses the relative minor with the parallel minor",
+  "options": [
+   "Confuses the dominant with the tonic",
+   "Confuses the relative minor with the parallel minor",
+   "Thinks every minor scale raises the third note",
+   "Thinks minor keys have no key signature",
+   "Thinks relative keys have different notes"
+  ],
+  "explanation": "The relative minor starts on the sixth note of the major scale. For C major that's A. C minor is the parallel minor and has three flats.",
+  "correction": "It starts on the sixth note, so it's A minor."
+ },
+ {
+  "id": "seed-ap-music-theory-3",
+  "courseId": "ap-music-theory",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Faye",
+  "personality": "careful",
+  "prompt": "Identify a chord with the notes E, G and C from lowest to highest.",
+  "lines": [
+   "Stacked in thirds, the notes are C, E and G.",
+   "C to E is a major third and E to G is a minor third.",
+   "E is the lowest note, so this is an E chord.",
+   "The chord is major because of that major third at the bottom of the stack."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the lowest note is always the root",
+  "options": [
+   "Confuses a triad with a seventh chord",
+   "Confuses major and minor thirds",
+   "Thinks inversions change a chord's quality",
+   "Thinks the lowest note is always the root",
+   "Thinks the notes of a chord must be played together"
+  ],
+  "explanation": "The root is the bottom note when the chord is stacked in thirds. With E in the bass, this is C major in first inversion.",
+  "correction": "C is the root, so this is C major in first inversion."
+ },
+ {
+  "id": "seed-ap-english-language-and-composition-1",
+  "courseId": "ap-english-language-and-composition",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Jada",
+  "personality": "rushed",
+  "prompt": "Write a thesis about whether schools should start later.",
+  "lines": [
+   "The prompt asks if schools should start later.",
+   "My thesis is: This essay is about school start times.",
+   "I'll use a sleep study as evidence.",
+   "I'll also mention bus schedules."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks naming the topic counts as a thesis",
+  "options": [
+   "Confuses evidence with commentary",
+   "Thinks a thesis belongs only in the conclusion",
+   "Thinks a thesis must be a question",
+   "Thinks a thesis must list three reasons",
+   "Thinks naming the topic counts as a thesis"
+  ],
+  "explanation": "A thesis takes a position that someone could argue with. This line only announces the topic.",
+  "correction": "Schools should start after 8:30 because teens learn better with more sleep."
+ },
+ {
+  "id": "seed-ap-english-language-and-composition-2",
+  "courseId": "ap-english-language-and-composition",
+  "unitNumber": 7,
+  "difficulty": 2,
+  "studentName": "Reuben",
+  "personality": "overconfident",
+  "prompt": "Explain how you'd handle an opposing view in an essay on phone bans.",
+  "lines": [
+   "My claim is that schools should ban phones in class.",
+   "Some parents want to reach their kids in an emergency.",
+   "I'll leave that out, because mentioning it would weaken my argument.",
+   "I'll end with the effect on focus."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks mentioning a counterargument weakens an essay",
+  "options": [
+   "Confuses a counterargument with a conclusion",
+   "Thinks a rebuttal has to insult the other side",
+   "Thinks conceding a point means changing sides",
+   "Thinks mentioning a counterargument weakens an essay",
+   "Thinks opposing views are always based on emotion"
+  ],
+  "explanation": "Answering a fair objection makes an argument stronger. It shows the writer has thought about the issue.",
+  "correction": "I'll bring it up and answer it, since the office can take emergency calls."
+ },
+ {
+  "id": "seed-ap-english-language-and-composition-3",
+  "courseId": "ap-english-language-and-composition",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Thea",
+  "personality": "careful",
+  "prompt": "Analyze this use of evidence: a writer quotes a nurse who has worked night shifts for 20 years.",
+  "lines": [
+   "The writer quotes a nurse with 20 years on night shifts.",
+   "Her experience makes her a believable voice on fatigue.",
+   "The quote speaks for itself, so no commentary is needed.",
+   "The writer is trying to persuade hospital leaders."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks evidence speaks for itself without commentary",
+  "options": [
+   "Confuses the speaker with the audience",
+   "Confuses tone with purpose",
+   "Thinks evidence speaks for itself without commentary",
+   "Thinks personal experience can't be evidence",
+   "Thinks quotes are stronger than any data"
+  ],
+  "explanation": "Readers need to know how the evidence supports the claim. Commentary makes that link.",
+  "correction": "I should explain how her experience supports the writer's claim."
+ },
+ {
+  "id": "seed-ap-english-literature-and-composition-1",
+  "courseId": "ap-english-literature-and-composition",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Miles",
+  "personality": "rushed",
+  "prompt": "Who is telling the story in Poe's \"The Tell-Tale Heart\"?",
+  "lines": [
+   "The story is told in first person.",
+   "The \"I\" is Poe, confessing what he did.",
+   "The narrator keeps insisting he's sane.",
+   "His nervous tone makes me doubt him."
+  ],
+  "wrongLine": 1,
+  "misconception": "Assumes the narrator is the author",
+  "options": [
+   "Assumes the narrator is the author",
+   "Confuses the narrator with the main setting",
+   "Confuses tone with mood",
+   "Thinks first-person narrators always tell the truth",
+   "Thinks short stories can't have unreliable narrators"
+  ],
+  "explanation": "The \"I\" is a character Poe created. Treating the narrator as the author misses how Poe makes him unreliable.",
+  "correction": "The \"I\" is a narrator Poe invented."
+ },
+ {
+  "id": "seed-ap-english-literature-and-composition-2",
+  "courseId": "ap-english-literature-and-composition",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Simone",
+  "personality": "overconfident",
+  "prompt": "Analyze this line: \"Hope is the thing with feathers.\"",
+  "lines": [
+   "The line is from a poem by Emily Dickinson.",
+   "It compares hope to a bird.",
+   "It's a metaphor, and naming the device completes the analysis.",
+   "The bird keeps singing through the storm later in the poem."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks naming a literary device is the same as analyzing it",
+  "options": [
+   "Confuses a metaphor with a simile",
+   "Confuses the speaker with the reader",
+   "Thinks every poem has one correct meaning",
+   "Thinks naming a literary device is the same as analyzing it",
+   "Thinks poems must rhyme to have structure"
+  ],
+  "explanation": "Analysis explains what the device does. Here the metaphor makes hope feel light, alive and persistent.",
+  "correction": "The metaphor makes hope feel alive and hard to silence."
+ },
+ {
+  "id": "seed-ap-english-literature-and-composition-3",
+  "courseId": "ap-english-literature-and-composition",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Arlo",
+  "personality": "chatty",
+  "prompt": "What kind of irony is in this scene? The audience knows Juliet is alive, but Romeo thinks she's dead.",
+  "lines": [
+   "So Romeo finds Juliet and believes she died.",
+   "We already know she only took a sleeping potion.",
+   "This is verbal irony, since he talks about her death.",
+   "It's hard to watch because we can't warn him."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses dramatic irony with verbal irony",
+  "options": [
+   "Confuses a paradox with a symbol",
+   "Confuses dramatic irony with verbal irony",
+   "Confuses foreshadowing with flashback",
+   "Thinks irony means bad luck",
+   "Thinks irony only appears in comedies"
+  ],
+  "explanation": "Dramatic irony is when the audience knows something a character doesn't. Verbal irony is saying the opposite of what you mean.",
+  "correction": "This is dramatic irony, because we know something Romeo doesn't."
+ },
+ {
+  "id": "seed-ap-african-american-studies-1",
+  "courseId": "ap-african-american-studies",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Zuri",
+  "personality": "rushed",
+  "prompt": "Describe West African societies before the transatlantic slave trade.",
+  "lines": [
+   "Many different peoples and languages existed across the region.",
+   "There were no large states or cities before Europeans came.",
+   "Trade routes crossed the Sahara carrying gold and salt.",
+   "Griots kept history through oral tradition."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks Africa had no large states before Europeans arrived",
+  "options": [
+   "Thinks Africa had no large states before Europeans arrived",
+   "Thinks Africa was cut off from world trade",
+   "Thinks Islam never reached West Africa",
+   "Thinks oral tradition can't preserve history",
+   "Treats Africa as a single culture"
+  ],
+  "explanation": "Empires such as Ghana, Mali and Songhai ruled large areas, and Timbuktu was a major city of trade and learning.",
+  "correction": "Large empires such as Mali and Songhai ruled much of the region."
+ },
+ {
+  "id": "seed-ap-african-american-studies-2",
+  "courseId": "ap-african-american-studies",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Terrence",
+  "personality": "careful",
+  "prompt": "Explain how enslaved people resisted slavery in the United States.",
+  "lines": [
+   "Some people escaped, at times with help from the Underground Railroad.",
+   "Revolts such as Nat Turner's in 1831 alarmed enslavers.",
+   "Outside of a few revolts, enslaved people did not resist.",
+   "Enslavers passed harsher laws after revolts."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks resistance only meant armed revolt",
+  "options": [
+   "Thinks abolitionists were all white",
+   "Thinks enslaved people had no culture of their own",
+   "Thinks resistance only meant armed revolt",
+   "Thinks slavery was the same in every colony",
+   "Thinks the Underground Railroad was an actual train line"
+  ],
+  "explanation": "People also resisted every day. They slowed work, broke tools, learned to read in secret and kept their families and traditions.",
+  "correction": "Many also resisted daily by slowing work, learning to read and keeping traditions."
+ },
+ {
+  "id": "seed-ap-african-american-studies-3",
+  "courseId": "ap-african-american-studies",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Imani",
+  "personality": "chatty",
+  "prompt": "What was the Harlem Renaissance?",
+  "lines": [
+   "It grew in the 1920s as many Black families moved north.",
+   "Writers like Langston Hughes and Zora Neale Hurston became well known.",
+   "It was only a literary movement, so music and art weren't part of it.",
+   "It shaped how people talked about Black identity."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the Harlem Renaissance was only about literature",
+  "options": [
+   "Confuses the Harlem Renaissance with the Black Power movement",
+   "Thinks the Great Migration moved people from north to south",
+   "Thinks the Harlem Renaissance ended segregation",
+   "Thinks the Harlem Renaissance was only about literature",
+   "Thinks the movement had no influence outside New York"
+  ],
+  "explanation": "Music, visual art, theater and political thought were central too. Duke Ellington and Aaron Douglas are two examples.",
+  "correction": "It also included music, visual art and theater."
+ },
+ {
+  "id": "seed-ap-comparative-government-and-politics-1",
+  "courseId": "ap-comparative-government-and-politics",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Colin",
+  "personality": "overconfident",
+  "prompt": "How does the United Kingdom choose its prime minister?",
+  "lines": [
+   "Voters elect members of the House of Commons.",
+   "Each voter chooses a candidate in one district.",
+   "Voters also pick the prime minister on a separate ballot.",
+   "The prime minister needs the support of the Commons."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks voters directly elect the prime minister",
+  "options": [
+   "Confuses the Commons with the House of Lords",
+   "Thinks parliamentary systems have no executive",
+   "Thinks the monarch runs the British government",
+   "Thinks the prime minister serves a fixed term",
+   "Thinks voters directly elect the prime minister"
+  ],
+  "explanation": "Voters only elect their local member. The leader who can command a majority in the Commons becomes prime minister.",
+  "correction": "The leader of the party with a majority in the Commons usually becomes prime minister."
+ },
+ {
+  "id": "seed-ap-comparative-government-and-politics-2",
+  "courseId": "ap-comparative-government-and-politics",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Nadia",
+  "personality": "careful",
+  "prompt": "Is Russia a democracy? Use evidence.",
+  "lines": [
+   "Russia has a written constitution.",
+   "It holds regular presidential elections.",
+   "Holding elections is enough to make a country a democracy.",
+   "The state controls much of the national media."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks holding elections makes a country democratic",
+  "options": [
+   "Confuses a regime with a single leader",
+   "Confuses a state with a nation",
+   "Thinks authoritarian states have no constitution",
+   "Thinks federal systems are always democratic",
+   "Thinks holding elections makes a country democratic"
+  ],
+  "explanation": "Democracy also needs fair competition, a free press and rule of law. Elections in Russia lack real competition.",
+  "correction": "Elections also need fair competition and a free press to be democratic."
+ },
+ {
+  "id": "seed-ap-comparative-government-and-politics-3",
+  "courseId": "ap-comparative-government-and-politics",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Felipe",
+  "personality": "rushed",
+  "prompt": "Compare single-member plurality and proportional representation.",
+  "lines": [
+   "Plurality elects one person per district.",
+   "Proportional representation gives seats by share of the vote.",
+   "Proportional systems usually produce only two big parties.",
+   "Mexico uses a mix of both for its lower house."
+  ],
+  "wrongLine": 2,
+  "misconception": "Reverses which election system favors two parties",
+  "options": [
+   "Confuses a primary with a general election",
+   "Reverses which election system favors two parties",
+   "Thinks all countries use the same election rules",
+   "Thinks parties are appointed by courts",
+   "Thinks plurality requires a majority of votes"
+  ],
+  "explanation": "Plurality tends to favor two large parties. Proportional systems let smaller parties win seats, so they usually have more parties.",
+  "correction": "Plurality tends toward two parties, and proportional systems tend to have more."
+ },
+ {
+  "id": "seed-ap-european-history-1",
+  "courseId": "ap-european-history",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Klaus",
+  "personality": "rushed",
+  "prompt": "What did Martin Luther want in 1517?",
+  "lines": [
+   "Luther was a monk and professor in Wittenberg.",
+   "He objected to the sale of indulgences.",
+   "He wrote the 95 Theses to launch a separate church.",
+   "The printing press spread his ideas fast."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks Luther set out to found a new church in 1517",
+  "options": [
+   "Confuses Luther with Calvin",
+   "Thinks Luther set out to found a new church in 1517",
+   "Thinks all German princes opposed Luther",
+   "Thinks the Reformation was only about politics",
+   "Thinks the printing press came after the Reformation"
+  ],
+  "explanation": "In 1517 Luther wanted to debate and reform practices within the Catholic Church. The split came later.",
+  "correction": "He wrote the 95 Theses to push for reform inside the Catholic Church."
+ },
+ {
+  "id": "seed-ap-european-history-2",
+  "courseId": "ap-european-history",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Odette",
+  "personality": "careful",
+  "prompt": "What was the goal of the Congress of Vienna?",
+  "lines": [
+   "It met in 1814 and 1815 as Napoleon was defeated.",
+   "Metternich of Austria played a leading role.",
+   "The leaders wanted to spread the ideas of the French Revolution.",
+   "They tried to create a balance of power."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the Congress of Vienna supported revolutionary ideas",
+  "options": [
+   "Confuses the Congress of Vienna with the Treaty of Versailles",
+   "Thinks France was left out of Europe for good",
+   "Thinks Napoleon organized the Congress",
+   "Thinks the Congress created a unified Germany",
+   "Thinks the Congress of Vienna supported revolutionary ideas"
+  ],
+  "explanation": "The Congress was conservative. It restored monarchs and tried to hold back revolution and nationalism.",
+  "correction": "The leaders wanted to restore monarchs and prevent more revolutions."
+ },
+ {
+  "id": "seed-ap-european-history-3",
+  "courseId": "ap-european-history",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Soren",
+  "personality": "overconfident",
+  "prompt": "Why did World War I begin?",
+  "lines": [
+   "Alliances had split Europe into two camps.",
+   "Germany and Britain were competing to build navies.",
+   "The assassination in Sarajevo is the only cause that matters.",
+   "Austria-Hungary declared war on Serbia in July 1914."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a single assassination fully explains World War I",
+  "options": [
+   "Confuses the alliances of the two world wars",
+   "Thinks a single assassination fully explains World War I",
+   "Thinks nationalism had faded by 1914",
+   "Thinks the United States started World War I",
+   "Thinks the war was expected to last for years"
+  ],
+  "explanation": "The assassination set off the crisis. Alliances, militarism, imperial rivalry and nationalism turned it into a wide war.",
+  "correction": "The assassination set off a crisis that alliances and militarism made much bigger."
+ },
+ {
+  "id": "seed-ap-human-geography-1",
+  "courseId": "ap-human-geography",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Paloma",
+  "personality": "rushed",
+  "prompt": "Why does population grow so fast in Stage 2 of the demographic transition?",
+  "lines": [
+   "Stage 1 has high birth rates and high death rates.",
+   "In Stage 2, the population grows quickly.",
+   "It grows because birth rates shoot up.",
+   "Birth rates start to fall in Stage 3."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks Stage 2 growth comes from rising birth rates",
+  "options": [
+   "Confuses migration with natural increase",
+   "Thinks Stage 2 growth comes from rising birth rates",
+   "Thinks death rates rise with better medicine",
+   "Thinks every country is in the same stage",
+   "Thinks population shrinks in Stage 2"
+  ],
+  "explanation": "Birth rates stay high in Stage 2. Growth comes from falling death rates, thanks to better food, water and medicine.",
+  "correction": "It grows because death rates drop while birth rates stay high."
+ },
+ {
+  "id": "seed-ap-human-geography-2",
+  "courseId": "ap-human-geography",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Stefan",
+  "personality": "overconfident",
+  "prompt": "Which map has a larger scale, a city map or a world map?",
+  "lines": [
+   "Scale compares map distance to real distance.",
+   "A city map might be 1:10,000 and a world map 1:50,000,000.",
+   "The world map has the larger scale because it shows more area.",
+   "The city map shows more detail."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a large-scale map shows a large area",
+  "options": [
+   "Confuses a region with a scale",
+   "Confuses absolute and relative location",
+   "Thinks a large-scale map shows a large area",
+   "Thinks all maps use the same scale",
+   "Thinks map projections have no distortion"
+  ],
+  "explanation": "1/10,000 is a bigger fraction than 1/50,000,000. Large-scale maps show small areas in more detail.",
+  "correction": "The city map has the larger scale, since 1/10,000 is the bigger fraction."
+ },
+ {
+  "id": "seed-ap-human-geography-3",
+  "courseId": "ap-human-geography",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Lale",
+  "personality": "careful",
+  "prompt": "Are the Kurds a nation or a state?",
+  "lines": [
+   "The Kurds share a language and cultural identity.",
+   "They live across Turkey, Iraq, Iran and Syria.",
+   "Since they are a nation, they must have their own state.",
+   "Some Kurds have called for independence."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks every nation has its own state",
+  "options": [
+   "Confuses a boundary with a frontier",
+   "Confuses a nation with an ethnic food region",
+   "Thinks every nation has its own state",
+   "Thinks sovereignty depends on population size",
+   "Thinks states can't contain more than one nation"
+  ],
+  "explanation": "A nation is a people with a shared identity. A state is a sovereign government with territory. The Kurds are a stateless nation.",
+  "correction": "They are a stateless nation, since they have no sovereign state."
+ },
+ {
+  "id": "seed-ap-macroeconomics-1",
+  "courseId": "ap-macroeconomics",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Bea",
+  "personality": "rushed",
+  "prompt": "A town has 90 people working, 10 looking for work and 50 retired. Find the unemployment rate.",
+  "lines": [
+   "10 people are unemployed and looking for work.",
+   "The labor force is 90 + 10 + 50 = 150.",
+   "The rate is 10/150.",
+   "That's about 6.7%."
+  ],
+  "wrongLine": 1,
+  "misconception": "Counts people who aren't looking for work in the labor force",
+  "options": [
+   "Confuses nominal and real values",
+   "Counts people who aren't looking for work in the labor force",
+   "Divides by the number employed instead of the labor force",
+   "Thinks full employment means zero unemployment",
+   "Thinks part-time workers count as unemployed"
+  ],
+  "explanation": "The labor force is only people working or looking for work, so it's 100. The rate is 10/100 = 10%.",
+  "correction": "The labor force is 90 + 10 = 100."
+ },
+ {
+  "id": "seed-ap-macroeconomics-2",
+  "courseId": "ap-macroeconomics",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Emeka",
+  "personality": "overconfident",
+  "prompt": "In one day, Ana bakes 10 loaves or 5 pies. Ben bakes 8 loaves or 2 pies. Who should specialize in loaves?",
+  "lines": [
+   "Ana can make more loaves than Ben, 10 to 8.",
+   "For Ana, a loaf costs 0.5 pie. For Ben, it costs 0.25 pie.",
+   "Ana should make the loaves because she makes more of them.",
+   "Both can gain if they specialize and trade."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses absolute advantage with comparative advantage",
+  "options": [
+   "Confuses a shift of a curve with a move along it",
+   "Confuses absolute advantage with comparative advantage",
+   "Thinks opportunity cost is always money",
+   "Thinks scarcity only affects poor people",
+   "Thinks trade only helps the stronger producer"
+  ],
+  "explanation": "Comparative advantage depends on the lower opportunity cost. Ben gives up less pie per loaf, so he should make the loaves.",
+  "correction": "Ben should make the loaves because his opportunity cost is lower."
+ },
+ {
+  "id": "seed-ap-macroeconomics-3",
+  "courseId": "ap-macroeconomics",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Ling",
+  "personality": "careful",
+  "prompt": "The banking system has limited reserves. What happens when the central bank buys bonds?",
+  "lines": [
+   "The central bank pays banks for the bonds.",
+   "Bank reserves go up.",
+   "With more reserves, the money supply falls.",
+   "The result is a change in interest rates."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a central bank buying bonds shrinks the money supply",
+  "options": [
+   "Confuses fiscal policy with monetary policy",
+   "Thinks a central bank buying bonds shrinks the money supply",
+   "Thinks banks must lend out all deposits",
+   "Thinks bond prices and interest rates rise together",
+   "Thinks the central bank sets tax rates"
+  ],
+  "explanation": "Buying bonds puts money into the banking system. With limited reserves, the money supply grows and the nominal interest rate falls.",
+  "correction": "With more reserves, the money supply grows."
+ },
+ {
+  "id": "seed-ap-microeconomics-1",
+  "courseId": "ap-microeconomics",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Toby",
+  "personality": "rushed",
+  "prompt": "The price of coffee rises. Show the effect on the demand for coffee.",
+  "lines": [
+   "A higher price makes coffee less attractive.",
+   "People buy fewer cups.",
+   "So the demand curve shifts left.",
+   "Some people might switch to tea."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses a move along the demand curve with a shift",
+  "options": [
+   "Confuses a move along the demand curve with a shift",
+   "Confuses substitutes with complements",
+   "Thinks elasticity is the same as slope",
+   "Thinks higher prices raise quantity demanded",
+   "Thinks supply and demand always shift together"
+  ],
+  "explanation": "A change in coffee's own price moves you along the curve. The curve shifts only when something else changes, like income or the price of tea.",
+  "correction": "The quantity demanded falls, which is a move up along the same curve."
+ },
+ {
+  "id": "seed-ap-microeconomics-2",
+  "courseId": "ap-microeconomics",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Vika",
+  "personality": "overconfident",
+  "prompt": "The equilibrium rent is $900. The city sets a price ceiling of $1,200. What happens?",
+  "lines": [
+   "A price ceiling is a legal maximum price.",
+   "The equilibrium rent is $900.",
+   "The ceiling is above $900, so it causes a shortage.",
+   "Landlords can't charge more than $1,200."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a price ceiling above equilibrium has an effect",
+  "options": [
+   "Confuses a price ceiling with a price floor",
+   "Thinks a price ceiling above equilibrium has an effect",
+   "Thinks equilibrium rent is set by law",
+   "Thinks price controls always raise total surplus",
+   "Thinks shortages raise the legal price"
+  ],
+  "explanation": "The market already settles at $900, below the limit. A ceiling only binds when it is set below equilibrium.",
+  "correction": "The ceiling is above $900, so it isn't binding and nothing changes."
+ },
+ {
+  "id": "seed-ap-microeconomics-3",
+  "courseId": "ap-microeconomics",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Harlan",
+  "personality": "careful",
+  "prompt": "In the short run, a firm's price is $8, its average variable cost is $6 and its average total cost is $10. Should it keep producing?",
+  "lines": [
+   "The firm loses $2 on each unit, because $8 is less than $10.",
+   "Its price still covers average variable cost.",
+   "Since it is losing money, it should shut down now.",
+   "In the long run it can leave the market."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a firm should shut down whenever it loses money",
+  "options": [
+   "Confuses accounting profit with revenue",
+   "Confuses marginal cost with average cost",
+   "Thinks a firm should shut down whenever it loses money",
+   "Thinks fixed costs disappear in the short run",
+   "Thinks profit is highest where output is highest"
+  ],
+  "explanation": "Price covers variable cost and leaves $2 per unit toward fixed cost. Shutting down would lose more in the short run.",
+  "correction": "It should keep producing, since the price is above average variable cost."
+ },
+ {
+  "id": "seed-ap-psychology-1",
+  "courseId": "ap-psychology",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Cleo",
+  "personality": "rushed",
+  "prompt": "A car beeps until you buckle your seat belt, so you buckle up faster each time. What kind of learning is this?",
+  "lines": [
+   "The beeping is annoying.",
+   "It stops when you buckle up.",
+   "Something unpleasant is involved, so it's punishment.",
+   "The buckling happens more often over time."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses negative reinforcement with punishment",
+  "options": [
+   "Confuses classical and operant conditioning",
+   "Confuses negative reinforcement with punishment",
+   "Thinks learning needs conscious effort",
+   "Thinks negative means harmful",
+   "Thinks reinforcement must be a reward like money"
+  ],
+  "explanation": "The behavior increases because something unpleasant goes away. That's negative reinforcement. Punishment makes a behavior less likely.",
+  "correction": "Taking the noise away makes buckling more likely, so it's negative reinforcement."
+ },
+ {
+  "id": "seed-ap-psychology-2",
+  "courseId": "ap-psychology",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Rafi",
+  "personality": "overconfident",
+  "prompt": "How does a neuron signal a stronger stimulus?",
+  "lines": [
+   "A neuron fires when it reaches its threshold.",
+   "Once it fires, the signal travels down the axon.",
+   "A stronger stimulus makes each action potential bigger.",
+   "More neurons may fire too."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks stronger stimuli create bigger action potentials",
+  "options": [
+   "Confuses dendrites with axons",
+   "Thinks neurons touch each other at synapses",
+   "Thinks neurotransmitters travel inside the axon as electricity",
+   "Thinks people use only 10% of their brain",
+   "Thinks stronger stimuli create bigger action potentials"
+  ],
+  "explanation": "Action potentials are all-or-none. A stronger stimulus makes the neuron fire more often, at the same size.",
+  "correction": "A stronger stimulus makes the neuron fire more often."
+ },
+ {
+  "id": "seed-ap-psychology-3",
+  "courseId": "ap-psychology",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Hollis",
+  "personality": "careful",
+  "prompt": "After getting a new phone number, you can no longer recall your old one. Name the type of interference.",
+  "lines": [
+   "I learned the old number first.",
+   "I learned the new number later.",
+   "This is proactive interference, because new learning blocks old learning.",
+   "Both numbers are similar, which makes interference more likely."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses retroactive with proactive interference",
+  "options": [
+   "Confuses encoding with retrieval",
+   "Confuses recall with recognition",
+   "Confuses retroactive with proactive interference",
+   "Thinks forgetting is always caused by decay",
+   "Thinks memories work like video recordings"
+  ],
+  "explanation": "When new learning blocks old memories, it's retroactive interference. Proactive is when old learning gets in the way of new.",
+  "correction": "This is retroactive interference, because new learning blocks old learning."
+ },
+ {
+  "id": "seed-ap-united-states-government-and-politics-1",
+  "courseId": "ap-united-states-government-and-politics",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Wade",
+  "personality": "overconfident",
+  "prompt": "A state law conflicts with a constitutional federal law. Which one applies?",
+  "lines": [
+   "The U.S. has a federal system with shared power.",
+   "States have their own constitutions and laws.",
+   "The state law wins inside that state's borders.",
+   "Courts can settle the conflict."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks states can override valid federal law",
+  "options": [
+   "Confuses federalism with separation of powers",
+   "Thinks local governments outrank states",
+   "Thinks states can override valid federal law",
+   "Thinks states have no powers of their own",
+   "Thinks the Supreme Court writes laws"
+  ],
+  "explanation": "Under the Supremacy Clause in Article VI, valid federal law overrides state law when the two conflict.",
+  "correction": "The federal law applies, because of the Supremacy Clause."
+ },
+ {
+  "id": "seed-ap-united-states-government-and-politics-2",
+  "courseId": "ap-united-states-government-and-politics",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Dulce",
+  "personality": "rushed",
+  "prompt": "The president vetoes a bill. What happens next?",
+  "lines": [
+   "The bill had passed the House and Senate.",
+   "The president sends it back with objections.",
+   "The veto kills the bill for good.",
+   "Congress could also write a new bill."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a presidential veto is always final",
+  "options": [
+   "Confuses a veto with a filibuster",
+   "Thinks a presidential veto is always final",
+   "Thinks only the Senate votes on laws",
+   "Thinks the Supreme Court can veto bills",
+   "Thinks the president can change the text of a bill"
+  ],
+  "explanation": "Congress can override a veto with a two-thirds vote in both chambers.",
+  "correction": "Congress can still override the veto with two-thirds of both chambers."
+ },
+ {
+  "id": "seed-ap-united-states-government-and-politics-3",
+  "courseId": "ap-united-states-government-and-politics",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Monty",
+  "personality": "chatty",
+  "prompt": "A private company fires someone for a social media post. Does this violate the First Amendment?",
+  "lines": [
+   "The First Amendment protects freedom of speech.",
+   "Posting online counts as speech.",
+   "So the company broke the First Amendment by firing them.",
+   "Other laws might still protect the worker, depending on the state."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the First Amendment limits private companies",
+  "options": [
+   "Confuses civil liberties with civil rights",
+   "Thinks free speech has no limits at all",
+   "Thinks symbolic speech isn't protected",
+   "Thinks the Bill of Rights never applies to states",
+   "Thinks the First Amendment limits private companies"
+  ],
+  "explanation": "The First Amendment limits the government. A private employer isn't bound by it, though other laws could apply.",
+  "correction": "The First Amendment only limits the government, so it doesn't apply here."
+ },
+ {
+  "id": "seed-ap-world-history-modern-1",
+  "courseId": "ap-world-history-modern",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Farah",
+  "personality": "rushed",
+  "prompt": "Explain the effects of the Silk Roads from 1200 to 1450.",
+  "lines": [
+   "Merchants traded silk and porcelain across Asia.",
+   "Mongol rule made some routes safer.",
+   "Only goods moved along the routes, and ideas stayed local.",
+   "Cities like Samarkand grew rich from trade."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks trade routes only moved goods",
+  "options": [
+   "Confuses the Silk Roads with the trans-Saharan routes",
+   "Thinks Europe controlled the Silk Roads",
+   "Thinks one merchant usually traveled the whole route",
+   "Thinks the Mongols stopped all trade",
+   "Thinks trade routes only moved goods"
+  ],
+  "explanation": "Religions, technology and disease moved too. Islam and Buddhism spread along the routes, and so did the plague.",
+  "correction": "Religions, technology and disease moved along the routes too."
+ },
+ {
+  "id": "seed-ap-world-history-modern-2",
+  "courseId": "ap-world-history-modern",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Lucien",
+  "personality": "overconfident",
+  "prompt": "Who led the Haitian Revolution, and what did it achieve?",
+  "lines": [
+   "Saint-Domingue was a rich French sugar colony.",
+   "The revolt began in 1791.",
+   "French plantation owners led it to escape taxes.",
+   "Haiti became independent in 1804."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks colonial elites led the Haitian Revolution",
+  "options": [
+   "Confuses the Haitian and American Revolutions",
+   "Thinks Enlightenment ideas stayed in Europe",
+   "Thinks Haiti was a Spanish colony in 1791",
+   "Thinks colonial elites led the Haitian Revolution",
+   "Thinks the revolution failed to end slavery"
+  ],
+  "explanation": "Enslaved people led the revolt, with leaders such as Toussaint Louverture. It ended slavery there and created an independent state.",
+  "correction": "Enslaved people led it, with leaders like Toussaint Louverture."
+ },
+ {
+  "id": "seed-ap-world-history-modern-3",
+  "courseId": "ap-world-history-modern",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Asha",
+  "personality": "careful",
+  "prompt": "Describe the demographic effects of the Columbian Exchange.",
+  "lines": [
+   "Diseases such as smallpox killed many Indigenous people in the Americas.",
+   "Crops like potatoes and maize reached Afro-Eurasia.",
+   "These crops had little effect on population there.",
+   "Enslaved Africans were forced across the Atlantic to work."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks American crops had little effect on Afro-Eurasia",
+  "options": [
+   "Confuses the Columbian Exchange with the Silk Roads",
+   "Thinks American crops had little effect on Afro-Eurasia",
+   "Thinks diseases only moved from the Americas to Europe",
+   "Thinks horses were native to the Americas in 1491",
+   "Thinks wheat came from the Americas"
+  ],
+  "explanation": "Potatoes and maize gave more calories per acre and helped populations grow in Europe, Africa and Asia.",
+  "correction": "These crops helped populations grow across Afro-Eurasia."
+ },
+ {
+  "id": "seed-ap-calculus-bc-1",
+  "courseId": "ap-calculus-bc",
+  "unitNumber": 10,
+  "difficulty": 1,
+  "studentName": "Ignacio",
+  "personality": "rushed",
+  "prompt": "Does the series Σ 1/n converge?",
+  "lines": [
+   "The terms are 1, 1/2, 1/3, 1/4 and so on.",
+   "The terms go to 0.",
+   "Since the terms go to 0, the series converges.",
+   "So the sum is some finite number."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks terms going to zero proves a series converges",
+  "options": [
+   "Confuses a sequence with a series",
+   "Mixes up the p-series condition for p < 1",
+   "Thinks every alternating series diverges",
+   "Thinks terms going to zero proves a series converges",
+   "Thinks the ratio test always gives an answer"
+  ],
+  "explanation": "Terms going to 0 is required but isn't enough. This is the harmonic series, a p-series with p = 1, and it diverges.",
+  "correction": "The terms going to 0 isn't enough. This is the harmonic series, so it diverges."
+ },
+ {
+  "id": "seed-ap-calculus-bc-2",
+  "courseId": "ap-calculus-bc",
+  "unitNumber": 9,
+  "difficulty": 2,
+  "studentName": "Maren",
+  "personality": "overconfident",
+  "prompt": "For x = t² and y = t³, find d²y/dx².",
+  "lines": [
+   "dx/dt = 2t and dy/dt = 3t².",
+   "dy/dx = 3t²/(2t) = 3t/2",
+   "d²y/dx² is the derivative of 3t/2, so it's 3/2.",
+   "The curve is concave up for t > 0."
+  ],
+  "wrongLine": 2,
+  "misconception": "Forgets to divide by dx/dt again for the second derivative",
+  "options": [
+   "Flips dy/dt and dx/dt in the first derivative",
+   "Forgets to divide by dx/dt again for the second derivative",
+   "Multiplies the two derivatives together",
+   "Thinks parametric curves have no concavity",
+   "Uses arc length in place of slope"
+  ],
+  "explanation": "The derivative of 3t/2 with respect to t has to be divided by dx/dt. That gives (3/2)/(2t) = 3/(4t).",
+  "correction": "d²y/dx² = (3/2)/(2t) = 3/(4t)"
+ },
+ {
+  "id": "seed-ap-calculus-bc-3",
+  "courseId": "ap-calculus-bc",
+  "unitNumber": 10,
+  "difficulty": 4,
+  "studentName": "Quinn",
+  "personality": "careful",
+  "prompt": "Write the first three nonzero terms of the Maclaurin series for x·e^(2x).",
+  "lines": [
+   "e^u = 1 + u + u²/2 + ...",
+   "With u = 2x, e^(2x) = 1 + 2x + 2x² + ...",
+   "Multiply each term by x.",
+   "x·e^(2x) = x + 2x² + 2x³ + ..."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Confuses a Maclaurin series with a geometric series",
+   "Forgets to square the coefficient when substituting",
+   "Leaves out the factorials",
+   "Thinks a series can't be multiplied by x",
+   "Thinks substitution changes the interval to a single point"
+  ],
+  "explanation": "This work is correct. (2x)²/2 is 2x², and multiplying through by x raises each power by one.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-computer-science-principles-1",
+  "courseId": "ap-computer-science-principles",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Rory",
+  "personality": "rushed",
+  "prompt": "You need to find one name in an unsorted list of 1,000 names. Which search should you use?",
+  "lines": [
+   "A linear search checks each name in order.",
+   "A binary search cuts the list in half each time.",
+   "I'll use binary search here, since it's faster on any list.",
+   "It takes about 10 steps for 1,000 items."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks binary search works on an unsorted list",
+  "options": [
+   "Confuses searching with sorting",
+   "Thinks a faster computer changes the number of steps",
+   "Thinks an algorithm must be written in code",
+   "Thinks binary search works on an unsorted list",
+   "Thinks linear search needs a sorted list"
+  ],
+  "explanation": "Binary search only works when the list is sorted. On an unsorted list, it can throw away the half with the name in it.",
+  "correction": "The list isn't sorted, so I need a linear search or I have to sort first."
+ },
+ {
+  "id": "seed-ap-computer-science-principles-2",
+  "courseId": "ap-computer-science-principles",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Juno",
+  "personality": "overconfident",
+  "prompt": "How many different values can 4 bits represent?",
+  "lines": [
+   "A bit is either 0 or 1.",
+   "4 bits means there are 4 places.",
+   "So 4 bits can represent 4 values.",
+   "Adding a bit lets you represent more."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks n bits can represent only n values",
+  "options": [
+   "Confuses bits with bytes",
+   "Thinks a bit can hold any digit",
+   "Thinks binary can only store numbers",
+   "Thinks compression always loses data",
+   "Thinks n bits can represent only n values"
+  ],
+  "explanation": "Each bit doubles the number of combinations. 4 bits give 2⁴ = 16 values.",
+  "correction": "So 4 bits can represent 2⁴ = 16 values."
+ },
+ {
+  "id": "seed-ap-computer-science-principles-3",
+  "courseId": "ap-computer-science-principles",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Desmond",
+  "personality": "careful",
+  "prompt": "Explain how the Internet and the World Wide Web are related.",
+  "lines": [
+   "The Internet is a network of connected networks.",
+   "Data travels across it in packets.",
+   "The Internet and the World Wide Web are two names for the same thing.",
+   "Browsers use HTTP to request web pages."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses the Internet with the World Wide Web",
+  "options": [
+   "Confuses bandwidth with latency",
+   "Confuses the Internet with the World Wide Web",
+   "Thinks one broken router shuts down the Internet",
+   "Thinks one company runs the Internet",
+   "Thinks packets always take the same path"
+  ],
+  "explanation": "The Internet is the network itself. The Web is a system of linked pages that runs on it, and so do email and other services.",
+  "correction": "The Web is one service that runs on the Internet."
+ },
+ {
+  "id": "seed-ap-precalculus-1",
+  "courseId": "ap-precalculus",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Nico",
+  "personality": "rushed",
+  "prompt": "Describe the graph of f(x) = (x² − 4)/(x − 2) at x = 2.",
+  "lines": [
+   "The denominator is 0 at x = 2.",
+   "So there's a vertical asymptote at x = 2.",
+   "The top factors as (x − 2)(x + 2).",
+   "Everywhere else, f(x) = x + 2."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks every zero of the denominator is a vertical asymptote",
+  "options": [
+   "Cancels terms instead of factors",
+   "Confuses a zero with a y-intercept",
+   "Thinks a hole means the limit doesn't exist",
+   "Thinks every zero of the denominator is a vertical asymptote",
+   "Thinks rational functions never cross a horizontal asymptote"
+  ],
+  "explanation": "The factor x − 2 cancels, so the graph has a hole at (2, 4).",
+  "correction": "The factor cancels, so there's a hole at (2, 4)."
+ },
+ {
+  "id": "seed-ap-precalculus-2",
+  "courseId": "ap-precalculus",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Odell",
+  "personality": "overconfident",
+  "prompt": "Solve log₂(x) + log₂(4) = 5.",
+  "lines": [
+   "Both logs have base 2.",
+   "Combine them: log₂(x + 4) = 5",
+   "x + 4 = 2⁵ = 32",
+   "x = 28"
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks the sum of two logs is the log of a sum",
+  "options": [
+   "Confuses the base with the exponent",
+   "Thinks a log can be divided out like a factor",
+   "Thinks exponential and linear growth are the same",
+   "Thinks logs of small numbers are undefined",
+   "Thinks the sum of two logs is the log of a sum"
+  ],
+  "explanation": "Adding logs multiplies what's inside. log₂(4x) = 5 gives 4x = 32, so x = 8.",
+  "correction": "Combine them: log₂(4x) = 5"
+ },
+ {
+  "id": "seed-ap-precalculus-3",
+  "courseId": "ap-precalculus",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Tilly",
+  "personality": "careful",
+  "prompt": "Find the period of y = sin(2x).",
+  "lines": [
+   "The parent function sin(x) has period 2π.",
+   "Here x is multiplied by 2.",
+   "Multiplying by 2 doubles the period, so it is 4π.",
+   "The amplitude is still 1."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks multiplying x stretches the period",
+  "options": [
+   "Confuses a phase shift with a vertical shift",
+   "Confuses amplitude with period",
+   "Thinks multiplying x stretches the period",
+   "Thinks sine and cosine have different periods",
+   "Uses degrees and radians together"
+  ],
+  "explanation": "The 2 makes the wave cycle twice as fast. The period is 2π/2 = π.",
+  "correction": "The wave cycles twice as fast, so the period is 2π/2 = π."
+ },
+ {
+  "id": "seed-ap-statistics-1",
+  "courseId": "ap-statistics",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Gwen",
+  "personality": "rushed",
+  "prompt": "House prices in a town are skewed right. Compare the mean and the median.",
+  "lines": [
+   "A few houses cost far more than the rest.",
+   "The long tail is on the right side.",
+   "So the mean is less than the median.",
+   "The median describes a typical house better here."
+  ],
+  "wrongLine": 2,
+  "misconception": "Reverses how skew affects the mean and median",
+  "options": [
+   "Confuses the range with the standard deviation",
+   "Reverses how skew affects the mean and median",
+   "Thinks outliers should always be removed",
+   "Thinks skew describes where most of the data is",
+   "Thinks the mean and median are always equal"
+  ],
+  "explanation": "The very high prices pull the mean up toward the tail. In a right-skewed distribution, the mean is usually greater than the median.",
+  "correction": "So the mean is greater than the median, because the high prices pull it up."
+ },
+ {
+  "id": "seed-ap-statistics-2",
+  "courseId": "ap-statistics",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Ibrahim",
+  "personality": "careful",
+  "prompt": "A 95% confidence interval for a proportion is (0.52, 0.60). Interpret it.",
+  "lines": [
+   "The interval is centered at 0.56.",
+   "The margin of error is 0.04.",
+   "This means 95% of the people sampled answered between 0.52 and 0.60.",
+   "A larger sample would give a narrower interval."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a confidence interval describes individual responses",
+  "options": [
+   "Confuses the margin of error with a mistake in the survey",
+   "Thinks a bigger sample makes an interval wider",
+   "Thinks a confidence interval describes individual responses",
+   "Thinks higher confidence gives a narrower interval",
+   "Thinks the sample proportion can fall outside its own interval"
+  ],
+  "explanation": "The interval estimates one number, the population proportion. We are 95% confident that it's between 0.52 and 0.60.",
+  "correction": "We are 95% confident the true population proportion is between 0.52 and 0.60."
+ },
+ {
+  "id": "seed-ap-statistics-3",
+  "courseId": "ap-statistics",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Paige",
+  "personality": "overconfident",
+  "prompt": "A significance test gives a p-value of 0.03. What does that mean?",
+  "lines": [
+   "The test started by assuming the null hypothesis is true.",
+   "The p-value is 0.03.",
+   "So there's a 3% chance the null hypothesis is true.",
+   "At the 0.05 level, I'd reject the null."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the p-value is the probability the null is true",
+  "options": [
+   "Confuses Type I and Type II errors",
+   "Confuses the p-value with the significance level",
+   "Thinks a small p-value proves a large effect",
+   "Thinks failing to reject proves the null",
+   "Thinks the p-value is the probability the null is true"
+  ],
+  "explanation": "The p-value assumes the null is true. It's the chance of getting results at least this extreme if that's the case.",
+  "correction": "If the null is true, there's a 3% chance of results at least this extreme."
+ },
+ {
+  "id": "seed-ap-chemistry-1",
+  "courseId": "ap-chemistry",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Vince",
+  "personality": "rushed",
+  "prompt": "What happens to water molecules when water boils?",
+  "lines": [
+   "Heat makes the molecules move faster.",
+   "The bonds between H and O break.",
+   "The molecules spread out into a gas.",
+   "The temperature stays at 100°C while it boils at sea level."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks boiling breaks the bonds inside molecules",
+  "options": [
+   "Confuses evaporation with a chemical reaction",
+   "Thinks boiling breaks the bonds inside molecules",
+   "Thinks gas particles are larger than liquid particles",
+   "Thinks steam is made of hydrogen and oxygen gas",
+   "Thinks temperature keeps rising during a phase change"
+  ],
+  "explanation": "Boiling overcomes the attractions between molecules, such as hydrogen bonds. The O-H covalent bonds stay together, so steam is still H₂O.",
+  "correction": "The attractions between water molecules are overcome."
+ },
+ {
+  "id": "seed-ap-chemistry-2",
+  "courseId": "ap-chemistry",
+  "unitNumber": 7,
+  "difficulty": 2,
+  "studentName": "Selma",
+  "personality": "overconfident",
+  "prompt": "The reaction N₂O₄ ⇌ 2NO₂ reaches equilibrium in a closed flask. Describe it.",
+  "lines": [
+   "Both reactions are still happening.",
+   "The forward and reverse rates are equal.",
+   "So the concentrations of N₂O₄ and NO₂ must be equal.",
+   "The concentrations stay constant over time."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks concentrations are equal at equilibrium",
+  "options": [
+   "Confuses Q with K",
+   "Thinks a catalyst changes the equilibrium constant",
+   "Thinks adding reactant changes K",
+   "Thinks concentrations are equal at equilibrium",
+   "Thinks reactions stop at equilibrium"
+  ],
+  "explanation": "At equilibrium the rates are equal and the concentrations stay constant. Their actual values depend on K and the starting amounts.",
+  "correction": "The concentrations are constant, but they don't have to be equal."
+ },
+ {
+  "id": "seed-ap-chemistry-3",
+  "courseId": "ap-chemistry",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Arjun",
+  "personality": "careful",
+  "prompt": "A solution's pH goes from 3 to 5. How does its acidity change?",
+  "lines": [
+   "pH = −log[H⁺]",
+   "At pH 3, [H⁺] = 10⁻³ M. At pH 5, it is 10⁻⁵ M.",
+   "The pH changed by 2, so the solution is 2 times less acidic.",
+   "A higher pH means a less acidic solution."
+  ],
+  "wrongLine": 2,
+  "misconception": "Treats the pH scale as linear",
+  "options": [
+   "Confuses a strong acid with a concentrated acid",
+   "Thinks a higher pH means more acidic",
+   "Thinks neutral solutions contain no H⁺",
+   "Thinks pH can only be between 1 and 7",
+   "Treats the pH scale as linear"
+  ],
+  "explanation": "pH is a log scale, so each step is a factor of 10. Two steps means [H⁺] is 100 times lower.",
+  "correction": "[H⁺] drops by a factor of 10² = 100."
+ },
+ {
+  "id": "seed-ap-environmental-science-1",
+  "courseId": "ap-environmental-science",
+  "unitNumber": 9,
+  "difficulty": 1,
+  "studentName": "Skye",
+  "personality": "rushed",
+  "prompt": "Explain the main cause of recent climate change.",
+  "lines": [
+   "Burning fossil fuels adds CO₂ to the air.",
+   "Greenhouse gases trap heat near Earth.",
+   "The main cause is the hole in the ozone layer letting heat in.",
+   "Warmer oceans expand and sea level rises."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses ozone depletion with climate change",
+  "options": [
+   "Confuses ozone depletion with climate change",
+   "Confuses weather with climate",
+   "Thinks CO₂ is the only greenhouse gas",
+   "Thinks melting sea ice is the main cause of sea level rise",
+   "Thinks the greenhouse effect is entirely human-made"
+  ],
+  "explanation": "Ozone loss lets in more UV radiation. Recent warming comes mainly from greenhouse gases added by people.",
+  "correction": "The main cause is extra greenhouse gases from human activity."
+ },
+ {
+  "id": "seed-ap-environmental-science-2",
+  "courseId": "ap-environmental-science",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Boone",
+  "personality": "overconfident",
+  "prompt": "Producers in a field store 10,000 kcal. About how much energy reaches the secondary consumers?",
+  "lines": [
+   "Producers are the first trophic level.",
+   "About 10% of the energy passes to each next level.",
+   "Secondary consumers are the next level up, so they get 1,000 kcal.",
+   "Most of the rest is lost as heat."
+  ],
+  "wrongLine": 2,
+  "misconception": "Skips the primary consumers when counting trophic levels",
+  "options": [
+   "Confuses gross and net primary productivity",
+   "Skips the primary consumers when counting trophic levels",
+   "Thinks 90% of energy passes up each level",
+   "Thinks decomposers are producers",
+   "Thinks energy is recycled through a food web"
+  ],
+  "explanation": "Primary consumers get about 1,000 kcal. Secondary consumers are one more level up, so they get about 100 kcal.",
+  "correction": "Primary consumers get 1,000 kcal, so secondary consumers get about 100."
+ },
+ {
+  "id": "seed-ap-environmental-science-3",
+  "courseId": "ap-environmental-science",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Marisol",
+  "personality": "careful",
+  "prompt": "Why did DDT harm eagles more than the small fish in the same lake?",
+  "lines": [
+   "DDT breaks down slowly and is stored in fat.",
+   "Small fish take in some DDT from what they eat.",
+   "Its concentration gets lower at each higher trophic level.",
+   "Eagles with high DDT levels laid eggs with thin shells."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks toxins become diluted up the food chain",
+  "options": [
+   "Confuses bioaccumulation with eutrophication",
+   "Confuses point and nonpoint source pollution",
+   "Thinks DDT kills only insects",
+   "Thinks fat-soluble toxins leave the body quickly",
+   "Thinks toxins become diluted up the food chain"
+  ],
+  "explanation": "This is biomagnification. Predators eat many contaminated prey, so persistent toxins become more concentrated at higher levels.",
+  "correction": "Its concentration gets higher at each trophic level."
+ },
+ {
+  "id": "seed-ap-physics-1-algebra-based-1",
+  "courseId": "ap-physics-1-algebra-based",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Reese",
+  "personality": "rushed",
+  "prompt": "A ball is thrown straight up. What are its velocity and acceleration at the very top?",
+  "lines": [
+   "The ball slows down on the way up.",
+   "At the top, its velocity is 0.",
+   "It has stopped, so its acceleration is 0 too.",
+   "Then it speeds up on the way down."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks zero velocity means zero acceleration",
+  "options": [
+   "Confuses distance with displacement",
+   "Thinks acceleration always points in the direction of motion",
+   "Thinks heavier balls fall faster without air",
+   "Thinks the throw keeps pushing the ball upward",
+   "Thinks zero velocity means zero acceleration"
+  ],
+  "explanation": "Gravity never turns off. The acceleration is about 9.8 m/s² downward the whole time, including at the top.",
+  "correction": "Its acceleration is still 9.8 m/s² down, because gravity keeps acting."
+ },
+ {
+  "id": "seed-ap-physics-1-algebra-based-2",
+  "courseId": "ap-physics-1-algebra-based",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Anton",
+  "personality": "overconfident",
+  "prompt": "A hockey puck slides at constant velocity on ice with no friction. Describe the forces on it.",
+  "lines": [
+   "Gravity pulls the puck down.",
+   "The ice pushes up with a normal force.",
+   "A forward force keeps the puck moving.",
+   "Its velocity doesn't change."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks motion needs a constant force",
+  "options": [
+   "Confuses mass with weight",
+   "Thinks action and reaction forces cancel on one object",
+   "Thinks friction always acts opposite to gravity",
+   "Thinks motion needs a constant force",
+   "Thinks the normal force always equals weight"
+  ],
+  "explanation": "With no friction, nothing pushes the puck forward. An object keeps moving at constant velocity when the net force is zero.",
+  "correction": "There is no forward force. It keeps moving because the net force is zero."
+ },
+ {
+  "id": "seed-ap-physics-1-algebra-based-3",
+  "courseId": "ap-physics-1-algebra-based",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Kirra",
+  "personality": "careful",
+  "prompt": "A truck hits a small car. Compare the forces they put on each other.",
+  "lines": [
+   "The truck has much more mass than the car.",
+   "They push on each other during the crash.",
+   "The truck puts a larger force on the car than the car puts on it.",
+   "The car has the larger change in velocity."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the heavier object exerts the larger force",
+  "options": [
+   "Confuses momentum with kinetic energy",
+   "Thinks a crash creates new momentum",
+   "Thinks equal forces cause equal accelerations",
+   "Thinks forces only act on moving objects",
+   "Thinks the heavier object exerts the larger force"
+  ],
+  "explanation": "By Newton's third law the forces are equal and opposite. The car's velocity changes more because it has less mass.",
+  "correction": "The forces are equal in size and opposite in direction."
+ },
+ {
+  "id": "seed-ap-physics-2-algebra-based-1",
+  "courseId": "ap-physics-2-algebra-based",
+  "unitNumber": 11,
+  "difficulty": 1,
+  "studentName": "Tucker",
+  "personality": "rushed",
+  "prompt": "Two identical bulbs are in series with a battery. Compare the current in each.",
+  "lines": [
+   "There's one path for the current.",
+   "Current leaves the battery and reaches bulb 1 first.",
+   "Bulb 1 uses up some current, so bulb 2 gets less.",
+   "The battery voltage splits between the bulbs."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks current gets used up by circuit parts",
+  "options": [
+   "Confuses resistance with resistivity",
+   "Thinks a battery supplies the same current in every circuit",
+   "Thinks adding a series resistor raises the current",
+   "Thinks bulbs in parallel share one voltage drop",
+   "Thinks current gets used up by circuit parts"
+  ],
+  "explanation": "Charge is conserved, so the current is the same everywhere in a series circuit. The bulbs use energy, and the charge keeps moving.",
+  "correction": "The current is the same in both bulbs."
+ },
+ {
+  "id": "seed-ap-physics-2-algebra-based-2",
+  "courseId": "ap-physics-2-algebra-based",
+  "unitNumber": 13,
+  "difficulty": 2,
+  "studentName": "Elsa",
+  "personality": "overconfident",
+  "prompt": "A converging lens makes a real image on a screen. You cover the top half of the lens. What happens?",
+  "lines": [
+   "Light from each point on the object hits the whole lens.",
+   "Covering the top half blocks some of that light.",
+   "So half of the image disappears.",
+   "Uncovering the lens brings everything back."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks each part of a lens makes part of the image",
+  "options": [
+   "Confuses reflection with refraction",
+   "Thinks a lens creates light",
+   "Thinks diverging lenses focus light to a point",
+   "Thinks each part of a lens makes part of the image",
+   "Thinks real images can't be shown on a screen"
+  ],
+  "explanation": "Every part of the lens sends light to every point of the image. The whole image stays, but it's dimmer.",
+  "correction": "The whole image is still there, but it's dimmer."
+ },
+ {
+  "id": "seed-ap-physics-2-algebra-based-3",
+  "courseId": "ap-physics-2-algebra-based",
+  "unitNumber": 9,
+  "difficulty": 2,
+  "studentName": "Moses",
+  "personality": "careful",
+  "prompt": "A cup of water at 90°C is mixed with a bathtub of water at 40°C. Compare their thermal energies before mixing.",
+  "lines": [
+   "Temperature measures the average kinetic energy of the molecules.",
+   "The cup's molecules have more kinetic energy on average.",
+   "The cup is hotter, so it has more total thermal energy than the tub.",
+   "Heat flows from the cup's water to the tub's water."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses temperature with total thermal energy",
+  "options": [
+   "Confuses temperature with total thermal energy",
+   "Thinks all materials warm at the same rate",
+   "Thinks cold flows into warm objects",
+   "Thinks heat and temperature have the same units",
+   "Thinks molecules stop moving at 0°C"
+  ],
+  "explanation": "Total thermal energy also depends on the amount of water. The tub has far more molecules, so it has more in total.",
+  "correction": "The tub has more total thermal energy because it has much more water."
+ },
+ {
+  "id": "seed-ap-physics-c-electricity-and-magnetism-1",
+  "courseId": "ap-physics-c-electricity-and-magnetism",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Viola",
+  "personality": "overconfident",
+  "prompt": "A closed surface has zero net electric flux. What does Gauss's law tell you?",
+  "lines": [
+   "Flux is proportional to the enclosed charge.",
+   "Zero net flux means zero net enclosed charge.",
+   "So the electric field is zero everywhere on the surface.",
+   "Charges outside the surface add no net flux."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks zero flux means zero electric field",
+  "options": [
+   "Confuses flux with field strength",
+   "Thinks Gauss's law only works for spheres",
+   "Thinks field lines can start in empty space",
+   "Thinks outside charges add to the net flux",
+   "Thinks zero flux means zero electric field"
+  ],
+  "explanation": "Field lines can enter and leave the surface so the total cancels. A surface in a uniform field has zero net flux and a nonzero field.",
+  "correction": "The field can still be nonzero, since flux in and flux out can cancel."
+ },
+ {
+  "id": "seed-ap-physics-c-electricity-and-magnetism-2",
+  "courseId": "ap-physics-c-electricity-and-magnetism",
+  "unitNumber": 9,
+  "difficulty": 2,
+  "studentName": "Emil",
+  "personality": "rushed",
+  "prompt": "Two equal positive charges sit on the x-axis at x = −a and x = a. Find V and E at the origin.",
+  "lines": [
+   "V adds as a scalar, so V = 2kq/a.",
+   "The fields from the two charges point in opposite directions.",
+   "E = −dV/dx, and V isn't zero, so E isn't zero.",
+   "The charges are the same distance from the origin."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a nonzero potential means a nonzero field",
+  "options": [
+   "Adds potentials as vectors",
+   "Thinks a nonzero potential means a nonzero field",
+   "Thinks like charges have zero potential between them",
+   "Thinks potential energy and potential are the same",
+   "Thinks the field points toward higher potential"
+  ],
+  "explanation": "The field depends on how V changes, not its value. V has a minimum along x at the origin, so the slope is 0 and E = 0.",
+  "correction": "E depends on the slope of V, which is 0 at the origin, so E = 0."
+ },
+ {
+  "id": "seed-ap-physics-c-electricity-and-magnetism-3",
+  "courseId": "ap-physics-c-electricity-and-magnetism",
+  "unitNumber": 13,
+  "difficulty": 2,
+  "studentName": "Liv",
+  "personality": "careful",
+  "prompt": "A magnetic field into the page through a loop is decreasing. Find the direction of the induced current.",
+  "lines": [
+   "The flux into the page is decreasing.",
+   "Lenz's law says the induced current opposes the change in flux.",
+   "The external field is into the page, so the induced field points out of the page.",
+   "The right-hand rule then gives the current direction."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the induced field always opposes the external field",
+  "options": [
+   "Confuses flux with the rate of change of flux",
+   "Thinks a constant flux induces a current",
+   "Thinks induction needs a moving magnet",
+   "Thinks the induced field always opposes the external field",
+   "Uses the left hand for conventional current"
+  ],
+  "explanation": "The induced field opposes the change. The flux into the page is dropping, so the induced field points into the page and the current is clockwise.",
+  "correction": "The inward flux is dropping, so the induced field also points into the page."
+ },
+ {
+  "id": "seed-ap-physics-c-mechanics-1",
+  "courseId": "ap-physics-c-mechanics",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Conrad",
+  "personality": "rushed",
+  "prompt": "A force F = 6x (in N) pushes a box from x = 0 to x = 2 m. Find the work done.",
+  "lines": [
+   "The force depends on x.",
+   "At x = 2, F = 12 N.",
+   "W = F·d = 12 · 2 = 24 J",
+   "All of that work goes into kinetic energy if there's no friction."
+  ],
+  "wrongLine": 2,
+  "misconception": "Uses force times distance when the force varies",
+  "options": [
+   "Confuses power with work",
+   "Takes the derivative of force to find work",
+   "Thinks work is a vector",
+   "Thinks work is done when nothing moves",
+   "Uses force times distance when the force varies"
+  ],
+  "explanation": "The force changes along the way, so you integrate. W = ∫ 6x dx from 0 to 2 = 3x² = 12 J.",
+  "correction": "W = ∫ 6x dx from 0 to 2 = 12 J"
+ },
+ {
+  "id": "seed-ap-physics-c-mechanics-2",
+  "courseId": "ap-physics-c-mechanics",
+  "unitNumber": 7,
+  "difficulty": 1,
+  "studentName": "Delia",
+  "personality": "overconfident",
+  "prompt": "A simple pendulum's bob is replaced with one twice as heavy. What happens to the period?",
+  "lines": [
+   "For small angles, T = 2π√(L/g).",
+   "The length stays the same.",
+   "A heavier bob falls faster, so the period gets shorter.",
+   "A longer string would change the period."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a pendulum's period depends on its mass",
+  "options": [
+   "Confuses period with frequency",
+   "Thinks a longer pendulum swings faster",
+   "Thinks a pendulum's period depends on its mass",
+   "Thinks gravity has no effect on a pendulum",
+   "Thinks the period changes a lot at small angles"
+  ],
+  "explanation": "Mass cancels out of the equation of motion. The period depends only on length and gravity for small angles.",
+  "correction": "Mass isn't in the formula, so the period stays the same."
+ },
+ {
+  "id": "seed-ap-physics-c-mechanics-3",
+  "courseId": "ap-physics-c-mechanics",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Jonas",
+  "personality": "careful",
+  "prompt": "A solid sphere and a hoop with the same mass and radius roll down a ramp from rest. Which reaches the bottom first?",
+  "lines": [
+   "Both start with the same potential energy.",
+   "Energy splits between moving forward and spinning.",
+   "They have the same mass and radius, so they tie.",
+   "Rolling without slipping means v = ωR."
+  ],
+  "wrongLine": 2,
+  "misconception": "Ignores how mass is spread out when comparing rolling objects",
+  "options": [
+   "Confuses angular speed with linear speed",
+   "Ignores how mass is spread out when comparing rolling objects",
+   "Thinks friction does negative work in pure rolling",
+   "Thinks heavier objects always roll faster",
+   "Thinks rotating objects have no kinetic energy"
+  ],
+  "explanation": "The hoop has the larger rotational inertia, MR² compared with (2/5)MR². More of its energy goes into spinning, so the sphere wins.",
+  "correction": "The sphere has less rotational inertia, so it reaches the bottom first."
+ },
+ {
+  "id": "seed-ap-chinese-language-and-culture-1",
+  "courseId": "ap-chinese-language-and-culture",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Owen",
+  "personality": "rushed",
+  "prompt": "用中文介绍你的家人。(Introduce your family in Chinese.)",
+  "lines": [
+   "我家有五口人。",
+   "我有二个姐姐。",
+   "我爸爸是老师。",
+   "我们周末常常一起吃饭。"
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses 二 instead of 两 before a measure word",
+  "options": [
+   "Leaves out the measure word",
+   "Puts the time after the verb",
+   "Puts 是 before an adjective",
+   "Uses 不 with 有",
+   "Uses 二 instead of 两 before a measure word"
+  ],
+  "explanation": "Before a measure word, \"two\" is 两. 二 is used for counting, phone numbers and ordinals.",
+  "correction": "我有两个姐姐。"
+ },
+ {
+  "id": "seed-ap-chinese-language-and-culture-2",
+  "courseId": "ap-chinese-language-and-culture",
+  "unitNumber": 5,
+  "difficulty": 1,
+  "studentName": "Hanna",
+  "personality": "overconfident",
+  "prompt": "描述你的学校生活。(Describe your school life.)",
+  "lines": [
+   "我每天七点起床。",
+   "我的中文课是很有意思。",
+   "下课以后，我去图书馆。",
+   "晚上我做作业。"
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses 是 to link a subject and an adjective",
+  "options": [
+   "Puts the place after the verb",
+   "Uses 二 where 两 is needed",
+   "Uses 吗 in a question that already has 什么",
+   "Uses 和 to join two sentences",
+   "Uses 是 to link a subject and an adjective"
+  ],
+  "explanation": "A plain description links the subject and adjective with 很 and no 是. \"是很\" without emphasis or 的 sounds wrong here.",
+  "correction": "我的中文课很有意思。"
+ },
+ {
+  "id": "seed-ap-chinese-language-and-culture-3",
+  "courseId": "ap-chinese-language-and-culture",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Micah",
+  "personality": "careful",
+  "prompt": "昨天你用手机做了什么?(What did you do on your phone yesterday?)",
+  "lines": [
+   "昨天我用手机看了一部电影。",
+   "我也给妈妈打了电话。",
+   "我昨天不看新闻。",
+   "晚上我用手机学中文。"
+  ],
+  "wrongLine": 2,
+  "misconception": "Uses 不 instead of 没 for something that didn't happen",
+  "options": [
+   "Puts 昨天 at the end of the sentence",
+   "Uses 不 instead of 没 for something that didn't happen",
+   "Uses 了 for every past situation",
+   "Uses 是 before every verb",
+   "Uses 给 after the verb for phone calls"
+  ],
+  "explanation": "没 says that a past action didn't happen. 不 is for habits, the future or refusing to do something.",
+  "correction": "我昨天没看新闻。"
+ },
+ {
+  "id": "seed-ap-french-language-and-culture-1",
+  "courseId": "ap-french-language-and-culture",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Tess",
+  "personality": "rushed",
+  "prompt": "Présentez votre famille. (Introduce your family.)",
+  "lines": [
+   "J'ai deux frères et une sœur.",
+   "Je suis seize ans.",
+   "Mon père travaille dans un hôpital.",
+   "Nous mangeons ensemble le dimanche."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses être instead of avoir to give an age",
+  "options": [
+   "Forgets to make the adjective agree",
+   "Puts the negative after the infinitive",
+   "Uses mon before every noun",
+   "Uses the wrong auxiliary in the passé composé",
+   "Uses être instead of avoir to give an age"
+  ],
+  "explanation": "French uses avoir for age, so you \"have\" sixteen years.",
+  "correction": "J'ai seize ans."
+ },
+ {
+  "id": "seed-ap-french-language-and-culture-2",
+  "courseId": "ap-french-language-and-culture",
+  "unitNumber": 5,
+  "difficulty": 1,
+  "studentName": "Ronan",
+  "personality": "overconfident",
+  "prompt": "Qu'est-ce que vous avez fait samedi ? (What did you do on Saturday?)",
+  "lines": [
+   "Samedi, j'ai dormi jusqu'à dix heures.",
+   "Ensuite, j'ai allé au marché avec ma mère.",
+   "Nous avons acheté des fruits.",
+   "Le soir, j'ai regardé un film."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses avoir instead of être with aller in the passé composé",
+  "options": [
+   "Confuses the imparfait with the future",
+   "Forgets the article before food",
+   "Places the adjective before every noun",
+   "Uses avoir instead of être with aller in the passé composé",
+   "Uses être to give an age"
+  ],
+  "explanation": "Aller takes être in the passé composé, like many verbs of movement.",
+  "correction": "Ensuite, je suis allé au marché avec ma mère."
+ },
+ {
+  "id": "seed-ap-french-language-and-culture-3",
+  "courseId": "ap-french-language-and-culture",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Noor",
+  "personality": "careful",
+  "prompt": "Depuis quand utilisez-vous un ordinateur à l'école ? (How long have you used a computer at school?)",
+  "lines": [
+   "Notre école a acheté des ordinateurs en 2022.",
+   "J'ai utilisé un ordinateur à l'école depuis quatre ans, et je l'utilise encore.",
+   "C'est pratique pour faire des recherches.",
+   "Mais je préfère lire sur papier."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses the passé composé with depuis for something still going on",
+  "options": [
+   "Confuses depuis with pendant in every case",
+   "Forgets to contract à and le",
+   "Uses the passé composé with depuis for something still going on",
+   "Uses the subjunctive after parce que",
+   "Uses être with utiliser"
+  ],
+  "explanation": "When an action is still going on, French uses the present tense with depuis.",
+  "correction": "J'utilise un ordinateur à l'école depuis quatre ans."
+ },
+ {
+  "id": "seed-ap-german-language-and-culture-1",
+  "courseId": "ap-german-language-and-culture",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Cal",
+  "personality": "rushed",
+  "prompt": "Warum ist deine Familie dir wichtig? (Why is your family important to you?)",
+  "lines": [
+   "Meine Familie ist groß.",
+   "Sie ist mir wichtig, weil sie hilft mir immer.",
+   "Am Sonntag essen wir zusammen.",
+   "Mein Bruder kocht gern."
+  ],
+  "wrongLine": 1,
+  "misconception": "Keeps the verb in second position after weil",
+  "options": [
+   "Forgets to capitalize nouns",
+   "Keeps the verb in second position after weil",
+   "Puts the verb first in every sentence",
+   "Uses haben with verbs of movement",
+   "Uses the nominative after mit"
+  ],
+  "explanation": "Weil starts a subordinate clause, so the conjugated verb goes to the end.",
+  "correction": "Sie ist mir wichtig, weil sie mir immer hilft."
+ },
+ {
+  "id": "seed-ap-german-language-and-culture-2",
+  "courseId": "ap-german-language-and-culture",
+  "unitNumber": 5,
+  "difficulty": 1,
+  "studentName": "Mirela",
+  "personality": "overconfident",
+  "prompt": "Was hast du am Wochenende gemacht? (What did you do on the weekend?)",
+  "lines": [
+   "Am Samstag habe ich lange geschlafen.",
+   "Dann habe ich ins Kino gegangen.",
+   "Der Film war sehr lustig.",
+   "Am Sonntag habe ich Hausaufgaben gemacht."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses haben instead of sein with gehen in the perfect tense",
+  "options": [
+   "Adds ge- to every verb",
+   "Puts the past participle in second position",
+   "Uses haben instead of sein with gehen in the perfect tense",
+   "Uses the accusative for location",
+   "Uses weil as if it were denn"
+  ],
+  "explanation": "Gehen shows movement from one place to another, so it takes sein in the perfect.",
+  "correction": "Dann bin ich ins Kino gegangen."
+ },
+ {
+  "id": "seed-ap-german-language-and-culture-3",
+  "courseId": "ap-german-language-and-culture",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Ansel",
+  "personality": "careful",
+  "prompt": "Wie benutzt du dein Handy? (How do you use your phone?)",
+  "lines": [
+   "Ich benutze mein Handy jeden Tag.",
+   "Ich telefoniere oft mit meinen Bruder.",
+   "Außerdem lese ich Nachrichten online.",
+   "In der Schule bleibt das Handy in der Tasche."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses the accusative after mit instead of the dative",
+  "options": [
+   "Forgets the umlaut in plurals",
+   "Puts the verb at the end of a main clause",
+   "Uses du when speaking to strangers",
+   "Uses sein with telefonieren",
+   "Uses the accusative after mit instead of the dative"
+  ],
+  "explanation": "Mit always takes the dative. The masculine dative form is meinem.",
+  "correction": "Ich telefoniere oft mit meinem Bruder."
+ },
+ {
+  "id": "seed-ap-italian-language-and-culture-1",
+  "courseId": "ap-italian-language-and-culture",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Bianca",
+  "personality": "rushed",
+  "prompt": "Presenta te stesso e la tua famiglia. (Introduce yourself and your family.)",
+  "lines": [
+   "Mi chiamo Bianca.",
+   "Sono sedici anni.",
+   "Ho un fratello più piccolo.",
+   "La domenica mangiamo insieme."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses essere instead of avere to give an age",
+  "options": [
+   "Forgets the article before a possessive",
+   "Uses avere with verbs of movement",
+   "Uses essere instead of avere to give an age",
+   "Uses piacere like the English verb to like",
+   "Uses the infinitive after the subject"
+  ],
+  "explanation": "Italian uses avere for age, so you \"have\" sixteen years.",
+  "correction": "Ho sedici anni."
+ },
+ {
+  "id": "seed-ap-italian-language-and-culture-2",
+  "courseId": "ap-italian-language-and-culture",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Luca",
+  "personality": "overconfident",
+  "prompt": "Parla della musica che ami. (Talk about the music you love.)",
+  "lines": [
+   "Ascolto musica ogni giorno.",
+   "Io piaccio la musica rock.",
+   "Suono anche la chitarra.",
+   "A maggio vado a un concerto."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses piacere like the English verb to like",
+  "options": [
+   "Puts the adjective before every noun",
+   "Uses essere to give an age",
+   "Uses giocare for playing an instrument",
+   "Uses piacere like the English verb to like",
+   "Uses the past tense for future plans"
+  ],
+  "explanation": "With piacere, the thing you like is the subject. The sentence literally says rock music is pleasing to me.",
+  "correction": "Mi piace la musica rock."
+ },
+ {
+  "id": "seed-ap-italian-language-and-culture-3",
+  "courseId": "ap-italian-language-and-culture",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Ornella",
+  "personality": "careful",
+  "prompt": "Racconta il tuo fine settimana. (Describe your weekend.)",
+  "lines": [
+   "Sabato mattina ho dormito fino alle nove.",
+   "Poi ho andato al mercato con mia nonna.",
+   "Abbiamo comprato pane e frutta.",
+   "La sera abbiamo guardato un film."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses avere instead of essere with andare in the passato prossimo",
+  "options": [
+   "Forgets to double consonants",
+   "Uses avere instead of essere with andare in the passato prossimo",
+   "Uses di instead of da for origin",
+   "Uses essere with mangiare",
+   "Uses the present tense for finished actions"
+  ],
+  "explanation": "Andare takes essere, and the participle agrees with the subject. Ornella says andata.",
+  "correction": "Poi sono andata al mercato con mia nonna."
+ },
+ {
+  "id": "seed-ap-japanese-language-and-culture-1",
+  "courseId": "ap-japanese-language-and-culture",
+  "unitNumber": 5,
+  "difficulty": 1,
+  "studentName": "Kenji",
+  "personality": "rushed",
+  "prompt": "週末に何をしましたか。(What did you do on the weekend?)",
+  "lines": [
+   "土曜日に友だちと映画を見ました。",
+   "映画はとても楽しいでした。",
+   "それから、ラーメンを食べました。",
+   "日曜日は家で休みました。"
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses でした to make an い-adjective past",
+  "options": [
+   "Confuses は and を",
+   "Leaves verbs in the dictionary form in polite speech",
+   "Uses あります for people",
+   "Uses でした to make an い-adjective past",
+   "Uses に for where an action happens"
+  ],
+  "explanation": "An い-adjective changes its own ending for the past, and です is added to be polite.",
+  "correction": "映画はとても楽しかったです。"
+ },
+ {
+  "id": "seed-ap-japanese-language-and-culture-2",
+  "courseId": "ap-japanese-language-and-culture",
+  "unitNumber": 4,
+  "difficulty": 1,
+  "studentName": "Freddie",
+  "personality": "overconfident",
+  "prompt": "どこで勉強しますか。(Where do you study?)",
+  "lines": [
+   "私は毎日日本語を勉強します。",
+   "いつも図書館に勉強します。",
+   "図書館は静かです。",
+   "パソコンも使えます。"
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses に instead of で for where an action happens",
+  "options": [
+   "Puts the verb before the object",
+   "Uses が with every verb",
+   "Uses でした with い-adjectives",
+   "Uses に instead of で for where an action happens",
+   "Uses を to mark the topic"
+  ],
+  "explanation": "で marks the place where an action happens. に marks where something exists or where you are going.",
+  "correction": "いつも図書館で勉強します。"
+ },
+ {
+  "id": "seed-ap-japanese-language-and-culture-3",
+  "courseId": "ap-japanese-language-and-culture",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Amaya",
+  "personality": "careful",
+  "prompt": "家族を紹介してください。(Please introduce your family.)",
+  "lines": [
+   "私の家族は四人です。",
+   "兄が一人あります。",
+   "兄は大学生です。",
+   "母は料理が上手です。"
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses あります instead of います for people",
+  "options": [
+   "Uses past tense for current facts",
+   "Uses the honorific お兄さん for one's own brother",
+   "Uses あります instead of います for people",
+   "Uses い-adjective endings on nouns",
+   "Uses に for the topic"
+  ],
+  "explanation": "います is for people and animals. あります is for things and events.",
+  "correction": "兄が一人います。"
+ },
+ {
+  "id": "seed-ap-latin-1",
+  "courseId": "ap-latin",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Rufus",
+  "personality": "rushed",
+  "prompt": "Translate: Agricolam puella videt.",
+  "lines": [
+   "Agricola means farmer and puella means girl.",
+   "Videt means sees.",
+   "Agricolam comes first, so the farmer is the subject.",
+   "Translation: The farmer sees the girl."
+  ],
+  "wrongLine": 2,
+  "misconception": "Uses word order instead of case endings to find the subject",
+  "options": [
+   "Confuses singular and plural verb endings",
+   "Confuses the present tense with the perfect",
+   "Thinks Latin has a word for \"the\"",
+   "Thinks every noun ending in -a is plural",
+   "Uses word order instead of case endings to find the subject"
+  ],
+  "explanation": "The -am ending marks the accusative, so agricolam is the direct object. Puella is nominative, so it's the subject.",
+  "correction": "Agricolam is accusative, so puella is the subject: The girl sees the farmer."
+ },
+ {
+  "id": "seed-ap-latin-2",
+  "courseId": "ap-latin",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Cassia",
+  "personality": "overconfident",
+  "prompt": "Explain who is who in Pliny's letters about Vesuvius.",
+  "lines": [
+   "The letters are addressed to the historian Tacitus.",
+   "They describe the eruption of 79 CE.",
+   "Pliny, who wrote the letters, died in the eruption.",
+   "He was staying at Misenum at the time."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses Pliny the Younger with Pliny the Elder",
+  "options": [
+   "Confuses Misenum with Pompeii",
+   "Confuses Pliny the Younger with Pliny the Elder",
+   "Thinks Tacitus saw the eruption himself",
+   "Thinks the eruption destroyed Rome",
+   "Thinks the letters were written to Trajan"
+  ],
+  "explanation": "Pliny the Younger wrote the letters years later. His uncle, Pliny the Elder, died during the eruption.",
+  "correction": "His uncle, Pliny the Elder, died in the eruption."
+ },
+ {
+  "id": "seed-ap-latin-3",
+  "courseId": "ap-latin",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Magnus",
+  "personality": "careful",
+  "prompt": "Summarize the situation of Aeneas in Book 1 of the Aeneid.",
+  "lines": [
+   "Juno is angry and has a storm sent against his fleet.",
+   "Aeneas lands near Carthage.",
+   "He is a Greek hero sailing home after winning the war.",
+   "Dido welcomes him to her city."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks Aeneas fought for the Greeks",
+  "options": [
+   "Confuses Carthage with Troy",
+   "Thinks Aeneas fought for the Greeks",
+   "Thinks Dido is a goddess",
+   "Thinks Homer wrote the Aeneid",
+   "Thinks Juno protects Aeneas"
+  ],
+  "explanation": "Aeneas is a Trojan who escaped when Troy fell. He's looking for a new home in Italy.",
+  "correction": "He is a Trojan looking for a new home after Troy fell."
+ },
+ {
+  "id": "seed-ap-spanish-language-and-culture-1",
+  "courseId": "ap-spanish-language-and-culture",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Brody",
+  "personality": "rushed",
+  "prompt": "Describe a tu familia. (Describe your family.)",
+  "lines": [
+   "Mi familia es pequeña.",
+   "Mi madre está doctora.",
+   "Mi hermano tiene doce años.",
+   "Los domingos comemos juntos."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses estar instead of ser for a profession",
+  "options": [
+   "Confuses por and para",
+   "Uses estar instead of ser for a profession",
+   "Uses gustar like the English verb to like",
+   "Uses ser to give a location",
+   "Uses the infinitive after que"
+  ],
+  "explanation": "Professions and identity take ser.",
+  "correction": "Mi madre es doctora."
+ },
+ {
+  "id": "seed-ap-spanish-language-and-culture-2",
+  "courseId": "ap-spanish-language-and-culture",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Keira",
+  "personality": "overconfident",
+  "prompt": "¿Qué tipo de arte te gusta? (What kind of art do you like?)",
+  "lines": [
+   "Voy a los museos con mi clase.",
+   "Yo gusto los murales de Diego Rivera.",
+   "Los colores son muy fuertes.",
+   "También dibujo en casa."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses gustar like the English verb to like",
+  "options": [
+   "Forgets the personal a with every noun",
+   "Makes adjectives agree with the speaker",
+   "Uses estar for professions",
+   "Uses gustar like the English verb to like",
+   "Uses the preterite for habits"
+  ],
+  "explanation": "With gustar, the thing you like is the subject. The murals are pleasing to me, so the verb is plural.",
+  "correction": "Me gustan los murales de Diego Rivera."
+ },
+ {
+  "id": "seed-ap-spanish-language-and-culture-3",
+  "courseId": "ap-spanish-language-and-culture",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Damon",
+  "personality": "careful",
+  "prompt": "¿Qué debe hacer la gente para proteger el agua? (What should people do to protect water?)",
+  "lines": [
+   "El agua limpia es un problema global.",
+   "Quiero que la gente usa menos agua.",
+   "Podemos cerrar el grifo al lavarnos los dientes.",
+   "También es importante no tirar basura en los ríos."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses the indicative instead of the subjunctive after querer que",
+  "options": [
+   "Confuses saber with conocer",
+   "Uses por to show a goal",
+   "Uses ser and estar as if they were the same",
+   "Uses the indicative instead of the subjunctive after querer que",
+   "Uses the subjunctive after every que"
+  ],
+  "explanation": "Wanting someone else to do something calls for the subjunctive after que.",
+  "correction": "Quiero que la gente use menos agua."
+ },
+ {
+  "id": "seed-ap-spanish-literature-and-culture-1",
+  "courseId": "ap-spanish-literature-and-culture",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Renata",
+  "personality": "rushed",
+  "prompt": "¿Quién narra Lazarillo de Tormes?",
+  "lines": [
+   "La obra se publicó en 1554.",
+   "Un narrador omnisciente en tercera persona cuenta la vida de Lázaro.",
+   "Lázaro sirve a varios amos.",
+   "La obra critica la hipocresía de la sociedad."
+  ],
+  "wrongLine": 1,
+  "misconception": "Confunde la narración en primera persona con la tercera persona",
+  "options": [
+   "Confunde la narración en primera persona con la tercera persona",
+   "Confunde la novela picaresca con la novela de caballerías",
+   "Cree que Cervantes escribió Lazarillo",
+   "Cree que el protagonista es un noble rico",
+   "Cree que la obra no tiene crítica social"
+  ],
+  "explanation": "Lázaro tells his own story in the first person, writing to someone he calls Vuestra Merced. That lets readers question his version.",
+  "correction": "Lázaro cuenta su propia vida en primera persona."
+ },
+ {
+  "id": "seed-ap-spanish-literature-and-culture-2",
+  "courseId": "ap-spanish-literature-and-culture",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Ignacia",
+  "personality": "overconfident",
+  "prompt": "Describe al protagonista de Don Quijote al comienzo de la novela.",
+  "lines": [
+   "Vive en un lugar de La Mancha.",
+   "Es un caballero famoso que ya ha ganado muchas batallas.",
+   "Lee tantos libros de caballerías que pierde el juicio.",
+   "Le pide a Sancho Panza que sea su escudero."
+  ],
+  "wrongLine": 1,
+  "misconception": "Cree que don Quijote era un caballero famoso antes de leer los libros",
+  "options": [
+   "Confunde a Cervantes con Lope de Vega",
+   "Confunde a Sancho con Dulcinea",
+   "Cree que don Quijote era un caballero famoso antes de leer los libros",
+   "Cree que la novela es una tragedia griega",
+   "Cree que los gigantes existen en la novela"
+  ],
+  "explanation": "He is an hidalgo of modest means, about fifty, who decides to become a knight after reading too many chivalric novels.",
+  "correction": "Es un hidalgo de unos cincuenta años que todavía no es caballero."
+ },
+ {
+  "id": "seed-ap-spanish-literature-and-culture-3",
+  "courseId": "ap-spanish-literature-and-culture",
+  "unitNumber": 7,
+  "difficulty": 2,
+  "studentName": "Teo",
+  "personality": "careful",
+  "prompt": "Explica el realismo mágico en \"Un señor muy viejo con unas alas enormes\".",
+  "lines": [
+   "Gabriel García Márquez escribió este cuento.",
+   "Un viejo con alas aparece en el patio de Pelayo y Elisenda.",
+   "Es realismo mágico porque los personajes viven en un mundo inventado, lejos de la vida diaria.",
+   "La gente del pueblo trata lo extraño como algo casi normal."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confunde el realismo mágico con la fantasía de mundos inventados",
+  "options": [
+   "Confunde el Boom con el Modernismo",
+   "Confunde el realismo mágico con la fantasía de mundos inventados",
+   "Cree que el narrador explica de dónde viene el viejo",
+   "Cree que el realismo mágico evita la crítica social",
+   "Cree que todo cuento del Boom es autobiográfico"
+  ],
+  "explanation": "Magical realism puts something strange inside ordinary life. The story takes place in a common coastal town with everyday problems.",
+  "correction": "Es realismo mágico porque lo extraño aparece dentro de la vida diaria de un pueblo común."
  }
 ]

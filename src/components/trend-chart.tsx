@@ -44,8 +44,8 @@ export function TrendChart({ points }: { points: Point[] }) {
             <g key={v}><line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} stroke="#dcdde8" /><text x={PAD.left - 8} y={y(v) + 5} textAnchor="end" fill="#55567a">{v}</text></g>
           ))}
           {active !== null && <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={H - PAD.bottom} stroke="#55567a" />}
-          <polyline points={points.map((p, i) => `${x(i)},${y(p.score)}`).join(" ")} fill="none" stroke="#3b5bdb" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-          {points.map((p, i) => <circle key={p.id} cx={x(i)} cy={y(p.score)} r={i === active ? 6 : 4.5} fill="#3b5bdb" stroke="#fff" strokeWidth="2" />)}
+          <polyline points={points.map((p, i) => `${x(i)},${y(p.score)}`).join(" ")} fill="none" stroke="#3346d3" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          {points.map((p, i) => <circle key={p.id} cx={x(i)} cy={y(p.score)} r={i === active ? 6 : 4.5} fill="#3346d3" stroke="#fff" strokeWidth="2" />)}
           <text x={x(last) + 11} y={y(points[last].score) + 5} fontWeight="700" fill="#1c1d3b">{points[last].score}</text>
           <text x={PAD.left} y={H - 8} fill="#55567a">{points[0].label}</text>
           <text x={x(last)} y={H - 8} textAnchor="end" fill="#55567a">{points[last].label}</text>

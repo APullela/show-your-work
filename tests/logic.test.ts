@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
+import { courses, getCourse, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
 import { streak } from "../src/lib/report";
 import { scoreOf } from "../src/lib/score";
@@ -43,6 +44,12 @@ test("streaks count days in a row", () => {
   assert.equal(streak([ago(0), ago(1), ago(2), ago(4)], now), 3);
   assert.equal(streak([ago(1)], now), 1);
   assert.equal(streak([ago(3)], now), 0);
+});
+
+test("every course has starter questions in units that exist", () => {
+  for (const c of courses) assert.ok(seeds.some((q) => q.courseId === c.id), c.id);
+  for (const q of seeds) assert.ok(getUnit(getCourse(q.courseId)!, q.unitNumber), q.id);
+  assert.equal(new Set(seeds.map((q) => q.id)).size, seeds.length);
 });
 
 test("every starter question has a usable answer key", () => {

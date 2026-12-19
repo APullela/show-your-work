@@ -27,8 +27,8 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
     window.location.assign("/");
   };
   const tabs = [
-    { href: "/setup", label: "Practice", active: /^\/(setup|practice|report)/.test(path) },
-    { href: "/dashboard", label: "Progress", active: path.startsWith("/dashboard") },
+    { href: "/setup", label: "Practice", active: /^\/(setup|practice)/.test(path) },
+    { href: "/dashboard", label: "Score report", active: /^\/(dashboard|report)/.test(path) },
   ];
 
   useEffect(() => {
@@ -51,7 +51,7 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
         <div className="flex items-center gap-2">
           <nav className="flex" aria-label="Main">
             {tabs.map((t) => (
-              <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className="relative px-4 py-2.5 font-bold">
+              <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className="relative px-3 py-2.5 font-bold whitespace-nowrap sm:px-4">
                 {t.active && (
                   <motion.span layoutId="tab" className="absolute inset-0 rounded-full bg-desk" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                 )}
@@ -79,12 +79,12 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
                 >
                   <p className="truncate px-3 py-2 text-soft">{teacher.name}</p>
                   {teacher.isGuest && (
-                    <Link href="/login?save=1" className="block rounded-lg px-3 py-2.5 font-bold hover:bg-wash">Save my progress</Link>
+                    <Link href="/login?save=1" className="block rounded-lg px-3 py-2.5 font-bold hover:bg-wash">Save my scores</Link>
                   )}
                   {teacher.isGuest ? (
                     <HoldButton onConfirm={leave} className="block w-full rounded-lg px-3 py-2.5 text-left font-bold hover:bg-wash">
                       Hold to end session
-                      <span className="block text-base font-normal text-soft">Guest progress will be lost</span>
+                      <span className="block text-base font-normal text-soft">Guest scores will be lost</span>
                     </HoldButton>
                   ) : (
                     <button onClick={leave} className="block w-full rounded-lg px-3 py-2.5 text-left font-bold hover:bg-wash">Log out</button>

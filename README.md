@@ -23,7 +23,9 @@ New teachers often meet common misconceptions for the first time while standing 
 3. **Name the misconception**, from a list or in your own words.
 4. **Write feedback.** You get coaching, and the student replies in character. Good feedback gets them unstuck, and vague feedback leaves them confused.
 
-After five students you get a printable report. The progress page tracks your weak spots over time.
+5. **Keep talking if you want.** Send the student up to six more messages. This is for practice and doesn't change your score.
+
+After five students you get a printable report. The Score report page tracks your strengths and what to work on next.
 
 ## How scoring works
 
@@ -35,7 +37,7 @@ After five students you get a printable report. The progress page tracks your we
 | Misconception | 35 | Answer key (AI only checks whether your own wording means the same thing) |
 | Feedback | 30 | AI, against four fixed yes/no criteria: lets the student do the thinking, points to the right step, asks a guiding question, encouraging tone |
 
-**How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. The 64 starter questions were written with AI ahead of time.
+**How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. The 178 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 3 for every other course. After those, AI writes new ones.
 
 **How it adapts:** misconceptions and units you miss are weighted to come back more often, with some review mixed in. Difficulty rises from clear mistakes, to subtle ones, to right answers with wrong reasoning, to work with no mistake at all. The logic is in [`src/lib/adaptive.ts`](src/lib/adaptive.ts).
 
@@ -50,7 +52,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. With no settings, the app uses a built-in local database and the starter questions for AP Calculus AB, Biology, US History and Computer Science A.
+Open http://localhost:3000. With no settings, the app uses a built-in local database and the starter questions, so every course works right away.
 
 To turn on coaching, student replies and newly written questions for every course:
 

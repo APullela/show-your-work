@@ -8,6 +8,9 @@ export type Coaching = {
   tip: string;
 };
 export type StudentReply = { text: string; understood: boolean };
+export type ChatMessage = { from: "teacher" | "student"; text: string; understood?: boolean };
+/** How many more messages a teacher can send after the first reply. */
+export const MAX_CHAT = 6;
 
 /** What the browser gets before submitting. Contains nothing from the answer key. */
 export type PublicQuestion = {

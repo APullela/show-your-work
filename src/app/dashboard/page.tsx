@@ -7,7 +7,7 @@ import { requireTeacher } from "@/lib/auth";
 import { getResults } from "@/lib/practice";
 import { byUnit, missedMisconceptions, streak, summary, trend } from "@/lib/report";
 
-export const metadata: Metadata = { title: "Progress" };
+export const metadata: Metadata = { title: "Score report" };
 
 export default async function Dashboard() {
   const teacher = await requireTeacher();
@@ -18,8 +18,8 @@ export default async function Dashboard() {
       <>
         <Nav teacher={teacher} />
         <main className="wrap max-w-xl grow py-24 text-center">
-          <h1 className="text-4xl font-bold">Your progress will show up here</h1>
-          <p className="py-5 text-lg text-soft">Answer a few questions and you&apos;ll see your strongest units, your weak spots and what to work on next.</p>
+          <h1 className="text-4xl font-bold">Your score report will show up here</h1>
+          <p className="py-5 text-lg text-soft">Answer a few questions and you&apos;ll see your strongest units and what to work on next.</p>
           <Link href="/setup" className="btn">Start practicing</Link>
         </main>
       </>
@@ -38,11 +38,11 @@ export default async function Dashboard() {
     <>
       <Nav teacher={teacher} />
       <main>
-        <div className="bg-desk">
+        <div className="dots bg-desk">
           <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-8 py-10 sm:py-14">
             <div>
-              <h1 className="text-4xl font-bold">{teacher.isGuest ? "Your progress" : `${teacher.name.split(" ")[0]}'s progress`}</h1>
-              <dl className="flex flex-wrap gap-x-12 gap-y-5 pt-6 [&_dt]:text-ink">
+              <h1 className="text-4xl font-bold">{teacher.isGuest ? "Your score report" : `${teacher.name.split(" ")[0]}'s score report`}</h1>
+              <dl className="tiles">
                 <Stat label="Average score" value={String(total.score)} />
                 <Stat label="Students helped" value={String(results.length)} />
                 <Stat label="Streak" value={`${days} ${days === 1 ? "day" : "days"}`} />
@@ -52,11 +52,11 @@ export default async function Dashboard() {
           </div>
         </div>
         {teacher.isGuest && (
-          <p className="wrap pt-6"><Link href="/login?save=1" className="link">Create an account</Link> to keep this progress when you leave.</p>
+          <p className="wrap pt-6"><Link href="/login?save=1" className="link">Create an account</Link> to keep these scores when you leave.</p>
         )}
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
           <section><h2 className="pb-5 text-2xl font-bold">{strong.length ? "Work on these" : "Score by unit"}</h2><Bars rows={weak} showCourse /></section>
-          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions you miss most</h2><Missed rows={missedMisconceptions(results)} /></section>
+          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} /></section>
           {strong.length > 0 && <section><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}
           {sessions.length > 1 && (
             <section><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>

@@ -1,13 +1,13 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { level, missRate, pick, type Past } from "./adaptive";
 import { aiEnabled, AiUnavailable } from "./ai/client";
-import { generate, grade, reply, sameMeaning, verify, type Case } from "./ai/prompts";
+import { chat, generate, grade, reply, sameMeaning, verify, type Case } from "./ai/prompts";
 import { getCourse, getMisconceptions, getUnit, unitName, type Course } from "./courses";
 import { getDb } from "./db";
 import { attempt, practice, question } from "./schema";
-import { PERSONALITIES, type AnswerResult, type Personality, type PublicQuestion } from "./types";
+import { MAX_CHAT, PERSONALITIES, type AnswerResult, type ChatMessage, type Personality, type PublicQuestion } from "./types";
 
 export class Problem extends Error {
   constructor(
@@ -144,7 +144,7 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
   const { past, order } = await courseHistory(userId, run.courseId);
   const bank = await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber));
   const seen = new Set(order);
-  // Hand-checked starter questions come before AI-written ones.
+  // Starter questions come before AI-written ones.
   const unseen = bank.filter((q) => !seen.has(q.id));
   const starters = unseen.filter((q) => q.source === "seed");
   let chosen = pick(starters.length ? starters : unseen, past) as QuestionRow | undefined;
@@ -161,17 +161,18 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
     }
   }
   if (!chosen) {
-    // Nothing new is available, so bring back the question seen longest ago.
+    // AI can't help right now: use an unseen question from another unit, then the one seen longest ago.
     const lastSeen = (id: string) => order.lastIndexOf(id);
-    chosen = [...bank].sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
+    const wholeCourse = await db.select().from(question).where(eq(question.courseId, run.courseId));
+    chosen = wholeCourse.sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
+    // Every question left was already in this session, so finish early instead of repeating a student.
+    if (chosen && position > 1 && order.slice(1 - position).includes(chosen.id)) {
+      await db.update(practice).set({ finishedAt: new Date() }).where(eq(practice.id, run.id));
+      return null;
+    }
   }
   if (!chosen) {
-    throw new Problem(
-      aiEnabled()
-        ? "We couldn't write a question for this unit just now. Try again in a moment."
-        : "This course needs AI to write its questions, and AI isn't set up here yet. Try AP Calculus AB, Biology, US History or Computer Science A.",
-      503,
-    );
+    throw new Problem("We couldn't find a question for this course just now. Try again in a moment.", 503);
   }
 
   await db
@@ -288,6 +289,22 @@ export async function replyToAttempt(userId: string, attemptId: string) {
   const studentReply = await reply(toCase(row, q), row.coaching, userId);
   await (await getDb()).update(attempt).set({ studentReply }).where(eq(attempt.id, attemptId));
   return studentReply;
+}
+
+/** Keep talking to the student after the first reply. Never changes the score. */
+export async function continueChat(userId: string, attemptId: string, message: string) {
+  const { attempt: row, question: q } = await getAttempt(userId, attemptId);
+  if (!row.studentReply) throw new Problem("The student hasn't replied yet.", 409);
+  if (row.chat.filter((m) => m.from === "teacher").length >= MAX_CHAT) throw new Problem("That's all the messages for this student.", 409);
+  const answer = await chat(toCase(row, q), [{ from: "student", ...row.studentReply }, ...row.chat], message, userId);
+  const next: ChatMessage[] = [...row.chat, { from: "teacher", text: message }, { from: "student", ...answer }];
+  const saved = await (await getDb())
+    .update(attempt)
+    .set({ chat: next })
+    .where(and(eq(attempt.id, attemptId), eq(attempt.userId, userId), sql`jsonb_array_length(${attempt.chat}) = ${row.chat.length}`))
+    .returning({ id: attempt.id });
+  if (!saved.length) throw new Problem("Two messages were sent at once. Please send that again.", 409);
+  return answer;
 }
 
 /** Everything the reports need: each submitted answer with its question. */
