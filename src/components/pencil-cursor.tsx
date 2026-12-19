@@ -1,9 +1,9 @@
 "use client";
 import { useEffect } from "react";
 
-const FRAME_MS = 85;
+const FRAME_MS = 40;
 
-/** The pencil cursor slowly rolls around its own length. The lead stays on the same spot, so pointing stays exact. */
+/** The pencil cursor rolls around its own length. The lead stays on the same spot, so pointing stays exact. */
 export function PencilCursor() {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
