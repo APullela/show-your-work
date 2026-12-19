@@ -58,7 +58,7 @@ const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
     items: [
       { name: "Next.js and React", url: "https://nextjs.org", what: "The website itself. By Vercel and Meta. MIT License." },
       { name: "Tailwind CSS", url: "https://tailwindcss.com", what: "Styling. MIT License." },
-      { name: "ReactDrops", url: "https://reactdrops.dev", what: "Inspired the glossy color buttons and the 3D logo. The code for both was written for this app." },
+      { name: "ReactDrops", url: "https://reactdrops.dev", what: "Inspired the glossy buttons and the 3D logo. The code for both was written for this app." },
       { name: "Motion", url: "https://motion.dev", what: "Animation. MIT License." },
       { name: "Better Auth and node-rs/argon2", url: "https://better-auth.com", what: "Secure login and password hashing. MIT License." },
       { name: "PostgreSQL, PGlite, node-postgres and Drizzle ORM", url: "https://www.postgresql.org", what: "Saving accounts and scores. PostgreSQL, Apache 2.0 and MIT Licenses." },
