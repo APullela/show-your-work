@@ -277,9 +277,12 @@ ${
     ? c.wrongLine === null
       ? "The feedback made sense. Respond to it, and answer the teacher's question if there was one."
       : "The feedback helped. Show your thinking as you find the mistake and fix that step."
-    : "The feedback did not give you enough to go on, or pointed somewhere unhelpful. You are still confused and still hold your original idea. Say what confuses you."
+    : "The feedback did not give you enough to go on, or pointed somewhere unhelpful. You are still confused and still hold your original idea. You are the student, so never correct the teacher or explain the topic to them. Say what confuses you, or ask where to look."
 }`,
-    input: describe(c),
+    // A student who is still confused never sees the answer key, so they can't blurt out the answer.
+    input: helpful
+      ? describe(c)
+      : `Course: ${c.course}\nQuestion: ${c.prompt}\nThe work you handed in, which you believe is right:\n${number(c.lines)}\n<teacher_feedback>${c.feedback}</teacher_feedback>`,
   });
   return { text: plain(result.text), understood: helpful };
 }
