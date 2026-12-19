@@ -131,6 +131,11 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 .wave { animation: wave 2.4s linear infinite; }
 @keyframes wave { to { transform: translateX(16px); } }
 
+/* Account pop-up */
+.prompt::backdrop { background: rgb(28 29 59 / 0.6); }
+.prompt[open] { animation: pop-in 0.35s var(--ease-out); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(18px) scale(0.94); } }
+
 /* Exploded view at the bottom of the landing page */
 .pop-stage { height: 620px; display: grid; place-items: center; perspective: 1500px; }
 .pop-paper { position: relative; width: 390px; height: 290px; margin-top: 250px; transform-style: preserve-3d; }

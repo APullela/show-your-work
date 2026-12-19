@@ -1,4 +1,6 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
+import { AccountPrompt } from "@/components/account-prompt";
 import { Avatar } from "@/components/avatar";
 import { MagneticLink } from "@/components/effects";
 import { HeroSlider } from "@/components/hero-slider";
@@ -38,9 +40,11 @@ const PICTURES = [
 
 export default async function Home() {
   const teacher = await getTeacher();
+  const known = (await cookies()).has("has_account");
   const start = teacher ? "/setup" : "/login";
   return (
     <>
+      {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <div className="dots bg-desk">
         <header className="wrap flex h-18 items-center justify-between">
           <Logo />

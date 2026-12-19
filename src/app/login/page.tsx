@@ -14,7 +14,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   const saving = Boolean(teacher?.isGuest && save);
   // New visitors are asked to create an account. Anyone who has signed in here before gets the login form.
   const known = (await cookies()).has("has_account");
-  const start = !saving && (mode === "login" || known) ? "login" : "signup";
+  const start = !saving && (mode === "login" || (known && mode !== "signup")) ? "login" : "signup";
   const next = !saving ? "/setup" : report && /^[0-9a-f-]{36}$/.test(report) ? `/report/${report}` : "/dashboard";
   return (
     <div className="flex grow flex-col dots bg-desk">

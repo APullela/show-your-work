@@ -2,6 +2,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { JUST_CHOSE_GUEST } from "./account-prompt";
 import { BusyButton } from "./busy-button";
 
 export function AuthForm({ saving, next, start }: { saving: boolean; next: string; start: "login" | "signup" }) {
@@ -16,6 +17,7 @@ export function AuthForm({ saving, next, start }: { saving: boolean; next: strin
     const { error } = await request.catch(() => ({ error: { message: undefined, status: 0 } }));
     if (!error) {
       if (which === "form") document.cookie = "has_account=1; path=/; max-age=31536000; samesite=lax";
+      else sessionStorage.setItem(JUST_CHOSE_GUEST, "1");
       return window.location.assign(next);
     }
     setBusy(null);

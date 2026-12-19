@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { AccountPrompt } from "@/components/account-prompt";
 import { CoursePicker } from "@/components/course-picker";
 import { Nav } from "@/components/nav";
 import { requireTeacher } from "@/lib/auth";
@@ -17,6 +19,7 @@ export default async function Setup() {
   return (
     <>
       <Nav teacher={teacher} />
+      {teacher.isGuest && <AccountPrompt isGuest known={(await cookies()).has("has_account")} />}
       <main className="dots grow bg-mark"><div className="wrap py-10 sm:py-14"><CoursePicker courses={list} /></div></main>
     </>
   );
