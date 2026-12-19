@@ -126,3 +126,19 @@ export const aiCall = pgTable("ai_call", {
   kind: text("kind").notNull(),
   createdAt: created(),
 });
+
+export const classAttempt = pgTable("class_attempt", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull(),
+  setId: text("set_id").notNull(),
+  /** Positions of the students the teacher grouped together */
+  picked: jsonb("picked").$type<number[]>().notNull(),
+  misconceptionGuess: text("misconception_guess").notNull(),
+  feedback: text("feedback").notNull(),
+  /** How many of the five students were sorted correctly */
+  sorted: integer("sorted").notNull(),
+  misconceptionCorrect: boolean("misconception_correct").notNull(),
+  feedbackScore: integer("feedback_score"),
+  coaching: jsonb("coaching").$type<Coaching>(),
+  createdAt: created(),
+});

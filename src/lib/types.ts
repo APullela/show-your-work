@@ -40,3 +40,24 @@ export type AnswerResult = {
   correction: string | null;
   aiEnabled: boolean;
 };
+
+/** Whole-class mode: what the browser gets before submitting. */
+export type PublicClass = {
+  id: string;
+  context: string;
+  prompt: string;
+  students: { name: string; lines: string[] }[];
+  options: string[];
+  isCode: boolean;
+};
+export type ClassResult = {
+  attemptId: string;
+  sorted: number;
+  misconceptionCorrect: boolean;
+  misconception: string;
+  explanation: string;
+  correction: string;
+  /** One per student: "group", their own separate problem, or null if their work is right */
+  issues: (string | null)[];
+  aiEnabled: boolean;
+};

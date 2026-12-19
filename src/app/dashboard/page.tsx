@@ -7,15 +7,17 @@ import { Nav } from "@/components/nav";
 import { Bars, Missed, Stat } from "@/components/report-bits";
 import { TrendChart } from "@/components/trend-chart";
 import { requireTeacher } from "@/lib/auth";
+import { classResults } from "@/lib/classroom";
 import { getResults } from "@/lib/practice";
 import { badges, byUnit, missedMisconceptions, streak, summary, trend } from "@/lib/report";
+import { classScoreOf } from "@/lib/score";
 
 export const metadata: Metadata = { title: "Score report" };
 
 export default async function Dashboard() {
   const teacher = await requireTeacher();
   if (teacher.isGuest) return <><Nav teacher={teacher} /><AccountNeeded /></>;
-  const results = await getResults(teacher.id);
+  const [results, classes] = await Promise.all([getResults(teacher.id), classResults(teacher.id)]);
 
   if (!results.length) {
     return (
@@ -25,6 +27,7 @@ export default async function Dashboard() {
           <h1 className="text-4xl font-bold">Your score report will show up here</h1>
           <p className="py-5 text-lg text-soft">Answer a few questions and you&apos;ll see your strongest units and what to work on next.</p>
           <Link href="/setup" className="btn">Start practicing</Link>
+          {classes.length > 0 && <div className="pt-14 text-left"><Classes rows={classes} /></div>}
         </main>
       </>
     );
@@ -71,6 +74,7 @@ export default async function Dashboard() {
             <h2 className="pb-4 text-2xl font-bold">Badges</h2>
             <Badges list={badges(results, days)} />
           </section>
+          {classes.length > 0 && <section className="md:col-span-2"><Classes rows={classes} /></section>}
           <section className="md:col-span-2">
             <h2 className="pb-3 text-2xl font-bold">Past sessions</h2>
             <ul>
@@ -85,6 +89,22 @@ export default async function Dashboard() {
           </section>
         </div>
       </main>
+    </>
+  );
+}
+
+function Classes({ rows }: { rows: Awaited<ReturnType<typeof classResults>> }) {
+  return (
+    <>
+      <h2 className="pb-3 text-2xl font-bold">Whole classes</h2>
+      <ul>
+        {rows.slice(0, 6).map((r) => (
+          <li key={r.id} className="flex min-h-14 items-center justify-between gap-4 border-b-2 border-line py-3">
+            <span><b>{r.prompt}</b><span className="block text-base text-soft">{r.context} · {r.sorted} of 5 students sorted</span></span>
+            <b>{classScoreOf(r)}</b>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

@@ -1,0 +1,165 @@
+"use client";
+import { motion } from "motion/react";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { post } from "@/lib/client";
+import type { ClassResult, Coaching, PublicClass } from "@/lib/types";
+import { Avatar } from "./avatar";
+import { BusyButton } from "./busy-button";
+import { CoachingCard, Tick } from "./coaching-card";
+import { Confetti } from "./confetti";
+
+type Step = "sort" | "name" | "feedback" | "result";
+const list = new Intl.ListFormat("en", { type: "conjunction" });
+
+/** Five answers to one question. The sixth tile always holds the next thing to do. */
+export function ClassRoom({ question, isGuest }: { question: PublicClass; isGuest: boolean }) {
+  const [step, setStep] = useState<Step>("sort");
+  const [picked, setPicked] = useState<number[]>([]);
+  const [misconception, setMisconception] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [result, setResult] = useState<ClassResult | null>(null);
+  const [coaching, setCoaching] = useState<Coaching | null>(null);
+  const [coachError, setCoachError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const panel = useRef<HTMLDivElement>(null);
+
+  const nameOf = (i: number) => question.students[i].name;
+  const inGroup = (i: number) => result?.issues[i] === "group";
+  const group = result ? question.students.map((_, i) => i).filter(inGroup) : picked;
+  // Once the answer is in, the students who belong together move next to each other.
+  const order = question.students.map((_, i) => i).sort((a, b) => (result ? Number(inGroup(b)) - Number(inGroup(a)) : 0) || a - b);
+
+  function go(next: Step) {
+    setStep(next);
+    setError("");
+    requestAnimationFrame(() => {
+      panel.current?.focus({ preventScroll: true });
+      if (next === "result") window.scrollTo({ top: 0, behavior: "smooth" });
+      else if (window.innerWidth < 1024) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  async function coach(attemptId: string) {
+    setCoachError("");
+    try {
+      setCoaching(await post<Coaching>(`/api/class/${attemptId}/coach`));
+    } catch (e) {
+      setCoachError((e as Error).message);
+    }
+  }
+
+  async function submit() {
+    setBusy(true);
+    setError("");
+    try {
+      const answer = await post<ClassResult>("/api/class", { setId: question.id, picked, misconception, feedback });
+      setResult(answer);
+      go("result");
+      if (answer.aiEnabled) void coach(answer.attemptId);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+    setBusy(false);
+  }
+
+  const solved = result?.sorted === 5 && result.misconceptionCorrect;
+  return (
+    <>
+      <p className="font-bold">{question.context}</p>
+      <h1 className="max-w-3xl pt-2 pb-7 text-3xl font-bold sm:text-4xl">{question.prompt}</h1>
+      <div className={`grid items-start gap-5 sm:grid-cols-2 ${result ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] lg:grid-rows-[auto_auto_1fr]" : "lg:grid-cols-3"}`}>
+        {order.map((i) => {
+          const on = picked.includes(i);
+          const issue = result?.issues[i];
+          const missed = result && inGroup(i) !== on;
+          return (
+            <motion.div key={i} layout className="min-w-0" transition={{ type: "spring", stiffness: 260, damping: 30 }}>
+              <button
+                type="button"
+                aria-pressed={on}
+                disabled={step !== "sort"}
+                onClick={() => setPicked((all) => (all.includes(i) ? all.filter((x) => x !== i) : [...all, i]))}
+                className={`flex w-full flex-col gap-3 rounded-2xl border-2 border-ink p-5 text-left transition-[background-color,box-shadow,transform] duration-200 disabled:cursor-default ${(result ? inGroup(i) : on) ? "bg-mark shadow-[0_0_0_4px_var(--color-desk)]" : "bg-white"} ${step === "sort" ? "hover:-translate-y-0.5 hover:shadow-lg" : ""}`}
+              >
+                <span className="flex w-full items-center gap-3">
+                  <span className="rounded-full border-2 border-white"><Avatar name={nameOf(i)} size={44} mood={result ? (issue === null ? "happy" : "confused") : "neutral"} /></span>
+                  <b className="grow text-lg">{nameOf(i)}</b>
+                  <span className={`grid size-8 place-items-center rounded-full border-2 border-ink ${on ? "bg-ink text-white" : "bg-white"} ${result ? "hidden" : ""}`} aria-hidden>
+                    {on && <svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l5 5L19 7" /></svg>}
+                  </span>
+                </span>
+                <span className={`${question.isCode ? "hand-code text-[0.86rem]" : "hand-neat text-[1.4rem]"} block w-full leading-snug wrap-anywhere`}>
+                  {question.students[i].lines.map((line, n) => <span key={n} className="block border-b-2 border-rule py-1.5">{line}</span>)}
+                </span>
+                {result && (
+                  <span className={`block w-full rounded-lg px-3 py-2 text-base font-bold ${issue === null ? "bg-goodwash" : issue === "group" ? "bg-desk" : "bg-wash"}`}>
+                    {issue === null ? "This work is right" : issue === "group" ? "Shares the misunderstanding" : issue}
+                    {missed && <span className="block font-normal">{on ? "You put them in the group" : "You left them out"}</span>}
+                  </span>
+                )}
+              </button>
+            </motion.div>
+          );
+        })}
+
+        <motion.div layout="position" className={result ? "sm:col-span-2 lg:col-span-1 max-lg:order-first lg:col-start-3 lg:row-span-3 lg:row-start-1" : step === "sort" ? "max-lg:sticky max-lg:bottom-3 max-lg:z-10" : ""}>
+          <div ref={panel} tabIndex={-1} aria-live="polite" className="scroll-mt-4 rounded-2xl border-2 border-ink bg-white p-5 shadow-[0_16px_34px_-14px_rgb(28_29_59/0.45)] outline-none sm:p-6">
+            {step === "sort" && (
+              <>
+                <h2 className="text-2xl font-bold">Who has the same wrong idea?</h2>
+                <p className="pt-2 text-soft max-sm:hidden">Pick every student who shares it. Others may be right, or wrong for their own reason.</p>
+                <button className="btn mt-4 w-full" disabled={picked.length < 2} onClick={() => go("name")}>{picked.length < 2 ? "Pick at least 2" : `Group these ${picked.length}`}</button>
+              </>
+            )}
+            {step === "name" && (
+              <>
+                <h2 className="text-2xl font-bold">What do {list.format([...picked].sort().map(nameOf))} misunderstand?</h2>
+                <ul className="space-y-2 pt-4">
+                  {question.options.map((o) => (
+                    <li key={o}><button onClick={() => { setMisconception(o); go("feedback"); }} className="min-h-12 w-full rounded-xl border-2 border-ink px-4 py-2.5 text-left leading-snug transition-colors hover:bg-mark">{o}</button></li>
+                  ))}
+                </ul>
+                <button className="link mt-4" onClick={() => go("sort")}>Change the group</button>
+              </>
+            )}
+            {step === "feedback" && (
+              <form onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+                <p className="text-soft"><b>{misconception}</b> <button type="button" className="link ml-1" disabled={busy} onClick={() => go("name")}>Change</button></p>
+                <label htmlFor="message" className="block pt-3 font-display text-2xl leading-tight font-bold">What would you say to this group?</label>
+                <textarea id="message" autoFocus value={feedback} onChange={(e) => setFeedback(e.target.value)} disabled={busy} rows={5} maxLength={1500} placeholder="One message that helps all of them" className="field mt-4 resize-y text-lg" />
+                {error && <p role="alert" className="mt-3 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
+                <BusyButton busy={busy} disabled={feedback.trim().length < 5} className="mt-4 w-full">Send to the group</BusyButton>
+              </form>
+            )}
+            {step === "result" && result && (
+              <div className="space-y-6">
+                <div className="relative">
+                  {solved && <Confetti />}
+                  <h2 className="text-3xl font-bold">{solved ? "You read the whole class!" : result.sorted === 5 ? "You found the group" : result.misconceptionCorrect ? "You named the right idea" : "This class was tricky"}</h2>
+                  <ul className="space-y-2 pt-4">
+                    <li className="flex gap-3"><Tick ok={result.sorted === 5} /><b>{list.format(group.map(nameOf))} belong together.</b></li>
+                    <li className="flex gap-3"><Tick ok={result.misconceptionCorrect} /><b>{result.misconception}.</b></li>
+                  </ul>
+                  <p className="pt-3">{result.explanation}</p>
+                  <p className="mt-3 rounded-xl bg-wash px-4 py-3"><b>What&apos;s right:</b> {result.correction}</p>
+                </div>
+                {result.aiEnabled && (
+                  <div>
+                    <h3 className="pb-3 text-xl font-bold">Your message</h3>
+                    {coaching ? <CoachingCard coaching={coaching} clean={false} />
+                      : coachError ? <p role="alert" className="rounded-lg bg-penwash px-4 py-3">{coachError} <button className="link" onClick={() => coach(result.attemptId)}>Try again</button></p>
+                      : <div className="space-y-3" role="status" aria-label="Reading your message">{[90, 75, 82, 60].map((w) => <div key={w} className="flex items-center gap-3"><div className="skeleton size-7 rounded-full" /><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>)}</div>}
+                  </div>
+                )}
+                <Link href="/class" className="btn w-full text-lg">Choose another class</Link>
+                {isGuest && <p className="text-center text-base text-soft">This is only saved if you <Link href="/login?save=1" className="link">create a free account</Link></p>}
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </>
+  );
+}

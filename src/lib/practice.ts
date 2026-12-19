@@ -312,7 +312,7 @@ const toCase = (row: typeof attempt.$inferSelect, q: QuestionRow): Case => ({
   feedback: row.feedback ?? "",
 });
 
-const goalsMet = (coaching: Coaching) => Object.values(coaching.rubric).filter((r) => r.met).length;
+export const goalsMet = (coaching: Coaching) => Object.values(coaching.rubric).filter((r) => r.met).length;
 
 export async function coachAttempt(userId: string, attemptId: string) {
   const { attempt: row, question: q } = await getAttempt(userId, attemptId);

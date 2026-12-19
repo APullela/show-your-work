@@ -131,3 +131,19 @@ create table if not exists ai_call (
   created_at timestamptz not null default now()
 );
 create index if not exists ai_call_time on ai_call (created_at);
+
+-- Whole-class mode: five students, one question. The sets and their answer key are in data/class-sets.json.
+create table if not exists class_attempt (
+  id text primary key,
+  user_id text not null references "user"(id) on delete cascade,
+  set_id text not null,
+  picked jsonb not null,
+  misconception_guess text not null,
+  feedback text not null,
+  sorted integer not null,
+  misconception_correct boolean not null,
+  feedback_score integer,
+  coaching jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists class_attempt_user on class_attempt (user_id, created_at);

@@ -6,6 +6,7 @@ import { post } from "@/lib/client";
 import { CATEGORY_COLOR, COURSE_SIGN } from "@/lib/looks";
 import { BusyButton } from "./busy-button";
 import { Tilt } from "./effects";
+import { ModeSwitch } from "./mode-switch";
 
 type Course = {
   id: string; name: string; category: string; unitLabel: string;
@@ -52,6 +53,7 @@ export function CoursePicker({ courses }: { courses: Course[] }) {
     <AnimatePresence mode="wait" initial={false}>
       {!course ? (
         <motion.div key="course" exit={{ opacity: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
+          <ModeSwitch mode="one" />
           <h1 className="text-5xl font-bold">What do you teach?</h1>
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search all 42 AP courses" aria-label="Search courses" className="field mt-6 max-w-sm text-lg transition-[max-width] duration-300 ease-out focus:max-w-2xl" />
           <div className="flex flex-wrap gap-2 pt-5" role="group" aria-label="Filter by subject">

@@ -1,0 +1,755 @@
+[
+ {
+  "id": "calc-chain",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 3,
+  "prompt": "Find the derivative of y = (3x² + 1)⁴.",
+  "wrongLine": 1,
+  "misconception": "Forgets to multiply by the derivative of the inside function",
+  "options": [
+   "Forgets to multiply by the derivative of the inside function",
+   "Multiplies by the inside function instead of its derivative",
+   "Lowers the power without bringing it down in front",
+   "Uses the product rule as if the power were a second function",
+   "Thinks the derivative of a constant is the constant"
+  ],
+  "explanation": "Maya, Leo and Zoe all stop at 4(3x² + 1)³. Sam does use the chain rule but takes the derivative of the inside as 6x + 1, so the trouble is the constant and not the rule.",
+  "correction": "y' = 4(3x² + 1)³ · 6x",
+  "students": [
+   {
+    "name": "Maya",
+    "lines": [
+     "It's something to the fourth power.",
+     "y' = 4(3x² + 1)³",
+     "Done."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Sam",
+    "lines": [
+     "Outside is u⁴, inside is 3x² + 1.",
+     "y' = 4(3x² + 1)³ · (6x + 1)",
+     "That's my answer."
+    ],
+    "issue": "Thinks the derivative of 1 is 1"
+   },
+   {
+    "name": "Leo",
+    "lines": [
+     "I use the power rule.",
+     "4 comes down and the power drops to 3, so 4(3x² + 1)³.",
+     "The inside stays the same, so that's it."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Priya",
+    "lines": [
+     "Outside is u⁴, inside is 3x² + 1.",
+     "y' = 4(3x² + 1)³ · 6x",
+     "y' = 24x(3x² + 1)³"
+    ],
+    "issue": null
+   },
+   {
+    "name": "Zoe",
+    "lines": [
+     "I could expand it but the power rule is faster.",
+     "y' = 4(3x² + 1)³",
+     "I checked the power twice."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "calc-average",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 8,
+  "prompt": "Find the average value of f(x) = x² on [0, 3].",
+  "wrongLine": 1,
+  "misconception": "Averages the function's values at the two endpoints",
+  "options": [
+   "Averages the function's values at the two endpoints",
+   "Finds the integral but forgets to divide by the length of the interval",
+   "Finds the average rate of change instead of the average value",
+   "Evaluates the function at the middle of the interval",
+   "Thinks the average value must be a maximum or minimum"
+  ],
+  "explanation": "Owen and Nina both average f(0) and f(3). Ty gets 9 by never dividing by 3, and Ava found a slope. Those need different help.",
+  "correction": "(1/3) ∫₀³ x² dx = (1/3)(9) = 3",
+  "students": [
+   {
+    "name": "Owen",
+    "lines": [
+     "f(0) = 0 and f(3) = 9.",
+     "The average is (0 + 9)/2 = 4.5.",
+     "Answer is 4.5."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ty",
+    "lines": [
+     "I need the integral of x² from 0 to 3.",
+     "x³/3 from 0 to 3 is 9.",
+     "So the average value is 9."
+    ],
+    "issue": "Forgets to divide by the length of the interval"
+   },
+   {
+    "name": "Nina",
+    "lines": [
+     "An average is add them up and divide.",
+     "I have 0 and 9, so I add them and divide by 2.",
+     "That gives 4.5."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Eli",
+    "lines": [
+     "Average value is the integral over the length.",
+     "(1/3) times 9 is 3.",
+     "The average value is 3."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Ava",
+    "lines": [
+     "f(3) − f(0) = 9.",
+     "9 divided by 3 is 3.",
+     "The slope is 3, so the average is 3."
+    ],
+    "issue": "Finds the average rate of change, which happens to match here"
+   }
+  ]
+ },
+ {
+  "id": "bio-plants",
+  "courseId": "ap-biology",
+  "unitNumber": 3,
+  "prompt": "A plant is kept in the dark for a day. Does it carry out cellular respiration? Explain.",
+  "wrongLine": 1,
+  "misconception": "Thinks plants photosynthesize instead of doing cellular respiration",
+  "options": [
+   "Thinks plants photosynthesize instead of doing cellular respiration",
+   "Thinks respiration means breathing",
+   "Thinks photosynthesis can go on without light",
+   "Thinks plants get their energy from the soil",
+   "Thinks respiration only happens when there is no oxygen"
+  ],
+  "explanation": "Jordan, Mia and Ben all believe respiration is only for animals. Cam knows plants respire but thinks they do it only at night, which is a different idea.",
+  "correction": "Plants do cellular respiration all the time, day and night.",
+  "students": [
+   {
+    "name": "Jordan",
+    "lines": [
+     "No.",
+     "Plants do photosynthesis and animals do respiration.",
+     "So in the dark it just waits for light."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Cam",
+    "lines": [
+     "Yes, it does.",
+     "Plants switch to respiration at night and stop it in the day.",
+     "So the dark is the time it happens."
+    ],
+    "issue": "Thinks plants respire only in the dark"
+   },
+   {
+    "name": "Mia",
+    "lines": [
+     "I don't think so.",
+     "Respiration is what animals do to get energy. Plants get theirs from photosynthesis.",
+     "The plant would stop making energy until morning."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ravi",
+    "lines": [
+     "Yes.",
+     "Its cells need ATP all the time, so they break down stored sugar in the mitochondria.",
+     "It would lose a little mass because it isn't making new sugar."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Ben",
+    "lines": [
+     "No it can't.",
+     "Plants have chloroplasts in place of mitochondria.",
+     "With no light the chloroplasts have nothing to do."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "bio-evolve",
+  "courseId": "ap-biology",
+  "unitNumber": 7,
+  "prompt": "A lake gets darker over 50 years, and most fish in it are now dark. Explain why.",
+  "wrongLine": 1,
+  "misconception": "Thinks individual animals change their traits because they need to",
+  "options": [
+   "Thinks individual animals change their traits because they need to",
+   "Thinks the fittest animals are always the strongest",
+   "Thinks evolution has a goal",
+   "Thinks mutations are always harmful",
+   "Thinks all members of a species are identical"
+  ],
+  "explanation": "Lena and Omar have each fish changing itself. Jess has the right process but thinks survival is about strength. Kai's answer is complete.",
+  "correction": "Some fish were already darker, and those were eaten less often and had more young.",
+  "students": [
+   {
+    "name": "Lena",
+    "lines": [
+     "The water got darker so light fish were easy to see.",
+     "The fish slowly turned darker so they could hide.",
+     "Then they passed the dark color on."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Kai",
+    "lines": [
+     "Some fish were a bit darker to begin with.",
+     "Those got eaten less, so they had more babies.",
+     "Over many generations most fish were dark."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Omar",
+    "lines": [
+     "Predators could spot the light ones.",
+     "The fish had to adapt, so they made more pigment to survive.",
+     "Now their babies are born dark."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Jess",
+    "lines": [
+     "There were dark fish and light fish at the start.",
+     "The strongest fish won the fights, and those were the dark ones.",
+     "They had more babies so dark spread."
+    ],
+    "issue": "Thinks fitness means strength"
+   },
+   {
+    "name": "Theo",
+    "lines": [
+     "Dark and light fish were both there already.",
+     "Birds caught more of the light ones before they could breed.",
+     "So each generation had more dark fish."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "apush-emancipation",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 5,
+  "prompt": "What did the Emancipation Proclamation do in 1863?",
+  "wrongLine": 1,
+  "misconception": "Thinks it freed every enslaved person in the country",
+  "options": [
+   "Thinks it freed every enslaved person in the country",
+   "Thinks it was passed by Congress",
+   "Thinks it gave Black men the right to vote",
+   "Thinks it ended the Civil War",
+   "Thinks it had no effect at all"
+  ],
+  "explanation": "Ella, Marcus and Finn all have it ending slavery everywhere. It covered only areas in rebellion, and the 13th Amendment ended slavery nationwide. Nora mixes it up with the 15th Amendment.",
+  "correction": "It declared enslaved people free only in areas still in rebellion.",
+  "students": [
+   {
+    "name": "Ella",
+    "lines": [
+     "Lincoln issued it on January 1, 1863.",
+     "It ended slavery in the United States.",
+     "After that everyone was legally free."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Dev",
+    "lines": [
+     "It was a war measure by Lincoln.",
+     "It declared enslaved people free in areas still in rebellion, so not in border states like Kentucky.",
+     "It also let Black men join the Union army."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Marcus",
+    "lines": [
+     "Lincoln wrote it during the war.",
+     "It freed all enslaved people, including in border states like Maryland.",
+     "The North now had a moral cause."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Nora",
+    "lines": [
+     "Lincoln issued it during the war.",
+     "It said Black men could vote.",
+     "That is why they voted during Reconstruction."
+    ],
+    "issue": "Confuses it with the 15th Amendment"
+   },
+   {
+    "name": "Finn",
+    "lines": [
+     "It came after Antietam.",
+     "With it slavery was over in the whole country.",
+     "The 13th Amendment just repeated it."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "apush-newdeal",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 7,
+  "prompt": "Did the New Deal end the Great Depression? Explain.",
+  "wrongLine": 1,
+  "misconception": "Thinks New Deal programs brought the economy all the way back",
+  "options": [
+   "Thinks New Deal programs brought the economy all the way back",
+   "Thinks the New Deal was started by Hoover",
+   "Thinks the New Deal had no lasting effects",
+   "Thinks the Depression was caused only by the stock market crash",
+   "Thinks the New Deal helped all Americans equally"
+  ],
+  "explanation": "Grace and Luis treat falling unemployment as full recovery. Unemployment was still high in the late 1930s, and war production ended the slump. Ivy goes to the other extreme.",
+  "correction": "Unemployment fell but stayed high until war production in the early 1940s.",
+  "students": [
+   {
+    "name": "Grace",
+    "lines": [
+     "Yes.",
+     "The CCC and WPA gave everyone jobs, so unemployment went back to normal by 1937.",
+     "That ended the Depression."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ivy",
+    "lines": [
+     "No.",
+     "It was a total failure and nothing from it lasted.",
+     "Only the war changed anything."
+    ],
+    "issue": "Thinks the New Deal left nothing behind"
+   },
+   {
+    "name": "Sol",
+    "lines": [
+     "Not fully.",
+     "It brought relief and lowered unemployment, but the rate was still high in 1939.",
+     "War production finished the recovery, and Social Security lasted."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Luis",
+    "lines": [
+     "It did.",
+     "Roosevelt's programs fixed the economy before the war started.",
+     "By 1939 things were back to how they were in 1929."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Hana",
+    "lines": [
+     "Only partly.",
+     "Jobs programs helped millions, then a new slump hit in 1937.",
+     "Full employment came with the war."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "csa-loop",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 4,
+  "prompt": "Write a loop that prints every element of the int array nums.",
+  "wrongLine": 0,
+  "misconception": "Thinks the last index of an array equals its length",
+  "options": [
+   "Thinks the last index of an array equals its length",
+   "Thinks array indexes start at 1",
+   "Mixes up the index with the value stored there",
+   "Thinks a for loop runs one extra time at the end",
+   "Uses length() on an array, as with a String"
+  ],
+  "explanation": "Aiden and Ruby both loop while i <= nums.length, which goes one past the end. Max starts at 1, so that loop runs safely but misses the first element. Tess prints the index.",
+  "correction": "for (int i = 0; i < nums.length; i++)",
+  "students": [
+   {
+    "name": "Aiden",
+    "lines": [
+     "for (int i = 0; i <= nums.length; i++)",
+     "  System.out.println(nums[i]);"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Max",
+    "lines": [
+     "for (int i = 1; i < nums.length; i++)",
+     "  System.out.println(nums[i]);"
+    ],
+    "issue": "Thinks indexes start at 1"
+   },
+   {
+    "name": "Tess",
+    "lines": [
+     "for (int i = 0; i < nums.length; i++)",
+     "  System.out.println(i);"
+    ],
+    "issue": "Mixes up the index and the value"
+   },
+   {
+    "name": "Ruby",
+    "lines": [
+     "for (int k = 0; k <= nums.length; k++)",
+     "  System.out.println(nums[k] + \" \");"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Noah",
+    "lines": [
+     "for (int n : nums)",
+     "  System.out.println(n);"
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "csa-strings",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 2,
+  "prompt": "Return true if the Strings a and b have the same text.",
+  "wrongLine": 0,
+  "misconception": "Uses == to compare the text of two Strings",
+  "options": [
+   "Uses == to compare the text of two Strings",
+   "Thinks two Strings match if they have the same length",
+   "Uses = where a comparison is needed",
+   "Thinks Strings can't be compared in an if statement",
+   "Thinks equals changes the String"
+  ],
+  "explanation": "Ben, Lily and Amir all use ==, which checks whether a and b are the same object. It can look right in a quick test, which is why it sticks. Zoe only compares lengths.",
+  "correction": "if (a.equals(b))",
+  "students": [
+   {
+    "name": "Ben",
+    "lines": [
+     "if (a == b)",
+     "  return true;",
+     "return false;"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Zoe",
+    "lines": [
+     "if (a.length() == b.length())",
+     "  return true;",
+     "return false;"
+    ],
+    "issue": "Thinks the same length means the same text"
+   },
+   {
+    "name": "Lily",
+    "lines": [
+     "boolean same = (a == b);",
+     "return same;"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Amir",
+    "lines": [
+     "return a == b;"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Jo",
+    "lines": [
+     "return a.equals(b);"
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "stats-pvalue",
+  "courseId": "ap-statistics",
+  "unitNumber": 3,
+  "prompt": "A test gives a p-value of 0.03. What does that mean?",
+  "wrongLine": 0,
+  "misconception": "Thinks the p-value is the chance that the null hypothesis is true",
+  "options": [
+   "Thinks the p-value is the chance that the null hypothesis is true",
+   "Thinks a small p-value means the effect is large",
+   "Thinks the p-value is the significance level",
+   "Thinks a small p-value supports the null hypothesis",
+   "Thinks the p-value is the percent of the sample that was wrong"
+  ],
+  "explanation": "Chloe and Ian both turn it into the chance the null is true. Rosa reads a small p-value as a big effect, which is a separate idea.",
+  "correction": "If the null is true, there's a 3% chance of results at least this extreme.",
+  "students": [
+   {
+    "name": "Chloe",
+    "lines": [
+     "There's a 3% chance the null hypothesis is true.",
+     "That's small so I reject it."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Rosa",
+    "lines": [
+     "It means the difference is really big.",
+     "0.03 is tiny, so the effect must be strong."
+    ],
+    "issue": "Thinks a small p-value means a large effect"
+   },
+   {
+    "name": "Ian",
+    "lines": [
+     "The null has a 3% probability of being right, so the alternative has 97%.",
+     "I reject the null at 0.05."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Mei",
+    "lines": [
+     "If the null were true, results this extreme would show up about 3% of the time.",
+     "That's less than 0.05, so I reject the null."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Cole",
+    "lines": [
+     "Assume the null is true. Then data this far out or further has probability 0.03.",
+     "That would be pretty surprising, so I have evidence against the null."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "chem-equilibrium",
+  "courseId": "ap-chemistry",
+  "unitNumber": 7,
+  "prompt": "What is true about a reaction at equilibrium?",
+  "wrongLine": 1,
+  "misconception": "Thinks equilibrium means equal amounts of reactants and products",
+  "options": [
+   "Thinks equilibrium means equal amounts of reactants and products",
+   "Thinks the reaction stops at equilibrium",
+   "Thinks only the forward reaction happens at equilibrium",
+   "Thinks a catalyst moves the equilibrium toward products",
+   "Thinks equilibrium is only possible at room temperature"
+  ],
+  "explanation": "Amara, Jack and Suki all mix up equal rates with equal amounts. Pete thinks everything stops, which needs a different conversation.",
+  "correction": "The forward and reverse rates are equal, so the amounts stay constant.",
+  "students": [
+   {
+    "name": "Amara",
+    "lines": [
+     "The reaction goes both ways.",
+     "At equilibrium there's the same amount of reactants and products.",
+     "So K has to be 1."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Pete",
+    "lines": [
+     "The reaction has finished.",
+     "Nothing is reacting anymore, so the amounts don't change.",
+     "It's done."
+    ],
+    "issue": "Thinks the reaction stops"
+   },
+   {
+    "name": "Jack",
+    "lines": [
+     "It's balanced.",
+     "Half is reactants and half is products.",
+     "That's why it's called equal-ibrium."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Wren",
+    "lines": [
+     "Both directions are still going.",
+     "They go at the same rate, so the amounts stay constant.",
+     "There can still be a lot more of one side."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Suki",
+    "lines": [
+     "The forward and reverse rates are equal.",
+     "That means the concentrations on both sides are equal too.",
+     "So it's 50/50."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "psych-negative",
+  "courseId": "ap-psychology",
+  "unitNumber": 3,
+  "prompt": "A car stops beeping when you buckle up, so you buckle up more. What kind of learning is this?",
+  "wrongLine": 1,
+  "misconception": "Thinks negative reinforcement is a punishment",
+  "options": [
+   "Thinks negative reinforcement is a punishment",
+   "Thinks reinforcement only works with rewards you can touch",
+   "Mixes up classical and operant conditioning",
+   "Thinks negative means the behavior happens less",
+   "Thinks punishment always means adding something"
+  ],
+  "explanation": "Tara and Gus both hear negative and think punishment. Faye mixes in classical conditioning. Removing the beep makes buckling more likely, so it's reinforcement.",
+  "correction": "Taking away something unpleasant makes the behavior more likely, so it's negative reinforcement.",
+  "students": [
+   {
+    "name": "Tara",
+    "lines": [
+     "It's operant conditioning.",
+     "The beep is annoying, so this is negative reinforcement, which means punishing you.",
+     "You get punished until you buckle."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Faye",
+    "lines": [
+     "It's classical conditioning.",
+     "The beep is a conditioned stimulus and buckling is the reflex.",
+     "Like Pavlov's dogs."
+    ],
+    "issue": "Mixes up classical and operant conditioning"
+   },
+   {
+    "name": "Gus",
+    "lines": [
+     "It's about consequences so it's operant.",
+     "It's punishment, because negative reinforcement is when something bad happens to you.",
+     "The beep is the bad thing."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Lia",
+    "lines": [
+     "It's operant conditioning.",
+     "Something unpleasant goes away when you buckle, so you do it more.",
+     "That's negative reinforcement."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Remy",
+    "lines": [
+     "You learn from a consequence, so it's operant.",
+     "The beep is removed and the behavior goes up.",
+     "Negative means taken away here."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "macro-shift",
+  "courseId": "ap-macroeconomics",
+  "unitNumber": 1,
+  "prompt": "The price of coffee falls. What happens to the demand for coffee?",
+  "wrongLine": 1,
+  "misconception": "Thinks a change in a good's own price shifts its demand curve",
+  "options": [
+   "Thinks a change in a good's own price shifts its demand curve",
+   "Thinks a lower price makes people buy less",
+   "Mixes up demand with supply",
+   "Thinks demand curves slope upward",
+   "Thinks price and demand have nothing to do with each other"
+  ],
+  "explanation": "Ana, Will and Kofi all shift the curve. A change in coffee's own price moves you along the curve. Bea has people buying less, which is a different problem.",
+  "correction": "Quantity demanded goes up, which is a move along the same curve.",
+  "students": [
+   {
+    "name": "Ana",
+    "lines": [
+     "Coffee is cheaper now.",
+     "Demand goes up, so the demand curve shifts right.",
+     "More coffee gets sold."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Bea",
+    "lines": [
+     "The price went down.",
+     "People think cheap coffee is bad, so the quantity demanded goes down.",
+     "We move up along the curve."
+    ],
+    "issue": "Thinks a lower price means people buy less"
+   },
+   {
+    "name": "Will",
+    "lines": [
+     "More people want it at the low price.",
+     "I draw a new demand curve to the right of the old one.",
+     "That's an increase in demand."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Isla",
+    "lines": [
+     "Only the price of coffee itself changed.",
+     "So the quantity demanded goes up along the same curve.",
+     "Demand didn't shift."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Kofi",
+    "lines": [
+     "Lower price means higher demand.",
+     "The whole curve moves right.",
+     "The new curve meets supply at a new point."
+    ],
+    "issue": "group"
+   }
+  ]
+ }
+]

@@ -14,7 +14,7 @@ const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
     color: "#ffd23f",
     items: [
       { name: "APullela", url: "https://github.com/APullela", what: "Idea, direction and project lead. Made for a hackathon, in the AI + Education track." },
-      { name: "Claude, by Anthropic", url: "https://claude.com/claude-code", what: "Wrote the code, the design, the misconception lists and the starter questions, using Claude Opus 5.5 in Claude Code." },
+      { name: "Claude, by Anthropic", url: "https://claude.com/claude-code", what: "Wrote the code, the design, the misconception lists, the starter questions and the whole-class sets, using Claude Opus 5.5 in Claude Code." },
     ],
   },
   {

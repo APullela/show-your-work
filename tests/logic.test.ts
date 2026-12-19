@@ -5,7 +5,8 @@ import { courses, getCourse, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
 import { recheck } from "../src/lib/recheck";
 import { streak } from "../src/lib/report";
-import { scoreOf } from "../src/lib/score";
+import { classScoreOf, scoreOf } from "../src/lib/score";
+import classSets from "../data/class-sets.json";
 import seeds from "../data/seed-questions.json";
 
 const past = (unitNumber: number, misconception: string, ok: boolean): Past => ({ unitNumber, misconception, lineCorrect: ok, misconceptionCorrect: ok });
@@ -87,4 +88,23 @@ test("student text has no em dashes, and math keeps its minus signs", () => {
   assert.equal(plain("from 1200\u20131450"), "from 1200-1450");
   assert.equal(plain("the derivative of `x^2` is **2x**"), "the derivative of x^2 is 2x");
   assert.equal(plain("    indented"), "    indented");
+});
+
+test("every class set has a fair answer key", () => {
+  for (const s of classSets) {
+    const group = s.students.filter((x) => x.issue === "group");
+    assert.equal(s.students.length, 5, s.id);
+    assert.ok(group.length === 2 || group.length === 3, s.id);
+    assert.ok(s.students.some((x) => x.issue === null), `${s.id}: someone is right`);
+    assert.ok(group.every((x) => x.lines[s.wrongLine]), `${s.id}: the mistake is on the same line for the group`);
+    assert.equal(new Set(s.options).size, 5, s.id);
+    assert.ok(s.options.includes(s.misconception), s.id);
+  }
+});
+
+test("class scores use the same weights", () => {
+  assert.equal(classScoreOf({ sorted: 5, misconceptionCorrect: true, feedbackScore: 4 }), 100);
+  assert.equal(classScoreOf({ sorted: 5, misconceptionCorrect: true, feedbackScore: null }), 100);
+  assert.equal(classScoreOf({ sorted: 0, misconceptionCorrect: false, feedbackScore: 0 }), 0);
+  assert.equal(classScoreOf({ sorted: 3, misconceptionCorrect: false, feedbackScore: 2 }), 36);
 });

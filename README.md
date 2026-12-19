@@ -47,6 +47,10 @@ After five students you get a printable report. The Score report page tracks you
 
 The 178 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 3 for every other course. After those, AI writes new ones.
 
+**Improving feedback:** after the coaching, a teacher can rewrite their feedback up to two times. A better version replaces the old one, the student answers it, and the report shows both.
+
+**Whole class:** five students answer the same question. The teacher finds the ones who share a wrong idea, names it and writes one message for all of them. Sorting the students is worth 35 points and is checked against a saved key, with the same 35 for the misconception and 30 for the message.
+
 **How it adapts:** misconceptions and units you miss are weighted to come back more often, with some review mixed in. Difficulty rises from clear mistakes, to subtle ones, to right answers with wrong reasoning, to work with no mistake at all. The logic is in [`src/lib/adaptive.ts`](src/lib/adaptive.ts).
 
 ## Run it on your computer
@@ -87,7 +91,7 @@ Each person uses their own keys and local database, so nothing secret needs to b
 
 Where things are:
 
-- `data/`: courses, misconception lists and starter questions
+- `data/`: courses, misconception lists, starter questions and whole-class sets
 - `src/lib/ai/prompts.ts`: every AI prompt
 - `src/lib/practice.ts`: the main flow
 - `src/components/`: the interface
