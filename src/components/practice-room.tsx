@@ -260,7 +260,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                           <motion.div key={tries} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                             <CoachingCard coaching={retry?.coaching ?? coaching} clean={Boolean(clean)} before={retry?.before} />
                             {chat.length === 1 && tries < MAX_RETRIES && Object.values(coaching.rubric).some((r) => !r.met) && (
-                              <TryAgain attemptId={question.attemptId} name={name} feedback={feedback} tries={tries} onDone={improved} />
+                              <TryAgain url={`/api/attempts/${question.attemptId}/retry`} name={name} feedback={feedback} tries={tries} onDone={improved} />
                             )}
                           </motion.div>
                         ) : coachError ? null : (

@@ -140,5 +140,6 @@ export const classAttempt = pgTable("class_attempt", {
   misconceptionCorrect: boolean("misconception_correct").notNull(),
   feedbackScore: integer("feedback_score"),
   coaching: jsonb("coaching").$type<Coaching>(),
+  retries: integer("retries").notNull().default(0),
   createdAt: created(),
 });

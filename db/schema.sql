@@ -146,4 +146,5 @@ create table if not exists class_attempt (
   coaching jsonb,
   created_at timestamptz not null default now()
 );
+alter table class_attempt add column if not exists retries integer not null default 0;
 create index if not exists class_attempt_user on class_attempt (user_id, created_at);

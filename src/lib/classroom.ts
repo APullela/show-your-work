@@ -8,7 +8,7 @@ import { getCourse, unitName } from "./courses";
 import { getDb } from "./db";
 import { goalsMet, Problem } from "./practice";
 import { classAttempt } from "./schema";
-import type { ClassResult, PublicClass } from "./types";
+import { MAX_RETRIES, type ClassResult, type PublicClass, type Retry } from "./types";
 
 const find = (id: string) => sets.find((s) => s.id === id);
 type ClassSet = (typeof sets)[number];
@@ -57,15 +57,17 @@ export async function submitClass(userId: string, answer: { setId: string; picke
 
 const names = new Intl.ListFormat("en", { type: "conjunction" });
 
-/** Coaches the message to the group, with the same four goals as feedback to one student. */
-export async function coachClass(userId: string, attemptId: string) {
-  const db = await getDb();
-  const [row] = await db.select().from(classAttempt).where(and(eq(classAttempt.id, attemptId), eq(classAttempt.userId, userId)));
+async function getClassAttempt(userId: string, attemptId: string) {
+  const [row] = await (await getDb()).select().from(classAttempt).where(and(eq(classAttempt.id, attemptId), eq(classAttempt.userId, userId)));
   const s = row && find(row.setId);
   if (!s) throw new Problem("We couldn't find that answer.", 404);
-  if (row.coaching) return row.coaching;
+  return { row, s };
+}
+
+/** Judges a message to the group on the same four goals as feedback to one student. */
+function gradeMessage(s: ClassSet, feedback: string, userId: string) {
   const group = s.students.filter((x) => x.issue === "group");
-  const coaching = await grade(
+  return grade(
     {
       course: getCourse(s.courseId)!.name,
       prompt: s.prompt,
@@ -75,13 +77,37 @@ export async function coachClass(userId: string, attemptId: string) {
       explanation: s.explanation,
       studentName: names.format(group.map((x) => x.name)),
       personality: "careful",
-      feedback: row.feedback,
+      feedback,
       correction: s.correction,
     },
     userId,
   );
-  await db.update(classAttempt).set({ coaching, feedbackScore: goalsMet(coaching) }).where(eq(classAttempt.id, attemptId));
+}
+
+export async function coachClass(userId: string, attemptId: string) {
+  const { row, s } = await getClassAttempt(userId, attemptId);
+  if (row.coaching) return row.coaching;
+  const coaching = await gradeMessage(s, row.feedback, userId);
+  await (await getDb()).update(classAttempt).set({ coaching, feedbackScore: goalsMet(coaching) }).where(eq(classAttempt.id, attemptId));
   return coaching;
+}
+
+/** The teacher rewrites their message after the coaching. Only a better version replaces the old one. */
+export async function retryClass(userId: string, attemptId: string, feedback: string): Promise<Retry> {
+  const { row, s } = await getClassAttempt(userId, attemptId);
+  if (!row.coaching) throw new Problem("The message hasn't been reviewed yet.", 409);
+  if (row.retries >= MAX_RETRIES) throw new Problem("That's all the tries for this class.", 409);
+  const before = goalsMet(row.coaching);
+  const coaching = await gradeMessage(s, feedback, userId);
+  const score = goalsMet(coaching);
+  const improved = score > before;
+  const saved = await (await getDb())
+    .update(classAttempt)
+    .set({ retries: row.retries + 1, ...(improved && { feedback, coaching, feedbackScore: score }) })
+    .where(and(eq(classAttempt.id, attemptId), eq(classAttempt.retries, row.retries)))
+    .returning({ id: classAttempt.id });
+  if (!saved.length) throw new Problem("Two messages were sent at once. Please send that again.", 409);
+  return { coaching, before, score, improved };
 }
 
 /** Newest first, with the details the score report needs. */

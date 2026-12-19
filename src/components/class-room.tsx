@@ -3,11 +3,12 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { post } from "@/lib/client";
-import type { ClassResult, Coaching, PublicClass } from "@/lib/types";
+import { MAX_RETRIES, type ClassResult, type Coaching, type PublicClass, type Retry } from "@/lib/types";
 import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
 import { Confetti } from "./confetti";
+import { TryAgain } from "./try-again";
 
 type Step = "sort" | "name" | "feedback" | "result";
 const list = new Intl.ListFormat("en", { type: "conjunction" });
@@ -20,6 +21,8 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
   const [feedback, setFeedback] = useState("");
   const [result, setResult] = useState<ClassResult | null>(null);
   const [coaching, setCoaching] = useState<Coaching | null>(null);
+  const [retry, setRetry] = useState<Retry | null>(null);
+  const [tries, setTries] = useState(0);
   const [coachError, setCoachError] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -148,7 +151,18 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                 {result.aiEnabled && (
                   <div>
                     <h3 className="pb-3 text-xl font-bold">Your message</h3>
-                    {coaching ? <CoachingCard coaching={coaching} clean={false} />
+                    {coaching ? (
+                      <div key={tries}>
+                        <CoachingCard coaching={retry?.coaching ?? coaching} clean={false} before={retry?.before} />
+                        {tries < MAX_RETRIES && Object.values(coaching.rubric).some((r) => !r.met) && (
+                          <TryAgain url={`/api/class/${result.attemptId}/retry`} what="message" name="the group" feedback={feedback} tries={tries} onDone={(next, text) => {
+                            setRetry(next);
+                            setTries(tries + 1);
+                            if (next.improved) { setCoaching(next.coaching); setFeedback(text); }
+                          }} />
+                        )}
+                      </div>
+                    )
                       : coachError ? <p role="alert" className="rounded-lg bg-penwash px-4 py-3">{coachError} <button className="link" onClick={() => coach(result.attemptId)}>Try again</button></p>
                       : <div className="space-y-3" role="status" aria-label="Reading your message">{[90, 75, 82, 60].map((w) => <div key={w} className="flex items-center gap-3"><div className="skeleton size-7 rounded-full" /><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>)}</div>}
                   </div>

@@ -6,8 +6,8 @@ import { MAX_RETRIES, type Retry } from "@/lib/types";
 import { BusyButton } from "./busy-button";
 
 /** Rewrite the feedback after reading the coaching. Only a better score replaces the old one. */
-export function TryAgain({ attemptId, name, feedback, tries, onDone }: {
-  attemptId: string; name: string; feedback: string; tries: number; onDone: (retry: Retry, feedback: string) => void;
+export function TryAgain({ url, name, what = "feedback", feedback, tries, onDone }: {
+  url: string; name: string; what?: "feedback" | "message"; feedback: string; tries: number; onDone: (retry: Retry, feedback: string) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(feedback);
@@ -18,7 +18,7 @@ export function TryAgain({ attemptId, name, feedback, tries, onDone }: {
     setBusy(true);
     setError("");
     try {
-      const retry = await post<Retry>(`/api/attempts/${attemptId}/retry`, { feedback: draft });
+      const retry = await post<Retry>(url, { feedback: draft });
       setOpen(false);
       onDone(retry, draft.trim());
     } catch (e) {
@@ -27,7 +27,7 @@ export function TryAgain({ attemptId, name, feedback, tries, onDone }: {
     setBusy(false);
   }
 
-  if (!open) return <button className="btn btn-quiet mt-4 w-full" onClick={() => { setDraft(feedback); setOpen(true); }}>Improve my feedback</button>;
+  if (!open) return <button className="btn btn-quiet mt-4 w-full" onClick={() => { setDraft(feedback); setOpen(true); }}>Improve my {what}</button>;
   return (
     <motion.form initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="pt-5" onSubmit={(e) => { e.preventDefault(); void send(); }}>
       <label htmlFor="retry" className="block pb-2 font-bold">Say it again to {name}, your way</label>
