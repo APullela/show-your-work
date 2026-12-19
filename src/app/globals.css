@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1c1d3b;
+  --color-soft: #55567a;
+  --color-rule: #bcd6f2;
+  --color-line: #dcdde8;
+  --color-desk: #ffd23f;
+  --color-mark: #fff0a8;
+  --color-wash: #f5f5f9;
+  --color-pen: #c8193c;
+  --color-penwash: #fdecef;
+  --color-good: #0b6e51;
+  --color-goodwash: #e3f5ee;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-title), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root { color-scheme: light; }
+html { scroll-padding-top: 5rem; }
+body { background: #fff; color: var(--color-ink); font-size: 17px; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }
+button, [role="button"], summary { cursor: pointer; }
+[tabindex="-1"]:focus-visible { outline: none; }
+:focus-visible:not([tabindex="-1"]) { outline: 3px solid #3b5bdb; outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  .wrap { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: max(20px, 4vw); }
+
+  .btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 52px; padding: 0.7rem 1.5rem; border-radius: 12px; overflow: hidden;
+    font-weight: 700; background: var(--color-ink); color: #fff;
+    transition: background-color 0.15s, transform 0.15s var(--ease-out);
+  }
+  .btn:hover:not(:disabled) { background: #33345f; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn[data-busy="true"] { opacity: 1; cursor: progress; }
+  .btn-quiet { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .btn-quiet:hover:not(:disabled) { background: var(--color-wash); }
+  .link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+  .field {
+    width: 100%; min-height: 52px; padding: 0.7rem 1rem; border-radius: 12px; background: #fff;
+    border: 2px solid #8586a4; transition: border-color 0.15s;
+  }
+  .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 4px var(--color-mark); }
+  .field::placeholder { color: #6b6c8c; }
+
+  /* A ruled sheet of student work */
+  .sheet {
+    position: relative; background: #fff; border-radius: 6px; padding: 1.5rem 1.25rem 1.5rem 3.5rem;
+    box-shadow: 0 1px 2px rgb(28 29 59 / 0.15), 0 16px 34px -14px rgb(28 29 59 / 0.35);
+  }
+  .sheet::before {
+    content: ""; position: absolute; inset-block: 0; left: 2.75rem; width: 2px; background: #f2a3b3;
+  }
+  .hand-quick { font-family: var(--font-quick), cursive; }
+  .hand-neat { font-family: var(--font-neat), cursive; font-size: 1.08em; }
+  .hand-code { font-family: var(--font-code), monospace; font-size: 0.8em; white-space: pre-wrap; }
+
+  .skeleton { border-radius: 6px; background: #e6e7f0; animation: breathe 1.4s ease-in-out infinite; }
+}
+
+@keyframes breathe { 50% { opacity: 0.45; } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(0.92); } }
+/* The correction is written across the page from left to right */
+@keyframes wipe { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+@keyframes pulse-once { 40% { transform: scale(1.18); } }
+.wipe { animation: wipe 0.75s var(--ease-out) both; }
+.pulse-once { animation: pulse-once 0.45s var(--ease-out); }
+.btn-progress {
+  position: absolute; inset: auto 0 0; height: 5px; background: var(--color-desk);
+  transform-origin: left; animation: fill 12s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .sheet { box-shadow: none; border: 1px solid #999; }
+  article, tr, li { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

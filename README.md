@@ -1,0 +1,98 @@
+# Wrong on Purpose
+
+**Practice spotting student misconceptions before you're in front of a class.**
+
+An AI "student" hands in work with one believable, deliberate mistake. A teacher has to find it, name it, and write back the way they would to a real student. It's a flight simulator for teaching.
+
+Most AI tutors give students answers. This flips it: the AI is the student, and the human is the teacher.
+
+![The practice screen: a student's handwritten calculus work next to a list of possible misconceptions](docs/practice.png)
+
+## The problem
+
+New teachers often meet common misconceptions for the first time while standing in front of a class. Noticing *what* a student misunderstands, and answering without giving it away, takes practice that's hard to get safely.
+
+## How a round works
+
+1. **Pick a course and unit.** All 42 AP courses and 271 units are listed.
+2. **Find the line** where the student's thinking goes wrong, or say there's no mistake.
+3. **Name the misconception**, from a list or in your own words.
+4. **Write feedback.** You get coaching, and the student replies in character. Good feedback gets them unstuck, and vague feedback leaves them confused.
+
+After five students you get a printable report. The progress page tracks your weak spots over time.
+
+## How scoring works
+
+**Your diagnosis is scored against a known answer key. AI only coaches the feedback.**
+
+| Part | Points | Scored by |
+|---|---|---|
+| Wrong line | 35 | Answer key |
+| Misconception | 35 | Answer key (AI only checks whether your own wording means the same thing) |
+| Feedback | 30 | AI, against four fixed yes/no criteria: lets the student do the thinking, points to the right step, asks a guiding question, encouraging tone |
+
+**How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. The 64 starter questions were written with AI ahead of time.
+
+**How it adapts:** misconceptions and units you miss are weighted to come back more often, with some review mixed in. Difficulty rises from clear mistakes, to subtle ones, to right answers with wrong reasoning, to work with no mistake at all. The logic is in [`src/lib/adaptive.ts`](src/lib/adaptive.ts).
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22.9 or newer. No accounts or keys are required to start.
+
+```bash
+git clone https://github.com/APullela/wrong-on-purpose.git   # or your fork
+cd wrong-on-purpose
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. With no settings, the app uses a built-in local database and the starter questions for AP Calculus AB, Biology, US History and Computer Science A.
+
+To turn on coaching, student replies and newly written questions for every course:
+
+```bash
+cp .env.example .env.local
+```
+
+Then add your own `ANTHROPIC_API_KEY` from the [Claude Console](https://platform.claude.com). Never commit `.env.local`. It's already in `.gitignore`.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the app |
+| `npm test` | Test the scoring, adaptive logic and answer keys |
+| `npm run lint` | Check the code |
+| `npm run build` | Production build (also sets up the database if `DATABASE_URL` is set) |
+
+## Working on a fork
+
+1. Click **Fork** on GitHub, then clone your fork with the steps above.
+2. Make a branch: `git switch -c my-change`
+3. Run `npm test` and `npm run lint`, then push and open a pull request.
+
+Each person uses their own keys and local database, so nothing secret needs to be shared.
+
+Where things are:
+
+- `data/`: courses, misconception lists and starter questions
+- `src/lib/ai/prompts.ts`: every AI prompt
+- `src/lib/practice.ts`: the main flow
+- `src/components/`: the interface
+
+## Deploy
+
+Import the repo in Vercel, connect a Postgres database (which sets `DATABASE_URL`), and add `ANTHROPIC_API_KEY` and `BETTER_AUTH_SECRET`. Tables and starter questions are created during the build.
+
+## Security
+
+- Login uses [Better Auth](https://better-auth.com), with Argon2 password hashing, httpOnly cookies and rate-limited sign-in.
+- Answer keys stay on the server until an answer is submitted.
+- Every query for a teacher's work is limited to the signed-in teacher.
+- Daily caps on AI requests, per person and overall, limit spending.
+
+## Built with
+
+Next.js, React, Tailwind CSS, Motion, Better Auth, Drizzle, Postgres and the Claude API.
+
+## Data
+
+Course and unit titles come from College Board's public AP course pages. The summaries, misconceptions, questions and students are original and fictional. AP® is a trademark of the College Board, which isn't affiliated with this project.

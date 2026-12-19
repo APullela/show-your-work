@@ -1,0 +1,1691 @@
+[
+ {
+  "id": "seed-calc-1-1",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Maya",
+  "personality": "rushed",
+  "prompt": "Find the limit of (x² − 9)/(x − 3) as x approaches 3.",
+  "lines": [
+   "I plug in x = 3 first to see what happens.",
+   "Top: 9 − 9 = 0. Bottom: 3 − 3 = 0. So I get 0/0.",
+   "0/0 means the limit does not exist.",
+   "Answer: does not exist."
+  ],
+  "wrongLine": 2,
+  "misconception": "Treats 0/0 as meaning the limit is 0 or does not exist",
+  "options": [
+   "Thinks a limit must equal the function's value at that point",
+   "Treats 0/0 as meaning the limit is 0 or does not exist",
+   "Assumes a function is continuous just because the two-sided limit exists",
+   "Treats infinity as a number that can be cancelled or subtracted",
+   "Uses the Intermediate Value Theorem without checking continuity"
+  ],
+  "explanation": "0/0 is indeterminate: it means more work is needed, not that there is no limit. Factoring gives (x − 3)(x + 3)/(x − 3) = x + 3, which approaches 6.",
+  "correction": "0/0 means I need to simplify: x + 3 → 6."
+ },
+ {
+  "id": "seed-calc-1-2",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Owen",
+  "personality": "overconfident",
+  "prompt": "g(x) = x + 1 when x ≠ 2, and g(2) = 7. Find the limit of g(x) as x approaches 2, and say whether g is continuous at 2.",
+  "lines": [
+   "From the left, x + 1 gets close to 3.",
+   "From the right, x + 1 also gets close to 3.",
+   "So the limit as x → 2 is 3.",
+   "Both sides agree on a limit, so g is continuous at 2."
+  ],
+  "wrongLine": 3,
+  "misconception": "Assumes a function is continuous just because the two-sided limit exists",
+  "options": [
+   "Thinks a limit must equal the function's value at that point",
+   "Treats 0/0 as meaning the limit is 0 or does not exist",
+   "Assumes a function is continuous just because the two-sided limit exists",
+   "Treats infinity as a number that can be cancelled or subtracted",
+   "Uses the Intermediate Value Theorem without checking continuity"
+  ],
+  "explanation": "Continuity also needs the limit to equal the function's value. Here the limit is 3 but g(2) = 7, so g is not continuous at 2.",
+  "correction": "The limit is 3 but g(2) = 7, so g is not continuous at 2."
+ },
+ {
+  "id": "seed-calc-2-1",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Priya",
+  "personality": "chatty",
+  "prompt": "Find h′(x) if h(x) = x² · sin x.",
+  "lines": [
+   "Ok so there are two pieces: x² and sin x.",
+   "The derivative of x² is 2x.",
+   "The derivative of sin x is cos x.",
+   "So h′(x) = 2x · cos x, just put them together!"
+  ],
+  "wrongLine": 3,
+  "misconception": "Thinks the derivative of a product is the product of the derivatives",
+  "options": [
+   "Thinks the derivative of a product is the product of the derivatives",
+   "Thinks continuity guarantees differentiability",
+   "Applies the power rule to exponential functions",
+   "Reverses the order of the terms in the quotient rule",
+   "Confuses the value of a function with the value of its derivative"
+  ],
+  "explanation": "A product needs the product rule: first times derivative of second, plus second times derivative of first.",
+  "correction": "h′(x) = 2x sin x + x² cos x"
+ },
+ {
+  "id": "seed-calc-2-2",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Leo",
+  "personality": "careful",
+  "prompt": "Is f(x) = |x − 4| differentiable at x = 4? Explain.",
+  "lines": [
+   "f(4) = 0, so the function is defined there.",
+   "The limit as x → 4 is 0 from both sides.",
+   "The limit equals f(4), so f is continuous at 4.",
+   "Since f is continuous at 4, it must be differentiable at 4."
+  ],
+  "wrongLine": 3,
+  "misconception": "Thinks continuity guarantees differentiability",
+  "options": [
+   "Thinks the derivative of a product is the product of the derivatives",
+   "Thinks continuity guarantees differentiability",
+   "Applies the power rule to exponential functions",
+   "Reverses the order of the terms in the quotient rule",
+   "Confuses the value of a function with the value of its derivative"
+  ],
+  "explanation": "Continuity is necessary but not sufficient. The slope is −1 on the left and 1 on the right, so there is a corner at x = 4 and no derivative.",
+  "correction": "The slopes are −1 and 1 on each side, so f is not differentiable at 4."
+ },
+ {
+  "id": "seed-calc-3-1",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Jordan",
+  "personality": "rushed",
+  "prompt": "Find dy/dx if y = (3x² + 1)⁵.",
+  "lines": [
+   "The outside is something to the 5th, the inside is 3x² + 1.",
+   "Bring down the 5 and lower the power to 4.",
+   "dy/dx = 5(3x² + 1)⁴",
+   "Done!"
+  ],
+  "wrongLine": 2,
+  "misconception": "Forgets to multiply by the derivative of the inside function",
+  "options": [
+   "Forgets to multiply by the derivative of the inside function",
+   "Forgets dy/dx when differentiating y terms implicitly",
+   "Treats an inverse function as a reciprocal",
+   "Plugs the inside derivative into the outer function",
+   "Forgets the product rule when a term contains both x and y"
+  ],
+  "explanation": "The chain rule needs one more factor: the derivative of the inside, 6x.",
+  "correction": "dy/dx = 5(3x² + 1)⁴ · 6x = 30x(3x² + 1)⁴"
+ },
+ {
+  "id": "seed-calc-3-2",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 3,
+  "difficulty": 3,
+  "studentName": "Sofia",
+  "personality": "anxious",
+  "prompt": "Find dy/dx if x² + y² = 25.",
+  "lines": [
+   "I differentiate both sides with respect to x.",
+   "The x² gives 2x, and the 25 gives 0.",
+   "The y² gives 2y, because y is just another variable.",
+   "So 2x + 2y · dy/dx = 0, I think the dy/dx goes in here?",
+   "dy/dx = −x/y"
+  ],
+  "wrongLine": 2,
+  "misconception": "Forgets dy/dx when differentiating y terms implicitly",
+  "options": [
+   "Forgets to multiply by the derivative of the inside function",
+   "Forgets dy/dx when differentiating y terms implicitly",
+   "Treats an inverse function as a reciprocal",
+   "Plugs the inside derivative into the outer function",
+   "Forgets the product rule when a term contains both x and y"
+  ],
+  "explanation": "The final answer is right, but the reasoning on this line is not. y depends on x, so differentiating y² gives 2y · dy/dx by the chain rule. The dy/dx shows up later without a reason.",
+  "correction": "The y² gives 2y · dy/dx, because y is a function of x."
+ },
+ {
+  "id": "seed-calc-4-1",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Marcus",
+  "personality": "overconfident",
+  "prompt": "A circle's radius grows at 2 cm/s. How fast is its area growing when the radius is 5 cm?",
+  "lines": [
+   "A = πr²",
+   "Right now r = 5, so A = 25π.",
+   "25π is a constant, so dA/dt = 0.",
+   "The area is not changing at that moment."
+  ],
+  "wrongLine": 1,
+  "misconception": "Substitutes changing values before differentiating in related rates",
+  "options": [
+   "Substitutes changing values before differentiating in related rates",
+   "Uses L'Hôpital's rule when the form is not indeterminate",
+   "Uses the quotient rule inside L'Hôpital's rule",
+   "Thinks negative velocity always means slowing down",
+   "Evaluates the tangent line slope at the wrong point in linear approximation"
+  ],
+  "explanation": "r is changing, so it can't be replaced with 5 until after differentiating. dA/dt = 2πr · dr/dt = 2π(5)(2) = 20π cm²/s.",
+  "correction": "Differentiate first: dA/dt = 2πr · dr/dt, then use r = 5."
+ },
+ {
+  "id": "seed-calc-4-2",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 4,
+  "difficulty": 4,
+  "studentName": "Hana",
+  "personality": "careful",
+  "prompt": "Find the limit of (sin x)/(3x) as x approaches 0.",
+  "lines": [
+   "Plugging in 0 gives 0/0, which is indeterminate.",
+   "So I can use L'Hôpital's rule.",
+   "The derivative of the top is cos x. The derivative of the bottom is 3.",
+   "The limit becomes cos(0)/3 = 1/3."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Substitutes changing values before differentiating in related rates",
+   "Uses L'Hôpital's rule when the form is not indeterminate",
+   "Uses the quotient rule inside L'Hôpital's rule",
+   "Thinks negative velocity always means slowing down",
+   "Evaluates the tangent line slope at the wrong point in linear approximation"
+  ],
+  "explanation": "This work is correct. The student checked for an indeterminate form first, then differentiated the top and bottom separately.",
+  "correction": null
+ },
+ {
+  "id": "seed-calc-5-1",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 5,
+  "difficulty": 1,
+  "studentName": "Eli",
+  "personality": "rushed",
+  "prompt": "Find any local extrema of f(x) = x³.",
+  "lines": [
+   "f′(x) = 3x²",
+   "Set 3x² = 0, so x = 0.",
+   "x = 0 is a critical point.",
+   "So f has a local minimum at x = 0."
+  ],
+  "wrongLine": 3,
+  "misconception": "Assumes every critical point is a maximum or minimum",
+  "options": [
+   "Assumes every critical point is a maximum or minimum",
+   "Assumes f'' = 0 always gives an inflection point",
+   "Forgets to check endpoints for absolute extrema",
+   "Confuses f increasing with f' increasing",
+   "Uses the Mean Value Theorem without checking its conditions"
+  ],
+  "explanation": "f′ is positive on both sides of 0, so f keeps increasing. A critical point is only an extremum if f′ changes sign.",
+  "correction": "f′ doesn't change sign at 0, so there is no local extremum."
+ },
+ {
+  "id": "seed-calc-5-2",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Amara",
+  "personality": "chatty",
+  "prompt": "Find the absolute maximum of f(x) = x³ − 3x on [0, 3].",
+  "lines": [
+   "Ok! f′(x) = 3x² − 3.",
+   "That's zero when x = 1 or x = −1, but −1 isn't in the interval.",
+   "f(1) = 1 − 3 = −2.",
+   "1 is the only critical point in there, so the absolute max is −2."
+  ],
+  "wrongLine": 3,
+  "misconception": "Forgets to check endpoints for absolute extrema",
+  "options": [
+   "Assumes every critical point is a maximum or minimum",
+   "Assumes f'' = 0 always gives an inflection point",
+   "Forgets to check endpoints for absolute extrema",
+   "Confuses f increasing with f' increasing",
+   "Uses the Mean Value Theorem without checking its conditions"
+  ],
+  "explanation": "On a closed interval the endpoints count too. f(0) = 0 and f(3) = 18, so the absolute maximum is 18 at x = 3.",
+  "correction": "Check the endpoints: f(0) = 0, f(3) = 18. The max is 18."
+ },
+ {
+  "id": "seed-calc-6-1",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Theo",
+  "personality": "overconfident",
+  "prompt": "Evaluate the integral of 2x(x² + 1)³ dx from x = 0 to x = 1.",
+  "lines": [
+   "Let u = x² + 1, so du = 2x dx.",
+   "The integral becomes ∫ u³ du, still from 0 to 1.",
+   "The antiderivative is u⁴/4.",
+   "1/4 − 0 = 1/4"
+  ],
+  "wrongLine": 1,
+  "misconception": "Forgets to change the limits when using u-substitution",
+  "options": [
+   "Forgets the constant of integration",
+   "Forgets to change the limits when using u-substitution",
+   "Treats the integral of a product as the product of integrals",
+   "Forgets the chain rule when differentiating an integral with a variable limit",
+   "Counts area below the axis as positive in a definite integral"
+  ],
+  "explanation": "The limits 0 and 1 are x-values. In terms of u they are 1 and 2, so the answer is 16/4 − 1/4 = 15/4.",
+  "correction": "The integral becomes ∫ u³ du from u = 1 to u = 2."
+ },
+ {
+  "id": "seed-calc-6-2",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Grace",
+  "personality": "careful",
+  "prompt": "Let F(x) be the integral of cos t dt from t = 0 to t = x². Find F′(x).",
+  "lines": [
+   "This uses the Fundamental Theorem of Calculus.",
+   "The function inside is cos t.",
+   "I replace t with the upper limit, x².",
+   "So F′(x) = cos(x²)."
+  ],
+  "wrongLine": 3,
+  "misconception": "Forgets the chain rule when differentiating an integral with a variable limit",
+  "options": [
+   "Forgets the constant of integration",
+   "Forgets to change the limits when using u-substitution",
+   "Treats the integral of a product as the product of integrals",
+   "Forgets the chain rule when differentiating an integral with a variable limit",
+   "Counts area below the axis as positive in a definite integral"
+  ],
+  "explanation": "The upper limit is x², not x, so the chain rule adds a factor of 2x.",
+  "correction": "F′(x) = cos(x²) · 2x"
+ },
+ {
+  "id": "seed-calc-7-1",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 7,
+  "difficulty": 2,
+  "studentName": "Diego",
+  "personality": "rushed",
+  "prompt": "Solve dy/dx = 2y with y(0) = 3.",
+  "lines": [
+   "Separate: dy/y = 2 dx",
+   "Integrate: ln|y| = 2x. I'll add the + C at the end.",
+   "Solve for y: y = e^(2x) + C",
+   "y(0) = 3 gives 1 + C = 3, so y = e^(2x) + 2"
+  ],
+  "wrongLine": 1,
+  "misconception": "Adds the constant of integration only after solving for y",
+  "options": [
+   "Adds the constant of integration only after solving for y",
+   "Separates variables by adding or subtracting instead of multiplying or dividing",
+   "Treats exponential growth as linear growth",
+   "Reads a slope field as showing function values",
+   "Applies the initial condition to the wrong variable"
+  ],
+  "explanation": "The constant appears at the moment of integrating: ln|y| = 2x + C. That makes y = 3e^(2x), a multiplied constant rather than an added one.",
+  "correction": "Integrate: ln|y| = 2x + C"
+ },
+ {
+  "id": "seed-calc-7-2",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 7,
+  "difficulty": 4,
+  "studentName": "Nora",
+  "personality": "anxious",
+  "prompt": "Solve dy/dx = x/y with y(0) = 2.",
+  "lines": [
+   "I separate the variables: y dy = x dx. I hope that's allowed.",
+   "Integrating both sides: y²/2 = x²/2 + C",
+   "With x = 0 and y = 2: 4/2 = 0 + C, so C = 2.",
+   "y² = x² + 4",
+   "y = √(x² + 4), positive because y(0) = 2"
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Adds the constant of integration only after solving for y",
+   "Separates variables by adding or subtracting instead of multiplying or dividing",
+   "Treats exponential growth as linear growth",
+   "Reads a slope field as showing function values",
+   "Applies the initial condition to the wrong variable"
+  ],
+  "explanation": "This work is correct. The constant goes in at the integration step and the student justifies choosing the positive root.",
+  "correction": null
+ },
+ {
+  "id": "seed-calc-8-1",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Caleb",
+  "personality": "overconfident",
+  "prompt": "The region between y = x and y = x² on [0, 1] is rotated around the x-axis. Find the volume.",
+  "lines": [
+   "On [0, 1], x is above x².",
+   "So the outer radius is x and the inner radius is x².",
+   "V = π ∫ (x − x²)² dx from 0 to 1",
+   "= π(1/3 − 1/2 + 1/5) = π/30"
+  ],
+  "wrongLine": 2,
+  "misconception": "Squares the difference of radii instead of subtracting the squares",
+  "options": [
+   "Squares the difference of radii instead of subtracting the squares",
+   "Subtracts the curves in the wrong order",
+   "Confuses displacement with total distance",
+   "Averages the endpoint values instead of integrating for average value",
+   "Forgets to square the radius in the disk method"
+  ],
+  "explanation": "A washer is a big disk minus a small disk, so each radius is squared before subtracting: π∫(x² − x⁴)dx = 2π/15.",
+  "correction": "V = π ∫ (x² − (x²)²) dx from 0 to 1"
+ },
+ {
+  "id": "seed-calc-8-2",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Zoe",
+  "personality": "chatty",
+  "prompt": "A particle's velocity is v(t) = t − 2. Find the total distance it travels from t = 0 to t = 4.",
+  "lines": [
+   "Distance comes from velocity, so I integrate!",
+   "Total distance = ∫ (t − 2) dt from 0 to 4",
+   "The antiderivative is t²/2 − 2t.",
+   "(8 − 8) − 0 = 0, so it traveled 0 units total."
+  ],
+  "wrongLine": 1,
+  "misconception": "Confuses displacement with total distance",
+  "options": [
+   "Squares the difference of radii instead of subtracting the squares",
+   "Subtracts the curves in the wrong order",
+   "Confuses displacement with total distance",
+   "Averages the endpoint values instead of integrating for average value",
+   "Forgets to square the radius in the disk method"
+  ],
+  "explanation": "Integrating v gives displacement. Total distance needs |v|, because the particle moves backward and then forward: 2 + 2 = 4.",
+  "correction": "Total distance = ∫ |t − 2| dt from 0 to 4"
+ },
+ {
+  "id": "seed-bio-1-1",
+  "courseId": "ap-biology",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Nate",
+  "personality": "rushed",
+  "prompt": "Explain why water has a high boiling point for such a small molecule.",
+  "lines": [
+   "Water is polar, with a slightly negative oxygen and slightly positive hydrogens.",
+   "Hydrogen bonds hold each oxygen to its own two hydrogens inside the molecule.",
+   "It takes a lot of heat to separate the water molecules into gas.",
+   "That's why water's boiling point is high."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks hydrogen bonds hold the atoms within a water molecule together",
+  "options": [
+   "Thinks hydrogen bonds hold the atoms within a water molecule together",
+   "Thinks breaking a polymer apart releases water instead of using it",
+   "Thinks all lipids are built from repeating monomers",
+   "Thinks denaturing a protein breaks its peptide bonds",
+   "Thinks a protein's function does not depend on its shape"
+  ],
+  "explanation": "Covalent bonds hold a water molecule's own atoms together. Hydrogen bonds form between different water molecules, and those are what heat must overcome.",
+  "correction": "Hydrogen bonds form between neighboring water molecules."
+ },
+ {
+  "id": "seed-bio-1-2",
+  "courseId": "ap-biology",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Aisha",
+  "personality": "careful",
+  "prompt": "An enzyme stops working after being heated to 80°C. Explain why.",
+  "lines": [
+   "Enzymes are proteins made of amino acids joined by peptide bonds.",
+   "Their folded shape creates an active site that fits the substrate.",
+   "At 80°C, the heat breaks the peptide bonds between the amino acids.",
+   "The active site no longer fits the substrate, so the reaction slows or stops."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks denaturing a protein breaks its peptide bonds",
+  "options": [
+   "Thinks hydrogen bonds hold the atoms within a water molecule together",
+   "Thinks breaking a polymer apart releases water instead of using it",
+   "Thinks all lipids are built from repeating monomers",
+   "Thinks denaturing a protein breaks its peptide bonds",
+   "Thinks a protein's function does not depend on its shape"
+  ],
+  "explanation": "Denaturing disrupts the weaker interactions that keep the protein folded. The peptide bonds, and so the amino acid sequence, stay intact.",
+  "correction": "The heat disrupts the weak interactions that hold the protein's folded shape."
+ },
+ {
+  "id": "seed-bio-2-1",
+  "courseId": "ap-biology",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Ben",
+  "personality": "overconfident",
+  "prompt": "A red blood cell is placed in very salty water. Predict what happens.",
+  "lines": [
+   "The salty water has more solute than the inside of the cell.",
+   "The membrane lets water through but blocks most of the salt.",
+   "Water moves toward the side with less solute, so it rushes into the cell.",
+   "The cell swells up and may burst."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks water moves toward the side with less solute",
+  "options": [
+   "Thinks water moves toward the side with less solute",
+   "Thinks plant cells have chloroplasts instead of mitochondria",
+   "Thinks larger cells exchange materials more efficiently",
+   "Thinks facilitated diffusion uses ATP",
+   "Thinks molecules stop moving once equilibrium is reached"
+  ],
+  "explanation": "In osmosis, water moves toward the higher solute concentration. Here that is outside, so the cell loses water and shrinks.",
+  "correction": "Water moves toward the side with more solute, so it leaves the cell."
+ },
+ {
+  "id": "seed-bio-2-2",
+  "courseId": "ap-biology",
+  "unitNumber": 2,
+  "difficulty": 3,
+  "studentName": "Lucia",
+  "personality": "chatty",
+  "prompt": "Why do cells stay small instead of growing into one giant cell?",
+  "lines": [
+   "Everything a cell needs has to cross its membrane.",
+   "When a cell grows, its volume goes up faster than its surface area.",
+   "So a big cell has a higher surface area to volume ratio, which is the problem.",
+   "A big cell can't bring in materials fast enough for its volume.",
+   "That's why many small cells work better than one huge one!"
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks larger cells exchange materials more efficiently",
+  "options": [
+   "Thinks water moves toward the side with less solute",
+   "Thinks plant cells have chloroplasts instead of mitochondria",
+   "Thinks larger cells exchange materials more efficiently",
+   "Thinks facilitated diffusion uses ATP",
+   "Thinks molecules stop moving once equilibrium is reached"
+  ],
+  "explanation": "The conclusion is right, but this line reverses the key idea. As a cell grows, its surface area to volume ratio goes down, which is why exchange becomes less efficient.",
+  "correction": "So a big cell has a lower surface area to volume ratio."
+ },
+ {
+  "id": "seed-bio-3-1",
+  "courseId": "ap-biology",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Tyler",
+  "personality": "rushed",
+  "prompt": "Do plants carry out cellular respiration? Explain.",
+  "lines": [
+   "Plants use light to build glucose in their chloroplasts.",
+   "That glucose stores chemical energy.",
+   "Plants don't need cellular respiration because photosynthesis gives them their energy.",
+   "Animals have to do respiration since they can't make their own food."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks plants do photosynthesis instead of cellular respiration",
+  "options": [
+   "Thinks enzymes are used up by the reactions they speed up",
+   "Thinks enzymes supply energy instead of lowering activation energy",
+   "Thinks plants do photosynthesis instead of cellular respiration",
+   "Thinks the oxygen released in photosynthesis comes from carbon dioxide",
+   "Thinks fermentation makes extra ATP beyond glycolysis"
+  ],
+  "explanation": "Plants do both. Photosynthesis makes glucose, and cellular respiration in plant mitochondria turns that glucose into ATP the cell can use.",
+  "correction": "Plants also do cellular respiration, to turn that glucose into ATP."
+ },
+ {
+  "id": "seed-bio-3-2",
+  "courseId": "ap-biology",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Freya",
+  "personality": "anxious",
+  "prompt": "Explain how an enzyme speeds up a reaction.",
+  "lines": [
+   "The substrate binds to the enzyme's active site.",
+   "I think the enzyme then gives the substrate extra energy so it can react.",
+   "The products leave the active site.",
+   "The enzyme isn't used up, so it can work again."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks enzymes supply energy instead of lowering activation energy",
+  "options": [
+   "Thinks enzymes are used up by the reactions they speed up",
+   "Thinks enzymes supply energy instead of lowering activation energy",
+   "Thinks plants do photosynthesis instead of cellular respiration",
+   "Thinks the oxygen released in photosynthesis comes from carbon dioxide",
+   "Thinks fermentation makes extra ATP beyond glycolysis"
+  ],
+  "explanation": "Enzymes don't add energy. They lower the activation energy, so more molecules already have enough energy to react.",
+  "correction": "The enzyme lowers the activation energy the reaction needs."
+ },
+ {
+  "id": "seed-bio-4-1",
+  "courseId": "ap-biology",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Omar",
+  "personality": "overconfident",
+  "prompt": "After a meal, blood glucose rises and insulin is released. What type of feedback is this, and why?",
+  "lines": [
+   "Blood glucose goes up after eating.",
+   "The pancreas releases insulin, so cells take in glucose.",
+   "Blood glucose comes back down toward its normal level.",
+   "It's negative feedback because the glucose number went down, which is a decrease."
+  ],
+  "wrongLine": 3,
+  "misconception": "Thinks negative feedback means a harmful or decreasing response",
+  "options": [
+   "Thinks a signal molecule must enter the cell to cause a response",
+   "Thinks negative feedback means a harmful or decreasing response",
+   "Thinks DNA replicates during mitosis instead of S phase",
+   "Thinks every cell responds to every signal it meets",
+   "Thinks mitosis halves the chromosome number"
+  ],
+  "explanation": "The label is right but the reason isn't. Negative feedback means the response counteracts the original change. Raising low blood glucose is negative feedback too.",
+  "correction": "It's negative feedback because the response reverses the original change."
+ },
+ {
+  "id": "seed-bio-4-2",
+  "courseId": "ap-biology",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "June",
+  "personality": "careful",
+  "prompt": "Describe how adrenaline, which can't cross the cell membrane, causes a liver cell to respond.",
+  "lines": [
+   "Adrenaline travels through the blood to the liver.",
+   "It passes through the membrane and enters the cytoplasm.",
+   "A series of molecules inside the cell relay and amplify the signal.",
+   "The cell responds by breaking glycogen down into glucose."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks a signal molecule must enter the cell to cause a response",
+  "options": [
+   "Thinks a signal molecule must enter the cell to cause a response",
+   "Thinks negative feedback means a harmful or decreasing response",
+   "Thinks DNA replicates during mitosis instead of S phase",
+   "Thinks every cell responds to every signal it meets",
+   "Thinks mitosis halves the chromosome number"
+  ],
+  "explanation": "Adrenaline binds a receptor on the cell surface and stays outside. The receptor changes shape and starts the relay inside.",
+  "correction": "It binds to a receptor protein on the outside of the membrane."
+ },
+ {
+  "id": "seed-bio-5-1",
+  "courseId": "ap-biology",
+  "unitNumber": 5,
+  "difficulty": 1,
+  "studentName": "Will",
+  "personality": "rushed",
+  "prompt": "Both parents are Aa for a recessive condition. What is the chance each child has the condition?",
+  "lines": [
+   "The cross is Aa × Aa.",
+   "The offspring are 1 AA : 2 Aa : 1 aa.",
+   "Only aa has the condition, so that's 1/4.",
+   "So if they have four kids, exactly one will have it."
+  ],
+  "wrongLine": 3,
+  "misconception": "Treats a probability as a guaranteed outcome in a small family",
+  "options": [
+   "Thinks dominant traits are always the most common",
+   "Treats a probability as a guaranteed outcome in a small family",
+   "Confuses the separation of homologs with the separation of sister chromatids",
+   "Confuses incomplete dominance with codominance",
+   "Thinks linked genes assort independently"
+  ],
+  "explanation": "Each child has an independent 1/4 chance. A family of four could have zero, one or even four affected children.",
+  "correction": "Each child has a 1/4 chance, no matter how many siblings have it."
+ },
+ {
+  "id": "seed-bio-5-2",
+  "courseId": "ap-biology",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Esme",
+  "personality": "anxious",
+  "prompt": "A red flower and a white flower produce all pink offspring. Explain the pattern and predict a pink × pink cross.",
+  "lines": [
+   "Pink is in between red and white, so this looks like incomplete dominance.",
+   "The pink plants are heterozygous, with one red allele and one white allele.",
+   "I crossed pink × pink and got 1 red : 2 pink : 1 white.",
+   "So about half the offspring should be pink, I'm pretty sure."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks dominant traits are always the most common",
+   "Treats a probability as a guaranteed outcome in a small family",
+   "Confuses the separation of homologs with the separation of sister chromatids",
+   "Confuses incomplete dominance with codominance",
+   "Thinks linked genes assort independently"
+  ],
+  "explanation": "This work is correct. A blended heterozygote is incomplete dominance, and the 1:2:1 ratio means about half are expected to be pink.",
+  "correction": null
+ },
+ {
+  "id": "seed-bio-6-1",
+  "courseId": "ap-biology",
+  "unitNumber": 6,
+  "difficulty": 1,
+  "studentName": "Pablo",
+  "personality": "chatty",
+  "prompt": "Why do a neuron and a skin cell from the same person look and act so differently?",
+  "lines": [
+   "They both came from the same fertilized egg.",
+   "Neurons make proteins that help them send signals.",
+   "The neuron has neuron DNA and the skin cell has skin DNA, so they're different.",
+   "Different proteins give each cell its own structure and job."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks different cell types contain different DNA",
+  "options": [
+   "Thinks different cell types contain different DNA",
+   "Thinks every mutation changes the protein",
+   "Confuses transcription with translation",
+   "Thinks all mutations are harmful",
+   "Reads the template strand in the wrong direction"
+  ],
+  "explanation": "Nearly all of a person's cells carry the same DNA. Cell types differ because they express different genes.",
+  "correction": "They have the same DNA, but different genes are turned on in each."
+ },
+ {
+  "id": "seed-bio-6-2",
+  "courseId": "ap-biology",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Ivy",
+  "personality": "overconfident",
+  "prompt": "A point mutation changes one mRNA codon from GAA to GAG. Both codons code for glutamic acid. What is the effect?",
+  "lines": [
+   "One DNA base changed, so one mRNA codon changed.",
+   "The codon went from GAA to GAG.",
+   "Any mutation changes the protein, so this protein must fold differently.",
+   "The protein probably won't work as well."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks every mutation changes the protein",
+  "options": [
+   "Thinks different cell types contain different DNA",
+   "Thinks every mutation changes the protein",
+   "Confuses transcription with translation",
+   "Thinks all mutations are harmful",
+   "Reads the template strand in the wrong direction"
+  ],
+  "explanation": "This is a silent mutation. Both codons give glutamic acid, so the amino acid sequence stays the same.",
+  "correction": "Both codons give glutamic acid, so the protein stays the same."
+ },
+ {
+  "id": "seed-bio-7-1",
+  "courseId": "ap-biology",
+  "unitNumber": 7,
+  "difficulty": 1,
+  "studentName": "Kai",
+  "personality": "rushed",
+  "prompt": "Explain how a bacteria population becomes resistant to an antibiotic.",
+  "lines": [
+   "There's variation in the population before the antibiotic is used.",
+   "The bacteria sense the antibiotic and mutate because they need to survive it.",
+   "The resistant ones live and reproduce.",
+   "After many generations, most of the population is resistant."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks organisms develop traits because they need them",
+  "options": [
+   "Thinks individuals evolve during their lifetime",
+   "Thinks organisms develop traits because they need them",
+   "Thinks fitness means strength instead of reproductive success",
+   "Thinks humans evolved from modern chimpanzees",
+   "Confuses allele frequency with genotype frequency"
+  ],
+  "explanation": "Mutations are random and don't happen in response to need. Some bacteria were already resistant, and the antibiotic selected for them.",
+  "correction": "Some bacteria already have random mutations that make them resistant."
+ },
+ {
+  "id": "seed-bio-7-2",
+  "courseId": "ap-biology",
+  "unitNumber": 7,
+  "difficulty": 2,
+  "studentName": "Rosa",
+  "personality": "careful",
+  "prompt": "Beetle A is large and strong and leaves 2 offspring. Beetle B is small and leaves 9 offspring. Which has higher fitness?",
+  "lines": [
+   "Fitness helps explain which traits become more common.",
+   "Beetle A is larger and can win fights for food.",
+   "Since A is the strongest, A has the higher fitness.",
+   "So A's traits should become more common over time."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks fitness means strength instead of reproductive success",
+  "options": [
+   "Thinks individuals evolve during their lifetime",
+   "Thinks organisms develop traits because they need them",
+   "Thinks fitness means strength instead of reproductive success",
+   "Thinks humans evolved from modern chimpanzees",
+   "Confuses allele frequency with genotype frequency"
+  ],
+  "explanation": "Biological fitness is measured by reproductive success. Beetle B leaves more offspring, so B has higher fitness.",
+  "correction": "B left more offspring, so B has the higher fitness."
+ },
+ {
+  "id": "seed-bio-8-1",
+  "courseId": "ap-biology",
+  "unitNumber": 8,
+  "difficulty": 1,
+  "studentName": "Max",
+  "personality": "overconfident",
+  "prompt": "Compare how energy and carbon move through an ecosystem.",
+  "lines": [
+   "Producers capture light energy and take in carbon dioxide.",
+   "Consumers get both energy and carbon by eating.",
+   "Decomposers return carbon to the environment.",
+   "Energy works the same way: it gets recycled back to the producers."
+  ],
+  "wrongLine": 3,
+  "misconception": "Thinks energy is recycled in an ecosystem the way matter is",
+  "options": [
+   "Thinks energy is recycled in an ecosystem the way matter is",
+   "Thinks most energy passes to the next trophic level",
+   "Thinks populations stop having births at carrying capacity",
+   "Thinks removing one species only affects what it eats",
+   "Thinks decomposers are not part of energy flow"
+  ],
+  "explanation": "Matter cycles, but energy flows one way. It leaves the ecosystem as heat and has to be replaced, usually by sunlight.",
+  "correction": "Energy flows one way and is lost as heat, so it isn't recycled."
+ },
+ {
+  "id": "seed-bio-8-2",
+  "courseId": "ap-biology",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Tess",
+  "personality": "anxious",
+  "prompt": "A deer population levels off at its carrying capacity. What is happening to births and deaths?",
+  "lines": [
+   "The population grew quickly when there was plenty of food.",
+   "As it got crowded, there was less food for each deer.",
+   "At carrying capacity, I think the deer stop having babies.",
+   "So the population size stays about the same."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks populations stop having births at carrying capacity",
+  "options": [
+   "Thinks energy is recycled in an ecosystem the way matter is",
+   "Thinks most energy passes to the next trophic level",
+   "Thinks populations stop having births at carrying capacity",
+   "Thinks removing one species only affects what it eats",
+   "Thinks decomposers are not part of energy flow"
+  ],
+  "explanation": "Births continue at carrying capacity. The size stays steady because births and deaths are about equal.",
+  "correction": "At carrying capacity, births and deaths are about equal."
+ },
+ {
+  "id": "seed-ush-1-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Hugo",
+  "personality": "rushed",
+  "prompt": "Describe Native American societies before European contact.",
+  "lines": [
+   "People had lived in the Americas for thousands of years before 1492.",
+   "Some groups farmed maize in the Southwest.",
+   "Native Americans all lived the same way, hunting buffalo and living in tipis.",
+   "Their lives changed a lot after Europeans came."
+  ],
+  "wrongLine": 2,
+  "misconception": "Treats Native societies as one uniform culture",
+  "options": [
+   "Treats Native societies as one uniform culture",
+   "Thinks the Americas were nearly empty before Europeans arrived",
+   "Credits European conquest to weapons alone and ignores disease",
+   "Thinks the Columbian Exchange only went one way",
+   "Thinks all European powers colonized for the same reasons"
+  ],
+  "explanation": "Native societies varied widely by region, from Pueblo farming towns to the city of Cahokia to fishing communities in the Northwest.",
+  "correction": "Native societies differed widely depending on their region and resources."
+ },
+ {
+  "id": "seed-ush-1-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Elena",
+  "personality": "careful",
+  "prompt": "Explain how a small number of Spaniards conquered the Aztec Empire.",
+  "lines": [
+   "Cortés arrived in 1519 with several hundred soldiers.",
+   "Native allies such as the Tlaxcalans fought alongside the Spanish.",
+   "Steel and guns fully explain the victory, and disease made little difference.",
+   "By 1521, the Aztec capital of Tenochtitlan had fallen."
+  ],
+  "wrongLine": 2,
+  "misconception": "Credits European conquest to weapons alone and ignores disease",
+  "options": [
+   "Treats Native societies as one uniform culture",
+   "Thinks the Americas were nearly empty before Europeans arrived",
+   "Credits European conquest to weapons alone and ignores disease",
+   "Thinks the Columbian Exchange only went one way",
+   "Thinks all European powers colonized for the same reasons"
+  ],
+  "explanation": "Smallpox killed a huge share of the population during the siege. Disease and Native alliances mattered at least as much as weapons.",
+  "correction": "Smallpox killed many people in the city, which greatly weakened its defense."
+ },
+ {
+  "id": "seed-ush-2-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Pete",
+  "personality": "overconfident",
+  "prompt": "Why did the Puritans found Massachusetts Bay, and how did they treat other beliefs?",
+  "lines": [
+   "Puritans wanted to reform the Church of England.",
+   "Many moved to Massachusetts Bay in the 1630s.",
+   "They came for religious freedom, so they welcomed people of every faith.",
+   "Their towns were centered on the church and community."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks Puritans supported religious freedom for everyone",
+  "options": [
+   "Treats all the English colonies as having the same economy and society",
+   "Thinks Puritans supported religious freedom for everyone",
+   "Thinks slavery existed only in the Southern colonies",
+   "Confuses indentured servitude with chattel slavery",
+   "Thinks colonists wanted independence from the beginning"
+  ],
+  "explanation": "Puritans wanted freedom to practice their own religion, not tolerance for all. They banished dissenters such as Roger Williams and Anne Hutchinson.",
+  "correction": "They wanted to practice their own faith and punished or banished dissenters."
+ },
+ {
+  "id": "seed-ush-2-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Naomi",
+  "personality": "chatty",
+  "prompt": "Describe slavery in the British North American colonies in the 1700s.",
+  "lines": [
+   "Planters in the Chesapeake relied on enslaved workers to grow tobacco.",
+   "In South Carolina, enslaved people grew rice, often using skills from West Africa.",
+   "The northern colonies didn't have slavery at all, so it was only a Southern thing.",
+   "Enslaved people resisted in many ways, like the Stono Rebellion in 1739."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks slavery existed only in the Southern colonies",
+  "options": [
+   "Treats all the English colonies as having the same economy and society",
+   "Thinks Puritans supported religious freedom for everyone",
+   "Thinks slavery existed only in the Southern colonies",
+   "Confuses indentured servitude with chattel slavery",
+   "Thinks colonists wanted independence from the beginning"
+  ],
+  "explanation": "Slavery was legal in all thirteen colonies. New York City, for example, had a large enslaved population.",
+  "correction": "Slavery was legal in the northern colonies too, though on a smaller scale."
+ },
+ {
+  "id": "seed-ush-3-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Isaac",
+  "personality": "rushed",
+  "prompt": "Why did colonists protest the Stamp Act?",
+  "lines": [
+   "Britain had a large debt after the Seven Years' War.",
+   "Parliament passed the Stamp Act in 1765 to raise money.",
+   "Colonists protested because they thought they should never have to pay any taxes.",
+   "They organized boycotts of British goods."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks colonists objected to taxes themselves rather than taxation without representation",
+  "options": [
+   "Thinks colonists objected to taxes themselves rather than taxation without representation",
+   "Thinks nearly all colonists supported independence",
+   "Thinks the Declaration of Independence created the government",
+   "Thinks the Articles of Confederation gave the national government too much power",
+   "Thinks the Constitution was ratified without serious opposition"
+  ],
+  "explanation": "Colonists already paid taxes set by their own assemblies. They objected to being taxed by a Parliament where they had no representatives.",
+  "correction": "Colonists protested being taxed by a Parliament where they had no representatives."
+ },
+ {
+  "id": "seed-ush-3-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 3,
+  "difficulty": 3,
+  "studentName": "Vera",
+  "personality": "careful",
+  "prompt": "Why did leaders call the Constitutional Convention in 1787?",
+  "lines": [
+   "The Articles of Confederation were the first national framework of government.",
+   "Under the Articles, Congress could not levy taxes.",
+   "Shays' Rebellion in 1786-87 alarmed many leaders.",
+   "Leaders met because the Articles had made the national government too powerful.",
+   "The convention wrote a new Constitution instead of just revising the Articles."
+  ],
+  "wrongLine": 3,
+  "misconception": "Thinks the Articles of Confederation gave the national government too much power",
+  "options": [
+   "Thinks colonists objected to taxes themselves rather than taxation without representation",
+   "Thinks nearly all colonists supported independence",
+   "Thinks the Declaration of Independence created the government",
+   "Thinks the Articles of Confederation gave the national government too much power",
+   "Thinks the Constitution was ratified without serious opposition"
+  ],
+  "explanation": "The surrounding facts are right, but this cause is backward. The national government under the Articles was too weak: it couldn't tax or regulate trade.",
+  "correction": "Leaders met because the Articles had left the national government too weak."
+ },
+ {
+  "id": "seed-ush-4-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Cole",
+  "personality": "overconfident",
+  "prompt": "Evaluate how democratic the Age of Jackson was.",
+  "lines": [
+   "Many states dropped property requirements for voting.",
+   "Voter turnout rose sharply by 1840.",
+   "This expanded rights for everyone living in the United States.",
+   "Parties used rallies and newspapers to reach ordinary voters."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks Jacksonian democracy expanded rights for everyone",
+  "options": [
+   "Thinks Jacksonian democracy expanded rights for everyone",
+   "Thinks the Monroe Doctrine was backed by strong U.S. military power",
+   "Thinks most white Southerners owned enslaved people",
+   "Thinks the market revolution only affected the North",
+   "Thinks the Missouri Compromise settled the slavery question permanently"
+  ],
+  "explanation": "The expansion was mostly for white men. Women couldn't vote, many free Black men lost voting rights, and the Indian Removal Act forced Native nations off their land.",
+  "correction": "This expanded voting mostly for white men, while others lost rights."
+ },
+ {
+  "id": "seed-ush-4-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Ada",
+  "personality": "anxious",
+  "prompt": "Describe who owned enslaved people in the South before the Civil War.",
+  "lines": [
+   "Cotton became the South's most important export.",
+   "I think most white Southern families owned a plantation with enslaved workers.",
+   "Large planters held a lot of political power.",
+   "Many white people without slaves still supported slavery."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks most white Southerners owned enslaved people",
+  "options": [
+   "Thinks Jacksonian democracy expanded rights for everyone",
+   "Thinks the Monroe Doctrine was backed by strong U.S. military power",
+   "Thinks most white Southerners owned enslaved people",
+   "Thinks the market revolution only affected the North",
+   "Thinks the Missouri Compromise settled the slavery question permanently"
+  ],
+  "explanation": "About a quarter of white Southern families owned enslaved people in 1860, and only a small share of them were large planters.",
+  "correction": "Most white Southern families did not own enslaved people."
+ },
+ {
+  "id": "seed-ush-5-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 5,
+  "difficulty": 1,
+  "studentName": "Finn",
+  "personality": "rushed",
+  "prompt": "What did the Emancipation Proclamation do?",
+  "lines": [
+   "Lincoln issued it on January 1, 1863.",
+   "It freed every enslaved person in the United States.",
+   "It allowed Black men to join the Union army.",
+   "It made ending slavery a clear goal of the war."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks the Emancipation Proclamation freed all enslaved people",
+  "options": [
+   "Thinks the Emancipation Proclamation freed all enslaved people",
+   "Thinks states' rights, not slavery, was the main cause of secession",
+   "Thinks most Northerners were abolitionists",
+   "Confuses what the 13th, 14th, and 15th Amendments did",
+   "Thinks Reconstruction ended because its goals were achieved"
+  ],
+  "explanation": "It applied only to areas in rebellion, not to border states such as Kentucky. The 13th Amendment ended slavery nationwide in 1865.",
+  "correction": "It declared enslaved people free only in areas that were in rebellion."
+ },
+ {
+  "id": "seed-ush-5-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Leah",
+  "personality": "careful",
+  "prompt": "Explain how the Reconstruction Amendments differed from each other.",
+  "lines": [
+   "The 13th Amendment ended slavery, except as punishment for a crime.",
+   "The 14th Amendment defined citizenship and promised equal protection of the laws.",
+   "The 15th Amendment said voting could not be denied because of race.",
+   "Southern states later used poll taxes and literacy tests to get around the 15th."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks the Emancipation Proclamation freed all enslaved people",
+   "Thinks states' rights, not slavery, was the main cause of secession",
+   "Thinks most Northerners were abolitionists",
+   "Confuses what the 13th, 14th, and 15th Amendments did",
+   "Thinks Reconstruction ended because its goals were achieved"
+  ],
+  "explanation": "This work is correct. Each amendment is matched with what it did, and the later ways around the 15th Amendment are accurate.",
+  "correction": null
+ },
+ {
+  "id": "seed-ush-6-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 6,
+  "difficulty": 1,
+  "studentName": "Gus",
+  "personality": "chatty",
+  "prompt": "Compare how Carnegie and Rockefeller built their businesses.",
+  "lines": [
+   "Carnegie made his fortune in steel and Rockefeller made his in oil.",
+   "Carnegie bought the mines and railroads that supplied his own mills.",
+   "Owning every step like that is called horizontal integration.",
+   "Rockefeller bought out competing oil refineries to control the market."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses vertical integration with horizontal integration",
+  "options": [
+   "Thinks the government stayed out of business entirely in the Gilded Age",
+   "Confuses the Populists with the Progressives",
+   "Thinks the Dawes Act protected tribal land",
+   "Confuses vertical integration with horizontal integration",
+   "Thinks Plessy v. Ferguson ended segregation"
+  ],
+  "explanation": "Owning every step of production is vertical integration. Buying out competitors at the same step, as Rockefeller did, is horizontal integration.",
+  "correction": "Owning every step like that is called vertical integration."
+ },
+ {
+  "id": "seed-ush-6-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Mira",
+  "personality": "anxious",
+  "prompt": "Explain the purpose and effect of the Dawes Act of 1887.",
+  "lines": [
+   "The Dawes Act divided reservations into individual plots.",
+   "Supporters said it would help Native people assimilate.",
+   "I believe it protected tribal land from being taken by settlers.",
+   "It also tried to replace shared ownership with private farming."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the Dawes Act protected tribal land",
+  "options": [
+   "Thinks the government stayed out of business entirely in the Gilded Age",
+   "Confuses the Populists with the Progressives",
+   "Thinks the Dawes Act protected tribal land",
+   "Confuses vertical integration with horizontal integration",
+   "Thinks Plessy v. Ferguson ended segregation"
+  ],
+  "explanation": "The act did the opposite. \"Surplus\" land was sold off, and Native nations lost roughly two-thirds of their land by 1934.",
+  "correction": "It opened \"surplus\" land to settlers, so tribes lost much of their land."
+ },
+ {
+  "id": "seed-ush-7-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 7,
+  "difficulty": 2,
+  "studentName": "Reed",
+  "personality": "overconfident",
+  "prompt": "Evaluate the effects of the New Deal.",
+  "lines": [
+   "The New Deal created jobs through programs like the CCC and WPA.",
+   "Social Security gave older Americans a safety net.",
+   "The New Deal ended the Great Depression by the late 1930s.",
+   "It also expanded the role of the federal government."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the New Deal ended the Great Depression",
+  "options": [
+   "Thinks the New Deal ended the Great Depression",
+   "Thinks the stock market crash alone caused the Great Depression",
+   "Thinks the U.S. entered World War I because of the Lusitania alone",
+   "Thinks Progressives worked for racial equality as a group",
+   "Thinks the 19th Amendment secured voting for all women in practice"
+  ],
+  "explanation": "The New Deal brought relief, but unemployment was still high in 1938. Full recovery came with the huge spending and production of World War II.",
+  "correction": "It brought relief, but full recovery came with World War II production."
+ },
+ {
+  "id": "seed-ush-7-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 7,
+  "difficulty": 2,
+  "studentName": "Sana",
+  "personality": "careful",
+  "prompt": "How did the 19th Amendment change voting?",
+  "lines": [
+   "Suffragists campaigned for decades at the state and national level.",
+   "The 19th Amendment was ratified in 1920.",
+   "After that, all American women were able to vote in practice.",
+   "Many women had also worked in industry during World War I."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the 19th Amendment secured voting for all women in practice",
+  "options": [
+   "Thinks the New Deal ended the Great Depression",
+   "Thinks the stock market crash alone caused the Great Depression",
+   "Thinks the U.S. entered World War I because of the Lusitania alone",
+   "Thinks Progressives worked for racial equality as a group",
+   "Thinks the 19th Amendment secured voting for all women in practice"
+  ],
+  "explanation": "Many Black women in the South were still blocked by poll taxes, literacy tests and violence. Many Native American and Asian American women were also excluded.",
+  "correction": "Many women of color were still kept from voting for decades."
+ },
+ {
+  "id": "seed-ush-8-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 8,
+  "difficulty": 1,
+  "studentName": "Troy",
+  "personality": "rushed",
+  "prompt": "What happened after Brown v. Board of Education?",
+  "lines": [
+   "The Supreme Court decided Brown in 1954.",
+   "It ruled that segregated public schools were unconstitutional.",
+   "Schools across the South integrated within a year.",
+   "The case overturned \"separate but equal\" in public education."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks Brown v. Board quickly ended school segregation",
+  "options": [
+   "Confuses containment with trying to overthrow existing communist states",
+   "Thinks Brown v. Board quickly ended school segregation",
+   "Thinks the civil rights movement was one unified group with one strategy",
+   "Thinks the Gulf of Tonkin Resolution was a declaration of war",
+   "Thinks everyone shared equally in postwar prosperity"
+  ],
+  "explanation": "Southern states fought the ruling through \"massive resistance.\" Most Southern schools stayed segregated for a decade or more.",
+  "correction": "Many Southern states resisted, and integration took more than a decade."
+ },
+ {
+  "id": "seed-ush-8-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Dina",
+  "personality": "chatty",
+  "prompt": "Explain U.S. containment policy in the early Cold War.",
+  "lines": [
+   "After World War II, the U.S. worried about Soviet influence spreading.",
+   "The Truman Doctrine sent aid to Greece and Turkey in 1947.",
+   "Containment meant invading countries that were already communist and removing their governments.",
+   "The Marshall Plan rebuilt Western Europe so communism would be less appealing."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses containment with trying to overthrow existing communist states",
+  "options": [
+   "Confuses containment with trying to overthrow existing communist states",
+   "Thinks Brown v. Board quickly ended school segregation",
+   "Thinks the civil rights movement was one unified group with one strategy",
+   "Thinks the Gulf of Tonkin Resolution was a declaration of war",
+   "Thinks everyone shared equally in postwar prosperity"
+  ],
+  "explanation": "Containment aimed to stop communism from spreading further. Pushing it out of places where it already existed was called rollback.",
+  "correction": "Containment meant keeping communism from spreading to new countries."
+ },
+ {
+  "id": "seed-ush-9-1",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 9,
+  "difficulty": 2,
+  "studentName": "Jude",
+  "personality": "overconfident",
+  "prompt": "Describe the effects of Reagan's economic policies.",
+  "lines": [
+   "Reagan signed large tax cuts in 1981.",
+   "He also pushed to deregulate some industries.",
+   "Total federal spending shrank while he was in office.",
+   "The national debt grew a lot during the 1980s."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks Reagan shrank total federal spending",
+  "options": [
+   "Thinks Reagan shrank total federal spending",
+   "Thinks one person or event alone ended the Cold War",
+   "Thinks the 1965 Immigration Act mainly increased European immigration",
+   "Thinks globalization helped all American workers equally",
+   "Thinks the conservative movement began with Reagan's election"
+  ],
+  "explanation": "Some domestic programs were cut, but defense spending rose sharply and total federal spending grew.",
+  "correction": "Some programs were cut, but total spending rose because of defense."
+ },
+ {
+  "id": "seed-ush-9-2",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 9,
+  "difficulty": 2,
+  "studentName": "Wren",
+  "personality": "careful",
+  "prompt": "Why did the Cold War end?",
+  "lines": [
+   "The Soviet economy was struggling by the 1980s.",
+   "Gorbachev introduced reforms called glasnost and perestroika.",
+   "Reagan's speech at the Berlin Wall ended the Cold War by itself.",
+   "Protests across Eastern Europe brought down communist governments in 1989."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks one person or event alone ended the Cold War",
+  "options": [
+   "Thinks Reagan shrank total federal spending",
+   "Thinks one person or event alone ended the Cold War",
+   "Thinks the 1965 Immigration Act mainly increased European immigration",
+   "Thinks globalization helped all American workers equally",
+   "Thinks the conservative movement began with Reagan's election"
+  ],
+  "explanation": "The end had many causes: Soviet economic trouble, Gorbachev's reforms, Eastern European protests and U.S. pressure. The 1987 speech didn't end it alone.",
+  "correction": "U.S. pressure was one of several causes, along with reform and protest."
+ },
+ {
+  "id": "seed-csa-1-1",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Ravi",
+  "personality": "rushed",
+  "prompt": "Write code that stores the average of 7 and 4 in a double, and say what it prints.",
+  "lines": [
+   "int a = 7;",
+   "int b = 4;",
+   "double avg = (a + b) / 2;",
+   "System.out.println(avg);  // prints 5.5"
+  ],
+  "wrongLine": 2,
+  "misconception": "Expects integer division to keep the decimal part",
+  "options": [
+   "Expects integer division to keep the decimal part",
+   "Thinks String methods change the original String",
+   "Uses == to compare the contents of two Strings",
+   "Thinks substring includes the character at the end index",
+   "Casts after the division instead of before it"
+  ],
+  "explanation": "(a + b) / 2 divides two ints, so it gives 5 before being stored as 5.0. Dividing by 2.0 keeps the decimal.",
+  "correction": "double avg = (a + b) / 2.0;"
+ },
+ {
+  "id": "seed-csa-1-2",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Lily",
+  "personality": "careful",
+  "prompt": "Write code that prints the word \"HELLO\" starting from s = \"hello\".",
+  "lines": [
+   "String s = \"hello\";",
+   "// toUpperCase makes every letter a capital",
+   "s.toUpperCase();",
+   "System.out.println(s);  // prints HELLO"
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks String methods change the original String",
+  "options": [
+   "Expects integer division to keep the decimal part",
+   "Thinks String methods change the original String",
+   "Uses == to compare the contents of two Strings",
+   "Thinks substring includes the character at the end index",
+   "Casts after the division instead of before it"
+  ],
+  "explanation": "Strings are immutable. toUpperCase returns a new String, and this line throws it away, so the code prints hello.",
+  "correction": "s = s.toUpperCase();"
+ },
+ {
+  "id": "seed-csa-1-3",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Andre",
+  "personality": "overconfident",
+  "prompt": "Get the first three letters of \"planet\" and store them in part.",
+  "lines": [
+   "String word = \"planet\";",
+   "// indexes: p=0, l=1, a=2, n=3",
+   "String part = word.substring(0, 2);",
+   "System.out.println(part);  // pla"
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks substring includes the character at the end index",
+  "options": [
+   "Expects integer division to keep the decimal part",
+   "Thinks String methods change the original String",
+   "Uses == to compare the contents of two Strings",
+   "Thinks substring includes the character at the end index",
+   "Casts after the division instead of before it"
+  ],
+  "explanation": "The end index is not included, so substring(0, 2) gives \"pl\". Three letters need substring(0, 3).",
+  "correction": "String part = word.substring(0, 3);"
+ },
+ {
+  "id": "seed-csa-2-1",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Mei",
+  "personality": "anxious",
+  "prompt": "Write a loop that adds the numbers 1 through 5.",
+  "lines": [
+   "int sum = 0;",
+   "for (int i = 1; i < 5; i++) {",
+   "    sum += i;",
+   "}",
+   "System.out.println(sum);  // should be 15?"
+  ],
+  "wrongLine": 1,
+  "misconception": "Runs a loop one time too many or too few",
+  "options": [
+   "Runs a loop one time too many or too few",
+   "Thinks separate if statements behave like an if / else-if chain",
+   "Negates a compound condition without switching && and ||",
+   "Resets the accumulator inside the loop",
+   "Returns inside the loop before every item has been checked"
+  ],
+  "explanation": "i < 5 stops after 4, so the sum is 10. The condition needs to include 5.",
+  "correction": "for (int i = 1; i <= 5; i++) {"
+ },
+ {
+  "id": "seed-csa-2-2",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Sam",
+  "personality": "rushed",
+  "prompt": "Write a method that returns true only if every character in s is 'a'.",
+  "lines": [
+   "public static boolean allA(String s) {",
+   "    for (int i = 0; i < s.length(); i++) {",
+   "        if (!s.substring(i, i + 1).equals(\"a\")) { return false; }",
+   "        else { return true; }",
+   "    }",
+   "    return true;",
+   "}"
+  ],
+  "wrongLine": 3,
+  "misconception": "Returns inside the loop before every item has been checked",
+  "options": [
+   "Runs a loop one time too many or too few",
+   "Thinks separate if statements behave like an if / else-if chain",
+   "Negates a compound condition without switching && and ||",
+   "Resets the accumulator inside the loop",
+   "Returns inside the loop before every item has been checked"
+  ],
+  "explanation": "The else returns true as soon as the first letter is 'a', so \"ab\" would return true. Only return true after the loop finishes.",
+  "correction": "        // no else: keep checking the rest"
+ },
+ {
+  "id": "seed-csa-2-3",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Bianca",
+  "personality": "chatty",
+  "prompt": "Print a letter grade: A for 90 and up, B for 80 to 89. Test it with score = 95.",
+  "lines": [
+   "int score = 95;",
+   "String grade = \"C\";",
+   "if (score >= 90) { grade = \"A\"; }",
+   "if (score >= 80) { grade = \"B\"; }",
+   "System.out.println(grade);  // 95 is an A, yay!"
+  ],
+  "wrongLine": 3,
+  "misconception": "Thinks separate if statements behave like an if / else-if chain",
+  "options": [
+   "Runs a loop one time too many or too few",
+   "Thinks separate if statements behave like an if / else-if chain",
+   "Negates a compound condition without switching && and ||",
+   "Resets the accumulator inside the loop",
+   "Returns inside the loop before every item has been checked"
+  ],
+  "explanation": "Both conditions are true for 95, so the second if overwrites \"A\" with \"B\". The second check should be an else if.",
+  "correction": "else if (score >= 80) { grade = \"B\"; }"
+ },
+ {
+  "id": "seed-csa-2-4",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Kofi",
+  "personality": "careful",
+  "prompt": "Count how many even numbers are between 1 and 10, inclusive.",
+  "lines": [
+   "int count = 0;",
+   "for (int i = 1; i <= 10; i++) {",
+   "    if (i % 2 == 0) {",
+   "        count++;",
+   "    }",
+   "}",
+   "System.out.println(count);  // prints 5"
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Runs a loop one time too many or too few",
+   "Thinks separate if statements behave like an if / else-if chain",
+   "Negates a compound condition without switching && and ||",
+   "Resets the accumulator inside the loop",
+   "Returns inside the loop before every item has been checked"
+  ],
+  "explanation": "This code is correct. The counter starts outside the loop, the bounds include 10, and 2, 4, 6, 8, 10 makes 5.",
+  "correction": null
+ },
+ {
+  "id": "seed-csa-3-1",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Tara",
+  "personality": "rushed",
+  "prompt": "Write a Dog class whose constructor saves the dog's name.",
+  "lines": [
+   "public class Dog {",
+   "    private String name;",
+   "    public Dog(String n) {",
+   "        String name = n;",
+   "    }",
+   "    public String getName() { return name; }",
+   "}"
+  ],
+  "wrongLine": 3,
+  "misconception": "Declares a new local variable instead of setting the instance variable",
+  "options": [
+   "Declares a new local variable instead of setting the instance variable",
+   "Forgets this when a parameter hides an instance variable",
+   "Thinks reassigning a parameter changes the caller's variable",
+   "Thinks each object gets its own copy of a static variable",
+   "Tries to use an instance variable inside a static method"
+  ],
+  "explanation": "Writing String in front makes a brand-new local variable that disappears when the constructor ends. The field stays null.",
+  "correction": "        name = n;"
+ },
+ {
+  "id": "seed-csa-3-2",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Jonah",
+  "personality": "overconfident",
+  "prompt": "Write a Player class with a setter for score.",
+  "lines": [
+   "public class Player {",
+   "    private int score;",
+   "    public void setScore(int score) {",
+   "        score = score;",
+   "    }",
+   "    public int getScore() { return score; }",
+   "}"
+  ],
+  "wrongLine": 3,
+  "misconception": "Forgets this when a parameter hides an instance variable",
+  "options": [
+   "Declares a new local variable instead of setting the instance variable",
+   "Forgets this when a parameter hides an instance variable",
+   "Thinks reassigning a parameter changes the caller's variable",
+   "Thinks each object gets its own copy of a static variable",
+   "Tries to use an instance variable inside a static method"
+  ],
+  "explanation": "Both names refer to the parameter, so the line sets the parameter to itself. this.score refers to the field.",
+  "correction": "        this.score = score;"
+ },
+ {
+  "id": "seed-csa-3-3",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Ines",
+  "personality": "chatty",
+  "prompt": "What does this print? Explain each step.\n\npublic static void addTen(int n) { n = n + 10; }\n\nint x = 5;\naddTen(x);\nSystem.out.println(x);",
+  "lines": [
+   "x starts out as 5.",
+   "Calling addTen(x) passes the value 5 into n.",
+   "Inside the method, n becomes 15.",
+   "n is really x, so x becomes 15 too!",
+   "println(x) prints 15."
+  ],
+  "wrongLine": 3,
+  "misconception": "Thinks reassigning a parameter changes the caller's variable",
+  "options": [
+   "Declares a new local variable instead of setting the instance variable",
+   "Forgets this when a parameter hides an instance variable",
+   "Thinks reassigning a parameter changes the caller's variable",
+   "Thinks each object gets its own copy of a static variable",
+   "Tries to use an instance variable inside a static method"
+  ],
+  "explanation": "n is a separate copy of x's value. Changing the copy doesn't change x, so this prints 5.",
+  "correction": "n is only a copy, so x is still 5."
+ },
+ {
+  "id": "seed-csa-4-1",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 4,
+  "difficulty": 1,
+  "studentName": "Felix",
+  "personality": "rushed",
+  "prompt": "Write code that prints the last element of an array.",
+  "lines": [
+   "int[] nums = {4, 8, 15, 16};",
+   "int last = nums[nums.length];",
+   "System.out.println(last);  // prints 16"
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses length as the last valid index",
+  "options": [
+   "Skips elements when removing from an ArrayList in a forward loop",
+   "Uses length as the last valid index",
+   "Swaps rows and columns in a 2D array",
+   "Starts a max search at 0 instead of the first element",
+   "Leaves out or never reaches the base case in recursion"
+  ],
+  "explanation": "Indexes start at 0, so a 4-element array ends at index 3. nums[4] throws an ArrayIndexOutOfBoundsException.",
+  "correction": "int last = nums[nums.length - 1];"
+ },
+ {
+  "id": "seed-csa-4-2",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Yara",
+  "personality": "careful",
+  "prompt": "Remove every 0 from an ArrayList<Integer> called list.",
+  "lines": [
+   "// go through the list from front to back",
+   "for (int i = 0; i < list.size(); i++) {",
+   "    // if this item is 0, take it out",
+   "    if (list.get(i) == 0) { list.remove(i); }",
+   "}",
+   "// tested with [0, 5, 0] and got [5]"
+  ],
+  "wrongLine": 3,
+  "misconception": "Skips elements when removing from an ArrayList in a forward loop",
+  "options": [
+   "Skips elements when removing from an ArrayList in a forward loop",
+   "Uses length as the last valid index",
+   "Swaps rows and columns in a 2D array",
+   "Starts a max search at 0 instead of the first element",
+   "Leaves out or never reaches the base case in recursion"
+  ],
+  "explanation": "Removing shifts everything left, but i still goes up, so the next item is skipped. [0, 5, 0] happens to work, but [0, 0, 5] leaves a 0 behind.",
+  "correction": "    if (list.get(i) == 0) { list.remove(i); i--; }"
+ },
+ {
+  "id": "seed-csa-4-3",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Dev",
+  "personality": "overconfident",
+  "prompt": "Find the largest value in any non-empty int array.",
+  "lines": [
+   "public static int findMax(int[] nums) {",
+   "    int max = 0;",
+   "    for (int n : nums) {",
+   "        if (n > max) { max = n; }",
+   "    }",
+   "    return max;",
+   "}"
+  ],
+  "wrongLine": 1,
+  "misconception": "Starts a max search at 0 instead of the first element",
+  "options": [
+   "Skips elements when removing from an ArrayList in a forward loop",
+   "Uses length as the last valid index",
+   "Swaps rows and columns in a 2D array",
+   "Starts a max search at 0 instead of the first element",
+   "Leaves out or never reaches the base case in recursion"
+  ],
+  "explanation": "If every number is negative, nothing beats 0 and the method returns 0, which isn't in the array. Start with the first element.",
+  "correction": "    int max = nums[0];"
+ },
+ {
+  "id": "seed-csa-4-4",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 4,
+  "difficulty": 3,
+  "studentName": "Chloe",
+  "personality": "anxious",
+  "prompt": "Write a recursive method for n factorial, where n is at least 0.",
+  "lines": [
+   "public static int fact(int n) {",
+   "    // I think I need a stopping point",
+   "    if (n == 1) { return 1; }",
+   "    return n * fact(n - 1);",
+   "}",
+   "// fact(4) gives 24, so it works!"
+  ],
+  "wrongLine": 2,
+  "misconception": "Leaves out or never reaches the base case in recursion",
+  "options": [
+   "Skips elements when removing from an ArrayList in a forward loop",
+   "Uses length as the last valid index",
+   "Swaps rows and columns in a 2D array",
+   "Starts a max search at 0 instead of the first element",
+   "Leaves out or never reaches the base case in recursion"
+  ],
+  "explanation": "It works for 4, but fact(0) skips past 1 and recurses forever, causing a StackOverflowError. The base case has to cover 0.",
+  "correction": "    if (n <= 1) { return 1; }"
+ }
+]

@@ -1,0 +1,113 @@
+import { bigint, bigserial, boolean, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import type { Coaching, StudentReply } from "./types";
+
+const ts = (name: string) => timestamp(name, { withTimezone: true });
+const created = () => ts("created_at").notNull().defaultNow();
+const updated = () => ts("updated_at").notNull().defaultNow();
+
+export const user = pgTable("user", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: boolean("email_verified").notNull().default(false),
+  image: text("image"),
+  isAnonymous: boolean("is_anonymous").notNull().default(false),
+  createdAt: created(),
+  updatedAt: updated(),
+});
+
+export const session = pgTable("session", {
+  id: text("id").primaryKey(),
+  expiresAt: ts("expires_at").notNull(),
+  token: text("token").notNull().unique(),
+  createdAt: created(),
+  updatedAt: updated(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+});
+
+export const account = pgTable("account", {
+  id: text("id").primaryKey(),
+  accountId: text("account_id").notNull(),
+  providerId: text("provider_id").notNull(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  idToken: text("id_token"),
+  accessTokenExpiresAt: ts("access_token_expires_at"),
+  refreshTokenExpiresAt: ts("refresh_token_expires_at"),
+  scope: text("scope"),
+  password: text("password"),
+  createdAt: created(),
+  updatedAt: updated(),
+});
+
+export const verification = pgTable("verification", {
+  id: text("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: ts("expires_at").notNull(),
+  createdAt: created(),
+  updatedAt: updated(),
+});
+
+export const rateLimit = pgTable("rate_limit", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  count: integer("count").notNull(),
+  lastRequest: bigint("last_request", { mode: "number" }).notNull(),
+});
+
+export const question = pgTable("question", {
+  id: text("id").primaryKey(),
+  courseId: text("course_id").notNull(),
+  unitNumber: integer("unit_number").notNull(),
+  difficulty: integer("difficulty").notNull(),
+  studentName: text("student_name").notNull(),
+  personality: text("personality").notNull(),
+  prompt: text("prompt").notNull(),
+  lines: jsonb("lines").$type<string[]>().notNull(),
+  wrongLine: integer("wrong_line"),
+  misconception: text("misconception"),
+  options: jsonb("options").$type<string[]>().notNull(),
+  explanation: text("explanation").notNull(),
+  correction: text("correction"),
+  source: text("source").notNull().default("ai"),
+  createdAt: created(),
+});
+
+export const practice = pgTable("practice", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull(),
+  courseId: text("course_id").notNull(),
+  unitNumber: integer("unit_number"),
+  total: integer("total").notNull().default(5),
+  createdAt: created(),
+  finishedAt: ts("finished_at"),
+});
+
+export const attempt = pgTable("attempt", {
+  id: text("id").primaryKey(),
+  practiceId: text("practice_id").notNull(),
+  userId: text("user_id").notNull(),
+  questionId: text("question_id").notNull(),
+  position: integer("position").notNull(),
+  lineGuess: integer("line_guess"),
+  misconceptionGuess: text("misconception_guess"),
+  feedback: text("feedback"),
+  lineCorrect: boolean("line_correct"),
+  misconceptionCorrect: boolean("misconception_correct"),
+  feedbackScore: integer("feedback_score"),
+  coaching: jsonb("coaching").$type<Coaching>(),
+  studentReply: jsonb("student_reply").$type<StudentReply>(),
+  createdAt: created(),
+  submittedAt: ts("submitted_at"),
+});
+
+export const aiCall = pgTable("ai_call", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  userId: text("user_id"),
+  kind: text("kind").notNull(),
+  createdAt: created(),
+});

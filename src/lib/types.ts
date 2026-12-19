@@ -1,0 +1,34 @@
+export const PERSONALITIES = ["rushed", "overconfident", "anxious", "careful", "chatty"] as const;
+export type Personality = (typeof PERSONALITIES)[number];
+export type Mood = "neutral" | "confused" | "happy";
+
+export type RubricKey = "withholdsAnswer" | "pointsToStep" | "asksQuestion" | "encouraging";
+export type Coaching = {
+  rubric: Record<RubricKey, { met: boolean; why: string }>;
+  tip: string;
+};
+export type StudentReply = { text: string; understood: boolean };
+
+/** What the browser gets before submitting. Contains nothing from the answer key. */
+export type PublicQuestion = {
+  attemptId: string;
+  position: number;
+  total: number;
+  context: string;
+  studentName: string;
+  personality: Personality;
+  prompt: string;
+  lines: string[];
+  options: string[];
+  isCode: boolean;
+};
+
+export type AnswerResult = {
+  lineCorrect: boolean;
+  misconceptionCorrect: boolean;
+  wrongLine: number | null;
+  misconception: string | null;
+  explanation: string;
+  correction: string | null;
+  aiEnabled: boolean;
+};

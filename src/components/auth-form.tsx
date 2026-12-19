@@ -1,0 +1,71 @@
+"use client";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+import { authClient } from "@/lib/auth-client";
+import { BusyButton } from "./busy-button";
+
+export function AuthForm({ saving }: { saving: boolean }) {
+  const [mode, setMode] = useState<"login" | "signup">(saving ? "signup" : "login");
+  const [busy, setBusy] = useState<"form" | "guest" | null>(null);
+  const [error, setError] = useState("");
+  const signup = mode === "signup";
+
+  async function finish(which: "form" | "guest", request: Promise<{ error: { message?: string; status: number } | null }>) {
+    setBusy(which);
+    setError("");
+    const { error } = await request.catch(() => ({ error: { message: undefined, status: 0 } }));
+    if (!error) return window.location.assign(saving ? "/dashboard" : "/setup");
+    setBusy(null);
+    if (error.status === 429) setError("Too many tries. Wait a minute, then try again.");
+    else if (error.status === 401) setError("That email and password don't match.");
+    else setError(error.message || "We couldn't connect. Please try again.");
+  }
+
+  return (
+    <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl sm:p-9">
+      <h1 className="text-3xl font-bold">{saving ? "Save your progress" : signup ? "Create your account" : "Welcome back"}</h1>
+      <p className="pt-2 text-soft">{signup ? "Your reports are private to you." : "Log in to pick up where you left off."}</p>
+      <form
+        className="space-y-4 pt-6"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const data = new FormData(e.currentTarget);
+          const email = String(data.get("email"));
+          const password = String(data.get("password"));
+          finish("form", signup ? authClient.signUp.email({ name: String(data.get("name")), email, password }) : authClient.signIn.email({ email, password }));
+        }}
+      >
+        <AnimatePresence initial={false}>
+          {signup && (
+            <motion.label initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="block">
+              <span className="block pb-1 font-bold">Your name</span>
+              <input name="name" required maxLength={60} autoComplete="name" className="field" />
+            </motion.label>
+          )}
+        </AnimatePresence>
+        <label className="block">
+          <span className="block pb-1 font-bold">Email</span>
+          <input name="email" type="email" required autoComplete="email" className="field" />
+        </label>
+        <label className="block">
+          <span className="block pb-1 font-bold">Password</span>
+          <input name="password" type="password" required minLength={signup ? 10 : undefined} maxLength={128} autoComplete={signup ? "new-password" : "current-password"} className="field" />
+          {signup && <span className="block pt-1 text-base text-soft">At least 10 characters</span>}
+        </label>
+        {error && <p role="alert" className="rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
+        <BusyButton busy={busy === "form"} disabled={busy !== null} className="w-full">{signup ? "Create account" : "Log in"}</BusyButton>
+      </form>
+      <p className="pt-5 text-center">
+        {signup ? "Already have an account? " : "New here? "}
+        <button className="link" onClick={() => { setMode(signup ? "login" : "signup"); setError(""); }}>{signup ? "Log in" : "Create an account"}</button>
+      </p>
+      {!saving && (
+        <div className="mt-6 border-t-2 border-line pt-6">
+          <BusyButton quiet busy={busy === "guest"} disabled={busy !== null} className="w-full" onClick={() => finish("guest", authClient.signIn.anonymous())}>
+            Try it as a guest
+          </BusyButton>
+        </div>
+      )}
+    </div>
+  );
+}

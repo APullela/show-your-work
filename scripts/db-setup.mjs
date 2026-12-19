@@ -1,0 +1,25 @@
+// Creates tables and loads the starter questions into DATABASE_URL.
+// Does nothing when DATABASE_URL is missing (local development uses PGlite).
+import { readFileSync } from "node:fs";
+import pg from "pg";
+
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+if (!url) {
+  console.log("No DATABASE_URL: skipping. Local development uses the built-in database.");
+  process.exit(0);
+}
+const client = new pg.Client({ connectionString: url });
+await client.connect();
+await client.query(readFileSync(new URL("../db/schema.sql", import.meta.url), "utf8"));
+const seeds = JSON.parse(readFileSync(new URL("../data/seed-questions.json", import.meta.url), "utf8"));
+for (const q of seeds) {
+  await client.query(
+    `insert into question (id, course_id, unit_number, difficulty, student_name, personality, prompt, lines, wrong_line, misconception, options, explanation, correction, source)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,'seed')
+     on conflict (id) do update set difficulty=excluded.difficulty, prompt=excluded.prompt, lines=excluded.lines, wrong_line=excluded.wrong_line,
+       misconception=excluded.misconception, options=excluded.options, explanation=excluded.explanation, correction=excluded.correction`,
+    [q.id, q.courseId, q.unitNumber, q.difficulty, q.studentName, q.personality, q.prompt, JSON.stringify(q.lines), q.wrongLine, q.misconception, JSON.stringify(q.options), q.explanation, q.correction],
+  );
+}
+await client.end();
+console.log(`Database ready with ${seeds.length} starter questions.`);

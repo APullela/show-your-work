@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { AgainButton } from "@/components/again-button";
+import { CoachingCard, Tick } from "@/components/coaching-card";
+import { Nav } from "@/components/nav";
+import { PrintButton } from "@/components/print-button";
+import { Bars, Missed, Stat } from "@/components/report-bits";
+import { WorkSheet } from "@/components/work-sheet";
+import { requireTeacher } from "@/lib/auth";
+import { getCourse, unitName } from "@/lib/courses";
+import { getPractice, getResults } from "@/lib/practice";
+import { byUnit, missedMisconceptions, summary } from "@/lib/report";
+import { scoreOf } from "@/lib/score";
+import type { Personality } from "@/lib/types";
+
+export const metadata: Metadata = { title: "Session report" };
+
+export default async function Report({ params }: { params: Promise<{ id: string }> }) {
+  const teacher = await requireTeacher();
+  const { id } = await params;
+  const run = await getPractice(teacher.id, id);
+  if (!run) notFound();
+  const results = await getResults(teacher.id, id);
+  if (!results.length) redirect(`/practice/${id}`);
+
+  const course = getCourse(run.courseId)!;
+  const total = summary(results);
+  const units = byUnit(results);
+  const missed = missedMisconceptions(results);
+  const weakest = units[0];
+  const focus = weakest.value < 80 ? results.find((r) => `${r.question.courseId}/${r.question.unitNumber}` === weakest.key)!.question.unitNumber : null;
+
+  return (
+    <>
+      <Nav teacher={teacher} />
+      <main>
+        <div className="bg-desk">
+          <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-end md:gap-16">
+            <div>
+              <h1 className="text-xl font-bold">{course.name}: session report</h1>
+              <p className="pt-2 font-display text-8xl leading-none font-extrabold">{total.score}<span className="text-3xl font-bold"> / 100</span></p>
+              <p className="pt-2">{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long" })}</p>
+            </div>
+            <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3 [&_dt]:text-ink">
+              <Stat label="Found the line" value={`${total.line}%`} />
+              <Stat label="Named the misconception" value={`${total.misconception}%`} />
+              {total.feedback !== null && <Stat label="Feedback quality" value={`${total.feedback}%`} />}
+            </dl>
+          </div>
+        </div>
+
+        <section className="wrap"><div className="flex flex-wrap items-center justify-between gap-6 border-b-2 border-line py-8">
+          <div className="max-w-xl">
+            <h2 className="text-2xl font-bold">What to practice next</h2>
+            <p className="pt-1">{focus === null ? "You did well across the board. Keep going and the mistakes will get harder to spot." : `${unitName(course, focus)} was your toughest area this time.`}</p>
+          </div>
+          <div className="no-print flex flex-wrap items-center gap-6">
+            <AgainButton courseId={course.id} unitNumber={focus ?? run.unitNumber}>{focus === null ? "Keep practicing" : "Practice this unit"}</AgainButton>
+            <PrintButton />
+          </div>
+          </div>
+        </section>
+
+        <section className="wrap grid gap-12 py-10 md:grid-cols-2">
+          <div><h2 className="pb-5 text-2xl font-bold">Score by {course.unitLabel.toLowerCase()}</h2><Bars rows={units} /></div>
+          <div><h2 className="pb-5 text-2xl font-bold">Misconceptions you missed</h2><Missed rows={missed} /></div>
+        </section>
+
+        <section className="wrap pb-16">
+          <h2 className="pb-2 text-2xl font-bold">Each student</h2>
+          {results.map(({ attempt: a, question: q }) => (
+            <details key={a.id} className="group border-b-2 border-line">
+              <summary className="flex min-h-16 list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
+                <Tick ok={Boolean(a.lineCorrect && a.misconceptionCorrect)} label={a.lineCorrect && a.misconceptionCorrect ? "Solved" : "Missed"} />
+                <span className="min-w-0 grow"><b>{q.studentName}</b><span className="block text-base text-soft">{q.misconception ?? "No mistake"}</span></span>
+                <b>{scoreOf(a)}</b>
+                <span className="no-print text-soft transition-transform group-open:rotate-180" aria-hidden>▾</span>
+              </summary>
+              <div className="grid gap-8 pt-3 pb-10 lg:grid-cols-2">
+                <WorkSheet {...q} personality={q.personality as Personality} isCode={q.courseId.includes("computer-science")} result={q} />
+                <div className="space-y-5">
+                  <p>{q.explanation}</p>
+                  <p><b>Your answer:</b> {a.lineGuess === null ? "No mistake" : `Line ${a.lineGuess + 1}. ${a.misconceptionGuess}`}</p>
+                  <p><b>Your feedback:</b> {a.feedback}</p>
+                  {a.coaching && <CoachingCard coaching={a.coaching} clean={q.wrongLine === null} />}
+                  {a.studentReply && <p><b>{q.studentName} replied:</b> {a.studentReply.text}</p>}
+                </div>
+              </div>
+            </details>
+          ))}
+        </section>
+      </main>
+    </>
+  );
+}

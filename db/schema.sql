@@ -1,0 +1,117 @@
+-- Safe to run more than once. Applied automatically by `npm run db:setup`
+-- (Postgres) and on first use of the local PGlite database.
+
+create table if not exists "user" (
+  id text primary key,
+  name text not null,
+  email text not null unique,
+  email_verified boolean not null default false,
+  image text,
+  is_anonymous boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists "session" (
+  id text primary key,
+  expires_at timestamptz not null,
+  token text not null unique,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  ip_address text,
+  user_agent text,
+  user_id text not null references "user"(id) on delete cascade
+);
+
+create table if not exists account (
+  id text primary key,
+  account_id text not null,
+  provider_id text not null,
+  user_id text not null references "user"(id) on delete cascade,
+  access_token text,
+  refresh_token text,
+  id_token text,
+  access_token_expires_at timestamptz,
+  refresh_token_expires_at timestamptz,
+  scope text,
+  password text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists verification (
+  id text primary key,
+  identifier text not null,
+  value text not null,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists rate_limit (
+  id text primary key,
+  key text not null unique,
+  count integer not null,
+  last_request bigint not null
+);
+
+-- The question bank. wrong_line, misconception, explanation and correction are
+-- the hidden answer key. They are never sent to the browser before submission.
+create table if not exists question (
+  id text primary key,
+  course_id text not null,
+  unit_number integer not null,
+  difficulty integer not null check (difficulty between 1 and 4),
+  student_name text not null,
+  personality text not null,
+  prompt text not null,
+  lines jsonb not null,
+  wrong_line integer,
+  misconception text,
+  options jsonb not null,
+  explanation text not null,
+  correction text,
+  source text not null default 'ai',
+  created_at timestamptz not null default now()
+);
+create index if not exists question_scope on question (course_id, unit_number);
+
+create table if not exists practice (
+  id text primary key,
+  user_id text not null references "user"(id) on delete cascade,
+  course_id text not null,
+  unit_number integer,
+  total integer not null default 5,
+  created_at timestamptz not null default now(),
+  finished_at timestamptz
+);
+create index if not exists practice_user on practice (user_id, created_at);
+
+create table if not exists attempt (
+  id text primary key,
+  practice_id text not null references practice(id) on delete cascade,
+  user_id text not null references "user"(id) on delete cascade,
+  question_id text not null references question(id),
+  position integer not null,
+  line_guess integer,
+  misconception_guess text,
+  feedback text,
+  line_correct boolean,
+  misconception_correct boolean,
+  feedback_score integer,
+  coaching jsonb,
+  student_reply jsonb,
+  created_at timestamptz not null default now(),
+  submitted_at timestamptz,
+  unique (practice_id, position)
+);
+create index if not exists attempt_user on attempt (user_id, submitted_at);
+
+-- One row per AI request, used to cap spending.
+create table if not exists ai_call (
+  id bigserial primary key,
+  user_id text,
+  kind text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists ai_call_time on ai_call (created_at);

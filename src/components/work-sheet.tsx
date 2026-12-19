@@ -1,0 +1,74 @@
+"use client";
+import { motion } from "motion/react";
+import type { AnswerResult, Mood, Personality } from "@/lib/types";
+import { Avatar } from "./avatar";
+
+type Props = {
+  studentName: string;
+  personality: Personality;
+  prompt: string;
+  lines: string[];
+  isCode: boolean;
+  mood?: Mood;
+  selected?: number | null;
+  onSelect?: (line: number) => void;
+  result?: Pick<AnswerResult, "wrongLine" | "correction"> | null;
+};
+
+const handFor = (personality: Personality, isCode: boolean) =>
+  isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
+
+/** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, mood, selected = null, onSelect, result }: Props) {
+  return (
+    <article className="sheet" aria-label={`${studentName}'s work`}>
+      <header className="flex items-start gap-3 pb-4">
+        <Avatar name={studentName} mood={mood} />
+        <div className="min-w-0">
+          <p><b>{studentName}</b> <span className="text-soft">· {personality}</span></p>
+          <p className="whitespace-pre-line text-lg leading-snug font-bold">{prompt}</p>
+        </div>
+      </header>
+      <ol className={`${handFor(personality, isCode)} text-[1.3rem] leading-snug`}>
+        {lines.map((line, i) => {
+          const wrong = result?.wrongLine === i;
+          const text = (
+            <>
+              <span className="absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft" aria-hidden>{i + 1}</span>
+              {selected === i && <motion.span layoutId="picked" className="absolute inset-x-0 inset-y-1 rounded bg-mark" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+              <span className={`relative ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`}>{line}</span>
+            </>
+          );
+          const box = "relative flex min-h-13 w-full items-center px-2 py-2 text-left";
+          return (
+            <li key={i} className="border-b-2 border-rule">
+              {onSelect ? (
+                <button type="button" onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Line ${i + 1}: ${line}`} className={`${box} rounded hover:bg-mark/60`}>{text}</button>
+              ) : (
+                <div className={box}>{text}</div>
+              )}
+              {wrong && result.correction && (
+                <p className="wipe px-2 pb-3 font-bold whitespace-pre-wrap text-pen" style={{ animationDelay: "0.35s" }}>
+                  <span className="sr-only">Corrected: </span>{result.correction}
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {result && result.wrongLine === null && <p className="wipe pt-4 text-lg font-bold text-right">No mistake here. This work is correct.</p>}
+    </article>
+  );
+}
+
+export function SheetSkeleton({ label }: { label: string }) {
+  return (
+    <div className="sheet" role="status">
+      <div className="flex gap-3 pb-6"><div className="skeleton size-14 rounded-full" /><div className="grow space-y-2 pt-1"><div className="skeleton h-4 w-28" /><div className="skeleton h-5 w-4/5" /></div></div>
+      {[80, 62, 74, 50].map((w) => (
+        <div key={w} className="flex min-h-13 items-center border-b-2 border-rule"><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>
+      ))}
+      <p className="pt-5 text-soft">{label}</p>
+    </div>
+  );
+}

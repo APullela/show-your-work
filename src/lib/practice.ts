@@ -1,0 +1,302 @@
+import "server-only";
+import { randomUUID } from "node:crypto";
+import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { level, missRate, pick, type Past } from "./adaptive";
+import { aiEnabled, AiUnavailable } from "./ai/client";
+import { generate, grade, reply, sameMeaning, verify, type Case } from "./ai/prompts";
+import { getCourse, getMisconceptions, getUnit, unitName, type Course } from "./courses";
+import { getDb } from "./db";
+import { attempt, practice, question } from "./schema";
+import { PERSONALITIES, type AnswerResult, type Personality, type PublicQuestion } from "./types";
+
+export class Problem extends Error {
+  constructor(
+    message: string,
+    readonly status = 400,
+  ) {
+    super(message);
+  }
+}
+
+export const QUESTIONS_PER_SESSION = 5;
+type QuestionRow = typeof question.$inferSelect;
+
+export async function startPractice(userId: string, courseId: string, unitNumber: number | null) {
+  const course = getCourse(courseId);
+  if (!course || (unitNumber !== null && !getUnit(course, unitNumber))) throw new Problem("That course or unit doesn't exist.", 404);
+  const id = randomUUID();
+  await (await getDb()).insert(practice).values({ id, userId, courseId, unitNumber, total: QUESTIONS_PER_SESSION });
+  return id;
+}
+
+/** Every lookup is filtered by the signed-in teacher, so nobody can open someone else's work. */
+export async function getPractice(userId: string, id: string) {
+  const [row] = await (await getDb())
+    .select()
+    .from(practice)
+    .where(and(eq(practice.id, id), eq(practice.userId, userId)));
+  return row;
+}
+
+async function getAttempt(userId: string, id: string) {
+  const [row] = await (await getDb())
+    .select({ attempt, question })
+    .from(attempt)
+    .innerJoin(question, eq(attempt.questionId, question.id))
+    .where(and(eq(attempt.id, id), eq(attempt.userId, userId)));
+  if (!row) throw new Problem("We couldn't find that question.", 404);
+  return row;
+}
+
+async function courseHistory(userId: string, courseId: string) {
+  const rows = await (await getDb())
+    .select({
+      questionId: question.id,
+      unitNumber: question.unitNumber,
+      misconception: question.misconception,
+      lineCorrect: attempt.lineCorrect,
+      misconceptionCorrect: attempt.misconceptionCorrect,
+      submittedAt: attempt.submittedAt,
+    })
+    .from(attempt)
+    .innerJoin(question, eq(attempt.questionId, question.id))
+    .where(and(eq(attempt.userId, userId), eq(question.courseId, courseId)))
+    .orderBy(asc(attempt.createdAt));
+  const past: Past[] = rows
+    .filter((r) => r.submittedAt)
+    .map((r) => ({
+      unitNumber: r.unitNumber,
+      misconception: r.misconception,
+      lineCorrect: Boolean(r.lineCorrect),
+      misconceptionCorrect: Boolean(r.misconceptionCorrect),
+    }));
+  return { past, order: rows.map((r) => r.questionId) };
+}
+
+const scopeOf = (courseId: string, unitNumber: number | null) =>
+  unitNumber === null
+    ? eq(question.courseId, courseId)
+    : and(eq(question.courseId, courseId), eq(question.unitNumber, unitNumber));
+
+const oneOf = <T>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)];
+
+function mostNeeded<T>(items: T[], need: (item: T) => number) {
+  const weights = items.map((i) => 0.05 + need(i) ** 2);
+  let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
+  return items.find((_, i) => (roll -= weights[i]) <= 0) ?? items[items.length - 1];
+}
+
+/** Write a new question aimed at this teacher's weak spots. Saved only if the second check agrees. */
+export async function createQuestion(userId: string | null, course: Course, unitNumber: number | null, past: Past[]) {
+  const unit = getUnit(
+    course,
+    unitNumber ?? mostNeeded(course.units, (u) => missRate(past.filter((p) => p.unitNumber === u.number))).number,
+  )!;
+  const inUnit = past.filter((p) => p.unitNumber === unit.number);
+  const options = getMisconceptions(course.id, unit.number);
+  const known = options ?? [...new Set(inUnit.flatMap((p) => p.misconception ?? []))];
+  const target = known.length ? mostNeeded(known, (m) => missRate(inUnit.filter((p) => p.misconception === m))) : undefined;
+  const difficulty = Math.round(level(inUnit));
+  const personality = oneOf(PERSONALITIES);
+
+  const draft = await generate({ course, unit, difficulty, personality, target, options, userId });
+  if (!draft || !(await verify(draft, course, userId))) return undefined;
+  const [saved] = await (await getDb())
+    .insert(question)
+    .values({ ...draft, id: randomUUID(), courseId: course.id, unitNumber: unit.number, difficulty, personality, source: "ai" })
+    .returning();
+  return saved;
+}
+
+function toPublic(row: typeof attempt.$inferSelect, q: QuestionRow, total: number): PublicQuestion {
+  const course = getCourse(q.courseId)!;
+  return {
+    attemptId: row.id,
+    position: row.position,
+    total,
+    context: `${course.name} · ${unitName(course, q.unitNumber)}`,
+    studentName: q.studentName,
+    personality: q.personality as Personality,
+    prompt: q.prompt,
+    lines: q.lines,
+    options: [...q.options].sort(),
+    isCode: q.courseId.includes("computer-science"),
+  };
+}
+
+export async function nextQuestion(userId: string, practiceId: string): Promise<PublicQuestion | null> {
+  const db = await getDb();
+  const run = await getPractice(userId, practiceId);
+  if (!run) throw new Problem("We couldn't find that session.", 404);
+
+  const [last] = await db
+    .select({ attempt, question })
+    .from(attempt)
+    .innerJoin(question, eq(attempt.questionId, question.id))
+    .where(eq(attempt.practiceId, run.id))
+    .orderBy(desc(attempt.position))
+    .limit(1);
+  if (last && !last.attempt.submittedAt) return toPublic(last.attempt, last.question, run.total);
+  const position = (last?.attempt.position ?? 0) + 1;
+  if (run.finishedAt || position > run.total) return null;
+
+  const course = getCourse(run.courseId)!;
+  const { past, order } = await courseHistory(userId, run.courseId);
+  const bank = await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber));
+  const seen = new Set(order);
+  let chosen = pick(bank.filter((q) => !seen.has(q.id)), past) as QuestionRow | undefined;
+
+  if (!chosen && aiEnabled()) {
+    try {
+      for (let tries = 0; tries < 2 && !chosen; tries++) chosen = await createQuestion(userId, course, run.unitNumber, past);
+    } catch (error) {
+      if (!(error instanceof AiUnavailable)) throw error;
+    }
+  }
+  if (!chosen) {
+    // Nothing new is available, so bring back the question seen longest ago.
+    const lastSeen = (id: string) => order.lastIndexOf(id);
+    chosen = [...bank].sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
+  }
+  if (!chosen) {
+    throw new Problem(
+      aiEnabled()
+        ? "We couldn't write a question for this unit just now. Try again in a moment."
+        : "This course needs AI to write its questions, and AI isn't set up here yet. Try AP Calculus AB, Biology, US History or Computer Science A.",
+      503,
+    );
+  }
+
+  await db
+    .insert(attempt)
+    .values({ id: randomUUID(), practiceId: run.id, userId, questionId: chosen.id, position })
+    .onConflictDoNothing();
+  // Read it back: if two requests raced, both get the same question.
+  const [row] = await db
+    .select({ attempt, question })
+    .from(attempt)
+    .innerJoin(question, eq(attempt.questionId, question.id))
+    .where(and(eq(attempt.practiceId, run.id), eq(attempt.position, position)));
+  return toPublic(row.attempt, row.question, run.total);
+}
+
+/** Runs after a response is sent, so fresh questions are ready before they're needed. */
+export async function topUpBank(userId: string, practiceId: string) {
+  if (!aiEnabled()) return;
+  const run = await getPractice(userId, practiceId);
+  if (!run || run.finishedAt) return;
+  const { past, order } = await courseHistory(userId, run.courseId);
+  const bank = await (await getDb()).select({ id: question.id }).from(question).where(scopeOf(run.courseId, run.unitNumber));
+  if (bank.filter((q) => !order.includes(q.id)).length >= 3) return;
+  try {
+    await createQuestion(userId, getCourse(run.courseId)!, run.unitNumber, past);
+  } catch (error) {
+    if (!(error instanceof AiUnavailable)) throw error;
+  }
+}
+
+const normal = (text: string) => text.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+export async function submitAnswer(
+  userId: string,
+  attemptId: string,
+  answer: { line: number | null; misconception: string | null; feedback: string },
+): Promise<AnswerResult> {
+  const db = await getDb();
+  const { attempt: row, question: q } = await getAttempt(userId, attemptId);
+  if (row.submittedAt) throw new Problem("You already answered this one.", 409);
+  if (answer.line !== null && answer.line >= q.lines.length) throw new Problem("That line doesn't exist.");
+  if (answer.line !== null && !answer.misconception) throw new Problem("Name the misconception first.");
+
+  const lineCorrect = answer.line === q.wrongLine;
+  let misconceptionCorrect = false;
+  if (q.misconception === null) misconceptionCorrect = lineCorrect;
+  else if (answer.line !== null && answer.misconception) {
+    misconceptionCorrect = normal(answer.misconception) === normal(q.misconception);
+    if (!misconceptionCorrect && !q.options.includes(answer.misconception)) {
+      try {
+        misconceptionCorrect = await sameMeaning(answer.misconception, q.misconception, userId);
+      } catch (error) {
+        if (!(error instanceof AiUnavailable)) throw error;
+        throw new Problem("We can't check your own wording right now. Please pick from the list.", 503);
+      }
+    }
+  }
+
+  const updated = await db
+    .update(attempt)
+    .set({
+      lineGuess: answer.line,
+      misconceptionGuess: answer.line === null ? null : answer.misconception,
+      feedback: answer.feedback,
+      lineCorrect,
+      misconceptionCorrect,
+      submittedAt: new Date(),
+    })
+    .where(and(eq(attempt.id, attemptId), isNull(attempt.submittedAt)))
+    .returning({ position: attempt.position });
+  if (!updated.length) throw new Problem("You already answered this one.", 409);
+
+  const run = await getPractice(userId, row.practiceId);
+  if (run && updated[0].position >= run.total) {
+    await db.update(practice).set({ finishedAt: new Date() }).where(eq(practice.id, run.id));
+  }
+  return {
+    lineCorrect,
+    misconceptionCorrect,
+    wrongLine: q.wrongLine,
+    misconception: q.misconception,
+    explanation: q.explanation,
+    correction: q.correction,
+    aiEnabled: aiEnabled(),
+  };
+}
+
+const toCase = (row: typeof attempt.$inferSelect, q: QuestionRow): Case => ({
+  course: getCourse(q.courseId)!.name,
+  prompt: q.prompt,
+  lines: q.lines,
+  wrongLine: q.wrongLine,
+  misconception: q.misconception,
+  explanation: q.explanation,
+  studentName: q.studentName,
+  personality: q.personality as Personality,
+  feedback: row.feedback ?? "",
+});
+
+export async function coachAttempt(userId: string, attemptId: string) {
+  const { attempt: row, question: q } = await getAttempt(userId, attemptId);
+  if (!row.submittedAt) throw new Problem("Submit your answer first.", 409);
+  if (row.coaching) return row.coaching;
+  const coaching = await grade(toCase(row, q), userId);
+  const feedbackScore = Object.values(coaching.rubric).filter((r) => r.met).length;
+  await (await getDb()).update(attempt).set({ coaching, feedbackScore }).where(eq(attempt.id, attemptId));
+  return coaching;
+}
+
+export async function replyToAttempt(userId: string, attemptId: string) {
+  const { attempt: row, question: q } = await getAttempt(userId, attemptId);
+  if (!row.coaching) throw new Problem("The feedback hasn't been reviewed yet.", 409);
+  if (row.studentReply) return row.studentReply;
+  const studentReply = await reply(toCase(row, q), row.coaching, userId);
+  await (await getDb()).update(attempt).set({ studentReply }).where(eq(attempt.id, attemptId));
+  return studentReply;
+}
+
+/** Everything the reports need: each submitted answer with its question. */
+export async function getResults(userId: string, practiceId?: string) {
+  return (await getDb())
+    .select({ attempt, question, practice })
+    .from(attempt)
+    .innerJoin(question, eq(attempt.questionId, question.id))
+    .innerJoin(practice, eq(attempt.practiceId, practice.id))
+    .where(
+      and(
+        eq(attempt.userId, userId),
+        isNotNull(attempt.submittedAt),
+        practiceId ? eq(attempt.practiceId, practiceId) : undefined,
+      ),
+    )
+    .orderBy(asc(attempt.submittedAt));
+}
+export type Result = Awaited<ReturnType<typeof getResults>>[number];

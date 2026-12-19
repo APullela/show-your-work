@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
+import { streak } from "../src/lib/report";
+import { scoreOf } from "../src/lib/score";
+import seeds from "../data/seed-questions.json";
+
+const past = (unitNumber: number, misconception: string, ok: boolean): Past => ({ unitNumber, misconception, lineCorrect: ok, misconceptionCorrect: ok });
+const c = (id: string, misconception: string, difficulty = 1, unitNumber = 1): Candidate => ({ id, misconception, difficulty, unitNumber });
+
+test("difficulty rises with correct answers and stays between 1 and 4", () => {
+  assert.equal(level([]), 1);
+  assert.equal(level(Array(20).fill(past(1, "a", true))), 4);
+  assert.equal(level(Array(20).fill(past(1, "a", false))), 1);
+});
+
+test("missed misconceptions are weighted above ones the teacher knows", () => {
+  const history = [past(1, "weak", false), past(1, "weak", false), past(1, "known", true), past(1, "known", true)];
+  assert.ok(missRate([past(1, "x", false)]) > 0.5);
+  assert.ok(weightOf(c("1", "weak"), history) > 2 * weightOf(c("2", "known"), history));
+  assert.ok(weightOf(c("1", "weak"), history, true) < weightOf(c("2", "known"), history, true));
+});
+
+test("weak spots are picked more often in practice", () => {
+  const history = [past(1, "weak", false), past(1, "weak", false), past(1, "known", true), past(1, "known", true), past(1, "known", true)];
+  let weak = 0;
+  for (let i = 0; i < 2000; i++) if (pick([c("w", "weak"), c("k", "known")], history)!.id === "w") weak++;
+  assert.ok(weak > 1200, `weak picked ${weak} of 2000`);
+  assert.equal(pick([], history), undefined);
+});
+
+test("scores add up with and without coaching", () => {
+  assert.equal(scoreOf({ lineCorrect: true, misconceptionCorrect: true, feedbackScore: 4 }), 100);
+  assert.equal(scoreOf({ lineCorrect: true, misconceptionCorrect: true, feedbackScore: null }), 100);
+  assert.equal(scoreOf({ lineCorrect: true, misconceptionCorrect: false, feedbackScore: 2 }), 50);
+  assert.equal(scoreOf({ lineCorrect: false, misconceptionCorrect: false, feedbackScore: 0 }), 0);
+});
+
+test("streaks count days in a row", () => {
+  const now = new Date("2026-12-19T12:00:00Z");
+  const ago = (n: number) => new Date(now.getTime() - n * 86_400_000);
+  assert.equal(streak([ago(0), ago(1), ago(2), ago(4)], now), 3);
+  assert.equal(streak([ago(1)], now), 1);
+  assert.equal(streak([ago(3)], now), 0);
+});
+
+test("every starter question has a usable answer key", () => {
+  for (const q of seeds) {
+    if (q.wrongLine === null) assert.equal(q.misconception, null);
+    else {
+      assert.ok(q.wrongLine >= 0 && q.wrongLine < q.lines.length, q.id);
+      assert.ok(q.options.includes(q.misconception!), q.id);
+      assert.ok(q.correction, q.id);
+    }
+  }
+});

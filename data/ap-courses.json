@@ -1,0 +1,1969 @@
+{
+  "source": "Unit titles from College Board AP course pages (apstudents.collegeboard.org/courses). Summaries are short paraphrases written for this app. Exam weights are ranges of the multiple-choice score where College Board lists them; null where not listed.",
+  "retrieved": "2026-12-19",
+  "courses": [
+    {
+      "id": "ap-research",
+      "name": "AP Research",
+      "category": "AP Capstone",
+      "unitLabel": "Big Idea",
+      "units": [
+        {
+          "number": 1,
+          "title": "Question and Explore",
+          "summary": "Choosing a problem, forming a research question, and vetting sources.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Understand and Analyze",
+          "summary": "Reading research critically and judging its reasoning and evidence.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Evaluate Multiple Perspectives",
+          "summary": "Comparing competing arguments and their limitations.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Synthesize Ideas",
+          "summary": "Building your own argument from evidence and offering conclusions.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Team, Transform, and Transmit",
+          "summary": "Peer review and presenting findings to an audience.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-seminar",
+      "name": "AP Seminar",
+      "category": "AP Capstone",
+      "unitLabel": "Big Idea",
+      "units": [
+        {
+          "number": 1,
+          "title": "Question and Explore",
+          "summary": "Choosing a problem, forming a question, and finding and vetting sources.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Understand and Analyze",
+          "summary": "Reading arguments closely and judging their reasoning and evidence.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Evaluate Multiple Perspectives",
+          "summary": "Comparing viewpoints and weighing their objections and limits.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Synthesize Ideas",
+          "summary": "Building an evidence-based argument and reaching supported conclusions.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Team, Transform, and Transmit",
+          "summary": "Working alone and in teams to present ideas to an audience.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-business-personal-finance",
+      "name": "AP Business with Personal Finance",
+      "category": "AP Career Kickstart",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Businesses, Competition, and New Ideas",
+          "summary": "How businesses start, operate, compete, and make ethical choices.",
+          "examWeight": "20-30%"
+        },
+        {
+          "number": 2,
+          "title": "Marketing",
+          "summary": "Market research, reaching customers, and what drives buying decisions.",
+          "examWeight": "20-30%"
+        },
+        {
+          "number": 3,
+          "title": "Personal Saving and Borrowing",
+          "summary": "Household saving goals, credit, and debt.",
+          "examWeight": "25-35% (with Unit 4)"
+        },
+        {
+          "number": 4,
+          "title": "Business Finance and Accounting",
+          "summary": "How businesses get funding, track money, and the risks lenders and investors take.",
+          "examWeight": "25-35% (with Unit 3)"
+        },
+        {
+          "number": 5,
+          "title": "Management and Strategy",
+          "summary": "Leadership, strategy, performance measures, and pay and work arrangements.",
+          "examWeight": "15-20%"
+        },
+        {
+          "number": 6,
+          "title": "Personal Goals, Budgeting, and Investing",
+          "summary": "Taxes, risk, insurance, and saving for education, housing, and retirement.",
+          "examWeight": "Project-based"
+        }
+      ]
+    },
+    {
+      "id": "ap-cybersecurity",
+      "name": "AP Cybersecurity",
+      "category": "AP Career Kickstart",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Introduction to Security",
+          "summary": "Weak authentication, social engineering, and strengthening authentication.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Securing Physical Spaces",
+          "summary": "Physical vulnerabilities, protecting spaces, and detecting physical breaches.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Securing Networks",
+          "summary": "Segmentation, firewalls, wireless security, and reading logs for compromise.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Securing Devices",
+          "summary": "Device hardening, authentication, anti-malware, and spotting attacks in logs.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Securing Applications and Data",
+          "summary": "Access control, encryption at rest and in transit, and common application attacks.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-2-d-art-and-design",
+      "name": "AP 2-D Art and Design",
+      "category": "Arts",
+      "unitLabel": "Big Idea",
+      "units": [
+        {
+          "number": 1,
+          "title": "Investigate Materials, Processes, and Ideas",
+          "summary": "How artists decide what to make and how, including exploring materials and evaluating work.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Make Art and Design",
+          "summary": "Practice, experimentation, and revision using 2-D design elements and principles.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Present Art and Design",
+          "summary": "Explaining the questions, choices, and skills behind your portfolio.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-3-d-art-and-design",
+      "name": "AP 3-D Art and Design",
+      "category": "Arts",
+      "unitLabel": "Big Idea",
+      "units": [
+        {
+          "number": 1,
+          "title": "Investigate Materials, Processes, and Ideas",
+          "summary": "How artists decide what to make and how, and reflecting on experience to guide work.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Make Art and Design",
+          "summary": "Practice, experimentation, and revision combining 3-D materials, processes, and ideas.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Present Art and Design",
+          "summary": "Explaining the questions, choices, and skills behind your portfolio.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-art-history",
+      "name": "AP Art History",
+      "category": "Arts",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Global Prehistory, 30,000-500 BCE",
+          "summary": "Stone Age art and the earliest human-made images and objects.",
+          "examWeight": "~4%"
+        },
+        {
+          "number": 2,
+          "title": "Ancient Mediterranean, 3500 BCE-300 CE",
+          "summary": "Art of the ancient Near East, Egypt, Greece, Etruria, and Rome.",
+          "examWeight": "~15%"
+        },
+        {
+          "number": 3,
+          "title": "Early Europe and Colonial Americas, 200-1750 CE",
+          "summary": "Medieval through Baroque art in Europe and the colonial Americas.",
+          "examWeight": "~21%"
+        },
+        {
+          "number": 4,
+          "title": "Later Europe and Americas, 1750-1980 CE",
+          "summary": "Art shaped by revolution, industrialization, and modernism.",
+          "examWeight": "~21%"
+        },
+        {
+          "number": 5,
+          "title": "Indigenous Americas, 1000 BCE-1980 CE",
+          "summary": "Native art traditions of Central, South, and North America.",
+          "examWeight": "~6%"
+        },
+        {
+          "number": 6,
+          "title": "Africa, 1100-1980 CE",
+          "summary": "African art and its roles in daily, political, and ceremonial life.",
+          "examWeight": "~6%"
+        },
+        {
+          "number": 7,
+          "title": "West and Central Asia, 500 BCE-1980 CE",
+          "summary": "Materials, techniques, and change in art across the region.",
+          "examWeight": "~4%"
+        },
+        {
+          "number": 8,
+          "title": "South, East, and Southeast Asia, 300 BCE-1980 CE",
+          "summary": "Asian art from early periods to modern works.",
+          "examWeight": "~8%"
+        },
+        {
+          "number": 9,
+          "title": "The Pacific, 700-1980 CE",
+          "summary": "Art of the Pacific islands from Australia to Hawaii, shaped by trade and migration.",
+          "examWeight": "~4%"
+        },
+        {
+          "number": 10,
+          "title": "Global Contemporary, 1980 CE-Present",
+          "summary": "Contemporary art worldwide and its new forms, venues, and theories.",
+          "examWeight": "~11%"
+        }
+      ]
+    },
+    {
+      "id": "ap-drawing",
+      "name": "AP Drawing",
+      "category": "Arts",
+      "unitLabel": "Big Idea",
+      "units": [
+        {
+          "number": 1,
+          "title": "Investigate Materials, Processes, and Ideas",
+          "summary": "How artists decide what to make, connecting to art traditions and evaluating work.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Make Art and Design",
+          "summary": "Practice, experimentation, and revision applying drawing techniques and design principles.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Present Art and Design",
+          "summary": "Explaining the questions, choices, and skills behind your portfolio.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-music-theory",
+      "name": "AP Music Theory",
+      "category": "Arts",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Music Fundamentals I: Pitch, Major Scales and Key Signatures, Rhythm, Meter, and Expressive Elements",
+          "summary": "Reading pitch and rhythm, major scales and keys, meter, and expressive markings.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Music Fundamentals II: Minor Scales and Key Signatures, Melody, Timbre, and Texture",
+          "summary": "Minor scales, intervals, melodic shape, texture, and syncopation.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Music Fundamentals III: Triads and Seventh Chords",
+          "summary": "Building triads and seventh chords and their inversions.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Harmony and Voice Leading I: Chord Function, Cadence, and Phrase",
+          "summary": "Four-part voice leading, chord function, and cadences.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Harmony and Voice Leading II: Chord Progressions and Predominant Function",
+          "summary": "Longer progressions and predominant chords leading to cadences.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Harmony and Voice Leading III: Embellishments, Motives, and Melodic Devices",
+          "summary": "Non-chord tones, motives, and melodic and harmonic sequences.",
+          "examWeight": null
+        },
+        {
+          "number": 7,
+          "title": "Harmony and Voice Leading IV: Secondary Function",
+          "summary": "Tonicization with secondary dominant and leading-tone chords.",
+          "examWeight": null
+        },
+        {
+          "number": 8,
+          "title": "Modes and Form",
+          "summary": "The seven modes, phrase relationships, and common song forms.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-english-language-and-composition",
+      "name": "AP English Language and Composition",
+      "category": "English",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Claims and Evidence",
+          "summary": "Identifying claims and judging whether reasoning and evidence support them; purpose and audience.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Organizing an Argument",
+          "summary": "Arranging evidence for an audience, writing a thesis, and line of reasoning.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Range of Perspectives",
+          "summary": "How arguments on one topic respond to each other; flawed reasoning, sources, and citation.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Methods of Development, Introductions, and Conclusions",
+          "summary": "Choosing methods like comparison or definition, and writing strong openings and endings.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Commentary and Cohesion",
+          "summary": "Commentary, transitions, and modifiers that tie an argument together.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Position, Perspective, and Bias",
+          "summary": "Position vs. perspective, recognizing bias, and tone shifts.",
+          "examWeight": null
+        },
+        {
+          "number": 7,
+          "title": "Complexity and Counterargument",
+          "summary": "Qualifying claims, handling complexity, and addressing counterarguments.",
+          "examWeight": null
+        },
+        {
+          "number": 8,
+          "title": "Style",
+          "summary": "How word choice, syntax, and comparisons shape an audience's view of the writer.",
+          "examWeight": null
+        },
+        {
+          "number": 9,
+          "title": "Sophisticated Arguments",
+          "summary": "Conceding, rebutting, and refuting, and using style to build a complex argument.",
+          "examWeight": null
+        }
+      ],
+      "note": "College Board lists these units without titles; titles here are short labels written for this app."
+    },
+    {
+      "id": "ap-english-literature-and-composition",
+      "name": "AP English Literature and Composition",
+      "category": "English",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Short Fiction I",
+          "summary": "Close reading of character, setting, structure, and narrator.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Poetry I",
+          "summary": "Speakers, structure, word choice, contrast, and basic figurative language.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Longer Fiction or Drama I",
+          "summary": "Character development, conflict, plot, and symbolism across a long work.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Short Fiction II",
+          "summary": "Protagonists and antagonists, archetypes, narration types, and narrative distance.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Poetry II",
+          "summary": "Open and closed forms, imagery, personification, allusion, and extended metaphor.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Longer Fiction or Drama II",
+          "summary": "Foils, motives, flashback and foreshadowing, and unreliable or biased narration.",
+          "examWeight": null
+        },
+        {
+          "number": 7,
+          "title": "Short Fiction III",
+          "summary": "Historical and social context, epiphany, pacing, and setting as symbol.",
+          "examWeight": null
+        },
+        {
+          "number": 8,
+          "title": "Poetry III",
+          "summary": "Paradox, irony, ambiguity, conceits, and symbol in poetry.",
+          "examWeight": null
+        },
+        {
+          "number": 9,
+          "title": "Longer Fiction or Drama III",
+          "summary": "Whole-work analysis: resolution, suspense, and contrasting perspectives.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-african-american-studies",
+      "name": "AP African American Studies",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Origins of the African Diaspora",
+          "summary": "Early African societies and how diaspora communities began.",
+          "examWeight": "20-25%"
+        },
+        {
+          "number": 2,
+          "title": "Freedom, Enslavement, and Resistance",
+          "summary": "The African presence in the Americas, the slave trade, and resistance to enslavement.",
+          "examWeight": "30-35%"
+        },
+        {
+          "number": 3,
+          "title": "The Practice of Freedom",
+          "summary": "Defining and defending freedom after the Civil War through the Jim Crow era.",
+          "examWeight": "20-25%"
+        },
+        {
+          "number": 4,
+          "title": "Movements and Debates",
+          "summary": "The Black Freedom movement, diaspora connections, and contributions to culture and science.",
+          "examWeight": "20-25%"
+        }
+      ]
+    },
+    {
+      "id": "ap-comparative-government-and-politics",
+      "name": "AP Comparative Government and Politics",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Political Systems, Regimes, and Governments",
+          "summary": "Using data to compare systems, democracy vs. authoritarianism, and sources of stability.",
+          "examWeight": "18-27%"
+        },
+        {
+          "number": 2,
+          "title": "Political Institutions",
+          "summary": "Executives, legislatures, and courts, and parliamentary vs. presidential systems.",
+          "examWeight": "22-33%"
+        },
+        {
+          "number": 3,
+          "title": "Political Culture and Participation",
+          "summary": "Where political beliefs come from, participation, civil rights, and social cleavages.",
+          "examWeight": "11-18%"
+        },
+        {
+          "number": 4,
+          "title": "Party and Electoral Systems and Citizen Organizations",
+          "summary": "Election rules, party systems, interest groups, and social movements.",
+          "examWeight": "13-18%"
+        },
+        {
+          "number": 5,
+          "title": "Political and Economic Changes and Development",
+          "summary": "Responses to globalization, economic liberalization, social policy, and demographic change.",
+          "examWeight": "16-24%"
+        }
+      ]
+    },
+    {
+      "id": "ap-european-history",
+      "name": "AP European History",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Renaissance and Exploration",
+          "summary": "Renaissance thought, new monarchies, exploration, colonies, and the commercial revolution.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 2,
+          "title": "Age of Reformation",
+          "summary": "Protestant Reformation, Catholic response, religious wars, and social change.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 3,
+          "title": "Absolutism and Constitutionalism",
+          "summary": "Absolute monarchy, the English Civil War and Glorious Revolution, and balance-of-power wars.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 4,
+          "title": "Scientific, Philosophical, and Political Developments",
+          "summary": "The Scientific Revolution, the Enlightenment, and population and urban growth.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 5,
+          "title": "Conflict, Crisis, and Reaction in the Late 18th Century",
+          "summary": "The French Revolution, Napoleon, the Congress of Vienna, and Romanticism.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 6,
+          "title": "Industrialization and Its Effects",
+          "summary": "The Industrial Revolution, its social effects, new ideologies, and the revolutions of 1848.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 7,
+          "title": "19th-Century Perspectives and Political Developments",
+          "summary": "Nationalism, Italian and German unification, imperialism, and modernism.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 8,
+          "title": "20th-Century Global Conflicts",
+          "summary": "World War I, the Russian Revolution, the interwar crisis, fascism, World War II, and the Holocaust.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 9,
+          "title": "Cold War and Contemporary Europe",
+          "summary": "The Cold War, the fall of communism, European integration, and decolonization.",
+          "examWeight": "10-15%"
+        }
+      ]
+    },
+    {
+      "id": "ap-human-geography",
+      "name": "AP Human Geography",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Thinking Geographically",
+          "summary": "Maps, geographic data, spatial patterns, scale, and regions.",
+          "examWeight": "8-10%"
+        },
+        {
+          "number": 2,
+          "title": "Population and Migration Patterns and Processes",
+          "summary": "Population distribution and growth, population policies, and migration.",
+          "examWeight": "12-17%"
+        },
+        {
+          "number": 3,
+          "title": "Cultural Patterns and Processes",
+          "summary": "How language, religion, and culture spread through diffusion, colonialism, and globalization.",
+          "examWeight": "12-17%"
+        },
+        {
+          "number": 4,
+          "title": "Political Patterns and Processes",
+          "summary": "States and nations, boundaries, governance, and forces that unite or divide states.",
+          "examWeight": "12-17%"
+        },
+        {
+          "number": 5,
+          "title": "Agriculture and Rural Land-Use Patterns and Processes",
+          "summary": "Origins and spread of farming, agricultural regions, the Green Revolution, and environmental impact.",
+          "examWeight": "12-17%"
+        },
+        {
+          "number": 6,
+          "title": "Cities and Urban Land-Use Patterns and Processes",
+          "summary": "Urban growth, city models, infrastructure, and urban sustainability.",
+          "examWeight": "12-17%"
+        },
+        {
+          "number": 7,
+          "title": "Industrial and Economic Development Patterns and Processes",
+          "summary": "Industrialization, economic sectors, development measures, gender, and global trade.",
+          "examWeight": "12-17%"
+        }
+      ]
+    },
+    {
+      "id": "ap-macroeconomics",
+      "name": "AP Macroeconomics",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Basic Economic Concepts",
+          "summary": "Scarcity, opportunity cost, comparative advantage, and supply and demand.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 2,
+          "title": "Economic Indicators and the Business Cycle",
+          "summary": "Measuring GDP, unemployment, and inflation, and the business cycle.",
+          "examWeight": "12-17%"
+        },
+        {
+          "number": 3,
+          "title": "National Income and Price Determination",
+          "summary": "Aggregate demand and supply, multipliers, and fiscal policy.",
+          "examWeight": "17-27%"
+        },
+        {
+          "number": 4,
+          "title": "Financial Sector",
+          "summary": "Money, banking, the money market, and monetary policy.",
+          "examWeight": "18-23%"
+        },
+        {
+          "number": 5,
+          "title": "Long-Run Consequences of Stabilization Policies",
+          "summary": "Phillips curve, deficits and debt, crowding out, and economic growth.",
+          "examWeight": "20-30%"
+        },
+        {
+          "number": 6,
+          "title": "Open Economy: International Trade and Finance",
+          "summary": "Balance of payments, exchange rates, and capital flows.",
+          "examWeight": "10-13%"
+        }
+      ]
+    },
+    {
+      "id": "ap-microeconomics",
+      "name": "AP Microeconomics",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Basic Economic Concepts",
+          "summary": "Scarcity, opportunity cost, marginal analysis, and consumer choice.",
+          "examWeight": "12-15%"
+        },
+        {
+          "number": 2,
+          "title": "Supply and Demand",
+          "summary": "Market equilibrium, elasticity, surplus, and effects of taxes, price controls, and trade.",
+          "examWeight": "20-25%"
+        },
+        {
+          "number": 3,
+          "title": "Production, Cost, and the Perfect Competition Model",
+          "summary": "Production functions, cost curves, profit maximization, and perfect competition.",
+          "examWeight": "22-25%"
+        },
+        {
+          "number": 4,
+          "title": "Imperfect Competition",
+          "summary": "Monopoly, price discrimination, monopolistic competition, and oligopoly with game theory.",
+          "examWeight": "15-22%"
+        },
+        {
+          "number": 5,
+          "title": "Factor Markets",
+          "summary": "Labor and other input markets, marginal revenue product, and monopsony.",
+          "examWeight": "10-13%"
+        },
+        {
+          "number": 6,
+          "title": "Market Failure and the Role of Government",
+          "summary": "Externalities, public goods, government intervention, and income inequality.",
+          "examWeight": "8-13%"
+        }
+      ]
+    },
+    {
+      "id": "ap-psychology",
+      "name": "AP Psychology",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Biological Bases of Behavior",
+          "summary": "The nervous system, brain, neurotransmitters, sleep, and sensation.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 2,
+          "title": "Cognition",
+          "summary": "Perception, thinking, memory, and intelligence.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 3,
+          "title": "Development and Learning",
+          "summary": "Physical, cognitive, and social development across the lifespan, plus learning.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 4,
+          "title": "Social Psychology and Personality",
+          "summary": "Social influence, personality theories, motivation, and emotion.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 5,
+          "title": "Mental and Physical Health",
+          "summary": "Psychological disorders, treatment approaches, stress, and positive psychology.",
+          "examWeight": "15-25%"
+        }
+      ]
+    },
+    {
+      "id": "ap-united-states-government-and-politics",
+      "name": "AP United States Government and Politics",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Foundations of American Democracy",
+          "summary": "The Constitution, its compromises, federalism, and checks and balances.",
+          "examWeight": "15-22%"
+        },
+        {
+          "number": 2,
+          "title": "Interactions Among Branches of Government",
+          "summary": "How Congress, the president, the courts, and the bureaucracy make and carry out policy.",
+          "examWeight": "25-36%"
+        },
+        {
+          "number": 3,
+          "title": "Civil Liberties and Civil Rights",
+          "summary": "The Bill of Rights, key Supreme Court cases, due process, and equal protection.",
+          "examWeight": "13-18%"
+        },
+        {
+          "number": 4,
+          "title": "American Political Ideologies and Beliefs",
+          "summary": "How political beliefs form, how polls work, and how ideology shapes policy views.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 5,
+          "title": "Political Participation",
+          "summary": "Voting, parties, interest groups, campaigns and their financing, and the media.",
+          "examWeight": "20-27%"
+        }
+      ]
+    },
+    {
+      "id": "ap-united-states-history",
+      "name": "AP United States History",
+      "category": "History and Social Sciences",
+      "unitLabel": "Period",
+      "units": [
+        {
+          "number": 1,
+          "title": "Period 1: 1491-1607",
+          "summary": "Native American societies and early European exploration and colonization.",
+          "examWeight": "4-6%"
+        },
+        {
+          "number": 2,
+          "title": "Period 2: 1607-1754",
+          "summary": "Growth of European colonies, Atlantic trade, slavery, and colonial society.",
+          "examWeight": "6-8%"
+        },
+        {
+          "number": 3,
+          "title": "Period 3: 1754-1800",
+          "summary": "The road to revolution, the Revolution, and building the new government.",
+          "examWeight": "10-17%"
+        },
+        {
+          "number": 4,
+          "title": "Period 4: 1800-1848",
+          "summary": "Party politics, the market revolution, reform movements, and expansion.",
+          "examWeight": "10-17%"
+        },
+        {
+          "number": 5,
+          "title": "Period 5: 1844-1877",
+          "summary": "Manifest Destiny, sectional crisis, the Civil War, and Reconstruction.",
+          "examWeight": "10-17%"
+        },
+        {
+          "number": 6,
+          "title": "Period 6: 1865-1898",
+          "summary": "Western settlement, the New South, industrialization, immigration, and the Gilded Age.",
+          "examWeight": "10-17%"
+        },
+        {
+          "number": 7,
+          "title": "Period 7: 1890-1945",
+          "summary": "Imperialism, Progressivism, both world wars, the Depression, and the New Deal.",
+          "examWeight": "10-17%"
+        },
+        {
+          "number": 8,
+          "title": "Period 8: 1945-1980",
+          "summary": "The Cold War, civil rights, Vietnam, and the Great Society.",
+          "examWeight": "10-17%"
+        },
+        {
+          "number": 9,
+          "title": "Period 9: 1980-Present",
+          "summary": "The rise of conservatism, the end of the Cold War, globalization, and recent challenges.",
+          "examWeight": "4-6%"
+        }
+      ]
+    },
+    {
+      "id": "ap-world-history-modern",
+      "name": "AP World History: Modern",
+      "category": "History and Social Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "The Global Tapestry (c. 1200-1450)",
+          "summary": "How states formed and changed across regions, and the role of belief systems.",
+          "examWeight": "8-10%"
+        },
+        {
+          "number": 2,
+          "title": "Networks of Exchange (c. 1200-1450)",
+          "summary": "Silk Roads, Indian Ocean and trans-Saharan trade, and their cultural effects.",
+          "examWeight": "8-10%"
+        },
+        {
+          "number": 3,
+          "title": "Land-Based Empires (c. 1450-1750)",
+          "summary": "Large land empires, how rulers kept power, and religious change.",
+          "examWeight": "12-15%"
+        },
+        {
+          "number": 4,
+          "title": "Transoceanic Interconnections (c. 1450-1750)",
+          "summary": "Maritime exploration, sea-based empires, the Columbian Exchange, and new social hierarchies.",
+          "examWeight": "12-15%"
+        },
+        {
+          "number": 5,
+          "title": "Revolutions (c. 1750-1900)",
+          "summary": "Enlightenment ideas, political revolutions, and the Industrial Revolution.",
+          "examWeight": "12-15%"
+        },
+        {
+          "number": 6,
+          "title": "Consequences of Industrialization (c. 1750-1900)",
+          "summary": "New imperialism, resistance to it, global economic change, and migration.",
+          "examWeight": "12-15%"
+        },
+        {
+          "number": 7,
+          "title": "Global Conflict (c. 1900-present)",
+          "summary": "World War I, the interwar years, World War II, and mass atrocities.",
+          "examWeight": "8-10%"
+        },
+        {
+          "number": 8,
+          "title": "Cold War and Decolonization (c. 1900-present)",
+          "summary": "The Cold War, spread of communism, and independence movements.",
+          "examWeight": "8-10%"
+        },
+        {
+          "number": 9,
+          "title": "Globalization (c. 1900-present)",
+          "summary": "Technology, disease, environment, economics, culture, and international institutions.",
+          "examWeight": "8-10%"
+        }
+      ]
+    },
+    {
+      "id": "ap-calculus-ab",
+      "name": "AP Calculus AB",
+      "category": "Math and Computer Science",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Limits and Continuity",
+          "summary": "Limits as the tool for instantaneous change, continuity, asymptotes, and the theorems built on them.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 2,
+          "title": "Differentiation: Definition and Fundamental Properties",
+          "summary": "What a derivative is, how differentiability relates to continuity, and the basic derivative rules.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 3,
+          "title": "Differentiation: Composite, Implicit, and Inverse Functions",
+          "summary": "Chain rule, implicit differentiation, derivatives of inverses, and higher-order derivatives.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 4,
+          "title": "Contextual Applications of Differentiation",
+          "summary": "Derivatives as real-world rates: motion, related rates, linear approximation, and L'Hôpital's rule.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 5,
+          "title": "Analytical Applications of Differentiation",
+          "summary": "Using derivatives to analyze graphs, find extrema, and solve optimization problems.",
+          "examWeight": "15-20%"
+        },
+        {
+          "number": 6,
+          "title": "Integration and Accumulation of Change",
+          "summary": "Riemann sums, definite integrals, the Fundamental Theorem of Calculus, and integration techniques.",
+          "examWeight": "15-20%"
+        },
+        {
+          "number": 7,
+          "title": "Differential Equations",
+          "summary": "Slope fields, separable differential equations, and exponential growth and decay.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 8,
+          "title": "Applications of Integration",
+          "summary": "Average value, particle motion, area between curves, and volumes of solids.",
+          "examWeight": "10-15%"
+        }
+      ]
+    },
+    {
+      "id": "ap-calculus-bc",
+      "name": "AP Calculus BC",
+      "category": "Math and Computer Science",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Limits and Continuity",
+          "summary": "Limits as the tool for instantaneous change, continuity, asymptotes, and the theorems built on them.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 2,
+          "title": "Differentiation: Definition and Fundamental Properties",
+          "summary": "What a derivative is, how differentiability relates to continuity, and the basic derivative rules.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 3,
+          "title": "Differentiation: Composite, Implicit, and Inverse Functions",
+          "summary": "Chain rule, implicit differentiation, derivatives of inverses, and higher-order derivatives.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 4,
+          "title": "Contextual Applications of Differentiation",
+          "summary": "Derivatives as real-world rates: motion, related rates, linear approximation, and L'Hôpital's rule.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 5,
+          "title": "Analytical Applications of Differentiation",
+          "summary": "Mean value and extreme value theorems, analyzing graphs, and optimization.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 6,
+          "title": "Integration and Accumulation of Change",
+          "summary": "Riemann sums, the Fundamental Theorem of Calculus, antiderivative techniques, and improper integrals.",
+          "examWeight": "15-20%"
+        },
+        {
+          "number": 7,
+          "title": "Differential Equations",
+          "summary": "Slope fields, Euler's method, separable equations, and exponential and logistic models.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 8,
+          "title": "Applications of Integration",
+          "summary": "Average value, particle motion, area between curves, volumes, and arc length.",
+          "examWeight": "5-10%"
+        },
+        {
+          "number": 9,
+          "title": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+          "summary": "Derivatives and motion along parametric and vector curves; derivatives and areas for polar curves.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 10,
+          "title": "Infinite Sequences and Series",
+          "summary": "Convergence tests, common series, Taylor and Maclaurin series, error bounds, and intervals of convergence.",
+          "examWeight": "15-20%"
+        }
+      ]
+    },
+    {
+      "id": "ap-computer-science-a",
+      "name": "AP Computer Science A",
+      "category": "Math and Computer Science",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Using Objects and Methods",
+          "summary": "Java basics: variables, types, calling methods on objects, and Strings.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 2,
+          "title": "Selection and Iteration",
+          "summary": "if statements, boolean logic, loops, and standard loop-based algorithms.",
+          "examWeight": "25-35%"
+        },
+        {
+          "number": 3,
+          "title": "Class Creation",
+          "summary": "Writing your own classes: fields, constructors, methods, and decomposing problems.",
+          "examWeight": "10-18%"
+        },
+        {
+          "number": 4,
+          "title": "Data Collections",
+          "summary": "Arrays, ArrayLists, 2D arrays, searching, sorting, and recursion.",
+          "examWeight": "30-40%"
+        }
+      ]
+    },
+    {
+      "id": "ap-computer-science-principles",
+      "name": "AP Computer Science Principles",
+      "category": "Math and Computer Science",
+      "unitLabel": "Big Idea",
+      "units": [
+        {
+          "number": 1,
+          "title": "Creative Development",
+          "summary": "Collaborating and designing programs iteratively.",
+          "examWeight": "10-13%"
+        },
+        {
+          "number": 2,
+          "title": "Data",
+          "summary": "How computers represent, compress, and extract meaning from data.",
+          "examWeight": "17-22%"
+        },
+        {
+          "number": 3,
+          "title": "Algorithms and Programming",
+          "summary": "Writing algorithms, using abstraction, simulations, and judging efficiency.",
+          "examWeight": "30-35%"
+        },
+        {
+          "number": 4,
+          "title": "Computer Systems and Networks",
+          "summary": "How the Internet and networks work, fault tolerance, and parallel and distributed computing.",
+          "examWeight": "11-15%"
+        },
+        {
+          "number": 5,
+          "title": "Impact of Computing",
+          "summary": "Computing's effects on society: bias, the digital divide, legal and ethical issues, and safe computing.",
+          "examWeight": "21-26%"
+        }
+      ]
+    },
+    {
+      "id": "ap-precalculus",
+      "name": "AP Precalculus",
+      "category": "Math and Computer Science",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Polynomial and Rational Functions",
+          "summary": "Modeling with polynomial and rational functions: end behavior, zeros, asymptotes, and holes.",
+          "examWeight": "30-40%"
+        },
+        {
+          "number": 2,
+          "title": "Exponential and Logarithmic Functions",
+          "summary": "Exponential and log models, inverse functions, and function composition.",
+          "examWeight": "25-40%"
+        },
+        {
+          "number": 3,
+          "title": "Trigonometric and Polar Functions",
+          "summary": "Periodic modeling with trig functions, solving trig equations, and polar graphs.",
+          "examWeight": "30-35%"
+        },
+        {
+          "number": 4,
+          "title": "Functions Involving Parameters, Vectors, and Matrices",
+          "summary": "Parametric functions, conic sections, vectors for motion, and matrices as transformations.",
+          "examWeight": "Not on exam"
+        }
+      ]
+    },
+    {
+      "id": "ap-statistics",
+      "name": "AP Statistics",
+      "category": "Math and Computer Science",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Exploring One-Variable Data and Collecting Data",
+          "summary": "Describing and comparing distributions, plus sampling methods and experimental design.",
+          "examWeight": "20-30%"
+        },
+        {
+          "number": 2,
+          "title": "Probability, Random Variables, and Probability Distributions",
+          "summary": "Probability rules, simulation, random variables, and binomial and normal distributions.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 3,
+          "title": "Inference for Categorical Data: Proportions",
+          "summary": "Confidence intervals and significance tests for proportions, and chi-square tests.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 4,
+          "title": "Inference for Quantitative Data: Means",
+          "summary": "Confidence intervals and tests for one mean or a difference of two means.",
+          "examWeight": "10-20%"
+        },
+        {
+          "number": 5,
+          "title": "Regression Analysis",
+          "summary": "Scatterplots, correlation, least-squares regression lines, and residuals.",
+          "examWeight": "10-20%"
+        }
+      ]
+    },
+    {
+      "id": "ap-biology",
+      "name": "AP Biology",
+      "category": "Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Chemistry of Life",
+          "summary": "Water's properties and the four macromolecules: carbohydrates, lipids, proteins, nucleic acids.",
+          "examWeight": "8-11%"
+        },
+        {
+          "number": 2,
+          "title": "Cell Structure and Function",
+          "summary": "Organelles, membranes, transport across membranes, and how cells maintain their internal state.",
+          "examWeight": "10-13%"
+        },
+        {
+          "number": 3,
+          "title": "Cellular Energetics",
+          "summary": "Enzymes, photosynthesis, and cellular respiration.",
+          "examWeight": "12-16%"
+        },
+        {
+          "number": 4,
+          "title": "Cell Communication and Cell Cycle",
+          "summary": "Cell signaling, feedback loops, and how the cell cycle is regulated.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 5,
+          "title": "Heredity",
+          "summary": "Meiosis, Mendelian and non-Mendelian inheritance, and environmental effects on traits.",
+          "examWeight": "8-11%"
+        },
+        {
+          "number": 6,
+          "title": "Gene Expression and Regulation",
+          "summary": "DNA/RNA structure, replication, transcription, translation, gene regulation, mutation, and biotech.",
+          "examWeight": "12-16%"
+        },
+        {
+          "number": 7,
+          "title": "Natural Selection",
+          "summary": "Evidence for evolution, population genetics, phylogeny, speciation, and the origin of life.",
+          "examWeight": "13-20%"
+        },
+        {
+          "number": 8,
+          "title": "Ecology",
+          "summary": "Energy flow, population and community dynamics, biodiversity, and ecosystem disruption.",
+          "examWeight": "10-15%"
+        }
+      ]
+    },
+    {
+      "id": "ap-chemistry",
+      "name": "AP Chemistry",
+      "category": "Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Atomic Structure and Properties",
+          "summary": "Moles, atomic structure, electron configuration, and periodic trends.",
+          "examWeight": "7-9%"
+        },
+        {
+          "number": 2,
+          "title": "Compound Structure and Properties",
+          "summary": "Bond types, Lewis structures, VSEPR, and how structure drives properties.",
+          "examWeight": "7-9%"
+        },
+        {
+          "number": 3,
+          "title": "Properties of Substances and Mixtures",
+          "summary": "Intermolecular forces, states of matter, gases, solutions, and spectroscopy.",
+          "examWeight": "18-22%"
+        },
+        {
+          "number": 4,
+          "title": "Chemical Reactions",
+          "summary": "Physical vs. chemical change, balanced and net ionic equations, stoichiometry, and reaction types.",
+          "examWeight": "7-9%"
+        },
+        {
+          "number": 5,
+          "title": "Kinetics",
+          "summary": "Reaction rates, rate laws, reaction mechanisms, and catalysts.",
+          "examWeight": "7-9%"
+        },
+        {
+          "number": 6,
+          "title": "Thermochemistry",
+          "summary": "Heat flow, enthalpy, calorimetry, and energy in phase changes.",
+          "examWeight": "7-9%"
+        },
+        {
+          "number": 7,
+          "title": "Equilibrium",
+          "summary": "Equilibrium constants, reaction quotients, Le Châtelier's principle, and solubility.",
+          "examWeight": "7-9%"
+        },
+        {
+          "number": 8,
+          "title": "Acids and Bases",
+          "summary": "pH, strong vs. weak acids and bases, titrations, and buffers.",
+          "examWeight": "11-15%"
+        },
+        {
+          "number": 9,
+          "title": "Thermodynamics and Electrochemistry",
+          "summary": "Entropy, Gibbs free energy, favorability, and galvanic and electrolytic cells.",
+          "examWeight": "7-9%"
+        }
+      ]
+    },
+    {
+      "id": "ap-environmental-science",
+      "name": "AP Environmental Science",
+      "category": "Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "The Living World: Ecosystems",
+          "summary": "Biomes, energy flow, nutrient cycles, and food webs.",
+          "examWeight": "6-8%"
+        },
+        {
+          "number": 2,
+          "title": "The Living World: Biodiversity",
+          "summary": "Why biodiversity matters, ecosystem services, disturbance, and succession.",
+          "examWeight": "6-8%"
+        },
+        {
+          "number": 3,
+          "title": "Populations",
+          "summary": "Population growth and limits, carrying capacity, and human population trends.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 4,
+          "title": "Earth Systems and Resources",
+          "summary": "Plate tectonics, soil, the atmosphere, global winds, climate patterns, and El Niño/La Niña.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 5,
+          "title": "Land and Water Use",
+          "summary": "Agriculture, irrigation, fishing, mining, urbanization, and sustainable practices.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 6,
+          "title": "Energy Resources and Consumption",
+          "summary": "Renewable and nonrenewable energy, their environmental effects, and conservation.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 7,
+          "title": "Atmospheric Pollution",
+          "summary": "Smog, acid rain, indoor air and noise pollution, and ways to reduce them.",
+          "examWeight": "7-10%"
+        },
+        {
+          "number": 8,
+          "title": "Aquatic and Terrestrial Pollution",
+          "summary": "Water and land pollution, waste disposal, and effects on ecosystems and human health.",
+          "examWeight": "7-10%"
+        },
+        {
+          "number": 9,
+          "title": "Global Change",
+          "summary": "Ozone depletion, climate change, ocean warming and acidification, and invasive species.",
+          "examWeight": "15-20%"
+        }
+      ]
+    },
+    {
+      "id": "ap-physics-1-algebra-based",
+      "name": "AP Physics 1: Algebra-Based",
+      "category": "Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Kinematics",
+          "summary": "Displacement, velocity, acceleration, vectors, and motion in two dimensions.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 2,
+          "title": "Force and Translational Dynamics",
+          "summary": "Free-body diagrams, Newton's laws, gravity, friction, springs, and circular motion.",
+          "examWeight": "18-23%"
+        },
+        {
+          "number": 3,
+          "title": "Work, Energy, and Power",
+          "summary": "Kinetic and potential energy, work, conservation of energy, and power.",
+          "examWeight": "18-23%"
+        },
+        {
+          "number": 4,
+          "title": "Linear Momentum",
+          "summary": "Momentum, impulse, conservation of momentum, and elastic vs. inelastic collisions.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 5,
+          "title": "Torque and Rotational Dynamics",
+          "summary": "Rotational motion, torque, rotational inertia, and Newton's laws for rotation.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 6,
+          "title": "Energy and Momentum of Rotating Systems",
+          "summary": "Rotational kinetic energy, angular momentum, rolling, and orbits.",
+          "examWeight": "5-8%"
+        },
+        {
+          "number": 7,
+          "title": "Oscillations",
+          "summary": "Simple harmonic motion, period and frequency, and energy in oscillators.",
+          "examWeight": "5-8%"
+        },
+        {
+          "number": 8,
+          "title": "Fluids",
+          "summary": "Density, pressure, buoyancy, and fluid flow using Newton's laws and conservation.",
+          "examWeight": "10-15%"
+        }
+      ]
+    },
+    {
+      "id": "ap-physics-2-algebra-based",
+      "name": "AP Physics 2: Algebra-Based",
+      "category": "Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 9,
+          "title": "Thermodynamics",
+          "summary": "Heat, temperature, gas laws, and energy transfer in engines and refrigerators.",
+          "examWeight": "15-18%"
+        },
+        {
+          "number": 10,
+          "title": "Electric Force, Field, and Potential",
+          "summary": "Charge, Coulomb's law, electric fields, and electric potential energy.",
+          "examWeight": "15-18%"
+        },
+        {
+          "number": 11,
+          "title": "Electric Circuits",
+          "summary": "Current, resistance, capacitors in circuits, and Kirchhoff's rules.",
+          "examWeight": "15-18%"
+        },
+        {
+          "number": 12,
+          "title": "Magnetism and Electromagnetism",
+          "summary": "Magnetic fields and the forces they exert on moving charges and currents.",
+          "examWeight": "12-15%"
+        },
+        {
+          "number": 13,
+          "title": "Geometric Optics",
+          "summary": "Reflection, refraction, and image formation with mirrors and lenses.",
+          "examWeight": "12-15%"
+        },
+        {
+          "number": 14,
+          "title": "Waves, Sound, and Physical Optics",
+          "summary": "Wave properties, sound, the Doppler effect, EM waves, and interference.",
+          "examWeight": "12-15%"
+        },
+        {
+          "number": 15,
+          "title": "Modern Physics",
+          "summary": "Radioactive decay, E = mc², blackbody radiation, and the photoelectric effect.",
+          "examWeight": "12-15%"
+        }
+      ]
+    },
+    {
+      "id": "ap-physics-c-electricity-and-magnetism",
+      "name": "AP Physics C: Electricity and Magnetism",
+      "category": "Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 8,
+          "title": "Electric Charges, Fields, and Gauss's Law",
+          "summary": "Electric force, fields from charge distributions, flux, and Gauss's law.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 9,
+          "title": "Electric Potential",
+          "summary": "Electric potential and potential energy of interacting charges.",
+          "examWeight": "10-20%"
+        },
+        {
+          "number": 10,
+          "title": "Conductors and Capacitors",
+          "summary": "Charge on conductors, capacitors, and dielectrics.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 11,
+          "title": "Electric Circuits",
+          "summary": "Current, resistance, power, and DC circuits including RC circuits.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 12,
+          "title": "Magnetic Fields and Electromagnetism",
+          "summary": "Magnetic forces on charges and wires, Biot-Savart law, and Ampère's law.",
+          "examWeight": "10-20%"
+        },
+        {
+          "number": 13,
+          "title": "Electromagnetic Induction",
+          "summary": "Faraday's and Lenz's laws, inductance, and LR circuits.",
+          "examWeight": "10-20%"
+        }
+      ]
+    },
+    {
+      "id": "ap-physics-c-mechanics",
+      "name": "AP Physics C: Mechanics",
+      "category": "Sciences",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Kinematics",
+          "summary": "Calculus-based position, velocity, and acceleration in one and two dimensions.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 2,
+          "title": "Force and Translational Dynamics",
+          "summary": "Newton's laws, center of mass, systems, circular motion, and gravitation.",
+          "examWeight": "20-25%"
+        },
+        {
+          "number": 3,
+          "title": "Work, Energy, and Power",
+          "summary": "Work as an integral, potential energy, conservation of energy, and power.",
+          "examWeight": "15-25%"
+        },
+        {
+          "number": 4,
+          "title": "Linear Momentum",
+          "summary": "Impulse, momentum conservation, and collisions.",
+          "examWeight": "10-20%"
+        },
+        {
+          "number": 5,
+          "title": "Torque and Rotational Dynamics",
+          "summary": "Torque, rotational statics, and rotational kinematics and dynamics.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 6,
+          "title": "Energy and Momentum of Rotating Systems",
+          "summary": "Rotational kinetic energy, angular momentum, rolling, and orbits.",
+          "examWeight": "10-15%"
+        },
+        {
+          "number": 7,
+          "title": "Oscillations",
+          "summary": "Periodic motion, pendulums, and simple harmonic motion.",
+          "examWeight": "10-15%"
+        }
+      ]
+    },
+    {
+      "id": "ap-chinese-language-and-culture",
+      "name": "AP Chinese Language and Culture",
+      "category": "World Languages and Cultures",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Families and Communities",
+          "summary": "Family values and the role of community in Chinese-speaking societies.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Language and Culture",
+          "summary": "How media, technology, and advertising shape language and culture.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Art and Creativity",
+          "summary": "How art reflects and shapes community values and history.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Science and Technology",
+          "summary": "Effects of scientific and technological change on daily life.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Contemporary Life",
+          "summary": "Traditions, public life, and popular culture today.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Global Contexts",
+          "summary": "Global issues affecting Chinese-speaking communities and individual responses.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-french-language-and-culture",
+      "name": "AP French Language and Culture",
+      "category": "World Languages and Cultures",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Families and Communities",
+          "summary": "Family values, traditions, and the role of community today.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Language and Culture",
+          "summary": "How language, media, and technology shape culture and identity.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Art and Creativity",
+          "summary": "How art reflects and challenges a community's history and values.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Science and Technology",
+          "summary": "Effects of scientific and technological change on daily life.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Contemporary Life",
+          "summary": "Traditions and popular culture in modern life.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Global Contexts",
+          "summary": "Global issues affecting Francophone communities and possible solutions.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-german-language-and-culture",
+      "name": "AP German Language and Culture",
+      "category": "World Languages and Cultures",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Families and Communities",
+          "summary": "Family values, modern family life, and the role of community.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Language and Culture",
+          "summary": "How language and culture shape each other, including media and advertising.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Art and Creativity",
+          "summary": "The role of art in German-speaking communities.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Science and Technology",
+          "summary": "Effects of scientific and technological change on daily life.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Contemporary Life",
+          "summary": "Modern traditions, public life, and popular culture.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Global Contexts",
+          "summary": "Global issues affecting German-speaking communities and possible solutions.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-italian-language-and-culture",
+      "name": "AP Italian Language and Culture",
+      "category": "World Languages and Cultures",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Families and Communities",
+          "summary": "Family values, modern pressures, and changing communities.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Language and Culture",
+          "summary": "How language and culture shape each other, including media and technology.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Art and Creativity",
+          "summary": "Art in community life and history, and how cultures define creativity.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Science and Technology",
+          "summary": "How technology creates and solves problems and changes communication.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Contemporary Life",
+          "summary": "Traditions and popular culture in modern public life.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Global Contexts",
+          "summary": "Global issues affecting communities and possible solutions.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-japanese-language-and-culture",
+      "name": "AP Japanese Language and Culture",
+      "category": "World Languages and Cultures",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Families and Communities",
+          "summary": "Family values, modern family life, and the changing role of community.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Language and Culture",
+          "summary": "How media, technology, and advertising relate to language and culture.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Art and Creativity",
+          "summary": "How art reflects and shapes community values and history.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Science and Technology",
+          "summary": "How technology creates and solves challenges and changes communication.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Contemporary Life",
+          "summary": "Traditions in modern life, public life, and popular culture.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Global Contexts",
+          "summary": "Global issues affecting communities and how people respond.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-latin",
+      "name": "AP Latin",
+      "category": "World Languages and Cultures",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Teacher's Choice: Latin Prose",
+          "summary": "Review of vocabulary, morphology, and grammar, building up to longer prose.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Pliny's Letters: Eruption of Mt. Vesuvius",
+          "summary": "Pliny the Younger's letters on the eruption of 79 CE.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Pliny's Letters: Ghosts, Letters to Trajan and Calpurnia, and Teacher's Choice Prose",
+          "summary": "Pliny on the supernatural and Roman professional and personal relationships.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Teacher's Choice Poetry and Vergil's Aeneid, Books 1 and 2",
+          "summary": "Introduction to Latin poetry, Aeneas and Dido, and scanning dactylic hexameter.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Vergil's Aeneid, Books 4, 6, 7, 11, and 12",
+          "summary": "Dido and Aeneas, the underworld, Turnus, and Camilla.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Course Project and Teacher's Choice Poetry",
+          "summary": "Translating and analyzing the course project passages plus chosen poetry.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-spanish-language-and-culture",
+      "name": "AP Spanish Language and Culture",
+      "category": "World Languages and Cultures",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "Families and Communities",
+          "summary": "Family values, modern pressures on families, and changing communities.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "Language and Culture",
+          "summary": "How language and culture shape each other, including media and technology.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "Art and Creativity",
+          "summary": "The role of art in Spanish-speaking communities and what it reveals about them.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "Science and Technology",
+          "summary": "Effects of scientific and technological change on daily life and communication.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "Contemporary Life",
+          "summary": "Traditions, public life, and popular culture today.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Global Contexts",
+          "summary": "Global issues affecting Spanish-speaking communities and possible solutions.",
+          "examWeight": null
+        }
+      ]
+    },
+    {
+      "id": "ap-spanish-literature-and-culture",
+      "name": "AP Spanish Literature and Culture",
+      "category": "World Languages and Cultures",
+      "unitLabel": "Unit",
+      "units": [
+        {
+          "number": 1,
+          "title": "La época medieval",
+          "summary": "Medieval Spanish texts and the history, religion, and customs behind them.",
+          "examWeight": null
+        },
+        {
+          "number": 2,
+          "title": "El siglo XVI",
+          "summary": "Early Golden Age works: themes, characters, and historical context.",
+          "examWeight": null
+        },
+        {
+          "number": 3,
+          "title": "El siglo XVII",
+          "summary": "Later Golden Age works, comparing themes across eras and to visual art.",
+          "examWeight": null
+        },
+        {
+          "number": 4,
+          "title": "La literatura romántica, realista y naturalista",
+          "summary": "19th-century Romantic, Realist, and Naturalist texts and their literary features.",
+          "examWeight": null
+        },
+        {
+          "number": 5,
+          "title": "La Generación del 98 y el Modernismo",
+          "summary": "Writers around 1898 and Modernismo, and how texts reflect or challenge cultural views.",
+          "examWeight": null
+        },
+        {
+          "number": 6,
+          "title": "Teatro y poesía del siglo XX",
+          "summary": "20th-century drama and poetry, including the avant-garde and Theater of the Absurd.",
+          "examWeight": null
+        },
+        {
+          "number": 7,
+          "title": "El Boom latinoamericano",
+          "summary": "1960s-70s Latin American fiction and how structure relates to meaning.",
+          "examWeight": null
+        },
+        {
+          "number": 8,
+          "title": "Escritores contemporáneos de Estados Unidos y España",
+          "summary": "Late 20th-century writers from the U.S. and Spain and how readers' beliefs shape interpretation.",
+          "examWeight": null
+        }
+      ]
+    }
+  ]
+}
