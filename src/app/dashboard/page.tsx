@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountNeeded } from "@/components/account-needed";
+import { AgainButton } from "@/components/again-button";
+import { Badges } from "@/components/badges";
 import { Nav } from "@/components/nav";
 import { Bars, Missed, Stat } from "@/components/report-bits";
 import { TrendChart } from "@/components/trend-chart";
 import { requireTeacher } from "@/lib/auth";
 import { getResults } from "@/lib/practice";
-import { byUnit, missedMisconceptions, streak, summary, trend } from "@/lib/report";
+import { badges, byUnit, missedMisconceptions, streak, summary, trend } from "@/lib/report";
 
 export const metadata: Metadata = { title: "Score report" };
 
@@ -34,6 +36,7 @@ export default async function Dashboard() {
   const days = streak(results.map((r) => r.attempt.submittedAt!));
   const weak = units.slice(0, 4);
   const strong = units.slice(4).reverse().slice(0, 4);
+  const weakest = results.find((r) => `${r.question.courseId}/${r.question.unitNumber}` === units[0].key)!.question;
   const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
   return (
@@ -50,7 +53,11 @@ export default async function Dashboard() {
                 <Stat label="Streak" value={`${days} ${days === 1 ? "day" : "days"}`} />
               </dl>
             </div>
-            <Link href="/setup" className="btn">Practice now</Link>
+            {units[0].value < 80 ? (
+              <AgainButton courseId={weakest.courseId} unitNumber={weakest.unitNumber}>Practice my weakest unit</AgainButton>
+            ) : (
+              <Link href="/setup" className="btn">Practice now</Link>
+            )}
           </div>
         </div>
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
@@ -60,6 +67,10 @@ export default async function Dashboard() {
           {sessions.length > 1 && (
             <section><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>
           )}
+          <section className="md:col-span-2">
+            <h2 className="pb-4 text-2xl font-bold">Badges</h2>
+            <Badges list={badges(results, days)} />
+          </section>
           <section className="md:col-span-2">
             <h2 className="pb-3 text-2xl font-bold">Past sessions</h2>
             <ul>

@@ -10,6 +10,8 @@ type Props = {
   isCode: boolean;
   mood?: Mood;
   selected?: number | null;
+  /** Lines a hint has ruled out */
+  cleared?: number[];
   onSelect?: (line: number) => void;
   result?: Pick<AnswerResult, "wrongLine" | "correction"> | null;
 };
@@ -18,7 +20,7 @@ const handFor = (personality: Personality, isCode: boolean) =>
   isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
 
 /** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
-export function WorkSheet({ studentName, personality, prompt, lines, isCode, mood, selected = null, onSelect, result }: Props) {
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, mood, selected = null, cleared = [], onSelect, result }: Props) {
   return (
     <article className="sheet" aria-label={`${studentName}'s work`}>
       <header className="flex items-start gap-3 pb-4">
@@ -30,19 +32,21 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, moo
       </header>
       <ol className={`${handFor(personality, isCode)} text-[1.3rem] leading-snug`}>
         {lines.map((line, i) => {
+          const fine = cleared.includes(i);
           const wrong = result?.wrongLine === i;
           const text = (
             <>
               <span className="absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft" aria-hidden>{i + 1}</span>
               {selected === i && <span className="highlight absolute inset-x-0 inset-y-1 rounded bg-desk/70" />}
               <span className={`relative ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`}>{line}</span>
+              {fine && <span className="tick-in relative ml-auto grid size-7 shrink-0 place-items-center rounded-full bg-good text-white" aria-hidden><svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l5 5L19 7" /></svg></span>}
             </>
           );
           const box = "relative flex min-h-13 w-full items-center px-2 py-2 text-left";
           return (
             <li key={i} className={`${onSelect ? "" : "border-b-2 border-rule"} transition-opacity duration-300 ${onSelect && selected !== null && selected !== i ? "opacity-45 hover:opacity-100 focus-within:opacity-100" : ""}`}>
               {onSelect ? (
-                <button type="button" onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Line ${i + 1}: ${line}`} className={`${box} my-1 rounded-lg border-2 border-ink/55 hover:border-ink hover:bg-mark/60`}>{text}</button>
+                <button type="button" onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Line ${i + 1}: ${line}${fine ? " (this line is fine)" : ""}`} className={`${box} my-1 rounded-lg border-2 border-ink/55 hover:border-ink hover:bg-mark/60`}>{text}</button>
               ) : (
                 <div className={box}>{text}</div>
               )}

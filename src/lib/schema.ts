@@ -1,4 +1,4 @@
-import { bigint, bigserial, boolean, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { bigint, bigserial, boolean, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 import type { ChatMessage, Coaching, StudentReply } from "./types";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true });
@@ -101,10 +101,21 @@ export const attempt = pgTable("attempt", {
   feedbackScore: integer("feedback_score"),
   coaching: jsonb("coaching").$type<Coaching>(),
   studentReply: jsonb("student_reply").$type<StudentReply>(),
+  hintUsed: boolean("hint_used").notNull().default(false),
   chat: jsonb("chat").$type<ChatMessage[]>().notNull().default([]),
   createdAt: created(),
   submittedAt: ts("submitted_at"),
 });
+
+export const questionFlag = pgTable(
+  "question_flag",
+  {
+    questionId: text("question_id").notNull(),
+    userId: text("user_id").notNull(),
+    createdAt: created(),
+  },
+  (t) => [primaryKey({ columns: [t.questionId, t.userId] })],
+);
 
 export const aiCall = pgTable("ai_call", {
   id: bigserial("id", { mode: "number" }).primaryKey(),

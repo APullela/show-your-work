@@ -84,7 +84,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
                 <WorkSheet {...q} personality={q.personality as Personality} isCode={q.courseId.includes("computer-science")} result={q} />
                 <div className="space-y-5">
                   <p>{q.explanation}</p>
-                  <p><b>Your answer:</b> {a.lineGuess === null ? "No mistake" : `Line ${a.lineGuess + 1}. ${a.misconceptionGuess}`}</p>
+                  <p><b>Your answer:</b> {a.lineGuess === null ? "No mistake" : `Line ${a.lineGuess + 1}. ${a.misconceptionGuess}`}{a.hintUsed && <span className="text-soft"> (used a hint)</span>}</p>
                   <p><b>Your feedback:</b> {a.feedback}</p>
                   {a.coaching && <CoachingCard coaching={a.coaching} clean={q.wrongLine === null} />}
                   {a.studentReply && <ChatLog name={q.studentName} messages={[{ from: "student", ...a.studentReply }, ...a.chat]} />}

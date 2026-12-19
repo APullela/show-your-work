@@ -6,7 +6,7 @@ import { aiEnabled, AiUnavailable } from "./ai/client";
 import { chat, generate, grade, reply, sameMeaning, verify, type Case } from "./ai/prompts";
 import { getCourse, getMisconceptions, getUnit, unitName, type Course } from "./courses";
 import { getDb } from "./db";
-import { attempt, practice, question } from "./schema";
+import { attempt, practice, question, questionFlag, user } from "./schema";
 import { MAX_CHAT, PERSONALITIES, type AnswerResult, type ChatMessage, type Personality, type PublicQuestion } from "./types";
 
 export class Problem extends Error {
@@ -78,6 +78,19 @@ const scopeOf = (courseId: string, unitNumber: number | null) =>
     ? eq(question.courseId, courseId)
     : and(eq(question.courseId, courseId), eq(question.unitNumber, unitNumber));
 
+const FLAGS_TO_HIDE = 3;
+
+/** Questions this teacher reported, plus any reported by several teachers with accounts (guests are too easy to fake). */
+async function hiddenQuestions(userId: string, courseId: string) {
+  const flags = await (await getDb())
+    .select({ id: questionFlag.questionId, by: questionFlag.userId, guest: user.isAnonymous })
+    .from(questionFlag)
+    .innerJoin(question, eq(questionFlag.questionId, question.id))
+    .innerJoin(user, eq(questionFlag.userId, user.id))
+    .where(eq(question.courseId, courseId));
+  return new Set(flags.filter((f) => f.by === userId || flags.filter((g) => g.id === f.id && !g.guest).length >= FLAGS_TO_HIDE).map((f) => f.id));
+}
+
 const oneOf = <T>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)];
 
 function mostNeeded<T>(items: T[], need: (item: T) => number) {
@@ -142,7 +155,8 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
 
   const course = getCourse(run.courseId)!;
   const { past, order } = await courseHistory(userId, run.courseId);
-  const bank = await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber));
+  const hidden = await hiddenQuestions(userId, run.courseId);
+  const bank = (await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber))).filter((q) => !hidden.has(q.id));
   const seen = new Set(order);
   // Starter questions come before AI-written ones.
   const unseen = bank.filter((q) => !seen.has(q.id));
@@ -164,7 +178,7 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
     // AI can't help right now: use an unseen question from another unit, then the one seen longest ago.
     const lastSeen = (id: string) => order.lastIndexOf(id);
     const wholeCourse = await db.select().from(question).where(eq(question.courseId, run.courseId));
-    chosen = wholeCourse.sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
+    chosen = wholeCourse.filter((q) => !hidden.has(q.id)).sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
     // Every question left was already in this session, so finish early instead of repeating a student.
     if (chosen && position > 1 && order.slice(1 - position).includes(chosen.id)) {
       await db.update(practice).set({ finishedAt: new Date() }).where(eq(practice.id, run.id));
@@ -289,6 +303,26 @@ export async function replyToAttempt(userId: string, attemptId: string) {
   const studentReply = await reply(toCase(row, q), row.coaching, userId);
   await (await getDb()).update(attempt).set({ studentReply }).where(eq(attempt.id, attemptId));
   return studentReply;
+}
+
+/** Rules out a few lines that are fine. The same question always gives the same hint. */
+export async function hintFor(userId: string, attemptId: string) {
+  const { attempt: row, question: q } = await getAttempt(userId, attemptId);
+  if (row.submittedAt) throw new Problem("You already answered this one.", 409);
+  const seed = [...row.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const fine = q.lines.map((_, i) => i).filter((i) => i !== q.wrongLine);
+  const start = seed % fine.length;
+  const lines = [...fine.slice(start), ...fine.slice(0, start)].slice(0, Math.max(1, Math.floor((q.lines.length - 1) / 2)));
+  await (await getDb()).update(attempt).set({ hintUsed: true }).where(eq(attempt.id, attemptId));
+  return { lines: lines.sort((a, b) => a - b) };
+}
+
+/** The teacher thinks the question itself is wrong. They won't see it again. */
+export async function flagQuestion(userId: string, attemptId: string) {
+  const { attempt: row, question: q } = await getAttempt(userId, attemptId);
+  if (!row.submittedAt) throw new Problem("Submit your answer first.", 409);
+  await (await getDb()).insert(questionFlag).values({ questionId: q.id, userId }).onConflictDoNothing();
+  return { ok: true };
 }
 
 /** Keep talking to the student after the first reply. Never changes the score. */

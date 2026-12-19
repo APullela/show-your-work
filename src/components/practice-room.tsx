@@ -9,6 +9,7 @@ import { Chat } from "./chat";
 import { Confetti } from "./confetti";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
+import { FlagButton } from "./flag-button";
 import { SheetSkeleton, WorkSheet } from "./work-sheet";
 
 type Step = "line" | "name" | "feedback" | "result";
@@ -25,6 +26,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
   const [coaching, setCoaching] = useState<Coaching | null>(null);
   const [chat, setChat] = useState<ChatMessage[]>([]);
   const [coachError, setCoachError] = useState("");
+  const [hint, setHint] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const panel = useRef<HTMLDivElement>(null);
@@ -43,6 +45,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
       setResult(null);
       setCoaching(null);
       setChat([]);
+      setHint([]);
       setCoachError("");
       setQuestion(next);
       window.scrollTo({ top: 0 });
@@ -76,6 +79,18 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
     } catch (e) {
       setCoachError((e as Error).message);
     }
+  }
+
+  async function getHint() {
+    if (!question) return;
+    setBusy(true);
+    setError("");
+    try {
+      setHint((await post<{ lines: number[] }>(`/api/attempts/${question.attemptId}/hint`)).lines);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+    setBusy(false);
   }
 
   async function submit() {
@@ -139,6 +154,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
             {...question}
             mood={latest ? (latest.understood ? "happy" : "confused") : "neutral"}
             selected={line}
+            cleared={result ? [] : hint}
             result={result}
             onSelect={step === "result" || busy ? undefined : (i) => { setLine(i); go(misconception ? "feedback" : "name"); }}
           />
@@ -151,7 +167,12 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                 <>
                   <h1 className="text-3xl font-bold">Where does {name}&apos;s thinking go wrong?</h1>
                   <p className="pt-3 text-lg text-soft">Click that line on the paper. Some students get everything right.</p>
-                  <button className="btn btn-quiet mt-6" onClick={() => { setLine(null); setMisconception(""); go("feedback"); }}>There&apos;s no mistake</button>
+                  <div className="flex flex-wrap items-center gap-3 pt-6">
+                    <button className="btn btn-quiet" disabled={busy} onClick={() => { setLine(null); setMisconception(""); go("feedback"); }}>There&apos;s no mistake</button>
+                    {!hint.length && <button className="btn btn-quiet" disabled={busy} onClick={getHint}>Give me a hint</button>}
+                  </div>
+                  {hint.length > 0 && <p className="mt-5 rounded-xl bg-goodwash px-4 py-3"><b>Hint:</b> {hint.length === 1 ? `Line ${hint[0] + 1} is fine.` : `Lines ${hint.slice(0, -1).map((n) => n + 1).join(", ")} and ${hint.at(-1)! + 1} are fine.`} Check the others.</p>}
+                  {error && <p role="alert" className="mt-4 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
                 </>
               )}
 
@@ -231,6 +252,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                   )}
                   {!result.aiEnabled && <p className="rounded-xl bg-wash px-4 py-3 text-soft">Feedback coaching and student replies need AI, which isn&apos;t set up here yet. Your diagnosis still counts.</p>}
                   <button className="btn w-full text-lg" onClick={next}>{question.position >= question.total ? (isGuest ? "Finish" : "See my report") : "Next student"}</button>
+                  <FlagButton key={question.attemptId} attemptId={question.attemptId} />
                 </div>
               )}
             </motion.section>

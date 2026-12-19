@@ -29,7 +29,9 @@ New teachers often meet common misconceptions for the first time while standing 
 
 5. **Keep talking if you want.** Send the student up to six more messages. This is for practice and doesn't change your score.
 
-After five students you get a printable report. The Score report page tracks your strengths and what to work on next.
+**Stuck?** A hint rules out some of the lines that are fine. It doesn't lower your score, but your report notes it. **Question looks wrong?** Report it and you won't see it again. Once three teachers with accounts report the same question, nobody sees it.
+
+After five students you get a printable report. The Score report page tracks your strengths, badges and what to work on next, with one click to practice your weakest unit.
 
 ## How scoring works
 

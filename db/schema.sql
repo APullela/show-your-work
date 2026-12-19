@@ -107,7 +107,16 @@ create table if not exists attempt (
 );
 -- The conversation after the first reply.
 alter table attempt add column if not exists chat jsonb not null default '[]'::jsonb;
+alter table attempt add column if not exists hint_used boolean not null default false;
 create index if not exists attempt_user on attempt (user_id, submitted_at);
+
+-- Teachers can report a question that looks wrong.
+create table if not exists question_flag (
+  question_id text not null references question(id) on delete cascade,
+  user_id text not null references "user"(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (question_id, user_id)
+);
 
 -- One row per AI request, used to cap spending.
 create table if not exists ai_call (
