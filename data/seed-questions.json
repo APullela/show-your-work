@@ -166,11 +166,11 @@
   "prompt": "A circle's radius grows at 2 cm/s. How fast is its area growing when the radius is 5 cm?",
   "lines": [
    "A = πr²",
-   "Right now r = 5, so A = 25π.",
-   "25π is a constant, so dA/dt = 0.",
+   "The radius is 5 and dr/dt = 2.",
+   "I put in the 5 first. A = 25π is a constant, so dA/dt = 0.",
    "The area is not changing at that moment."
   ],
-  "wrongLine": 1,
+  "wrongLine": 2,
   "misconception": "Substitutes changing values before differentiating in related rates",
   "options": [
    "Substitutes changing values before differentiating in related rates",
@@ -4651,5 +4651,941 @@
   ],
   "explanation": "Magical realism puts something strange inside ordinary life. The story takes place in a common coastal town with everyday problems.",
   "correction": "Es realismo mágico porque lo extraño aparece dentro de la vida diaria de un pueblo común."
+ },
+ {
+  "id": "seed-ap-research-4",
+  "courseId": "ap-research",
+  "unitNumber": 3,
+  "difficulty": 4,
+  "studentName": "Priyanka",
+  "personality": "careful",
+  "prompt": "Two studies disagree about whether homework helps. How should you use them in your paper?",
+  "lines": [
+   "I keep both studies, even though they disagree.",
+   "I compare who they studied. One used sixth graders and one used seniors.",
+   "So the disagreement may come from age.",
+   "That gives me a gap my own study can look at."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks studies that disagree should be left out",
+   "Thinks the newer study is always right",
+   "Thinks a literature review is a list of summaries",
+   "Thinks one study can settle a question",
+   "Confuses a gap with a lack of any research"
+  ],
+  "explanation": "This is sound. Comparing the samples is a good way to explain why studies disagree, and it leads to a real gap.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-seminar-4",
+  "courseId": "ap-seminar",
+  "unitNumber": 4,
+  "difficulty": 4,
+  "studentName": "Wes",
+  "personality": "chatty",
+  "prompt": "You have three sources on school start times. How do you combine them into one argument?",
+  "lines": [
+   "I didn't give each source its own paragraph.",
+   "I made a claim first, that later start times help students sleep.",
+   "Then I used a sleep study and a school survey together to back it up.",
+   "My third source is about bus costs, so I used it as a limit on my claim."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks each source needs its own paragraph",
+   "Thinks quoting is the same as synthesis",
+   "Thinks a source that complicates the claim must be dropped",
+   "Thinks the claim should come from one source",
+   "Confuses summarizing with arguing"
+  ],
+  "explanation": "This is real synthesis. The claim leads, two sources work together, and the third is used to limit the claim.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-business-personal-finance-4",
+  "courseId": "ap-business-personal-finance",
+  "unitNumber": 6,
+  "difficulty": 4,
+  "studentName": "Gia",
+  "personality": "overconfident",
+  "prompt": "Is it smarter to pay off a 22% credit card or invest for an average 7% return?",
+  "lines": [
+   "Pay off the card first.",
+   "Paying off a 22% debt saves me 22%, and that's guaranteed.",
+   "The 7% isn't guaranteed and it's lower anyway.",
+   "So the card wins even though investing sounds better."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks investing always beats paying off debt",
+   "Thinks an average return is guaranteed",
+   "Thinks making the minimum payment stops interest",
+   "Confuses interest paid with interest earned",
+   "Thinks a higher credit limit lowers the rate"
+  ],
+  "explanation": "This is right. Avoiding 22% interest is like a certain 22% return, which is higher than an uncertain 7%.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-cybersecurity-4",
+  "courseId": "ap-cybersecurity",
+  "unitNumber": 4,
+  "difficulty": 4,
+  "studentName": "Tobias",
+  "personality": "rushed",
+  "prompt": "A laptop has antivirus software. Does it still need updates?",
+  "lines": [
+   "Yes, still update it.",
+   "Antivirus looks for bad software.",
+   "Updates fix holes in the programs themselves.",
+   "Those are two different jobs so you want both."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks antivirus software makes updates unnecessary",
+   "Thinks updates only add new features",
+   "Thinks only old computers get malware",
+   "Thinks a strong password stops malware",
+   "Confuses a backup with an update"
+  ],
+  "explanation": "This is correct. Updates close the weaknesses that attackers use, and antivirus helps catch what gets in.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-2-d-art-and-design-4",
+  "courseId": "ap-2-d-art-and-design",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Maren",
+  "personality": "anxious",
+  "prompt": "Explain how you created emphasis in your design.",
+  "lines": [
+   "Most of the page is small gray squares.",
+   "I put one red square near the corner, not in the middle.",
+   "I think your eye still goes there first because the color is different.",
+   "So the contrast makes the emphasis and not the position."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks the focal point must be in the center",
+   "Thinks emphasis only comes from size",
+   "Confuses emphasis with balance",
+   "Thinks empty space is wasted space",
+   "Thinks more colors always means more emphasis"
+  ],
+  "explanation": "This works. One contrasting color is enough to create a focal point, and it doesn't need to be centered.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-art-history-4",
+  "courseId": "ap-art-history",
+  "unitNumber": 4,
+  "difficulty": 4,
+  "studentName": "Beckett",
+  "personality": "overconfident",
+  "prompt": "Why did Monet paint the Saint-Lazare station in loose, visible brushstrokes?",
+  "lines": [
+   "Monet could paint detail. The loose strokes were a choice.",
+   "He wanted the steam and the changing light at one moment.",
+   "A train station was also a modern subject, not a myth or a king.",
+   "So the style and the subject both fit Impressionism."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks Impressionists couldn't paint realistically",
+   "Confuses Impressionism with Expressionism",
+   "Thinks Impressionists only painted nature",
+   "Thinks visible brushstrokes mean a work is unfinished",
+   "Thinks the official Salon embraced Impressionism from the start"
+  ],
+  "explanation": "This is correct. The brushwork was deliberate, and modern city life was a common Impressionist subject.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-drawing-4",
+  "courseId": "ap-drawing",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Pia",
+  "personality": "careful",
+  "prompt": "Explain how you showed depth without using lines that meet at a vanishing point.",
+  "lines": [
+   "I drew three hills that overlap.",
+   "The far hill is lighter and has fewer details.",
+   "The near hill has the darkest marks and the most texture.",
+   "This is atmospheric perspective, so I didn't need a vanishing point."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks depth requires a vanishing point",
+   "Thinks far objects should be darker",
+   "Confuses texture with value",
+   "Thinks overlapping flattens a drawing",
+   "Thinks every area needs the same amount of detail"
+  ],
+  "explanation": "This is right. Overlap, lighter values and less detail all show distance without linear perspective.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-music-theory-4",
+  "courseId": "ap-music-theory",
+  "unitNumber": 3,
+  "difficulty": 4,
+  "studentName": "Emory",
+  "personality": "anxious",
+  "prompt": "Name the chord with the notes E, G and C, with E in the bass.",
+  "lines": [
+   "I stacked the notes in thirds and got C, E, G.",
+   "So the root is C even though E is at the bottom.",
+   "It's a C major chord.",
+   "E is the third, so it's in first inversion."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks the lowest note is always the root",
+   "Confuses first and second inversion",
+   "Thinks inverting a chord makes it minor",
+   "Thinks a triad needs four notes",
+   "Confuses a chord's quality with its position"
+  ],
+  "explanation": "This is correct. The root is found by stacking thirds, and a triad with its third in the bass is in first inversion.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-english-language-and-composition-4",
+  "courseId": "ap-english-language-and-composition",
+  "unitNumber": 1,
+  "difficulty": 4,
+  "studentName": "Lionel",
+  "personality": "chatty",
+  "prompt": "Does this claim need more evidence? \"My school's later lunch cut tardiness, so every school should do it.\"",
+  "lines": [
+   "Yeah, it does.",
+   "One school is real evidence, but it's one school.",
+   "To say every school, I'd want data from different kinds of schools.",
+   "Or I could shrink the claim to schools like mine."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks one example proves a general claim",
+   "Thinks personal experience is never evidence",
+   "Thinks a claim should never be narrowed",
+   "Confuses a claim with evidence",
+   "Thinks more words make an argument stronger"
+  ],
+  "explanation": "This is sound. The student sees that the evidence is too narrow for the claim and gives two ways to fix that.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-english-literature-and-composition-4",
+  "courseId": "ap-english-literature-and-composition",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Ottilie",
+  "personality": "careful",
+  "prompt": "A poem's speaker says \"I am fine\" while describing an empty house in detail. What does this suggest?",
+  "lines": [
+   "The speaker says they are fine.",
+   "But they keep listing what is missing from the house.",
+   "The details work against the statement, so I don't take it at face value.",
+   "The speaker may not be the poet, so I write \"the speaker\" in my answer."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks the speaker is always the poet",
+   "Takes a speaker's statements at face value",
+   "Thinks imagery is only decoration",
+   "Thinks a poem has one hidden meaning",
+   "Confuses tone with topic"
+  ],
+  "explanation": "This is a good reading. It uses the gap between the statement and the images, and keeps the speaker separate from the poet.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-african-american-studies-4",
+  "courseId": "ap-african-american-studies",
+  "unitNumber": 4,
+  "difficulty": 4,
+  "studentName": "Jovan",
+  "personality": "careful",
+  "prompt": "Was the Montgomery bus boycott a sudden reaction to Rosa Parks's arrest?",
+  "lines": [
+   "Not really sudden.",
+   "The Women's Political Council had already talked about a boycott before December 1955.",
+   "Parks was also a trained NAACP activist.",
+   "Her arrest was the moment, but the organizing came first."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks Rosa Parks acted without any background in activism",
+   "Thinks the boycott lasted only a few days",
+   "Thinks the boycott had no planning behind it",
+   "Thinks one leader ran the whole movement",
+   "Thinks the boycott ended segregation everywhere"
+  ],
+  "explanation": "This is correct. Jo Ann Robinson and the Women's Political Council had planned for a boycott, and Parks was an experienced activist.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-comparative-government-and-politics-4",
+  "courseId": "ap-comparative-government-and-politics",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Ximena",
+  "personality": "rushed",
+  "prompt": "Can the UK prime minister lose power without a general election?",
+  "lines": [
+   "Yes.",
+   "The party in power can pick a new leader and that person becomes PM.",
+   "Or the Commons can pass a vote of no confidence.",
+   "Voters don't elect the PM directly so no election is needed."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks UK voters elect the prime minister directly",
+   "Thinks the monarch chooses the prime minister freely",
+   "Confuses a prime minister with a president",
+   "Thinks prime ministers serve a fixed term",
+   "Thinks the House of Lords picks the government"
+  ],
+  "explanation": "This is right. A party can change its leader while in government, and the prime minister depends on the support of the Commons.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-european-history-4",
+  "courseId": "ap-european-history",
+  "unitNumber": 6,
+  "difficulty": 4,
+  "studentName": "Annika",
+  "personality": "overconfident",
+  "prompt": "Why did industrialization start in Britain?",
+  "lines": [
+   "It wasn't one single cause.",
+   "Britain had coal and iron close to water transport.",
+   "It also had money to invest and stable property laws.",
+   "Farming changes freed up workers, so it all came together there first."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks one invention caused industrialization",
+   "Thinks industrialization began everywhere at once",
+   "Thinks factories came before any farming changes",
+   "Thinks Britain had no natural resources",
+   "Thinks workers' lives improved right away"
+  ],
+  "explanation": "This is a sound explanation. It gives several causes that historians commonly use and shows how they fit together.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-human-geography-4",
+  "courseId": "ap-human-geography",
+  "unitNumber": 6,
+  "difficulty": 4,
+  "studentName": "Soraya",
+  "personality": "anxious",
+  "prompt": "A country's largest city has 9 million people and its second largest has 1 million. What does that tell you?",
+  "lines": [
+   "The rank-size rule says the second city should have about half, so 4.5 million.",
+   "It only has 1 million, so this doesn't fit that rule.",
+   "The largest is more than twice the second.",
+   "I think that makes it a primate city."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks every capital is a primate city",
+   "Confuses a primate city with a megacity",
+   "Thinks the rank-size rule fits every country",
+   "Thinks a primate city is the oldest city",
+   "Confuses population size with density"
+  ],
+  "explanation": "This is correct. A primate city is more than twice the size of the next largest city, so this country doesn't follow the rank-size rule.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-macroeconomics-4",
+  "courseId": "ap-macroeconomics",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Rowan",
+  "personality": "careful",
+  "prompt": "The central bank keeps growing the money supply fast while real output stays flat. What happens in the long run?",
+  "lines": [
+   "In the long run output depends on resources and technology.",
+   "So more money doesn't make the economy produce more.",
+   "The extra money pushes prices up.",
+   "The long-run result is inflation with the same real GDP."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks more money raises real output in the long run",
+   "Confuses nominal and real GDP",
+   "Thinks inflation is caused only by greedy sellers",
+   "Thinks the money supply has no effect on prices",
+   "Confuses the short run with the long run"
+  ],
+  "explanation": "This is right. In the long run, money growth that is faster than output growth leads to higher prices.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-microeconomics-4",
+  "courseId": "ap-microeconomics",
+  "unitNumber": 4,
+  "difficulty": 4,
+  "studentName": "Lars",
+  "personality": "overconfident",
+  "prompt": "A monopoly has a marginal cost of $10. Will it charge $10?",
+  "lines": [
+   "No, it will charge more than that.",
+   "It picks the quantity where marginal revenue equals marginal cost.",
+   "Then it goes up to the demand curve to find the price.",
+   "Demand is above marginal revenue, so the price ends up above $10."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks a monopoly sets price equal to marginal cost",
+   "Thinks a monopoly can charge any price and sell the same amount",
+   "Confuses marginal revenue with price for a monopoly",
+   "Thinks a monopoly always makes a profit",
+   "Thinks a monopoly maximizes revenue instead of profit"
+  ],
+  "explanation": "This is correct. A monopoly sets output where MR = MC and reads the price from the demand curve, which is higher.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-psychology-4",
+  "courseId": "ap-psychology",
+  "unitNumber": 4,
+  "difficulty": 4,
+  "studentName": "Indra",
+  "personality": "chatty",
+  "prompt": "Someone falls in a busy station and nobody helps. Does that mean the people there don't care?",
+  "lines": [
+   "Not necessarily.",
+   "When lots of people are around, each person feels less responsible.",
+   "That's the bystander effect, and it's about the situation.",
+   "The same people might help if they were the only one there."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks people in crowds are uncaring",
+   "Confuses the bystander effect with conformity",
+   "Thinks more witnesses always means more help",
+   "Explains behavior by personality and ignores the situation",
+   "Confuses diffusion of responsibility with obedience"
+  ],
+  "explanation": "This is right. Responsibility spreads across a crowd, so the situation explains the behavior better than personality does.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-united-states-government-and-politics-4",
+  "courseId": "ap-united-states-government-and-politics",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Calla",
+  "personality": "careful",
+  "prompt": "Can Congress do anything after the Supreme Court rules a federal law unconstitutional?",
+  "lines": [
+   "Yes, it has a few options.",
+   "Congress can rewrite the law so it fits the ruling.",
+   "It can also propose a constitutional amendment, which the states would have to ratify.",
+   "It can't simply pass the same law again to overrule the Court."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks Supreme Court rulings can never be answered",
+   "Thinks Congress can overrule the Court with a normal vote",
+   "Thinks the president can cancel a Court ruling",
+   "Thinks the Court can write new laws",
+   "Confuses judicial review with a veto"
+  ],
+  "explanation": "This is correct. Congress can revise the law or start the amendment process, but an ordinary law can't override a constitutional ruling.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-world-history-modern-4",
+  "courseId": "ap-world-history-modern",
+  "unitNumber": 1,
+  "difficulty": 4,
+  "studentName": "Idris",
+  "personality": "careful",
+  "prompt": "How did the Song Dynasty choose many of its government officials?",
+  "lines": [
+   "Many officials had to pass civil service exams.",
+   "The exams were based on Confucian texts.",
+   "In theory most men could take them, but studying took years and money.",
+   "So it opened some doors, but wealthy families still had an advantage."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks exams made Song society fully equal",
+   "Thinks all officials inherited their jobs",
+   "Thinks the exams tested military skill only",
+   "Thinks Confucianism disappeared under the Song",
+   "Confuses the Song with the Mongol Yuan dynasty"
+  ],
+  "explanation": "This is right. The exams rewarded learning and allowed some mobility, though wealth still mattered a lot.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-computer-science-principles-4",
+  "courseId": "ap-computer-science-principles",
+  "unitNumber": 3,
+  "difficulty": 4,
+  "studentName": "Wren",
+  "personality": "rushed",
+  "prompt": "x ← 5, y ← x, x ← 8. What are x and y now?",
+  "lines": [
+   "x ← 5 so x is 5.",
+   "y ← x copies the 5 into y.",
+   "x ← 8 changes x only.",
+   "So x is 8 and y is still 5."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks y keeps following x after y ← x",
+   "Thinks an assignment works in both directions",
+   "Thinks a variable can hold all its old values",
+   "Confuses assignment with testing for equality",
+   "Thinks a variable can't be changed"
+  ],
+  "explanation": "This is correct. Assignment copies the value at that moment, so changing x later doesn't change y.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-precalculus-4",
+  "courseId": "ap-precalculus",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Bodhi",
+  "personality": "anxious",
+  "prompt": "Solve 2^x = 2^(3x − 4).",
+  "lines": [
+   "The bases are the same, so the exponents must be equal.",
+   "x = 3x − 4",
+   "4 = 2x",
+   "x = 2, and I checked it. Both sides are 4."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks exponents can be set equal even with different bases",
+   "Multiplies the base by the exponent",
+   "Adds exponents when an equation has an equal sign",
+   "Thinks exponential equations always need logarithms",
+   "Forgets that exponential functions are one-to-one"
+  ],
+  "explanation": "This is correct. Equal bases let you set the exponents equal, and 2² = 2^(6 − 4) = 4 confirms it.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-statistics-4",
+  "courseId": "ap-statistics",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Noemi",
+  "personality": "overconfident",
+  "prompt": "A fair coin lands heads 6 times in a row. What is the chance of tails next?",
+  "lines": [
+   "It's still 0.5.",
+   "The coin doesn't remember the last 6 flips.",
+   "Six heads in a row is rare, but that part already happened.",
+   "Each flip is independent so nothing is due."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks an outcome is due after a streak",
+   "Thinks a streak makes itself more likely to continue",
+   "Confuses independent with mutually exclusive",
+   "Thinks the law of large numbers fixes the next flip",
+   "Multiplies probabilities of events that already happened"
+  ],
+  "explanation": "This is right. The flips are independent, so past results don't change the probability of the next one.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-chemistry-4",
+  "courseId": "ap-chemistry",
+  "unitNumber": 6,
+  "difficulty": 4,
+  "studentName": "Ilse",
+  "personality": "careful",
+  "prompt": "Ice melts in your hand. Is melting endothermic or exothermic for the ice?",
+  "lines": [
+   "My hand feels cold, so heat is leaving my hand.",
+   "That heat goes into the ice.",
+   "The ice takes in energy to loosen the forces between its molecules.",
+   "So melting is endothermic, and the ice stays at 0°C while it melts."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks feeling cold means the process gives off heat",
+   "Thinks temperature must rise whenever heat is added",
+   "Thinks melting breaks the covalent bonds in water",
+   "Confuses the system with the surroundings",
+   "Thinks melting gives off energy"
+  ],
+  "explanation": "This is correct. The ice absorbs heat from the hand, and its temperature stays constant during the phase change.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-environmental-science-4",
+  "courseId": "ap-environmental-science",
+  "unitNumber": 3,
+  "difficulty": 4,
+  "studentName": "Dashiell",
+  "personality": "chatty",
+  "prompt": "A deer population grows fast, then levels off near 500. What happened?",
+  "lines": [
+   "At first there was plenty of food so it grew quickly.",
+   "As it got crowded, food ran short and fewer fawns survived.",
+   "So growth slowed down until births and deaths were about equal.",
+   "500 is around the carrying capacity, but that number could change if the habitat changes."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks carrying capacity never changes",
+   "Thinks a population stops having births at carrying capacity",
+   "Confuses exponential and logistic growth",
+   "Thinks density-dependent factors include weather",
+   "Thinks all populations grow without limits"
+  ],
+  "explanation": "This is right. It describes logistic growth, and carrying capacity does depend on the state of the habitat.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-physics-1-algebra-based-4",
+  "courseId": "ap-physics-1-algebra-based",
+  "unitNumber": 3,
+  "difficulty": 4,
+  "studentName": "Anouk",
+  "personality": "anxious",
+  "prompt": "You carry a 20 N bag across a flat room at constant speed. How much work does your upward force do on the bag?",
+  "lines": [
+   "I push up on the bag with 20 N.",
+   "The bag moves sideways, not up.",
+   "The force and the motion are at 90°, and cos 90° is 0.",
+   "So my upward force does 0 J, even though my arm gets tired."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks getting tired means work was done on the object",
+   "Thinks work is force times distance in any direction",
+   "Confuses work with power",
+   "Thinks constant speed needs a net force",
+   "Thinks any applied force does positive work"
+  ],
+  "explanation": "This is correct. A force perpendicular to the displacement does no work on the bag.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-physics-2-algebra-based-4",
+  "courseId": "ap-physics-2-algebra-based",
+  "unitNumber": 14,
+  "difficulty": 4,
+  "studentName": "Leopold",
+  "personality": "careful",
+  "prompt": "Light goes from air into glass. What happens to its frequency, speed and wavelength?",
+  "lines": [
+   "The frequency is set by the source, so it stays the same.",
+   "Light travels more slowly in glass.",
+   "v = fλ, so if v drops and f doesn't change, λ has to drop.",
+   "The wavelength in the glass is shorter."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks frequency changes when light enters a new material",
+   "Thinks light speeds up in glass",
+   "Thinks wavelength never changes",
+   "Confuses frequency with amplitude",
+   "Thinks light keeps the same speed in all materials"
+  ],
+  "explanation": "This is correct. Frequency stays constant across a boundary, so the wavelength shrinks along with the speed.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-physics-c-electricity-and-magnetism-4",
+  "courseId": "ap-physics-c-electricity-and-magnetism",
+  "unitNumber": 10,
+  "difficulty": 4,
+  "studentName": "Saoirse",
+  "personality": "overconfident",
+  "prompt": "A charged capacitor is unplugged from its battery. Then its plates are pulled apart. What happens to the stored energy?",
+  "lines": [
+   "Q can't change because nothing is connected.",
+   "C = ε₀A/d, so a bigger d makes C smaller.",
+   "U = Q²/(2C), so U goes up.",
+   "That energy comes from the work done pulling the plates apart."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks voltage stays fixed after the battery is removed",
+   "Thinks energy must drop when capacitance drops",
+   "Thinks charge leaks off when the plates move",
+   "Confuses capacitance with charge",
+   "Thinks plate distance has no effect on capacitance"
+  ],
+  "explanation": "This is right. With fixed charge, a smaller capacitance means more stored energy, supplied by whoever pulls the plates.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-physics-c-mechanics-4",
+  "courseId": "ap-physics-c-mechanics",
+  "unitNumber": 1,
+  "difficulty": 4,
+  "studentName": "Mattias",
+  "personality": "rushed",
+  "prompt": "x(t) = t³ − 3t². When is the acceleration zero?",
+  "lines": [
+   "v = 3t² − 6t",
+   "a = 6t − 6",
+   "a = 0 when t = 1",
+   "v is −3 there, so it's still moving even though a is 0."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks zero acceleration means zero velocity",
+   "Finds where velocity is zero instead of acceleration",
+   "Confuses the first and second derivatives",
+   "Thinks negative velocity means slowing down",
+   "Thinks acceleration is position divided by time squared"
+  ],
+  "explanation": "This is correct. Both derivatives are right, and v(1) = 3 − 6 = −3, so the object is moving when a = 0.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-chinese-language-and-culture-4",
+  "courseId": "ap-chinese-language-and-culture",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Elodie",
+  "personality": "careful",
+  "prompt": "你周末做了什么?(What did you do on the weekend?)",
+  "lines": [
+   "星期六我去了图书馆。",
+   "我在那儿看了两本书。",
+   "星期天我没去学校,因为学校不上课。",
+   "我在家帮妈妈做饭。"
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Uses 了 together with 没 for past actions",
+   "Puts the time word at the end of the sentence",
+   "Uses 二 in place of 两 before a measure word",
+   "Leaves out the measure word",
+   "Uses 是 to link a noun and an adjective"
+  ],
+  "explanation": "This is correct. 了 marks finished actions, 没 is used without 了, and 两本书 has the right number word and measure word.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-french-language-and-culture-4",
+  "courseId": "ap-french-language-and-culture",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Garrett",
+  "personality": "anxious",
+  "prompt": "Décrivez une fête que vous avez aimée. (Describe a party you liked.)",
+  "lines": [
+   "L'été dernier, je suis allé à une fête chez mon ami.",
+   "Il faisait beau et tout le monde dansait.",
+   "Nous avons mangé un gâteau que sa mère avait préparé.",
+   "Je suis rentré à minuit."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Uses avoir with aller in the passé composé",
+   "Uses the passé composé for descriptions",
+   "Forgets agreement with être verbs",
+   "Confuses the imparfait with the conditional",
+   "Uses the present tense for finished actions"
+  ],
+  "explanation": "This is correct. It uses être with aller and rentrer, the imparfait for description, and the plus-que-parfait for the earlier action.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-german-language-and-culture-4",
+  "courseId": "ap-german-language-and-culture",
+  "unitNumber": 6,
+  "difficulty": 4,
+  "studentName": "Corinne",
+  "personality": "careful",
+  "prompt": "Warum ist Umweltschutz wichtig? (Why is protecting the environment important?)",
+  "lines": [
+   "Umweltschutz ist wichtig, weil wir nur eine Erde haben.",
+   "Ich fahre mit dem Fahrrad zur Schule.",
+   "Obwohl es manchmal regnet, nehme ich nicht das Auto.",
+   "Wenn alle etwas tun, können wir viel ändern."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Puts the verb second after weil",
+   "Uses the accusative after mit",
+   "Forgets to put the main verb first after a subordinate clause",
+   "Confuses wenn and wann",
+   "Puts the infinitive next to the modal verb"
+  ],
+  "explanation": "This is correct. The verbs go last after weil, obwohl and wenn, the main clause then starts with its verb, and mit takes the dative.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-italian-language-and-culture-4",
+  "courseId": "ap-italian-language-and-culture",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Davide",
+  "personality": "chatty",
+  "prompt": "Racconta una festa della tua famiglia. (Describe a family celebration.)",
+  "lines": [
+   "A Natale siamo andati tutti dai nonni.",
+   "Mia nonna ha preparato le lasagne, e le abbiamo mangiate tutte.",
+   "Mentre mangiavamo, mio zio raccontava storie.",
+   "È stata una bella giornata."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Uses avere with andare in the passato prossimo",
+   "Forgets participle agreement with a direct object pronoun",
+   "Uses the article with singular family members after mio or mia",
+   "Uses the passato prossimo for background actions",
+   "Confuses dai with dei"
+  ],
+  "explanation": "This is correct. Andare takes essere, mangiate agrees with le, and singular family members take no article with mia and mio.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-japanese-language-and-culture-4",
+  "courseId": "ap-japanese-language-and-culture",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Sadie",
+  "personality": "careful",
+  "prompt": "日本の食べ物は好きですか。(Do you like Japanese food?)",
+  "lines": [
+   "はい、日本の食べ物が大好きです。",
+   "昨日、母とすしを食べました。",
+   "すしはとてもおいしかったです。",
+   "来週、ラーメンを食べに行きます。"
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Uses を with 好き",
+   "Says おいしいでした for the past tense",
+   "Uses は to mark every noun",
+   "Uses the present form for finished actions",
+   "Uses で to mark the purpose of going"
+  ],
+  "explanation": "This is correct. 好き takes が, the past of おいしい is おいしかった, and 食べに行きます shows purpose.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-latin-4",
+  "courseId": "ap-latin",
+  "unitNumber": 4,
+  "difficulty": 4,
+  "studentName": "Hugo",
+  "personality": "rushed",
+  "prompt": "Translate: Puellae poeta rosam dat.",
+  "lines": [
+   "poeta ends in -a but it's a masculine noun and it's the subject.",
+   "rosam is accusative so it's the thing given.",
+   "puellae is dative here, because dat needs someone to give to.",
+   "The poet gives a rose to the girl."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks the first noun is always the subject",
+   "Thinks all nouns ending in -a are feminine",
+   "Reads puellae as nominative plural even with a singular verb",
+   "Confuses the dative and the accusative",
+   "Ignores the ending of the verb"
+  ],
+  "explanation": "This is correct. The verb is singular, so poeta is the subject and puellae is the dative indirect object.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-spanish-language-and-culture-4",
+  "courseId": "ap-spanish-language-and-culture",
+  "unitNumber": 2,
+  "difficulty": 4,
+  "studentName": "Mabel",
+  "personality": "anxious",
+  "prompt": "¿Qué hacías cuando eras niño o niña? (What did you use to do as a child?)",
+  "lines": [
+   "Cuando era niña, vivía en un pueblo pequeño.",
+   "Todos los veranos íbamos a la playa.",
+   "Un día encontré un perro y lo llevé a casa.",
+   "Mis padres me dijeron que podía quedármelo."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Uses the preterite for habits in the past",
+   "Uses the imperfect for one finished event",
+   "Confuses ser and estar for age and origin",
+   "Puts object pronouns after a conjugated verb",
+   "Confuses por and para"
+  ],
+  "explanation": "This is correct. The imperfect covers habits and background, and the preterite covers the single events.",
+  "correction": null
+ },
+ {
+  "id": "seed-ap-spanish-literature-and-culture-4",
+  "courseId": "ap-spanish-literature-and-culture",
+  "unitNumber": 6,
+  "difficulty": 4,
+  "studentName": "Nicolás",
+  "personality": "careful",
+  "prompt": "¿Por qué no aparece Pepe el Romano en La casa de Bernarda Alba?",
+  "lines": [
+   "Pepe nunca sale al escenario, pero todos hablan de él.",
+   "Su ausencia muestra que los hombres tienen poder aun cuando no están.",
+   "También nos deja encerrados en la casa con las hijas.",
+   "Es una decisión de Lorca, no un descuido."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Cree que un personaje ausente no es importante",
+   "Cree que Bernarda representa la libertad",
+   "Confunde al autor con un personaje",
+   "Cree que la casa es solo un decorado",
+   "Cree que la obra termina con una boda"
+  ],
+  "explanation": "This is a sound reading. Pepe never appears on stage, and his absence adds to the sense of confinement and of male power.",
+  "correction": null
  }
 ]

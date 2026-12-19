@@ -1,1 +1,51 @@
-{}
+{
+ "seed-calc-1-1": {
+  "version": "e1d243fa78ec",
+  "ok": true
+ },
+ "seed-calc-1-2": {
+  "version": "174f9b449f01",
+  "ok": true
+ },
+ "seed-calc-2-1": {
+  "version": "fafec6d8d709",
+  "ok": true
+ },
+ "seed-calc-2-2": {
+  "version": "45ca8d74ef15",
+  "ok": true
+ },
+ "seed-calc-3-1": {
+  "version": "9f2b2efdf2a9",
+  "ok": true
+ },
+ "seed-calc-3-2": {
+  "version": "8b14bf5e22b7",
+  "ok": true
+ },
+ "seed-calc-4-1": {
+  "version": "59cc63b987b2",
+  "ok": false,
+  "problem": "Key incorrectly marks line 2; the actual error is line 3 (treating A as constant)."
+ },
+ "seed-calc-4-2": {
+  "version": "35bdb652c75a",
+  "ok": true
+ },
+ "seed-calc-5-1": {
+  "version": "2a936e18b7fa",
+  "ok": true
+ },
+ "seed-calc-5-2": {
+  "version": "3b189bbf43d1",
+  "ok": true
+ },
+ "seed-calc-6-1": {
+  "version": "adc045424aba",
+  "ok": true
+ },
+ "seed-calc-6-2": {
+  "version": "4fb7f9d8e4c7",
+  "ok": true
+ }
+}

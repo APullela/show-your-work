@@ -47,11 +47,13 @@ async function check(batch) {
       response_format: { type: "json_schema", json_schema: { name: "checks", strict: true, schema } },
     }),
   });
-  if (response.status === 429) return { wait: 60 }; // Look often: the live site shares this limit and may take the next free request
+  // The live site shares this free daily limit, and teachers come first.
+  if (response.status === 429) return { wait: 3600 };
+  const spare = Number(response.headers.get("x-ratelimit-remaining-requests") ?? 0);
   if (!response.ok) return { wait: 60, error: `${response.status} ${(await response.text()).slice(0, 200)}` };
   try {
     const { results } = JSON.parse((await response.json()).choices[0].message.content);
-    if (results.length === batch.length && results.every((r, i) => r.item === i + 1)) return { results };
+    if (results.length === batch.length && results.every((r, i) => r.item === i + 1)) return { results, spare };
   } catch {}
   return { wait: 60, error: "The answer had the wrong shape." };
 }
@@ -61,7 +63,7 @@ console.log(`${todo.length} questions to check.`);
 let errors = 0;
 while (todo.length && errors < 8) {
   const batch = todo.slice(0, BATCH);
-  const { results, wait, error } = await check(batch).catch((e) => ({ wait: 60, error: e.message }));
+  const { results, spare, wait, error } = await check(batch).catch((e) => ({ wait: 60, error: e.message }));
   if (results) {
     errors = 0;
     const checks = readChecks();
@@ -72,6 +74,7 @@ while (todo.length && errors < 8) {
     writeFileSync(CHECKS, JSON.stringify(checks, null, 1) + "\n");
     todo.splice(0, BATCH);
     console.log(`${todo.length} left.`);
+    if (spare < 50 && todo.length) await sleep(3600_000);
   } else {
     if (error) { errors++; console.log(error); }
     await sleep((wait + 2) * 1000);
