@@ -13,7 +13,7 @@ import { SheetSkeleton, WorkSheet } from "./work-sheet";
 
 type Step = "line" | "name" | "feedback" | "result";
 
-export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; aiEnabled: boolean }) {
+export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: string; aiEnabled: boolean; isGuest: boolean }) {
   const router = useRouter();
   const [question, setQuestion] = useState<PublicQuestion | null>(null);
   const [step, setStep] = useState<Step>("line");
@@ -162,7 +162,7 @@ export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; ai
                   <ul className="space-y-2 pt-5">
                     {question.options.map((o) => (
                       <li key={o}>
-                        <button onClick={() => { setMisconception(o); setOwnWords(false); go("feedback"); }} className="min-h-13 w-full rounded-xl border-2 border-line px-4 py-3 text-left transition-colors hover:border-ink hover:bg-mark">{o}</button>
+                        <button onClick={() => { setMisconception(o); setOwnWords(false); go("feedback"); }} className="min-h-13 w-full rounded-xl border-2 border-ink px-4 py-3 text-left transition-colors hover:bg-mark">{o}</button>
                       </li>
                     ))}
                   </ul>
@@ -230,7 +230,7 @@ export function PracticeRoom({ practiceId, aiEnabled }: { practiceId: string; ai
                     </>
                   )}
                   {!result.aiEnabled && <p className="rounded-xl bg-wash px-4 py-3 text-soft">Feedback coaching and student replies need AI, which isn&apos;t set up here yet. Your diagnosis still counts.</p>}
-                  <button className="btn w-full text-lg" onClick={next}>{question.position >= question.total ? "See my report" : "Next student"}</button>
+                  <button className="btn w-full text-lg" onClick={next}>{question.position >= question.total ? (isGuest ? "Finish" : "See my report") : "Next student"}</button>
                 </div>
               )}
             </motion.section>

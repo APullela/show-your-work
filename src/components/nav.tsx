@@ -9,9 +9,18 @@ import { authClient } from "@/lib/auth-client";
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold whitespace-nowrap">
-      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden>
-        <rect width="32" height="32" rx="7" fill="#ffd23f" />
-        <path d="M9 9l14 14M23 9L9 23" stroke="#c8193c" strokeWidth="4.5" strokeLinecap="round" />
+      <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden className="shrink-0">
+  <rect width="64" height="64" rx="15" fill="#1c1d3b"/>
+  <path d="M15 17c9 8 24 22 34 31" stroke="#ff5470" strokeWidth="10" strokeLinecap="round" fill="none"/>
+  <g transform="rotate(45 32 32)">
+    <rect x="25" y="4" width="14" height="50" fill="#1c1d3b"/>
+    <path d="M27 13V9a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v4z" fill="#ff9fb8"/>
+    <path d="M27 13h10v4H27z" fill="#dfe3ec"/>
+    <path d="M27 17h10v28H27z" fill="#ffd23f"/>
+    <path d="M33.500 17H37v28h-3.500z" fill="#f2b705"/>
+    <path d="M27 45h10l-5 12z" fill="#ffe3bd"/>
+    <path d="M30.300 53h3.400L32 57z" fill="#fff"/>
+  </g>
       </svg>
       <span className={compact ? "max-[480px]:sr-only" : ""}>Wrong on Purpose</span>
     </Link>
@@ -50,9 +59,9 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
       <div className="wrap flex h-16 items-center justify-between gap-3">
         <Logo compact />
         <div className="flex items-center gap-2">
-          <nav className="flex" aria-label="Main">
+          <nav className="flex gap-1.5 sm:gap-2" aria-label="Main">
             {tabs.map((t) => (
-              <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className={`relative px-3 py-2.5 font-bold whitespace-nowrap sm:px-4 ${"wide" in t ? "max-[520px]:hidden" : ""}`}>
+              <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className={`relative rounded-full border-2 border-ink px-2.5 py-2 font-bold whitespace-nowrap sm:px-4 ${"wide" in t ? "max-[520px]:hidden" : ""}`}>
                 {t.active && (
                   <motion.span layoutId="tab" className="absolute inset-0 rounded-full bg-desk" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                 )}
@@ -76,20 +85,20 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 z-30 mt-2 w-60 origin-top-right rounded-xl border-2 border-line bg-white p-2 shadow-xl"
+                  className="absolute right-0 z-30 mt-2 w-60 origin-top-right rounded-xl border-2 border-line bg-white p-2 shadow-xl space-y-2"
                 >
                   <p className="truncate px-3 py-2 text-soft">{teacher.name}</p>
-                  <Link href="/credits" className="block rounded-lg px-3 py-2.5 font-bold hover:bg-wash min-[521px]:hidden">Credits</Link>
+                  <Link href="/credits" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark min-[521px]:hidden">Credits</Link>
                   {teacher.isGuest && (
-                    <Link href="/login?save=1" className="block rounded-lg px-3 py-2.5 font-bold hover:bg-wash">Save my scores</Link>
+                    <Link href="/login?save=1" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark">Create a free account</Link>
                   )}
                   {teacher.isGuest ? (
-                    <HoldButton onConfirm={leave} className="block w-full rounded-lg px-3 py-2.5 text-left font-bold hover:bg-wash">
+                    <HoldButton onConfirm={leave} className="block w-full rounded-lg border-2 border-ink px-3 py-2 text-left font-bold hover:bg-mark">
                       Hold to end session
-                      <span className="block text-base font-normal text-soft">Guest scores will be lost</span>
+                      <span className="block text-base font-normal text-soft">Your practice will be lost</span>
                     </HoldButton>
                   ) : (
-                    <button onClick={leave} className="block w-full rounded-lg px-3 py-2.5 text-left font-bold hover:bg-wash">Log out</button>
+                    <button onClick={leave} className="block w-full rounded-lg border-2 border-ink px-3 py-2 text-left font-bold hover:bg-mark">Log out</button>
                   )}
                 </motion.div>
               )}

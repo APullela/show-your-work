@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { AccountNeeded } from "@/components/account-needed";
 import { AgainButton } from "@/components/again-button";
 import { CoachingCard, Tick } from "@/components/coaching-card";
 import { ChatLog } from "@/components/chat";
@@ -24,6 +25,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
   if (!run) notFound();
   const results = await getResults(teacher.id, id);
   if (!results.length) redirect(`/practice/${id}`);
+  if (teacher.isGuest) return <><Nav teacher={teacher} /><AccountNeeded reportId={id} helped={results.length} /></>;
 
   const course = getCourse(run.courseId)!;
   const total = summary(results);
@@ -71,8 +73,8 @@ export default async function Report({ params }: { params: Promise<{ id: string 
         <section className="wrap pb-16">
           <h2 className="pb-2 text-2xl font-bold">Each student</h2>
           {results.map(({ attempt: a, question: q }) => (
-            <details key={a.id} className="group border-b-2 border-line">
-              <summary className="flex min-h-16 list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
+            <details key={a.id} className="group pb-3">
+              <summary className="flex min-h-16 list-none items-center gap-3 rounded-xl border-2 border-ink px-4 py-3 hover:bg-mark [&::-webkit-details-marker]:hidden">
                 <Tick ok={Boolean(a.lineCorrect && a.misconceptionCorrect)} label={a.lineCorrect && a.misconceptionCorrect ? "Solved" : "Worth another look"} />
                 <span className="min-w-0 grow"><b>{q.studentName}</b><span className="block text-base text-soft">{q.misconception ?? "No mistake"}</span></span>
                 <b>{scoreOf(a)}</b>

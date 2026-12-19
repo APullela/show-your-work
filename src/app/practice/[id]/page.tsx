@@ -20,7 +20,7 @@ export default async function Practice({ params }: { params: Promise<{ id: strin
     <>
       <Nav teacher={teacher} />
       <main className="dots grow" style={{ backgroundColor: CATEGORY_COLOR[getCourse(run.courseId)!.category] }}>
-        <div className="wrap py-8 sm:py-10"><PracticeRoom practiceId={id} aiEnabled={aiEnabled()} /></div>
+        <div className="wrap py-8 sm:py-10"><PracticeRoom practiceId={id} aiEnabled={aiEnabled()} isGuest={teacher.isGuest} /></div>
       </main>
     </>
   );

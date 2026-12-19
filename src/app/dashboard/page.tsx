@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AccountNeeded } from "@/components/account-needed";
 import { Nav } from "@/components/nav";
 import { Bars, Missed, Stat } from "@/components/report-bits";
 import { TrendChart } from "@/components/trend-chart";
@@ -11,6 +12,7 @@ export const metadata: Metadata = { title: "Score report" };
 
 export default async function Dashboard() {
   const teacher = await requireTeacher();
+  if (teacher.isGuest) return <><Nav teacher={teacher} /><AccountNeeded /></>;
   const results = await getResults(teacher.id);
 
   if (!results.length) {
@@ -41,7 +43,7 @@ export default async function Dashboard() {
         <div className="dots bg-desk">
           <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-8 py-10 sm:py-14">
             <div>
-              <h1 className="text-4xl font-bold">{teacher.isGuest ? "Your score report" : `${teacher.name.split(" ")[0]}'s score report`}</h1>
+              <h1 className="text-4xl font-bold">{teacher.name.split(" ")[0]}&apos;s score report</h1>
               <dl className="tiles">
                 <Stat label="Average score" value={String(total.score)} />
                 <Stat label="Students helped" value={String(results.length)} />
@@ -51,9 +53,6 @@ export default async function Dashboard() {
             <Link href="/setup" className="btn">Practice now</Link>
           </div>
         </div>
-        {teacher.isGuest && (
-          <p className="wrap pt-6"><Link href="/login?save=1" className="link">Create an account</Link> to keep these scores when you leave.</p>
-        )}
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
           <section><h2 className="pb-5 text-2xl font-bold">{strong.length ? "Work on these" : "Score by unit"}</h2><Bars rows={weak} showCourse /></section>
           <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} /></section>
@@ -65,8 +64,8 @@ export default async function Dashboard() {
             <h2 className="pb-3 text-2xl font-bold">Past sessions</h2>
             <ul>
               {[...sessions].reverse().slice(0, 10).map((s) => (
-                <li key={s.id} className="border-b-2 border-line">
-                  <Link href={`/report/${s.id}`} className="flex min-h-14 items-center justify-between gap-4 rounded-lg px-2 py-2 hover:bg-mark">
+                <li key={s.id} className="pb-3">
+                  <Link href={`/report/${s.id}`} className="flex min-h-14 items-center justify-between gap-4 rounded-xl border-2 border-ink px-4 py-2 hover:bg-mark">
                     <span><b>{s.course}</b><span className="block text-base text-soft">{day(s.date)} · {s.count} {s.count === 1 ? "question" : "questions"}</span></span><b>{s.score}</b>
                   </Link>
                 </li>

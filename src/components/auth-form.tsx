@@ -4,7 +4,7 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { BusyButton } from "./busy-button";
 
-export function AuthForm({ saving }: { saving: boolean }) {
+export function AuthForm({ saving, next }: { saving: boolean; next: string }) {
   const [mode, setMode] = useState<"login" | "signup">(saving ? "signup" : "login");
   const [busy, setBusy] = useState<"form" | "guest" | null>(null);
   const [error, setError] = useState("");
@@ -14,7 +14,7 @@ export function AuthForm({ saving }: { saving: boolean }) {
     setBusy(which);
     setError("");
     const { error } = await request.catch(() => ({ error: { message: undefined, status: 0 } }));
-    if (!error) return window.location.assign(saving ? "/dashboard" : "/setup");
+    if (!error) return window.location.assign(next);
     setBusy(null);
     if (error.status === 429) setError("Too many tries. Wait a minute, then try again.");
     else if (error.status === 401) setError("That email and password don't match.");
@@ -23,8 +23,8 @@ export function AuthForm({ saving }: { saving: boolean }) {
 
   return (
     <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl sm:p-9">
-      <h1 className="text-3xl font-bold">{saving ? "Save your scores" : signup ? "Create your account" : "Welcome back"}</h1>
-      <p className="pt-2 text-soft">{signup ? "Your reports are private to you." : "Log in to pick up where you left off."}</p>
+      <h1 className="text-3xl font-bold">{saving ? "Get your score report" : signup ? "Create your account" : "Welcome back"}</h1>
+      <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "It's free, and your reports are private to you." : "Log in to pick up where you left off."}</p>
       <form
         className="space-y-4 pt-6"
         onSubmit={(e) => {
@@ -64,6 +64,7 @@ export function AuthForm({ saving }: { saving: boolean }) {
           <BusyButton quiet busy={busy === "guest"} disabled={busy !== null} className="w-full" onClick={() => finish("guest", authClient.signIn.anonymous())}>
             Try it as a guest
           </BusyButton>
+          <p className="pt-3 text-center text-base text-soft">Guests can practice, but we can&apos;t create or save a score report without a free account.</p>
         </div>
       )}
     </div>

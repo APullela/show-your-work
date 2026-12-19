@@ -10,6 +10,7 @@ const quick = Kalam({ variable: "--font-quick", subsets: ["latin"], weight: "400
 const neat = Patrick_Hand({ variable: "--font-neat", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://wrong-on-purpose.vercel.app"),
   title: { default: "Wrong on Purpose", template: "%s · Wrong on Purpose" },
   description: "Practice spotting student misconceptions and giving better feedback, before you're in front of a class.",
 };

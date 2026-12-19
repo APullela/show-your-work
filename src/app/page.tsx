@@ -3,6 +3,7 @@ import { Avatar } from "@/components/avatar";
 import { MagneticLink } from "@/components/effects";
 import { HeroSlider } from "@/components/hero-slider";
 import { Logo } from "@/components/nav";
+import { PopOut } from "@/components/pop-out";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
 import { getCourse } from "@/lib/courses";
@@ -90,8 +91,15 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <section className="dots overflow-hidden bg-[#8ec5ff]">
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
+          <p className="pt-3 pb-8 text-lg">Scroll to pop the paper apart, then pick a layer.</p>
+          <PopOut />
+        </div>
+      </section>
       <footer className="wrap py-8 text-base text-soft">
-        Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project. <Link href="/credits" className="link">Credits</Link>
+        Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project. <Link href="/credits" className="link ml-2">Credits</Link>
       </footer>
     </>
   );

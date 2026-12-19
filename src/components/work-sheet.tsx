@@ -40,9 +40,9 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, moo
           );
           const box = "relative flex min-h-13 w-full items-center px-2 py-2 text-left";
           return (
-            <li key={i} className={`border-b-2 border-rule transition-opacity duration-300 ${onSelect && selected !== null && selected !== i ? "opacity-45 hover:opacity-100 focus-within:opacity-100" : ""}`}>
+            <li key={i} className={`${onSelect ? "" : "border-b-2 border-rule"} transition-opacity duration-300 ${onSelect && selected !== null && selected !== i ? "opacity-45 hover:opacity-100 focus-within:opacity-100" : ""}`}>
               {onSelect ? (
-                <button type="button" onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Line ${i + 1}: ${line}`} className={`${box} rounded hover:bg-mark/60`}>{text}</button>
+                <button type="button" onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Line ${i + 1}: ${line}`} className={`${box} my-1 rounded-lg border-2 border-ink/55 hover:border-ink hover:bg-mark/60`}>{text}</button>
               ) : (
                 <div className={box}>{text}</div>
               )}

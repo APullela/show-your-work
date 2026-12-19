@@ -23,7 +23,15 @@
 html { scroll-padding-top: 5rem; }
 body { background: #fff; color: var(--color-ink); font-size: 17px; line-height: 1.55; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }
-button, [role="button"], summary { cursor: pointer; }
+/* A pencil for writing. Over anything clickable it turns into an eraser. */
+html, input, textarea {
+  cursor: url(/cursors/pencil.png) 3 3, auto;
+  cursor: image-set(url(/cursors/pencil.png) 1x, url(/cursors/pencil@2x.png) 2x) 3 3, auto;
+}
+a, button, [role="button"], summary, label:has(input[type="radio"]), input[type="range"], .ring-stage {
+  cursor: url(/cursors/eraser.png) 6 6, pointer;
+  cursor: image-set(url(/cursors/eraser.png) 1x, url(/cursors/eraser@2x.png) 2x) 6 6, pointer;
+}
 [tabindex="-1"]:focus-visible { outline: none; }
 :focus-visible:not([tabindex="-1"]) { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
 
@@ -32,17 +40,24 @@ button, [role="button"], summary { cursor: pointer; }
 
   .btn {
     position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    min-height: 52px; padding: 0.7rem 1.5rem; border-radius: 12px; overflow: hidden;
+    min-height: 52px; padding: 0.7rem 1.5rem; border: 2px solid var(--color-ink); border-radius: 12px; overflow: hidden;
     font-weight: 700; background: var(--color-blue); color: #fff; box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.22);
     transition: background-color 0.15s, box-shadow 0.15s, transform 0.15s var(--ease-out);
   }
   .btn:hover:not(:disabled) { background: #2638b8; }
   .btn:active:not(:disabled) { transform: translateY(2px) scale(0.98); box-shadow: none; }
+  .btn:disabled, button:disabled { cursor: not-allowed; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn[data-busy="true"] { opacity: 1; cursor: progress; }
-  .btn-quiet { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .btn-quiet { background: #fff; color: var(--color-ink); box-shadow: none; }
   .btn-quiet:hover:not(:disabled) { background: var(--color-wash); }
-  .link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  /* Text links sit in a box, so it's clear they can be clicked */
+  .link {
+    display: inline-block; padding: 0.2rem 0.7rem; border: 2px solid var(--color-ink); border-radius: 10px;
+    background: #fff; color: var(--color-ink); font-weight: 700; line-height: 1.4; transition: background-color 0.15s, transform 0.15s var(--ease-out);
+  }
+  .link:hover { background: var(--color-mark); }
+  .link:active { transform: translateY(1px) scale(0.98); }
 
   .field {
     width: 100%; min-height: 52px; padding: 0.7rem 1rem; border-radius: 12px; background: #fff;
@@ -115,6 +130,11 @@ button, [role="button"], summary { cursor: pointer; }
 
 .wave { animation: wave 2.4s linear infinite; }
 @keyframes wave { to { transform: translateX(16px); } }
+
+/* Exploded view at the bottom of the landing page */
+.pop-stage { height: 620px; display: grid; place-items: center; perspective: 1500px; }
+.pop-paper { position: relative; width: 390px; height: 290px; margin-top: 250px; transform-style: preserve-3d; }
+@media (max-width: 640px) { .pop-stage { height: 600px; zoom: 0.72; } }
 
 /* Cylinder carousel */
 .ring-stage { --w: 250px; --r: 400px; height: 350px; perspective: 1500px; overflow: hidden; display: grid; place-items: center; }

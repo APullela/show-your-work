@@ -74,7 +74,7 @@ export function HeroSlider() {
             setValue(Number(e.target.value));
           }}
           aria-label="Uncover the mistake in Jordan's work"
-          className="absolute inset-0 size-full cursor-ew-resize touch-pan-y opacity-0"
+          className="absolute inset-0 size-full touch-pan-y opacity-0"
         />
       </div>
       <figcaption className="pt-4 text-center font-bold">Drag to uncover the mistake</figcaption>

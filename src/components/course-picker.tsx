@@ -54,9 +54,9 @@ export function CoursePicker({ courses }: { courses: Course[] }) {
         <motion.div key="course" exit={{ opacity: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
           <h1 className="text-5xl font-bold">What do you teach?</h1>
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search all 42 AP courses" aria-label="Search courses" className="field mt-6 max-w-sm text-lg transition-[max-width] duration-300 ease-out focus:max-w-2xl" />
-          <div className="flex flex-wrap gap-1 pt-5" role="group" aria-label="Filter by subject">
+          <div className="flex flex-wrap gap-2 pt-5" role="group" aria-label="Filter by subject">
             {["All", ...new Set(courses.map((c) => c.category))].map((name) => (
-              <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className="relative min-h-11 rounded-full px-4 font-bold">
+              <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className="relative min-h-11 rounded-full border-2 border-ink bg-white px-4 font-bold">
                 {category === name && <motion.span layoutId="subject" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                 <span className={`relative transition-colors ${category === name ? "text-white" : ""}`}>{SHORT[name] ?? name}</span>
               </button>
@@ -66,7 +66,7 @@ export function CoursePicker({ courses }: { courses: Course[] }) {
             {shown.map((c) => (
                 <motion.li key={c.id} layout="position" transition={{ duration: 0.25 }}>
                   <Tilt className="h-full">
-                    <button onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className="group flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl p-4 text-left transition-shadow hover:shadow-xl sm:p-5" style={{ background: CATEGORY_COLOR[c.category] }}>
+                    <button onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className="group flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl border-2 border-ink p-4 text-left transition-shadow hover:shadow-xl sm:p-5" style={{ background: CATEGORY_COLOR[c.category] }}>
                       <span className="origin-left font-display text-5xl leading-none font-extrabold whitespace-nowrap transition-transform duration-300 ease-out group-hover:scale-115 group-hover:-rotate-4" aria-hidden>{COURSE_SIGN[c.id]}</span>
                       <b className="leading-tight">{c.name}</b>
                     </button>
@@ -102,8 +102,8 @@ export function CoursePicker({ courses }: { courses: Course[] }) {
 
 function Choice({ checked, onChange, title, text }: { checked: boolean; onChange: () => void; title: string; text: string }) {
   return (
-    <label className="relative block cursor-pointer rounded-xl px-4 py-3 has-focus-visible:outline-3 has-focus-visible:outline-[#3346d3]">
-      {checked && <motion.span layoutId="choice" className="absolute inset-0 rounded-xl bg-desk" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+    <label className="relative my-2 block rounded-xl border-2 border-ink px-4 py-3 transition-colors hover:bg-mark has-focus-visible:outline-3 has-focus-visible:outline-[#3346d3]">
+      {checked && <motion.span layoutId="choice" className="absolute inset-0 rounded-[10px] bg-desk" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
       <input type="radio" name="unit" checked={checked} onChange={onChange} className="sr-only" />
       <span className="relative block font-bold">{title}</span>
       <span className={`relative block text-base ${checked ? "" : "text-soft"}`}>{text}</span>

@@ -28,7 +28,7 @@ export function PaperRing({ papers }: { papers: RingPaper[] }) {
       role="group"
       aria-label="Examples of student mistakes. Use the left and right arrow keys to turn."
       tabIndex={0}
-      className="ring-stage cursor-grab touch-pan-y select-none active:cursor-grabbing"
+      className="ring-stage touch-pan-y select-none"
       onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, t: e.timeStamp }; speed.current = 0; }}
       onPointerMove={(e) => {
         if (!drag.current) return;
