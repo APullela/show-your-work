@@ -68,7 +68,7 @@ export function CoursePicker({ courses }: { courses: Course[] }) {
             {shown.map((c) => (
                 <motion.li key={c.id} layout="position" transition={{ duration: 0.25 }}>
                   <Tilt className="h-full">
-                    <button onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className="group flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl border-2 border-ink p-4 text-left transition-shadow hover:shadow-xl sm:p-5" style={{ background: CATEGORY_COLOR[c.category] }}>
+                    <button onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className="group flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl border-2 border-ink lift p-4 text-left sm:p-5" style={{ background: CATEGORY_COLOR[c.category] }}>
                       <span className="origin-left font-display text-5xl leading-none font-extrabold whitespace-nowrap transition-transform duration-300 ease-out group-hover:scale-115 group-hover:-rotate-4" aria-hidden>{COURSE_SIGN[c.id]}</span>
                       <b className="leading-tight">{c.name}</b>
                     </button>
@@ -79,7 +79,7 @@ export function CoursePicker({ courses }: { courses: Course[] }) {
           {shown.length === 0 && <p className="pt-6 text-soft">No course matches “{query}”. Try a subject, like “history”.</p>}
         </motion.div>
       ) : (
-        <motion.div key="unit" className="mx-auto max-w-3xl rounded-3xl bg-white px-4 pt-4 shadow-[0_16px_34px_-14px_rgb(28_29_59/0.35)] sm:px-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+        <motion.div key="unit" className="mx-auto max-w-3xl rounded-3xl border-2 border-ink bg-white px-4 pt-4 shadow-[6px_6px_0_var(--color-ink)] sm:px-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
           <button className="link py-2" onClick={() => setCourse(null)}>Change course</button>
           <motion.div initial={{ scale: 0.94, y: 14 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="my-4 flex items-center justify-between gap-6 rounded-2xl p-6" style={{ background: CATEGORY_COLOR[course.category] }}>
             <h1 className="text-4xl font-bold">{course.name}</h1>

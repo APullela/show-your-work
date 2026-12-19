@@ -49,7 +49,7 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
   }
 
   return (
-    <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl sm:p-9">
+    <div className="pop-card w-full max-w-md bg-white sm:p-9">
       <h1 className="text-3xl font-bold">{saving ? "Get your score report" : signup ? "Create your free account" : "Welcome back"}</h1>
       <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "Save your scores and get a report after every session. Only you can see it, unless you share it." : "Log in to pick up where you left off."}</p>
       <form

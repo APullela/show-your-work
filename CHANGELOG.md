@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **More pop.** Chunky buttons, sticker-style cards, doodles around the front page headline and a moving strip of real student mistakes.
 - **Email codes.** A 6-digit code confirms a new account's email, and "Forgot password?" sends a code to choose a new one. Both stay hidden until `EMAIL_USER` and `EMAIL_APP_PASSWORD` are set.
 - **Grand score report.** One account shares a code, another account adds it, and the scores are combined. Only names and scores are shared, and sharing can be stopped at any time.
 - **Improve my message.** Whole-class messages can be rewritten after the coaching too.

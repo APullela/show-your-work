@@ -25,7 +25,7 @@ export default async function Classes() {
           <ul className="grid gap-4 pt-8 sm:grid-cols-2 lg:grid-cols-3">
             {listClasses().map((c) => (
               <li key={c.id}>
-                <Link href={`/class/${c.id}`} className="flex h-full flex-col justify-between gap-5 rounded-2xl border-2 border-ink p-5 transition-shadow hover:shadow-xl" style={{ background: CATEGORY_COLOR[c.course.category] }}>
+                <Link href={`/class/${c.id}`} className="flex h-full flex-col justify-between gap-5 rounded-2xl border-2 border-ink lift p-5" style={{ background: CATEGORY_COLOR[c.course.category] }}>
                   <span>
                     <span className="block text-base">{c.course.name}</span>
                     <b className="block pt-1 text-xl leading-snug">{c.prompt}</b>

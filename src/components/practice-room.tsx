@@ -183,7 +183,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
           />
         </motion.div>
 
-        <div ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-4 rounded-2xl bg-white p-5 shadow-[0_16px_34px_-14px_rgb(28_29_59/0.35)] outline-none sm:p-7" aria-live="polite">
+        <div ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-4 pop-card bg-white outline-none sm:p-7" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.section key={step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
               {step === "line" && (

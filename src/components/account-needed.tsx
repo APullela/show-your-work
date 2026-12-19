@@ -5,7 +5,7 @@ import { Avatar } from "./avatar";
 export function AccountNeeded({ reportId, helped = 0 }: { reportId?: string; helped?: number }) {
   return (
     <main className="dots grid grow place-items-center bg-desk px-5 py-12">
-      <div className="w-full max-w-lg rounded-3xl bg-white p-7 text-center shadow-xl sm:p-10">
+      <div className="w-full max-w-lg pop-card bg-white text-center sm:p-10">
         <div className="flex justify-center -space-x-3 pb-5" aria-hidden>
           {["Maya", "Jordan", "Owen"].map((n) => <span key={n} className="rounded-full border-4 border-white"><Avatar name={n} mood="happy" size={64} /></span>)}
         </div>

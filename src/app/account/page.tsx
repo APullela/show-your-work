@@ -15,7 +15,7 @@ export default async function Account() {
     <>
       <Nav teacher={teacher} />
       <main className="dots grow bg-mark px-5 py-10 sm:py-14">
-        <div className="mx-auto max-w-xl rounded-3xl bg-white p-6 shadow-[0_16px_34px_-14px_rgb(28_29_59/0.35)] sm:p-9">
+        <div className="mx-auto max-w-xl pop-card bg-white sm:p-9">
           <h1 className="text-4xl font-bold">Your account</h1>
           <dl className="space-y-3 pt-6 text-lg">
             <div><dt className="text-base text-soft">Name</dt><dd className="font-bold">{teacher.name}</dd></div>

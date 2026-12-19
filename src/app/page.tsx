@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AccountPrompt } from "@/components/account-prompt";
 import { Avatar } from "@/components/avatar";
 import { MagneticLink } from "@/components/effects";
+import { Doodles } from "@/components/doodles";
 import { HeroSlider } from "@/components/hero-slider";
 import { Logo } from "@/components/nav";
 import { PopOut } from "@/components/pop-out";
@@ -38,6 +39,13 @@ const PICTURES = [
   </div>,
 ];
 
+// Only math and science: some history misconceptions are too serious for a lively banner.
+const THOUGHTS = seeds
+  .filter((s) => s.misconception && s.misconception.length < 62 && ["Sciences", "Math and Computer Science"].includes(getCourse(s.courseId)!.category))
+  .filter((_, i) => i % 5 === 0)
+  .map((s) => s.misconception!)
+  .slice(0, 12);
+
 const CLASS: [name: string, line: string, shared: boolean][] = [
   ["Maya", "4(3x² + 1)³", true],
   ["Priya", "24x(3x² + 1)³", false],
@@ -54,15 +62,16 @@ export default async function Home() {
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <main>
-      <div className="dots bg-desk">
-        <header className="wrap flex h-18 items-center justify-between">
+      <div className="dots relative overflow-hidden bg-desk">
+        <Doodles />
+        <header className="wrap relative flex h-18 items-center justify-between">
           <Logo />
           <Link href={teacher ? "/dashboard" : "/login?mode=login"} className="link py-3">{teacher ? "My score report" : "Log in"}</Link>
         </header>
-        <div className="wrap grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
+        <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
           <div>
             <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold" aria-label="This student is wrong on purpose.">
-              {["This student", "is wrong", "on purpose."].map((t, i) => <span key={t} className="mask" aria-hidden><span style={{ animationDelay: `${i * 0.09}s` }}>{t}</span></span>)}
+              {["This student", "is wrong", "on purpose."].map((t, i) => <span key={t} className="mask" aria-hidden><span style={{ animationDelay: `${i * 0.09}s` }}>{i === 2 ? <span className="marker">{t}</span> : t}</span></span>)}
             </h1>
             <p className="max-w-[46ch] pt-5 text-xl">
               Practice spotting what students misunderstand, and what to say about it, before you&apos;re in front of a class.
@@ -70,6 +79,12 @@ export default async function Home() {
             <div className="pt-8"><MagneticLink href={start} className="px-8 text-lg">Start practicing</MagneticLink></div>
           </div>
           <HeroSlider />
+        </div>
+      </div>
+
+      <div className="overflow-hidden border-y-2 border-ink bg-white py-3" aria-hidden>
+        <div className="ticker">
+          {[...THOUGHTS, ...THOUGHTS].map((t, i) => <span key={i} className="flex items-center gap-3 pr-9 text-lg font-bold whitespace-nowrap"><span className="grid size-7 place-items-center rounded-full bg-pen text-white"><svg viewBox="0 0 24 24" width="14" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>{t}</span>)}
         </div>
       </div>
 
@@ -86,7 +101,7 @@ export default async function Home() {
         <ol className="grid gap-10 pt-10 md:grid-cols-3">
           {ROUND.map((step, i) => (
             <li key={step.title}>
-              <div className="flex h-60 items-center rounded-2xl p-6" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
+              <div className="pop-card flex h-60 items-center" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
               <h3 className="pt-4 text-2xl font-bold">{step.title}</h3>
               <p className="pt-2 text-soft">{step.text}</p>
             </li>
