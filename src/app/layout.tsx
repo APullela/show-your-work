@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Gabarito, Kalam, Patrick_Hand } from "next/font/google";
 import { Motion } from "@/components/motion";
+import { PencilCursor } from "@/components/pencil-cursor";
 import "./globals.css";
 
 const body = Atkinson_Hyperlegible_Next({ variable: "--font-body", subsets: ["latin"] });
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${body.variable} ${title.variable} ${code.variable} ${quick.variable} ${neat.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
+        <PencilCursor />
         <Motion>{children}</Motion>
       </body>
     </html>
