@@ -110,6 +110,9 @@ create table if not exists attempt (
 -- The conversation after the first reply.
 alter table attempt add column if not exists chat jsonb not null default '[]'::jsonb;
 alter table attempt add column if not exists hint_used boolean not null default false;
+-- What the teacher wrote first, if they improved their feedback, and how many times they tried.
+alter table attempt add column if not exists first_try jsonb;
+alter table attempt add column if not exists retries integer not null default 0;
 create index if not exists attempt_user on attempt (user_id, submitted_at);
 
 -- Teachers can report a question that looks wrong.

@@ -8,7 +8,7 @@ import { recheck, RECHECK_MS } from "./recheck";
 import { getCourse, getMisconceptions, getUnit, unitName, type Course } from "./courses";
 import { getDb } from "./db";
 import { attempt, practice, question, questionFlag, user } from "./schema";
-import { MAX_CHAT, PERSONALITIES, type AnswerResult, type ChatMessage, type Personality, type PublicQuestion } from "./types";
+import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Personality, type PublicQuestion, type Retry } from "./types";
 
 export class Problem extends Error {
   constructor(
@@ -312,13 +312,14 @@ const toCase = (row: typeof attempt.$inferSelect, q: QuestionRow): Case => ({
   feedback: row.feedback ?? "",
 });
 
+const goalsMet = (coaching: Coaching) => Object.values(coaching.rubric).filter((r) => r.met).length;
+
 export async function coachAttempt(userId: string, attemptId: string) {
   const { attempt: row, question: q } = await getAttempt(userId, attemptId);
   if (!row.submittedAt) throw new Problem("Submit your answer first.", 409);
   if (row.coaching) return row.coaching;
   const coaching = await grade(toCase(row, q), userId);
-  const feedbackScore = Object.values(coaching.rubric).filter((r) => r.met).length;
-  await (await getDb()).update(attempt).set({ coaching, feedbackScore }).where(eq(attempt.id, attemptId));
+  await (await getDb()).update(attempt).set({ coaching, feedbackScore: goalsMet(coaching) }).where(eq(attempt.id, attemptId));
   return coaching;
 }
 
@@ -329,6 +330,28 @@ export async function replyToAttempt(userId: string, attemptId: string) {
   const studentReply = await reply(toCase(row, q), row.coaching, userId);
   await (await getDb()).update(attempt).set({ studentReply }).where(eq(attempt.id, attemptId));
   return studentReply;
+}
+
+/** The teacher rewrites their feedback after the coaching. A better version replaces the old one, and the student answers it. */
+export async function retryFeedback(userId: string, attemptId: string, feedback: string): Promise<Retry> {
+  const { attempt: row, question: q } = await getAttempt(userId, attemptId);
+  if (!row.coaching) throw new Problem("The feedback hasn't been reviewed yet.", 409);
+  if (row.chat.length) throw new Problem("You're already talking to this student. Keep going in the chat.", 409);
+  if (row.retries >= MAX_RETRIES) throw new Problem("That's all the tries for this student.", 409);
+  const before = goalsMet(row.coaching);
+  const coaching = await grade({ ...toCase(row, q), feedback }, userId);
+  const score = goalsMet(coaching);
+  const improved = score > before;
+  const saved = await (await getDb())
+    .update(attempt)
+    .set({
+      retries: row.retries + 1,
+      ...(improved && { feedback, coaching, feedbackScore: score, studentReply: null, firstTry: row.firstTry ?? { feedback: row.feedback ?? "", score: before } }),
+    })
+    .where(and(eq(attempt.id, attemptId), eq(attempt.userId, userId), eq(attempt.retries, row.retries), sql`jsonb_array_length(${attempt.chat}) = 0`))
+    .returning({ id: attempt.id });
+  if (!saved.length) throw new Problem("Two messages were sent at once. Please send that again.", 409);
+  return { coaching, before, score, improved };
 }
 
 /** Rules out a few lines that are fine. The same question always gives the same hint. */

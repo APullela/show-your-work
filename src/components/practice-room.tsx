@@ -3,13 +3,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { post } from "@/lib/client";
-import type { AnswerResult, ChatMessage, Coaching, PublicQuestion, StudentReply } from "@/lib/types";
+import { MAX_RETRIES, type AnswerResult, type ChatMessage, type Coaching, type PublicQuestion, type Retry, type StudentReply } from "@/lib/types";
 import { Avatar } from "./avatar";
 import { Chat } from "./chat";
 import { Confetti } from "./confetti";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
 import { FlagButton } from "./flag-button";
+import { TryAgain } from "./try-again";
 import { SheetSkeleton, WorkSheet } from "./work-sheet";
 
 type Step = "line" | "name" | "feedback" | "result";
@@ -24,6 +25,8 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
   const [feedback, setFeedback] = useState("");
   const [result, setResult] = useState<AnswerResult | null>(null);
   const [coaching, setCoaching] = useState<Coaching | null>(null);
+  const [retry, setRetry] = useState<Retry | null>(null);
+  const [tries, setTries] = useState(0);
   const [chat, setChat] = useState<ChatMessage[]>([]);
   const [coachError, setCoachError] = useState("");
   const [hint, setHint] = useState<number[]>([]);
@@ -44,6 +47,8 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
       setFeedback("");
       setResult(null);
       setCoaching(null);
+      setRetry(null);
+      setTries(0);
       setChat([]);
       setHint([]);
       setCoachError("");
@@ -74,8 +79,26 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
     setCoachError("");
     try {
       setCoaching(await post<Coaching>(`/api/attempts/${attemptId}/coach`));
-      const reply = await post<StudentReply>(`/api/attempts/${attemptId}/reply`);
-      setChat([{ from: "student", ...reply }]);
+      await hearBack(attemptId);
+    } catch (e) {
+      setCoachError((e as Error).message);
+    }
+  }
+
+  async function hearBack(attemptId: string) {
+    const reply = await post<StudentReply>(`/api/attempts/${attemptId}/reply`);
+    setChat([{ from: "student", ...reply }]);
+  }
+
+  async function improved(next: Retry, text: string) {
+    setRetry(next);
+    setTries((n) => n + 1);
+    if (!next.improved || !question) return;
+    setFeedback(text);
+    setCoaching(next.coaching);
+    setChat([]);
+    try {
+      await hearBack(question.attemptId);
     } catch (e) {
       setCoachError((e as Error).message);
     }
@@ -234,7 +257,12 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                       <div>
                         <h2 className="pb-3 text-xl font-bold">Your feedback</h2>
                         {coaching ? (
-                          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}><CoachingCard coaching={coaching} clean={Boolean(clean)} /></motion.div>
+                          <motion.div key={tries} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                            <CoachingCard coaching={retry?.coaching ?? coaching} clean={Boolean(clean)} before={retry?.before} />
+                            {chat.length === 1 && tries < MAX_RETRIES && Object.values(coaching.rubric).some((r) => !r.met) && (
+                              <TryAgain attemptId={question.attemptId} name={name} feedback={feedback} tries={tries} onDone={improved} />
+                            )}
+                          </motion.div>
                         ) : coachError ? null : (
                           <div className="space-y-3" role="status" aria-label="Reading your feedback">{[90, 75, 82, 60].map((w) => <div key={w} className="flex items-center gap-3"><div className="skeleton size-7 rounded-full" /><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>)}</div>
                         )}

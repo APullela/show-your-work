@@ -8,6 +8,11 @@ export type Coaching = {
   tip: string;
 };
 export type StudentReply = { text: string; understood: boolean };
+/** The feedback a teacher wrote before improving it. */
+export type FirstTry = { feedback: string; score: number };
+/** How many times a teacher can improve their feedback to one student. */
+export const MAX_RETRIES = 2;
+export type Retry = { coaching: Coaching; before: number; score: number; improved: boolean };
 export type ChatMessage = { from: "teacher" | "student"; text: string; understood?: boolean };
 /** How many more messages a teacher can send after the first reply. */
 export const MAX_CHAT = 6;

@@ -18,10 +18,16 @@ export function Tick({ ok, label }: { ok: boolean; label?: string }) {
   );
 }
 
-export function CoachingCard({ coaching, clean }: { coaching: Coaching; clean: boolean }) {
+/** `before` is the score of the earlier version, when the teacher improved their feedback. */
+export function CoachingCard({ coaching, clean, before }: { coaching: Coaching; clean: boolean; before?: number }) {
   const met = Object.values(coaching.rubric).filter((r) => r.met).length;
   return (
     <div>
+      {before !== undefined && (
+        <p className={`mb-4 rounded-xl px-4 py-3 font-bold ${met > before ? "bg-goodwash" : "bg-wash"}`}>
+          {met > before ? `You went from ${before} to ${met} out of 4.` : `Not higher this time, so you keep your ${before} out of 4.`}
+        </p>
+      )}
       <div className="flex items-center gap-3 pb-4">
         <LiquidHeart met={met} />
         <p className="text-lg font-bold">{met === 4 ? "This would really help a student" : met >= 2 ? "Nice work. Here's how to build on it" : "That's a start. Here's what to add next"}</p>

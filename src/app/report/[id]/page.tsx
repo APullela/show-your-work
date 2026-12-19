@@ -85,7 +85,8 @@ export default async function Report({ params }: { params: Promise<{ id: string 
                 <div className="space-y-5">
                   <p>{q.explanation}</p>
                   <p><b>Your answer:</b> {a.lineGuess === null ? "No mistake" : `Line ${a.lineGuess + 1}. ${a.misconceptionGuess}`}{a.hintUsed && <span className="text-soft"> (used a hint)</span>}</p>
-                  <p><b>Your feedback:</b> {a.feedback}</p>
+                  {a.firstTry && <p><b>Your first try ({a.firstTry.score} of 4):</b> {a.firstTry.feedback}</p>}
+                  <p><b>{a.firstTry ? `Your improved feedback (${a.feedbackScore} of 4)` : "Your feedback"}:</b> {a.feedback}</p>
                   {a.coaching && <CoachingCard coaching={a.coaching} clean={q.wrongLine === null} />}
                   {a.studentReply && <ChatLog name={q.studentName} messages={[{ from: "student", ...a.studentReply }, ...a.chat]} />}
                 </div>
