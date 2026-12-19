@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Smoother front page.** The slider follows the pointer exactly, the 3D paper moved up, and the strip of mistakes is slower and near the bottom.
 - **More pop.** Chunky buttons, sticker-style cards, doodles around the front page headline and a moving strip of real student mistakes.
 - **Email codes.** A 6-digit code confirms a new account's email, and "Forgot password?" sends a code to choose a new one. Both need `EMAIL_USER` and `EMAIL_APP_PASSWORD`, and stay hidden without them.
 - **Grand score report.** One account shares a code, another account adds it, and the scores are combined. Only names and scores are shared, and sharing can be stopped at any time.

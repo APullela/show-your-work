@@ -119,7 +119,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 @keyframes bob { 50% { transform: translateY(-5px); } }
 
 /* A strip of student thoughts that slides by. Pauses when pointed at. */
-.ticker { display: flex; width: max-content; animation: ticker 60s linear infinite; }
+.ticker { display: flex; width: max-content; animation: ticker 150s linear infinite; }
 .ticker:hover { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 

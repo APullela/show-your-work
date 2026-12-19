@@ -43,7 +43,7 @@ export function CoachingCard({ coaching, clean, before }: { coaching: Coaching; 
           );
         })}
       </ul>
-      {coaching.quick && <p className="pt-4 text-base text-soft">The AI coach is busy, so this is a quick check made with simple rules.</p>}
+      {coaching.quick && <p className="pt-4 text-base text-soft">The free AI coach is all used up for now, so this is a quick check with simple rules. It comes back by itself.</p>}
       <p className="mt-4 rounded-xl bg-mark px-4 py-3"><b>An idea for next time:</b> {coaching.tip}</p>
     </div>
   );

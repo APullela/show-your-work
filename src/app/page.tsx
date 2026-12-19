@@ -82,11 +82,13 @@ export default async function Home() {
         </div>
       </div>
 
-      <div className="overflow-hidden border-y-2 border-ink bg-white py-3" aria-hidden>
-        <div className="ticker">
-          {[...THOUGHTS, ...THOUGHTS].map((t, i) => <span key={i} className="flex items-center gap-3 pr-9 text-lg font-bold whitespace-nowrap"><span className="grid size-7 place-items-center rounded-full bg-pen text-white"><svg viewBox="0 0 24 24" width="14" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>{t}</span>)}
+      <section className="dots overflow-hidden border-t-2 border-ink bg-[#8ec5ff]">
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
+          <p className="pt-3 pb-8 text-lg">Scroll to pop the paper apart, then pick a layer.</p>
+          <PopOut />
         </div>
-      </div>
+      </section>
 
       <section className="overflow-hidden bg-ink pt-14 pb-10 text-white">
         <div className="wrap text-center">
@@ -138,13 +140,11 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section className="dots overflow-hidden bg-[#8ec5ff]">
-        <div className="wrap py-16 lg:py-20">
-          <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
-          <p className="pt-3 pb-8 text-lg">Scroll to pop the paper apart, then pick a layer.</p>
-          <PopOut />
+      <div className="overflow-hidden border-y-2 border-ink bg-white py-3" aria-hidden>
+        <div className="ticker">
+          {[...THOUGHTS, ...THOUGHTS].map((t, i) => <span key={i} className="flex items-center gap-3 pr-9 text-lg font-bold whitespace-nowrap"><span className="grid size-7 place-items-center rounded-full bg-pen text-white"><svg viewBox="0 0 24 24" width="14" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>{t}</span>)}
         </div>
-      </section>
+      </div>
       </main>
       <footer className="wrap py-8 text-base text-soft">
         Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project. <Link href="/credits" className="link ml-2">Credits</Link>
