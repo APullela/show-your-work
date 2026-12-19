@@ -53,12 +53,13 @@ export default async function Home() {
   return (
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
+      <main>
       <div className="dots bg-desk">
         <header className="wrap flex h-18 items-center justify-between">
           <Logo />
           <Link href={teacher ? "/dashboard" : "/login?mode=login"} className="link py-3">{teacher ? "My score report" : "Log in"}</Link>
         </header>
-        <main className="wrap grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
+        <div className="wrap grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
           <div>
             <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold" aria-label="This student is wrong on purpose.">
               {["This student", "is wrong", "on purpose."].map((t, i) => <span key={t} className="mask" aria-hidden><span style={{ animationDelay: `${i * 0.09}s` }}>{t}</span></span>)}
@@ -69,7 +70,7 @@ export default async function Home() {
             <div className="pt-8"><MagneticLink href={start} className="px-8 text-lg">Start practicing</MagneticLink></div>
           </div>
           <HeroSlider />
-        </main>
+        </div>
       </div>
 
       <section className="overflow-hidden bg-ink pt-14 pb-10 text-white">
@@ -129,6 +130,7 @@ export default async function Home() {
           <PopOut />
         </div>
       </section>
+      </main>
       <footer className="wrap py-8 text-base text-soft">
         Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project. <Link href="/credits" className="link ml-2">Credits</Link>
       </footer>

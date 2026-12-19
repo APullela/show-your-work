@@ -14,6 +14,8 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 
 ![The practice screen: a student's handwritten calculus work next to a list of possible misconceptions](docs/practice.png)
 
+![Whole-class mode: five students answer the same question, and two are picked as sharing a wrong idea](docs/class.png)
+
 ![The course picker showing all 42 AP courses](docs/courses.png)
 
 ## The problem

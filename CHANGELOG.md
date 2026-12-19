@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Easier to read.** Dimmed lines on the practice page have more contrast, and every page passes an automatic accessibility check.
 - **Front page section for whole classes.**
 - **Backup coach.** When the AI is busy or out of free requests, simple rules check the same four goals and the student still answers. The page says when this happens.
 - **Gentler coaching.** Clearer instructions for the AI coach, so it credits short feedback fairly and stays kind.
