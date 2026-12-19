@@ -1,6 +1,10 @@
 "use client";
+import { Nav } from "@/components/nav";
+
 export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
   return (
+    <>
+    <Nav teacher={null} />
     <main className="grid grow place-items-center px-5 text-center">
       <div>
         <h1 className="text-4xl font-bold">Something went wrong</h1>
@@ -8,5 +12,6 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
         <button className="btn" onClick={reset}>Try again</button>
       </div>
     </main>
+    </>
   );
 }

@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **One navbar on every page,** which stays at the top while scrolling.
 - **New logo in 3D.** The stack of books turns slowly and can be grabbed and spun. To change it, replace `brand/logo.png` and run `npm run logo`.
 - **Glossy yellow buttons** for Start practicing, the slider grip, guest practice and the credits download.
 - **Rolling pencil.** The cursor turns slowly around its own length while the lead stays on the same spot.

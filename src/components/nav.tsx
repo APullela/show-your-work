@@ -16,7 +16,8 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean; isAdmin: boolean } }) {
+/** On every page, and it stays at the top while scrolling. `null` means nobody is signed in. */
+export function Nav({ teacher }: { teacher: null | { name: string; isGuest: boolean; isAdmin: boolean } }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
@@ -44,13 +45,13 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean; is
   }, [open]);
 
   return (
-    <header className="no-print border-b-2 border-line bg-white">
+    <header className="no-print sticky top-0 z-40 border-b-2 border-line bg-white">
       <div className="wrap flex h-16 items-center justify-between gap-3">
         <Logo compact />
         <div className="flex items-center gap-2">
           <nav className="flex gap-1.5 sm:gap-2" aria-label="Main">
             {tabs.map((t) => (
-              <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className={`relative rounded-full border-2 border-ink px-2.5 py-2 font-bold whitespace-nowrap sm:px-4 ${"wide" in t ? "max-[520px]:hidden" : ""}`}>
+              <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className={`relative rounded-full border-2 border-ink px-2.5 py-2 font-bold whitespace-nowrap sm:px-4 ${"wide" in t ? "max-[520px]:hidden" : !teacher && t.href === "/dashboard" ? "max-[388px]:hidden" : ""}`}>
                 {t.active && (
                   <motion.span layoutId="tab" className="absolute inset-0 rounded-full bg-desk" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                 )}
@@ -58,7 +59,8 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean; is
               </Link>
             ))}
           </nav>
-          <div ref={menu} className="relative">
+          {!teacher && path !== "/login" && <Link href="/login?mode=login" className="rounded-full bg-ink px-3 py-2.5 font-bold whitespace-nowrap text-white sm:px-5">Log in</Link>}
+          {teacher && <div ref={menu} className="relative">
             <button
               onClick={() => setOpen(!open)}
               aria-expanded={open}
@@ -94,7 +96,7 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean; is
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </div>}
         </div>
       </div>
     </header>

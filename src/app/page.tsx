@@ -6,7 +6,7 @@ import { MagneticLink } from "@/components/effects";
 import { Doodles } from "@/components/doodles";
 import { Logo3D } from "@/components/logo-3d";
 import { HeroSlider } from "@/components/hero-slider";
-import { Logo } from "@/components/nav";
+import { Nav } from "@/components/nav";
 import { PopOut } from "@/components/pop-out";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
@@ -62,13 +62,10 @@ export default async function Home() {
   return (
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
+      <Nav teacher={teacher} />
       <main>
       <div className="dots relative overflow-hidden bg-desk">
         <Doodles />
-        <header className="wrap relative flex h-18 items-center justify-between">
-          <Logo />
-          <Link href={teacher ? "/dashboard" : "/login?mode=login"} className="link py-3">{teacher ? "My score report" : "Log in"}</Link>
-        </header>
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
           <div>
             <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold" aria-label="This student is wrong on purpose.">

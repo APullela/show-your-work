@@ -199,7 +199,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <motion.div key={question.attemptId} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="min-w-0 lg:sticky lg:top-6">
+        <motion.div key={question.attemptId} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="min-w-0 lg:sticky lg:top-22">
           <WorkSheet
             {...question}
             mood={latest ? (latest.understood ? "happy" : "confused") : "neutral"}
