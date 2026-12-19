@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "motion/react";
 import type { AnswerResult, Mood, Personality } from "@/lib/types";
 import { Avatar } from "./avatar";
 
@@ -35,13 +34,13 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, moo
           const text = (
             <>
               <span className="absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft" aria-hidden>{i + 1}</span>
-              {selected === i && <motion.span layoutId="picked" className="absolute inset-x-0 inset-y-1 rounded bg-mark" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+              {selected === i && <span className="highlight absolute inset-x-0 inset-y-1 rounded bg-desk/70" />}
               <span className={`relative ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`}>{line}</span>
             </>
           );
           const box = "relative flex min-h-13 w-full items-center px-2 py-2 text-left";
           return (
-            <li key={i} className="border-b-2 border-rule">
+            <li key={i} className={`border-b-2 border-rule transition-opacity duration-300 ${onSelect && selected !== null && selected !== i ? "opacity-45 hover:opacity-100 focus-within:opacity-100" : ""}`}>
               {onSelect ? (
                 <button type="button" onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Line ${i + 1}: ${line}`} className={`${box} rounded hover:bg-mark/60`}>{text}</button>
               ) : (

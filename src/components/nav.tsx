@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { HoldButton } from "./effects";
 import { authClient } from "@/lib/auth-client";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
@@ -21,6 +22,10 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
+  const leave = async () => {
+    await authClient.signOut();
+    window.location.assign("/");
+  };
   const tabs = [
     { href: "/setup", label: "Practice", active: /^\/(setup|practice|report)/.test(path) },
     { href: "/dashboard", label: "Progress", active: path.startsWith("/dashboard") },
@@ -76,15 +81,14 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
                   {teacher.isGuest && (
                     <Link href="/login?save=1" className="block rounded-lg px-3 py-2.5 font-bold hover:bg-wash">Save my progress</Link>
                   )}
-                  <button
-                    className="block w-full rounded-lg px-3 py-2.5 text-left font-bold hover:bg-wash"
-                    onClick={async () => {
-                      await authClient.signOut();
-                      window.location.assign("/");
-                    }}
-                  >
-                    {teacher.isGuest ? "End guest session" : "Log out"}
-                  </button>
+                  {teacher.isGuest ? (
+                    <HoldButton onConfirm={leave} className="block w-full rounded-lg px-3 py-2.5 text-left font-bold hover:bg-wash">
+                      Hold to end session
+                      <span className="block text-base font-normal text-soft">Guest progress will be lost</span>
+                    </HoldButton>
+                  ) : (
+                    <button onClick={leave} className="block w-full rounded-lg px-3 py-2.5 text-left font-bold hover:bg-wash">Log out</button>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
+import { plain } from "../src/lib/plain";
 import { streak } from "../src/lib/report";
 import { scoreOf } from "../src/lib/score";
 import seeds from "../data/seed-questions.json";
@@ -53,4 +54,13 @@ test("every starter question has a usable answer key", () => {
       assert.ok(q.correction, q.id);
     }
   }
+});
+
+test("student text has no em dashes, and math keeps its minus signs", () => {
+  assert.equal(plain("I think I see it now\u2014the y changes"), "I think I see it now, the y changes");
+  assert.equal(plain("Wait \u2013 that's wrong"), "Wait, that's wrong");
+  assert.equal(plain("24.5 N \u2013 20 N = 4.5 N"), "24.5 N \u2212 20 N = 4.5 N".replace("N \u2212", "N \u2212"));
+  assert.equal(plain("from 1200\u20131450"), "from 1200-1450");
+  assert.equal(plain("the derivative of `x^2` is **2x**"), "the derivative of x^2 is 2x");
+  assert.equal(plain("    indented"), "    indented");
 });

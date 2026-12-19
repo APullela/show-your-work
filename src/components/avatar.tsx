@@ -8,14 +8,14 @@ const SHIRT = ["#3b5bdb", "#0b7a75", "#d9480f", "#7048a8", "#c2255c"];
 export function Avatar({ name, mood = "neutral", size = 56 }: { name: string; mood?: Mood; size?: number }) {
   const hash = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const skin = SKIN[hash % 5];
-  const hair = HAIR[(hash >> 3) % 5];
-  const style = (hash >> 6) % 3;
+  const hair = HAIR[(hash >>> 3) % 5];
+  const style = (hash >>> 6) % 3;
   const mouth = { neutral: "M27 41h10", confused: "M26 42q3-3 6 0t6 0", happy: "M25 39q7 8 14 0" }[mood];
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden className="shrink-0 rounded-full">
       <rect width="64" height="64" fill="#fff0a8" />
       {style === 1 && <path d="M14 30q0-20 18-20t18 20v18H14z" fill={hair} />}
-      <path d="M10 66q0-16 22-16t22 16z" fill={SHIRT[(hash >> 9) % 5]} />
+      <path d="M10 66q0-16 22-16t22 16z" fill={SHIRT[(hash >>> 9) % 5]} />
       <rect x="27" y="42" width="10" height="11" rx="5" fill={skin} />
       <ellipse cx="32" cy="32" rx="14" ry="16" fill={skin} />
       {style === 0 && <path d="M17 30q-1-17 15-17t15 17q-4-9-15-9t-15 9z" fill={hair} />}

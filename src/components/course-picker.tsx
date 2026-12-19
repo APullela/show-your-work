@@ -3,16 +3,27 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { post } from "@/lib/client";
+import { CATEGORY_COLOR, COURSE_SIGN } from "@/lib/looks";
 import { BusyButton } from "./busy-button";
+import { Tilt } from "./effects";
 
 type Course = {
   id: string; name: string; category: string; unitLabel: string; ready: boolean;
   units: { number: number; title: string; summary: string }[];
 };
 
+const SHORT: Record<string, string> = {
+  "AP Capstone": "Capstone",
+  "AP Career Kickstart": "Career",
+  "History and Social Sciences": "History",
+  "Math and Computer Science": "Math and CS",
+  "World Languages and Cultures": "Languages",
+};
+
 export function CoursePicker({ courses, aiEnabled }: { courses: Course[]; aiEnabled: boolean }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
   const [course, setCourse] = useState<Course | null>(null);
   const [unit, setUnit] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
@@ -20,9 +31,10 @@ export function CoursePicker({ courses, aiEnabled }: { courses: Course[]; aiEnab
 
   const shown = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return courses.filter((c) => c.ready);
-    return courses.filter((c) => words.every((w) => `${c.name} ${c.category}`.toLowerCase().includes(w)));
-  }, [courses, query]);
+    return courses.filter(
+      (c) => (category === "All" || c.category === category) && words.every((w) => `${c.name} ${c.category}`.toLowerCase().includes(w)),
+    );
+  }, [courses, query, category]);
 
   async function start() {
     setBusy(true);
@@ -39,28 +51,44 @@ export function CoursePicker({ courses, aiEnabled }: { courses: Course[]; aiEnab
   return (
     <AnimatePresence mode="wait" initial={false}>
       {!course ? (
-        <motion.div key="course" exit={{ opacity: 0, x: -24 }} initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.18 }}>
-          <h1 className="text-4xl font-bold">What do you teach?</h1>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search all 42 AP courses" aria-label="Search courses" className="field mt-6 text-lg" />
-          <ul className="pt-4">
+        <motion.div key="course" exit={{ opacity: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
+          <h1 className="text-5xl font-bold">What do you teach?</h1>
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search all 42 AP courses" aria-label="Search courses" className="field mt-6 max-w-sm text-lg transition-[max-width] duration-300 ease-out focus:max-w-2xl" />
+          <div className="flex flex-wrap gap-1 pt-5" role="group" aria-label="Filter by subject">
+            {["All", ...new Set(courses.map((c) => c.category))].map((name) => (
+              <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className="relative min-h-11 rounded-full px-4 font-bold">
+                {category === name && <motion.span layoutId="subject" className="absolute inset-0 rounded-full bg-desk" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                <span className="relative">{SHORT[name] ?? name}</span>
+              </button>
+            ))}
+          </div>
+          <ul className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {shown.map((c) => {
               const off = !c.ready && !aiEnabled;
               return (
-                <li key={c.id} className="border-b-2 border-line">
-                  <button disabled={off} onClick={() => { setCourse(c); setUnit(null); }} className="group flex min-h-16 w-full items-center justify-between gap-4 rounded-lg px-3 py-3 text-left hover:bg-mark disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:bg-transparent">
-                    <span><b className="text-lg">{c.name}</b><span className="block text-base text-soft">{off ? "Needs AI, which isn't set up here yet" : c.category}</span></span>
-                    <Arrow />
-                  </button>
-                </li>
+                <motion.li key={c.id} layout="position" transition={{ duration: 0.25 }}>
+                  <Tilt className="h-full">
+                    <button disabled={off} onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className="flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl p-4 text-left transition-shadow hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 sm:p-5" style={{ background: CATEGORY_COLOR[c.category] }}>
+                      <span className="font-display text-5xl leading-none font-extrabold whitespace-nowrap" aria-hidden>{COURSE_SIGN[c.id]}</span>
+                      <span>
+                        <b className="block leading-tight">{c.name}</b>
+                        {off ? <span className="text-base">Needs AI to be set up</span> : c.ready && <span className="text-base">Starts instantly</span>}
+                      </span>
+                    </button>
+                  </Tilt>
+                </motion.li>
               );
             })}
           </ul>
           {shown.length === 0 && <p className="pt-6 text-soft">No course matches “{query}”. Try a subject, like “history”.</p>}
         </motion.div>
       ) : (
-        <motion.div key="unit" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 24 }} transition={{ duration: 0.18 }}>
+        <motion.div key="unit" className="mx-auto max-w-3xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
           <button className="link py-2" onClick={() => setCourse(null)}>Change course</button>
-          <h1 className="pt-3 pb-5 text-4xl font-bold">{course.name}</h1>
+          <motion.div initial={{ scale: 0.94, y: 14 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="my-4 flex items-center justify-between gap-6 rounded-2xl p-6" style={{ background: CATEGORY_COLOR[course.category] }}>
+            <h1 className="text-4xl font-bold">{course.name}</h1>
+            <span className="font-display text-6xl leading-none font-extrabold whitespace-nowrap max-sm:hidden" aria-hidden>{COURSE_SIGN[course.id]}</span>
+          </motion.div>
           <fieldset>
             <legend className="pb-3 text-xl font-bold">What should we work on?</legend>
             <Choice checked={unit === null} onChange={() => setUnit(null)} title="Whole course" text="Focuses on your weak spots as it learns them" />
@@ -88,7 +116,3 @@ function Choice({ checked, onChange, title, text }: { checked: boolean; onChange
     </label>
   );
 }
-
-const Arrow = () => (
-  <svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 transition-transform group-hover:translate-x-1"><path d="M9 5l7 7-7 7" /></svg>
-);

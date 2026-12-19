@@ -1,12 +1,38 @@
 import Link from "next/link";
+import { Avatar } from "@/components/avatar";
+import { MagneticLink } from "@/components/effects";
 import { HeroSlider } from "@/components/hero-slider";
 import { Logo } from "@/components/nav";
+import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
+import { getCourse } from "@/lib/courses";
+import { CATEGORY_COLOR } from "@/lib/looks";
+import seeds from "../../data/seed-questions.json";
 
 const ROUND = [
   { title: "Find the line", text: "A made-up student hands in work that's mostly right. Click the line where the thinking goes wrong, or say there's no mistake." },
   { title: "Name the misconception", text: "Say what the student misunderstands. The same wrong answer can come from very different ideas." },
   { title: "Write back", text: "Give the feedback you'd give a real student. They reply: good feedback gets them unstuck, and vague feedback leaves them confused." },
+];
+
+const ON_RING = ["Priya", "Kai", "Andre", "Isaac", "Marcus", "Pablo", "Felix", "Finn", "Max", "Troy"];
+const papers = ON_RING.map((name) => {
+  const q = seeds.find((s) => s.studentName === name)!;
+  const course = getCourse(q.courseId)!;
+  return { name, course: course.name, line: q.lines[q.wrongLine!].trim(), color: CATEGORY_COLOR[course.category], code: q.courseId.includes("computer-science") };
+});
+
+const PICTURES = [
+  <div key="line" className="w-full space-y-3 rounded-lg bg-white p-5 shadow-md">
+    {[70, 88, 60, 76].map((w, i) => <div key={w} className={`rounded px-2 py-2.5 ${i === 2 ? "highlight bg-desk" : ""}`}><div className="h-2 rounded bg-ink/70" style={{ width: `${w}%` }} /></div>)}
+  </div>,
+  <div key="name" className="w-full space-y-3 text-base font-bold">
+    {["Forgets the chain rule", "Mixes up two rules", "Drops a minus sign"].map((t, i) => <p key={t} className={`rounded-xl px-4 py-2.5 shadow-sm ${i === 0 ? "bg-ink text-white" : "bg-white"}`}>{t}</p>)}
+  </div>,
+  <div key="reply" className="flex w-full items-end gap-3">
+    <Avatar name="Jordan" mood="happy" size={76} />
+    <p className="rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-lg shadow-md">Oh wait. I forgot the 6x.</p>
+  </div>,
 ];
 
 export default async function Home() {
@@ -21,22 +47,32 @@ export default async function Home() {
         </header>
         <main className="wrap grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
           <div>
-            <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold">This student is wrong on purpose.</h1>
+            <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold" aria-label="This student is wrong on purpose.">
+              {["This student", "is wrong", "on purpose."].map((t, i) => <span key={t} className="mask" aria-hidden><span style={{ animationDelay: `${i * 0.09}s` }}>{t}</span></span>)}
+            </h1>
             <p className="max-w-[46ch] pt-5 text-xl">
               Practice spotting what students misunderstand, and what to say about it, before you&apos;re in front of a class.
             </p>
-            <Link href={start} className="btn mt-8 px-8 text-lg">Start practicing</Link>
+            <div className="pt-8"><MagneticLink href={start} className="px-8 text-lg">Start practicing</MagneticLink></div>
           </div>
           <HeroSlider />
         </main>
       </div>
+
+      <section className="overflow-hidden bg-ink pt-14 pb-10 text-white">
+        <div className="wrap text-center">
+          <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
+          <p className="pt-3 text-lg">Find it in 42 AP courses. Drag to spin.</p>
+        </div>
+        <PaperRing papers={papers} />
+      </section>
 
       <section className="wrap py-16 lg:py-24">
         <h2 className="text-4xl font-bold">One round takes a few minutes</h2>
         <ol className="grid gap-10 pt-10 md:grid-cols-3">
           {ROUND.map((step, i) => (
             <li key={step.title}>
-              <span className="grid size-12 place-items-center rounded-full bg-desk font-display text-xl font-bold" aria-hidden>{i + 1}</span>
+              <div className="flex h-60 items-center rounded-2xl p-6" style={{ background: ["#bcd6f2", "#ffc9a3", "#bfe8cf"][i] }} aria-hidden>{PICTURES[i]}</div>
               <h3 className="pt-4 text-2xl font-bold">{step.title}</h3>
               <p className="pt-2 text-soft">{step.text}</p>
             </li>
@@ -44,13 +80,13 @@ export default async function Home() {
         </ol>
       </section>
 
-      <section className="bg-ink text-white">
+      <section className="bg-desk">
         <div className="wrap grid gap-10 py-16 md:grid-cols-2 lg:py-20">
           <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
           <div className="space-y-4 text-lg">
             <p>Every question is saved with its answer key: which line is wrong, and why. That&apos;s what your diagnosis is scored against.</p>
             <p>The misconceptions you miss come back more often, and the mistakes get harder to see as you improve.</p>
-            <Link href={start} className="btn mt-4 bg-desk text-ink hover:not-disabled:bg-mark">Try a round</Link>
+            <Link href={start} className="btn mt-4">Try a round</Link>
           </div>
         </div>
       </section>

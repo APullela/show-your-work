@@ -14,11 +14,11 @@ export default async function Setup() {
       id, name, category, unitLabel, ready: isReady(id),
       units: units.map(({ number, title, summary }) => ({ number, title, summary })),
     }))
-    .sort((a, b) => Number(b.ready) - Number(a.ready));
+    .sort((a, b) => a.category.localeCompare(b.category));
   return (
     <>
       <Nav teacher={teacher} />
-      <main className="wrap max-w-3xl py-10 sm:py-14"><CoursePicker courses={list} aiEnabled={aiEnabled()} /></main>
+      <main className="wrap py-10 sm:py-14"><CoursePicker courses={list} aiEnabled={aiEnabled()} /></main>
     </>
   );
 }

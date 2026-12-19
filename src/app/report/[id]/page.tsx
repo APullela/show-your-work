@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { AgainButton } from "@/components/again-button";
 import { CoachingCard, Tick } from "@/components/coaching-card";
+import { CountUp } from "@/components/effects";
 import { Nav } from "@/components/nav";
 import { PrintButton } from "@/components/print-button";
 import { Bars, Missed, Stat } from "@/components/report-bits";
@@ -38,7 +39,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-end md:gap-16">
             <div>
               <h1 className="text-xl font-bold">{course.name}: session report</h1>
-              <p className="pt-2 font-display text-8xl leading-none font-extrabold">{total.score}<span className="text-3xl font-bold"> / 100</span></p>
+              <p className="pt-2 font-display text-8xl leading-none font-extrabold"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p>
               <p className="pt-2">{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long" })}</p>
             </div>
             <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3 [&_dt]:text-ink">

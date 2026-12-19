@@ -87,3 +87,26 @@ button, [role="button"], summary { cursor: pointer; }
   article, tr, li { break-inside: avoid; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Reveal with masks: headline lines slide up from behind an edge */
+.mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.mask > span { display: block; animation: rise 0.8s var(--ease-out) both; }
+@keyframes rise { from { transform: translateY(110%); } }
+
+/* Highlighter stroke across a chosen line */
+.highlight { transform-origin: left; animation: stroke 0.35s var(--ease-out) both; }
+@keyframes stroke { from { transform: scaleX(0); } }
+
+/* Icons fade in through a blur */
+.tick-in svg { animation: sharpen 0.4s var(--ease-out) both 0.1s; }
+@keyframes sharpen { from { opacity: 0; filter: blur(5px); transform: scale(0.5); } }
+
+.wave { animation: wave 2.4s linear infinite; }
+@keyframes wave { to { transform: translateX(16px); } }
+
+/* Cylinder carousel */
+.ring-stage { --w: 250px; --r: 400px; height: 350px; perspective: 1500px; overflow: hidden; display: grid; place-items: center; }
+.ring-back { transform: translateZ(calc(var(--r) * -1)); transform-style: preserve-3d; }
+.paper-ring { position: relative; width: var(--w); height: 250px; transform-style: preserve-3d; }
+.ring-card { position: absolute; inset: 0; backface-visibility: hidden; }
+@media (max-width: 640px) { .ring-stage { --w: 210px; --r: 335px; perspective: 900px; } }
