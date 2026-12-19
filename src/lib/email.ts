@@ -21,7 +21,7 @@ export async function sendCode(to: string, code: string, type: CodeFor) {
     connectionTimeout: 10_000,
   });
   const { subject, line } = COPY[type];
-  const after = "It works for 10 minutes. If you didn't ask for it, you can ignore this email.";
+  const after = "It works for 10 minutes. If you didn't ask for it, you can ignore this email. Please don't reply, nobody reads this inbox.";
   await transport.sendMail({
     from: { name: "Wrong on Purpose", address: process.env.EMAIL_USER! },
     to,
