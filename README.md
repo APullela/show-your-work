@@ -102,3 +102,7 @@ Next.js, React, Tailwind CSS, Motion, Better Auth, Drizzle, Postgres, and either
 ## Data
 
 Course and unit titles come from College Board's public AP course pages. The summaries, misconceptions, questions and students are original and fictional. AP® is a trademark of the College Board, which isn't affiliated with this project.
+
+## Credits
+
+The full list of people, AI models, fonts and software is on the app's Credits page (`/credits`) and in [this PDF](public/wrong-on-purpose-credits.pdf). After editing the page, start the app and run `npm run credits:pdf`.

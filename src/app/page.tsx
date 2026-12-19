@@ -91,7 +91,7 @@ export default async function Home() {
         </div>
       </section>
       <footer className="wrap py-8 text-base text-soft">
-        Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project.
+        Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project. <Link href="/credits" className="link">Credits</Link>
       </footer>
     </>
   );

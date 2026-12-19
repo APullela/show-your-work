@@ -29,6 +29,7 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
   const tabs = [
     { href: "/setup", label: "Practice", active: /^\/(setup|practice)/.test(path) },
     { href: "/dashboard", label: "Score report", active: /^\/(dashboard|report)/.test(path) },
+    { href: "/credits", label: "Credits", active: path === "/credits", wide: true },
   ];
 
   useEffect(() => {
@@ -51,7 +52,7 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
         <div className="flex items-center gap-2">
           <nav className="flex" aria-label="Main">
             {tabs.map((t) => (
-              <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className="relative px-3 py-2.5 font-bold whitespace-nowrap sm:px-4">
+              <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className={`relative px-3 py-2.5 font-bold whitespace-nowrap sm:px-4 ${"wide" in t ? "max-[520px]:hidden" : ""}`}>
                 {t.active && (
                   <motion.span layoutId="tab" className="absolute inset-0 rounded-full bg-desk" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                 )}
@@ -78,6 +79,7 @@ export function Nav({ teacher }: { teacher: { name: string; isGuest: boolean } }
                   className="absolute right-0 z-30 mt-2 w-60 origin-top-right rounded-xl border-2 border-line bg-white p-2 shadow-xl"
                 >
                   <p className="truncate px-3 py-2 text-soft">{teacher.name}</p>
+                  <Link href="/credits" className="block rounded-lg px-3 py-2.5 font-bold hover:bg-wash min-[521px]:hidden">Credits</Link>
                   {teacher.isGuest && (
                     <Link href="/login?save=1" className="block rounded-lg px-3 py-2.5 font-bold hover:bg-wash">Save my scores</Link>
                   )}

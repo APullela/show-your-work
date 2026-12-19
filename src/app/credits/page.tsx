@@ -1,0 +1,113 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Logo, Nav } from "@/components/nav";
+import { getTeacher } from "@/lib/auth";
+
+export const metadata: Metadata = { title: "Credits", description: "Who and what helped make Wrong on Purpose." };
+
+type Credit = { name: string; url?: string; what: string };
+
+// After changing this page, run `npm run credits:pdf` to update the download.
+const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
+  {
+    title: "Made by",
+    color: "#ffd23f",
+    items: [
+      { name: "APullela", url: "https://github.com/APullela", what: "Idea, direction and project lead. Made for a hackathon, in the AI + Education track." },
+      { name: "Claude, by Anthropic", url: "https://claude.com/claude-code", what: "Wrote the code, the design, the misconception lists and the starter questions, using Claude Opus 5.5 in Claude Code." },
+    ],
+  },
+  {
+    title: "AI inside the app",
+    color: "#c0aaff",
+    items: [
+      { name: "Groq", url: "https://groq.com", what: "The API that runs the AI models below. It's used for new questions, feedback coaching and student replies." },
+      { name: "gpt-oss-120b and gpt-oss-20b, by OpenAI", url: "https://openai.com/open-models", what: "Open-weight models, run through Groq." },
+      { name: "Qwen 3.8 27B, by Alibaba Cloud's Qwen team", url: "https://qwen.ai", what: "A backup model, run through Groq." },
+      { name: "Claude API, by Anthropic", url: "https://platform.claude.com", what: "Supported as an option. The app uses it in place of Groq if a Claude key is added." },
+    ],
+  },
+  {
+    title: "Course information",
+    color: "#8ec5ff",
+    items: [
+      { name: "College Board", url: "https://apstudents.collegeboard.org/courses", what: "Course names, unit titles and exam weights come from its public AP course pages, retrieved December 19, 2026." },
+    ],
+  },
+  {
+    title: "Fonts",
+    color: "#ff9fb8",
+    items: [
+      { name: "Atkinson Hyperlegible Next and Mono", url: "https://www.brailleinstitute.org/freefont/", what: "By the Braille Institute, designed to be easy to read. SIL Open Font License." },
+      { name: "Gabarito", url: "https://fonts.google.com/specimen/Gabarito", what: "By Naipe Foundry. Used for headings. SIL Open Font License." },
+      { name: "Kalam", url: "https://fonts.google.com/specimen/Kalam", what: "By Indian Type Foundry. Student handwriting. SIL Open Font License." },
+      { name: "Patrick Hand", url: "https://fonts.google.com/specimen/Patrick+Hand", what: "By Patrick Wagesreiter. Student handwriting. SIL Open Font License." },
+    ],
+  },
+  {
+    title: "Open-source software",
+    color: "#7fdfae",
+    items: [
+      { name: "Next.js and React", url: "https://nextjs.org", what: "The website itself. By Vercel and Meta. MIT License." },
+      { name: "Tailwind CSS", url: "https://tailwindcss.com", what: "Styling. MIT License." },
+      { name: "Motion", url: "https://motion.dev", what: "Animation. MIT License." },
+      { name: "Better Auth and node-rs/argon2", url: "https://better-auth.com", what: "Secure login and password hashing. MIT License." },
+      { name: "PostgreSQL, PGlite, node-postgres and Drizzle ORM", url: "https://www.postgresql.org", what: "Saving accounts and scores. PostgreSQL, Apache 2.0 and MIT Licenses." },
+      { name: "Zod", url: "https://zod.dev", what: "Checking data. MIT License." },
+      { name: "Anthropic TypeScript SDK", url: "https://github.com/anthropics/anthropic-sdk-typescript", what: "Connecting to the Claude API. Apache 2.0 License." },
+      { name: "TypeScript, ESLint, tsx and Puppeteer", url: "https://www.typescriptlang.org", what: "Building and testing. Apache 2.0 and MIT Licenses." },
+    ],
+  },
+];
+
+const NOTES = [
+  "AP® and Advanced Placement® are trademarks registered by the College Board, which isn't affiliated with this project and doesn't endorse it.",
+  "No AP Classroom material or College Board practice questions were used. The unit summaries are short paraphrases written for this app.",
+  "Every student is made up. Their names, work and replies don't come from real people.",
+  "The starter questions and misconception lists were written by AI and haven't been reviewed by subject experts. If something looks wrong, trust your own knowledge.",
+  "Diagnosis is scored against a saved answer key. AI judges only the written feedback, and whether a misconception in your own words matches the key.",
+  "The student portraits and icons were drawn in code for this app.",
+];
+
+export default async function Credits() {
+  const teacher = await getTeacher();
+  return (
+    <>
+      {teacher ? (
+        <Nav teacher={teacher} />
+      ) : (
+        <header className="no-print border-b-2 border-line bg-white"><div className="wrap flex h-16 items-center justify-between"><Logo /><Link href="/login" className="link py-3">Log in</Link></div></header>
+      )}
+      <main>
+        <div className="dots bg-desk">
+          <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-6 py-10 sm:py-14 print:py-6">
+            <div>
+              <h1 className="text-5xl font-bold">Credits</h1>
+              <p className="max-w-[50ch] pt-3 text-lg">The people, companies and open-source projects behind Wrong on Purpose. Thank you to all of them.</p>
+            </div>
+            <a href="/wrong-on-purpose-credits.pdf" download className="btn no-print">Download as PDF</a>
+          </div>
+        </div>
+        <div className="wrap space-y-12 py-12 print:space-y-7 print:py-7">
+          {SECTIONS.map((s) => (
+            <section key={s.title} className="grid gap-x-10 gap-y-5 md:grid-cols-[15rem_1fr]">
+              <h2 className="self-start rounded-2xl px-5 py-4 text-2xl font-bold" style={{ background: s.color }}>{s.title}</h2>
+              <ul className="divide-y-2 divide-line">
+                {s.items.map((c) => (
+                  <li key={c.name} className="py-4 first:pt-0 md:first:pt-3 print:py-2">
+                    {c.url ? <a href={c.url} className="link" target="_blank" rel="noreferrer">{c.name}</a> : <b>{c.name}</b>}
+                    <p className="pt-1 text-soft">{c.what}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <section className="grid gap-x-10 gap-y-5 md:grid-cols-[15rem_1fr]">
+            <h2 className="self-start rounded-2xl bg-[#ffab73] px-5 py-4 text-2xl font-bold">Notes</h2>
+            <ul className="list-disc space-y-3 pl-5 md:pt-3">{NOTES.map((n) => <li key={n}>{n}</li>)}</ul>
+          </section>
+        </div>
+      </main>
+    </>
+  );
+}
