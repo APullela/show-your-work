@@ -71,6 +71,9 @@ test("a question is dropped only when two checks agree, and never takes longer t
   assert.equal(await recheck(says(false, true), soon()), "ok");
   assert.equal(await recheck(says(false, false), soon()), "bad");
   assert.equal(await recheck(async () => { throw new Error("busy"); }, soon()), "no answer");
+  const firstBusy = (second: boolean) => async (opinion: 0 | 1) => { if (opinion === 0) throw new Error("busy"); return second; };
+  assert.equal(await recheck(firstBusy(true), soon()), "ok");
+  assert.equal(await recheck(firstBusy(false), soon()), "unsure");
   const started = Date.now();
   const slow = () => new Promise<boolean>((done) => setTimeout(() => done(false), 1500));
   assert.equal(await recheck(slow, soon()), "no answer");

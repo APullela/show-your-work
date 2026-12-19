@@ -74,7 +74,7 @@ async function courseHistory(userId: string, courseId: string) {
   return { past, order: rows.map((r) => r.questionId) };
 }
 
-/** Two small, fast models. The second is asked only if the first disagrees with the answer key. */
+/** Two small, fast models. The second is asked only if the first is busy or disagrees with the answer key. */
 const RECHECK_MODELS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
 
 /** Picks a question and rechecks its answer key first, if that hasn't been done. Gives up after RECHECK_MS. */
