@@ -28,6 +28,14 @@ const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
     ],
   },
   {
+    title: "Hosting",
+    color: "#74ddd9",
+    items: [
+      { name: "Vercel", url: "https://vercel.com", what: "Puts the website online." },
+      { name: "Neon", url: "https://neon.com", what: "The database that saves accounts and scores." },
+    ],
+  },
+  {
     title: "Course information",
     color: "#8ec5ff",
     items: [

@@ -2,6 +2,8 @@
 
 **Practice spotting student misconceptions before you're in front of a class.**
 
+**[Try it live](https://wrong-on-purpose.vercel.app)** (no account needed, choose "Try it as a guest")
+
 An AI "student" hands in work with one believable, deliberate mistake. A teacher has to find it, name it, and write back the way they would to a real student. It's a flight simulator for teaching.
 
 Most AI tutors give students answers. This flips it: the AI is the student, and the human is the teacher.
