@@ -43,7 +43,9 @@ After five students you get a printable report. The Score report page tracks you
 | Misconception | 35 | Answer key (AI only checks whether your own wording means the same thing) |
 | Feedback | 30 | AI, against four fixed yes/no criteria: lets the student do the thinking, points to the right step, asks a guiding question, encouraging tone |
 
-**How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. The 178 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 3 for every other course. After those, AI writes new ones.
+**How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. Just before a question is first shown, a fast model rechecks its answer key. This takes about a third of a second and never more than two. If it disagrees, a second model gives its opinion, and the question is dropped only if both say the key is wrong. The result is saved, so each question is rechecked once.
+
+The 178 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 3 for every other course. After those, AI writes new ones.
 
 **How it adapts:** misconceptions and units you miss are weighted to come back more often, with some review mixed in. Difficulty rises from clear mistakes, to subtle ones, to right answers with wrong reasoning, to work with no mistake at all. The logic is in [`src/lib/adaptive.ts`](src/lib/adaptive.ts).
 

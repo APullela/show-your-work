@@ -17,7 +17,8 @@ for (const q of seeds) {
     `insert into question (id, course_id, unit_number, difficulty, student_name, personality, prompt, lines, wrong_line, misconception, options, explanation, correction, source)
      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,'seed')
      on conflict (id) do update set difficulty=excluded.difficulty, prompt=excluded.prompt, lines=excluded.lines, wrong_line=excluded.wrong_line,
-       misconception=excluded.misconception, options=excluded.options, explanation=excluded.explanation, correction=excluded.correction`,
+       misconception=excluded.misconception, options=excluded.options, explanation=excluded.explanation, correction=excluded.correction,
+       checked=case when question.lines = excluded.lines and question.prompt = excluded.prompt and question.wrong_line is not distinct from excluded.wrong_line and question.misconception is not distinct from excluded.misconception then question.checked end`,
     [q.id, q.courseId, q.unitNumber, q.difficulty, q.studentName, q.personality, q.prompt, JSON.stringify(q.lines), q.wrongLine, q.misconception, JSON.stringify(q.options), q.explanation, q.correction],
   );
 }

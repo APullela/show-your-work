@@ -3,6 +3,7 @@ import test from "node:test";
 import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
 import { courses, getCourse, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
+import { recheck } from "../src/lib/recheck";
 import { streak } from "../src/lib/report";
 import { scoreOf } from "../src/lib/score";
 import seeds from "../data/seed-questions.json";
@@ -61,6 +62,19 @@ test("every starter question has a usable answer key", () => {
       assert.ok(q.correction, q.id);
     }
   }
+});
+
+test("a question is dropped only when two checks agree, and never takes longer than the limit", async () => {
+  const soon = () => Date.now() + 400;
+  const says = (...answers: boolean[]) => async (n: 0 | 1) => answers[n];
+  assert.equal(await recheck(says(true), soon()), "ok");
+  assert.equal(await recheck(says(false, true), soon()), "ok");
+  assert.equal(await recheck(says(false, false), soon()), "bad");
+  assert.equal(await recheck(async () => { throw new Error("busy"); }, soon()), "no answer");
+  const started = Date.now();
+  const slow = () => new Promise<boolean>((done) => setTimeout(() => done(false), 1500));
+  assert.equal(await recheck(slow, soon()), "no answer");
+  assert.ok(Date.now() - started < 600);
 });
 
 test("student text has no em dashes, and math keeps its minus signs", () => {

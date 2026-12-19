@@ -74,6 +74,7 @@ export const question = pgTable("question", {
   explanation: text("explanation").notNull(),
   correction: text("correction"),
   source: text("source").notNull().default("ai"),
+  checked: text("checked").$type<"ok" | "bad">(),
   createdAt: created(),
 });
 

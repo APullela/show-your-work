@@ -11,16 +11,20 @@ function toSchema(schema: z.ZodType) {
   );
 }
 
+/** For checks that must be fast: which models to try, and when to give up. */
+export type Quick = { models: string[]; timeoutMs: number };
+
 /** Returns null if every model fails. */
 export async function askGroq<T extends z.ZodType>(options: {
   schema: T;
   system: string;
   input: string;
   effort: "low" | "medium";
+  quick?: Quick;
 }): Promise<z.infer<T> | null> {
   const base = process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1";
-  const models = process.env.GROQ_MODEL ? [process.env.GROQ_MODEL] : MODELS;
-  const signal = AbortSignal.timeout(50_000);
+  const models = process.env.GROQ_MODEL ? [process.env.GROQ_MODEL] : (options.quick?.models ?? MODELS);
+  const signal = AbortSignal.timeout(options.quick?.timeoutMs ?? 50_000);
   for (const model of models) {
     try {
       const response = await fetch(`${base}/chat/completions`, {

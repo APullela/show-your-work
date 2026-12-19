@@ -46,6 +46,8 @@ export async function seed(db: Db) {
         explanation: sql`excluded.explanation`,
         correction: sql`excluded.correction`,
         difficulty: sql`excluded.difficulty`,
+        // An edited question needs a new recheck.
+        checked: sql`case when question.lines = excluded.lines and question.prompt = excluded.prompt and question.wrong_line is not distinct from excluded.wrong_line and question.misconception is not distinct from excluded.misconception then question.checked end`,
       },
     });
 }

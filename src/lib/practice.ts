@@ -3,7 +3,8 @@ import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { level, missRate, pick, type Past } from "./adaptive";
 import { aiEnabled, AiUnavailable } from "./ai/client";
-import { chat, generate, grade, reply, sameMeaning, verify, type Case } from "./ai/prompts";
+import { chat, generate, grade, keyLooksRight, reply, sameMeaning, verify, type Case } from "./ai/prompts";
+import { recheck, RECHECK_MS } from "./recheck";
 import { getCourse, getMisconceptions, getUnit, unitName, type Course } from "./courses";
 import { getDb } from "./db";
 import { attempt, practice, question, questionFlag, user } from "./schema";
@@ -73,6 +74,31 @@ async function courseHistory(userId: string, courseId: string) {
   return { past, order: rows.map((r) => r.questionId) };
 }
 
+/** Two small, fast models. The second is asked only if the first disagrees with the answer key. */
+const RECHECK_MODELS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
+
+/** Picks a question and rechecks its answer key first, if that hasn't been done. Gives up after RECHECK_MS. */
+async function pickChecked(candidates: QuestionRow[], past: Past[], course: Course, userId: string) {
+  const deadline = Date.now() + RECHECK_MS;
+  let left = candidates;
+  let doubtful: QuestionRow | undefined;
+  while (left.length) {
+    const chosen = pick(left, past) as QuestionRow;
+    if (chosen.checked === "ok" || !aiEnabled()) return chosen;
+    const verdict = await recheck(
+      (opinion, timeoutMs) => keyLooksRight(chosen, course, userId, { models: [RECHECK_MODELS[opinion]], timeoutMs }),
+      deadline,
+    );
+    if (verdict === "ok" || verdict === "bad") {
+      await (await getDb()).update(question).set({ checked: verdict }).where(eq(question.id, chosen.id));
+    }
+    if (verdict === "ok" || verdict === "no answer") return chosen;
+    if (verdict === "unsure") doubtful ??= chosen;
+    left = left.filter((q) => q.id !== chosen.id);
+  }
+  return doubtful;
+}
+
 const scopeOf = (courseId: string, unitNumber: number | null) =>
   unitNumber === null
     ? eq(question.courseId, courseId)
@@ -116,7 +142,7 @@ export async function createQuestion(userId: string | null, course: Course, unit
   if (!draft || !(await verify(draft, course, userId))) return undefined;
   const [saved] = await (await getDb())
     .insert(question)
-    .values({ ...draft, id: randomUUID(), courseId: course.id, unitNumber: unit.number, difficulty, personality, source: "ai" })
+    .values({ ...draft, id: randomUUID(), courseId: course.id, unitNumber: unit.number, difficulty, personality, source: "ai", checked: "ok" })
     .returning();
   return saved;
 }
@@ -156,12 +182,12 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
   const course = getCourse(run.courseId)!;
   const { past, order } = await courseHistory(userId, run.courseId);
   const hidden = await hiddenQuestions(userId, run.courseId);
-  const bank = (await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber))).filter((q) => !hidden.has(q.id));
+  const bank = (await db.select().from(question).where(scopeOf(run.courseId, run.unitNumber))).filter((q) => !hidden.has(q.id) && q.checked !== "bad");
   const seen = new Set(order);
   // Starter questions come before AI-written ones.
   const unseen = bank.filter((q) => !seen.has(q.id));
   const starters = unseen.filter((q) => q.source === "seed");
-  let chosen = pick(starters.length ? starters : unseen, past) as QuestionRow | undefined;
+  let chosen = await pickChecked(starters.length ? starters : unseen, past, course, userId);
 
   if (!chosen && aiEnabled()) {
     try {
@@ -178,7 +204,7 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
     // AI can't help right now: use an unseen question from another unit, then the one seen longest ago.
     const lastSeen = (id: string) => order.lastIndexOf(id);
     const wholeCourse = await db.select().from(question).where(eq(question.courseId, run.courseId));
-    chosen = wholeCourse.filter((q) => !hidden.has(q.id)).sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
+    chosen = wholeCourse.filter((q) => !hidden.has(q.id) && q.checked !== "bad").sort((a, b) => lastSeen(a.id) - lastSeen(b.id))[0];
     // Every question left was already in this session, so finish early instead of repeating a student.
     if (chosen && position > 1 && order.slice(1 - position).includes(chosen.id)) {
       await db.update(practice).set({ finishedAt: new Date() }).where(eq(practice.id, run.id));

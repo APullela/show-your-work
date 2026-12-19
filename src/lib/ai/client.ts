@@ -5,7 +5,7 @@ import { and, count, eq, gte } from "drizzle-orm";
 import type { z } from "zod";
 import { getDb } from "../db";
 import { aiCall } from "../schema";
-import { askGroq } from "./groq";
+import { askGroq, type Quick } from "./groq";
 
 /** Claude is used if its key is set, otherwise Groq, which has a free plan. */
 export const aiEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY || process.env.GROQ_API_KEY);
@@ -21,12 +21,13 @@ let client: Anthropic | undefined;
 
 /** Every AI request goes through here, so the daily caps cover all of them. */
 export async function ask<T extends z.ZodType>(options: {
-  kind: "generate" | "verify" | "match" | "grade" | "reply" | "chat";
+  kind: "generate" | "verify" | "match" | "grade" | "reply" | "chat" | "recheck";
   userId: string | null;
   schema: T;
   system: string;
   input: string;
   effort?: "low" | "medium";
+  quick?: Quick;
 }): Promise<z.infer<T>> {
   if (!aiEnabled()) throw new AiUnavailable("No API key is set.");
   const db = await getDb();
@@ -50,15 +51,18 @@ export async function ask<T extends z.ZodType>(options: {
 
   client ??= new Anthropic({ timeout: 50_000, maxRetries: 1 });
   try {
-    const response = await client.beta.messages.parse({
-      model: process.env.ANTHROPIC_MODEL || "claude-opus-5-5",
+    const { quick } = options;
+    const response = await client.beta.messages.parse(
+      {
+      model: quick ? "claude-haiku-5-5" : process.env.ANTHROPIC_MODEL || "claude-opus-5-5",
       max_tokens: 8000,
       system: options.system,
       messages: [{ role: "user", content: options.input }],
       output_config: { effort: options.effort ?? "low", format: betaZodOutputFormat(options.schema) },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-    });
+      ...(!quick && { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const }),
+      },
+      quick && { timeout: quick.timeoutMs, maxRetries: 0 },
+    );
     if (response.stop_reason === "refusal" || !response.parsed_output) {
       throw new AiUnavailable(`No usable answer (${response.stop_reason}).`);
     }

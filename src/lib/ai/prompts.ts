@@ -4,6 +4,7 @@ import type { Course, Unit } from "../courses";
 import type { ChatMessage, Coaching, Personality, StudentReply } from "../types";
 import { plain } from "../plain";
 import { ask } from "./client";
+import type { Quick } from "./groq";
 
 /** How every student writes, in their work and in their replies. */
 const STUDENT_STYLE = `Writing style:
@@ -153,6 +154,30 @@ export async function verify(draft: Draft, course: Course, userId: string | null
         found.fit === "exact");
   if (!agrees) console.warn("Question rejected by the second check:", JSON.stringify({ draft, found }));
   return agrees;
+}
+
+/** A fast look at a question and its answer key, just before a teacher sees it. */
+export async function keyLooksRight(q: Omit<Draft, "options" | "explanation" | "studentName">, course: Course, userId: string, quick: Quick) {
+  const result = await ask({
+    kind: "recheck",
+    userId,
+    quick,
+    schema: z.object({
+      problem: z.string().describe("Under 15 words: what is wrong with the key, or 'none'"),
+      correct: z.boolean(),
+    }),
+    system:
+      "You proofread an answer key for a teacher-training app. A fictional student's work has one planted mistake, or none. Solve it yourself, then decide if the key is right. The key is wrong if the marked line is actually correct, if a different line introduces the first error, if another line has its own separate error, if the named misconception doesn't explain the line, or if the key says there's no mistake but there is one. Lines that only follow from the marked mistake are fine. Simplified but standard textbook statements are fine. Don't fail a key over wording or style.",
+    input: `Course: ${course.name}
+Question: ${q.prompt}
+
+Student work:
+${number(q.lines)}
+
+Answer key: ${q.wrongLine === null ? "No mistake. Every line is correct." : `Line ${q.wrongLine + 1} is wrong. Misconception: ${q.misconception}. Corrected line: ${q.correction}`}`,
+  });
+  if (!result.correct) console.warn("Quick recheck disagreed:", JSON.stringify({ prompt: q.prompt, problem: result.problem }));
+  return result.correct;
 }
 
 const number = (lines: string[]) => lines.map((l, i) => `${i + 1}. ${l}`).join("\n");

@@ -74,6 +74,8 @@ create table if not exists question (
   source text not null default 'ai',
   created_at timestamptz not null default now()
 );
+-- Result of the quick recheck: 'ok', 'bad' (never shown), or null if not rechecked yet.
+alter table question add column if not exists checked text;
 create index if not exists question_scope on question (course_id, unit_number);
 
 create table if not exists practice (
