@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, asc, count, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { level, missRate, pick, type Past } from "./adaptive";
 import { aiEnabled, AiUnavailable } from "./ai/client";
-import { chat, generate, grade, keyLooksRight, reply, sameMeaning, verify, type Case } from "./ai/prompts";
+import { chat, generate, gradeWithReply, keyLooksRight, reply, sameMeaning, verify, type Case } from "./ai/prompts";
 import { recheck, RECHECK_MS } from "./recheck";
 import { getCourse, getMisconceptions, getUnit, unitName, type Course } from "./courses";
 import { getDb } from "./db";
@@ -415,8 +415,8 @@ export async function coachAttempt(userId: string, attemptId: string) {
   const { attempt: row, question: q } = await getAttempt(userId, attemptId);
   if (!row.submittedAt) throw new Problem("Submit your answer first.", 409);
   if (row.coaching) return row.coaching;
-  const coaching = await grade(toCase(row, q), userId);
-  await (await getDb()).update(attempt).set({ coaching, feedbackScore: goalsMet(coaching) }).where(eq(attempt.id, attemptId));
+  const { coaching, studentReply } = await gradeWithReply(toCase(row, q), userId);
+  await (await getDb()).update(attempt).set({ coaching, studentReply, feedbackScore: goalsMet(coaching) }).where(eq(attempt.id, attemptId));
   return coaching;
 }
 
@@ -436,14 +436,14 @@ export async function retryFeedback(userId: string, attemptId: string, feedback:
   if (row.chat.length) throw new Problem("You're already talking to this student. Keep going in the chat.", 409);
   if (row.retries >= MAX_RETRIES) throw new Problem("That's all the tries for this student.", 409);
   const before = goalsMet(row.coaching);
-  const coaching = await grade({ ...toCase(row, q), feedback }, userId);
+  const { coaching, studentReply } = await gradeWithReply({ ...toCase(row, q), feedback }, userId);
   const score = goalsMet(coaching);
   const improved = score > before;
   const saved = await (await getDb())
     .update(attempt)
     .set({
       retries: row.retries + 1,
-      ...(improved && { feedback, coaching, feedbackScore: score, studentReply: null, firstTry: row.firstTry ?? { feedback: row.feedback ?? "", score: before } }),
+      ...(improved && { feedback, coaching, feedbackScore: score, studentReply, firstTry: row.firstTry ?? { feedback: row.feedback ?? "", score: before } }),
     })
     .where(and(eq(attempt.id, attemptId), eq(attempt.userId, userId), eq(attempt.retries, row.retries), sql`jsonb_array_length(${attempt.chat}) = 0`))
     .returning({ id: attempt.id });
