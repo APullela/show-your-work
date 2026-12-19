@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Gentler coaching.** Clearer instructions for the AI coach, so it credits short feedback fairly and stays kind.
 - **Whole class.** Five students answer the same question, and the teacher finds the ones who share a misunderstanding. 12 sets across 8 courses, in `data/class-sets.json`.
 - **Improve my feedback.** After the coaching, a teacher can rewrite their feedback up to two times. A better version replaces the old one, the student answers it, and the report shows both.
 - **Starter questions checked ahead of time.** `npm run check:questions` has AI check every starter question's answer key. Results are in `data/seed-checks.json`.
