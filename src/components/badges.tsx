@@ -8,12 +8,13 @@ const LOOK: Record<Badge["id"], { color: string; icon: string }> = {
   clean: { color: "#7fdfae", icon: "M4.500 12.500l5 5L19.500 7" },
   class: { color: "#74ddd9", icon: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.500 19c0-3.500 2.500-5 5.500-5s5.500 1.500 5.500 5M15 14c3.500-.300 6.500 1.300 6.500 5" },
   streak: { color: "#ffab73", icon: "M13 2.500L5 13.500h6l-1 8 8-11h-6z" },
+  fixer: { color: "#ffd23f", icon: "M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5M9 12.500l2.200 2.200L15.500 10" },
 };
 
 /** Earned badges are in color. The rest show how far along the teacher is. */
 export function Badges({ list }: { list: Badge[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {list.map((b) => {
         const got = b.have >= b.need;
         return (

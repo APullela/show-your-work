@@ -66,10 +66,10 @@ export function streak(dates: Date[], now = new Date()) {
   return length;
 }
 
-export type Badge = { id: "first" | "eye" | "mind" | "coach" | "clean" | "class" | "streak"; name: string; goal: string; have: number; need: number };
+export type Badge = { id: "first" | "eye" | "mind" | "coach" | "clean" | "class" | "streak" | "fixer"; name: string; goal: string; have: number; need: number };
 
 /** Small goals for the dashboard, worked out from the teacher's results. */
-export function badges(results: Result[], days: number, classes: { sorted: number }[] = []): Badge[] {
+export function badges(results: Result[], days: number, classes: { sorted: number }[] = [], fixed = 0): Badge[] {
   const n = (test: (r: Result) => boolean) => results.filter(test).length;
   const all: Badge[] = [
     { id: "first", name: "First student", goal: "Help 1 student", have: results.length, need: 1 },
@@ -79,6 +79,7 @@ export function badges(results: Result[], days: number, classes: { sorted: numbe
     { id: "clean", name: "Not fooled", goal: "Spot work with no mistake", have: n((r) => r.question.wrongLine === null && Boolean(r.attempt.lineCorrect)), need: 1 },
     { id: "class", name: "Reads the room", goal: "Sort 3 whole classes", have: classes.filter((c) => c.sorted === 5).length, need: 3 },
     { id: "streak", name: "On a roll", goal: "Practice 3 days in a row", have: days, need: 3 },
+    { id: "fixer", name: "Comeback", goal: "Fix 5 of your mistakes", have: fixed, need: 5 },
   ];
   return all.map((b) => ({ ...b, have: Math.min(b.have, b.need) }));
 }

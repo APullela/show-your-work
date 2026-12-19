@@ -247,7 +247,7 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
     throw new Problem("We couldn't find a question for this course just now. Try again in a moment.", 503);
   }
 
-  return save(chosen.id);
+  return save(chosen.id, run.mode ? (order.includes(chosen.id) ? "again" : "bank") : null);
 }
 
 type Chosen = { question: QuestionRow; note: QuestionNote } | undefined;

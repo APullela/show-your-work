@@ -8,7 +8,7 @@ import { Bars, Missed, Stat } from "@/components/report-bits";
 import { TrendChart } from "@/components/trend-chart";
 import { requireTeacher } from "@/lib/auth";
 import { classResults } from "@/lib/classroom";
-import { getResults } from "@/lib/practice";
+import { getMistakes, getResults } from "@/lib/practice";
 import { badges, byUnit, missedMisconceptions, streak, summary, trend } from "@/lib/report";
 import { classScoreOf } from "@/lib/score";
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "Score report" };
 export default async function Dashboard() {
   const teacher = await requireTeacher();
   if (teacher.isGuest) return <><Nav teacher={teacher} /><AccountNeeded /></>;
-  const [results, classes] = await Promise.all([getResults(teacher.id), classResults(teacher.id)]);
+  const [results, classes, missed] = await Promise.all([getResults(teacher.id), classResults(teacher.id), getMistakes(teacher.id)]);
 
   if (!results.length) {
     return (
@@ -76,7 +76,7 @@ export default async function Dashboard() {
           )}
           <section className="md:col-span-2">
             <h2 className="pb-4 text-2xl font-bold">Badges</h2>
-            <Badges list={badges(results, days, classes)} />
+            <Badges list={badges(results, days, classes, missed.filter((m) => m.fixed).length)} />
           </section>
           {classes.length > 0 && <section className="md:col-span-2"><Classes rows={classes} /></section>}
           <section className="md:col-span-2">

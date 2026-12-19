@@ -33,6 +33,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
   const units = byUnit(results);
   const missed = missedMisconceptions(results);
   const weakest = units[0];
+  const fixed = results.filter((r) => r.attempt.lineCorrect && r.attempt.misconceptionCorrect).length;
   const focus = weakest.value < 80 ? results.find((r) => `${r.question.courseId}/${r.question.unitNumber}` === weakest.key)!.question.unitNumber : null;
 
   return (
@@ -57,7 +58,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
         <section className="wrap"><div className="flex flex-wrap items-center justify-between gap-6 border-b-2 border-line py-8">
           <div className="max-w-xl">
             <h2 className="text-2xl font-bold">What to practice next</h2>
-            <p className="pt-1">{focus === null ? "You did well across the board. Keep going and the mistakes will get harder to spot." : `${unitName(course, focus)} is a good place to focus next.`}</p>
+            <p className="pt-1">{run.mode === "fix" && <b className="block pb-1">You fixed {fixed} of {results.length} {results.length === 1 ? "mistake" : "mistakes"}. </b>}{focus === null ? "You did well across the board. Keep going and the mistakes will get harder to spot." : `${unitName(course, focus)} is a good place to focus next.`}</p>
           </div>
           <div className="no-print flex flex-wrap items-center gap-6">
             <AgainButton courseId={course.id} unitNumber={focus ?? run.unitNumber}>{focus === null ? "Keep practicing" : "Practice this unit"}</AgainButton>

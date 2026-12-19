@@ -135,7 +135,7 @@ export default async function Home() {
           <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
           <div className="space-y-4 text-lg">
             <p>Every question is saved with its answer key: which line is wrong, and why. That&apos;s what your diagnosis is scored against.</p>
-            <p>The misconceptions you miss come back more often, and the mistakes get harder to see as you improve.</p>
+            <p>The misconceptions you miss come back more often, and the mistakes get harder to see as you improve. Your weak spots page keeps each one until you&apos;ve fixed it.</p>
             <Link href={start} className="btn mt-4">Try a round</Link>
           </div>
         </div>
