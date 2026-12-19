@@ -72,7 +72,7 @@ export default async function Dashboard() {
           )}
           <section className="md:col-span-2">
             <h2 className="pb-4 text-2xl font-bold">Badges</h2>
-            <Badges list={badges(results, days)} />
+            <Badges list={badges(results, days, classes)} />
           </section>
           {classes.length > 0 && <section className="md:col-span-2"><Classes rows={classes} /></section>}
           <section className="md:col-span-2">

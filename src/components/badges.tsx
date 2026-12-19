@@ -6,13 +6,14 @@ const LOOK: Record<Badge["id"], { color: string; icon: string }> = {
   mind: { color: "#c0aaff", icon: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15.500h7v-1.600A6 6 0 0 0 12 3z" },
   coach: { color: "#ff9fb8", icon: "M12 20C5 15 3.500 11.500 3.500 8.800a4.300 4.300 0 0 1 8.500-1 4.300 4.300 0 0 1 8.500 1C20.500 11.500 19 15 12 20z" },
   clean: { color: "#7fdfae", icon: "M4.500 12.500l5 5L19.500 7" },
+  class: { color: "#74ddd9", icon: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.500 19c0-3.500 2.500-5 5.500-5s5.500 1.500 5.500 5M15 14c3.500-.300 6.500 1.300 6.500 5" },
   streak: { color: "#ffab73", icon: "M13 2.500L5 13.500h6l-1 8 8-11h-6z" },
 };
 
 /** Earned badges are in color. The rest show how far along the teacher is. */
 export function Badges({ list }: { list: Badge[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
       {list.map((b) => {
         const got = b.have >= b.need;
         return (
