@@ -180,3 +180,35 @@ export const reportLink = pgTable(
   },
   (t) => [primaryKey({ columns: [t.viewerId, t.ownerId] })],
 );
+
+/** A live round: a student on a big screen, and phones that join with the code. */
+export const liveRoom = pgTable("live_room", {
+  code: text("code").primaryKey(),
+  hostId: text("host_id").notNull(),
+  /** Ids of ready-made students, in order */
+  questions: jsonb("questions").$type<string[]>().notNull(),
+  /** -1 while people join */
+  step: integer("step").notNull().default(-1),
+  shown: boolean("shown").notNull().default(false),
+  done: boolean("done").notNull().default(false),
+  createdAt: created(),
+});
+
+export const livePlayer = pgTable(
+  "live_player",
+  { code: text("code").notNull(), player: text("player").notNull(), createdAt: created() },
+  (t) => [primaryKey({ columns: [t.code, t.player] })],
+);
+
+export const liveAnswer = pgTable(
+  "live_answer",
+  {
+    code: text("code").notNull(),
+    step: integer("step").notNull(),
+    player: text("player").notNull(),
+    line: integer("line"),
+    feedback: text("feedback"),
+    met: jsonb("met").$type<boolean[]>(),
+  },
+  (t) => [primaryKey({ columns: [t.code, t.step, t.player] })],
+);

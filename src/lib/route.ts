@@ -4,12 +4,18 @@ import { AiUnavailable } from "./ai/client";
 import { getTeacher, type Teacher } from "./auth";
 import { Problem } from "./practice";
 
-/** Shared wrapper: checks the login and the input, and turns errors into clear messages. */
-export async function handle<T>(work: (teacher: Teacher) => Promise<T>) {
-  try {
+/** Checks the login, then runs the work like `respond`. */
+export const handle = <T>(work: (teacher: Teacher) => Promise<T>) =>
+  respond(async () => {
     const teacher = await getTeacher();
-    if (!teacher) return Response.json({ error: "Please log in again." }, { status: 401 });
-    return Response.json(await work(teacher));
+    if (!teacher) throw new Problem("Please log in again.", 401);
+    return work(teacher);
+  });
+
+/** Turns errors into clear messages. On its own, it's for the few things that work without a login. */
+export async function respond<T>(work: () => Promise<T>) {
+  try {
+    return Response.json(await work());
   } catch (error) {
     if (error instanceof Problem) return Response.json({ error: error.message, code: error.code }, { status: error.status });
     if (error instanceof AiUnavailable) return Response.json({ error: error.message }, { status: 503 });

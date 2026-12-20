@@ -186,3 +186,29 @@ create table if not exists class_set (
   created_at timestamptz not null default now()
 );
 create index if not exists class_set_course on class_set (course_id);
+
+-- Live rounds: one big screen, and phones that join with a code. No accounts or names for the phones. Deleted after a day.
+create table if not exists live_room (
+  code text primary key,
+  host_id text not null references "user"(id) on delete cascade,
+  questions jsonb not null,
+  step integer not null default -1,
+  shown boolean not null default false,
+  done boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create table if not exists live_player (
+  code text not null references live_room(code) on delete cascade,
+  player text not null,
+  created_at timestamptz not null default now(),
+  primary key (code, player)
+);
+create table if not exists live_answer (
+  code text not null references live_room(code) on delete cascade,
+  step integer not null,
+  player text not null,
+  line integer,
+  feedback text,
+  met jsonb,
+  primary key (code, step, player)
+);

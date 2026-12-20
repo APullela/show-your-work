@@ -58,6 +58,7 @@ const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
       { name: "Tailwind CSS", url: "https://tailwindcss.com", what: "Styling. MIT License." },
       { name: "ReactDrops", url: "https://reactdrops.dev", what: "Inspired the glossy buttons and the 3D logo. The code for both was written for this app." },
       { name: "React Bits Pro", url: "https://pro.reactbits.dev", what: "Inspired the peel-off badges, the printed exit ticket and the notebook's turning pages. The code for all three was written for this app." },
+      { name: "qrcode", url: "https://github.com/soldair/node-qrcode", what: "The code to scan in a live round. MIT License." },
       { name: "Motion", url: "https://motion.dev", what: "Animation. MIT License." },
       { name: "Better Auth and node-rs/argon2", url: "https://better-auth.com", what: "Secure login and password hashing. MIT License." },
       { name: "PostgreSQL, PGlite, node-postgres and Drizzle ORM", url: "https://www.postgresql.org", what: "Saving accounts and scores. PostgreSQL, Apache 2.0 and MIT Licenses." },
