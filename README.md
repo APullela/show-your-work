@@ -16,6 +16,8 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 
 ![A live round: the results on the big screen, and one person's phone next to it](docs/live.png)
 
+![A score report: how far the teacher has come, the units to work on and the misconceptions to review](docs/report.png)
+
 ![How each AI question is checked: AI writes the work and the key, a second check works without the key, and the question is saved only if they agree](docs/check.png)
 
 ![Whole-class mode: five students answer the same question, and two are picked as sharing a wrong idea](docs/class.png)
