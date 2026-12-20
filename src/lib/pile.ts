@@ -8,5 +8,5 @@ const PICKS = [
 export type Wrong = { id: string; wrong: string; right: string };
 export const pile: Wrong[] = PICKS.map((id) => {
   const q = seeds.find((s) => s.id === id)!;
-  return { id, wrong: q.misconception!, right: id === "seed-grades-3-5-science-4" ? q.correction : q.explanation };
+  return { id, wrong: q.misconception!, right: id === "seed-grades-3-5-science-4" ? q.correction! : q.explanation! };
 });
