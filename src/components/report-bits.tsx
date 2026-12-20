@@ -19,7 +19,7 @@ export function Bars({ rows, showCourse }: { rows: Bar[]; showCourse?: boolean }
             <span><b>{r.label}</b>{showCourse && <span className="block text-base text-soft">{r.detail}</span>}</span>
             <span className="text-right whitespace-nowrap"><b>{r.value}</b><span className="text-base text-soft"> · {r.count} {r.count === 1 ? "question" : "questions"}</span></span>
           </div>
-          <div className="mt-2 h-3 rounded-r bg-[#e4e9fb]"><div className="h-full rounded-r bg-[#3346d3]" style={{ width: `${Math.max(r.value, 1)}%` }} /></div>
+          <div className="mt-2 h-3 rounded-full bg-[#e4e9fb]"><div className="h-full rounded-full bg-[#3346d3]" style={{ width: `${Math.max(r.value, 1)}%` }} /></div>
         </li>
       ))}
     </ul>

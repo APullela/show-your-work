@@ -17,6 +17,14 @@
   --font-display: var(--font-title), system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Corners step down with size, so a box inside a card curves with it. */
+  --radius-sm: 6px; --radius-md: 9px; --radius-lg: 12px; --radius-xl: 14px; --radius-2xl: 18px; --radius-3xl: 26px;
+  /* One light, at the top right. Every shadow falls down and to the left. */
+  --shadow-sm: -1px 2px 3px rgb(28 29 59 / 0.16);
+  --shadow-md: -4px 6px 12px -3px rgb(28 29 59 / 0.24);
+  --shadow-lg: -7px 12px 20px -6px rgb(28 29 59 / 0.28);
+  --shadow-xl: -11px 18px 32px -9px rgb(28 29 59 / 0.32);
+  --shadow-2xl: -18px 28px 52px -14px rgb(28 29 59 / 0.42);
 }
 
 :root { color-scheme: light; }
@@ -35,7 +43,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   cursor: image-set(url(/cursors/eraser.png) 1x, url(/cursors/eraser@2x.png) 2x) 6 6, pointer;
 }
 [tabindex="-1"]:focus-visible { outline: none; }
-:focus-visible:not([tabindex="-1"]) { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
+:focus-visible:not([tabindex="-1"]) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
 
 @layer components {
   /* The navbar floats over the top of each page. This leaves room for it in the page's own color. */
@@ -45,12 +53,12 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 
   .btn {
     position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    min-height: 52px; padding: 0.7rem 1.5rem; border: 2px solid var(--color-ink); border-radius: 12px; overflow: hidden;
-    font-weight: 700; background: var(--color-blue); color: #fff; box-shadow: 0 4px 0 var(--color-ink);
+    min-height: 52px; padding: 0.7rem 1.5rem; border: 2px solid var(--color-ink); border-radius: var(--radius-xl); overflow: hidden;
+    font-weight: 700; background: var(--color-blue); color: #fff; box-shadow: -3px 4px 0 var(--color-ink);
     transition: background-color 0.15s, box-shadow 0.15s, transform 0.15s var(--ease-out);
   }
-  .btn:hover:not(:disabled) { background: #2638b8; transform: translateY(-2px); box-shadow: 0 6px 0 var(--color-ink); }
-  .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--color-ink); }
+  .btn:hover:not(:disabled) { background: #2638b8; transform: translate(1px, -2px); box-shadow: -4px 6px 0 var(--color-ink); }
+  .btn:active:not(:disabled) { transform: translate(-3px, 4px); box-shadow: 0 0 0 var(--color-ink); }
   .btn:disabled, button:disabled { cursor: not-allowed; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn[data-busy="true"] { opacity: 1; cursor: progress; }
@@ -68,7 +76,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   }
   .glow::after {
     content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit;
-    background: radial-gradient(90% 75% at 50% -18%, rgb(255 255 255 / 0.85), transparent 72%), radial-gradient(34% 60% at 88% 112%, rgb(255 255 255 / 0.55), transparent 75%);
+    background: radial-gradient(90% 85% at 80% -18%, rgb(255 255 255 / 0.85), transparent 72%), radial-gradient(34% 60% at 12% 112%, rgb(255 255 255 / 0.55), transparent 75%);
     box-shadow: inset 0 0 12px rgb(255 255 255 / 0.55); transition: opacity 0.2s; opacity: 0.8;
   }
   .glow:hover::after { opacity: 1; }
@@ -85,7 +93,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .link:active { transform: translateY(1px) scale(0.98); }
 
   .field {
-    width: 100%; min-height: 52px; padding: 0.7rem 1rem; border-radius: 12px; background: #fff;
+    width: 100%; min-height: 52px; padding: 0.7rem 1rem; border-radius: var(--radius-xl); background: #fff;
     border: 2px solid #8586a4; transition: border-color 0.15s;
   }
   .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 4px var(--color-mark); }
@@ -97,8 +105,8 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 
   /* A ruled sheet of student work */
   .sheet {
-    position: relative; background: #fff; border-radius: 6px; padding: 1.5rem 1.25rem 1.5rem 3.5rem;
-    box-shadow: 0 1px 2px rgb(28 29 59 / 0.15), 0 16px 34px -14px rgb(28 29 59 / 0.35);
+    position: relative; background: #fff; border-radius: var(--radius-xl); padding: 1.5rem 1.25rem 1.5rem 3.5rem;
+    box-shadow: -1px 2px 3px rgb(28 29 59 / 0.15), -14px 20px 34px -14px rgb(28 29 59 / 0.38);
   }
   .sheet::before {
     content: ""; position: absolute; inset-block: 0; left: 2.75rem; width: 2px; background: #f2a3b3;
@@ -109,15 +117,17 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 
   /* Graph-paper dots on colored backgrounds */
   .dots { background-image: radial-gradient(rgb(28 29 59 / 0.13) 1.5px, transparent 1.6px); background-size: 22px 22px; }
+  /* The light itself, at the top right of every colored page */
+  .under-nav.dots { background-image: radial-gradient(min(900px, 120vw) 620px at calc(100% + 40px) -120px, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.28) 42%, transparent 72%), radial-gradient(rgb(28 29 59 / 0.13) 1.5px, transparent 1.6px); background-size: 100% 100%, 22px 22px; background-repeat: no-repeat, repeat; background-origin: border-box; }
 
   /* A bright card with a solid shadow, like a sticker */
-  .pop-card { border: 2px solid var(--color-ink); border-radius: 1.25rem; padding: 1.5rem; box-shadow: 6px 6px 0 var(--color-ink); }
+  .pop-card { border: 2px solid var(--color-ink); border-radius: var(--radius-3xl); padding: 1.5rem; box-shadow: -6px 6px 0 var(--color-ink); }
 
   .tiles { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.5rem; }
-  .tiles > div { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 8.5rem; padding: 1rem 1.25rem; border: 2px solid var(--color-ink); border-radius: 1rem; background: #ffab73; box-shadow: 4px 4px 0 var(--color-ink); }
+  .tiles > div { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 8.5rem; padding: 1rem 1.25rem; border: 2px solid var(--color-ink); border-radius: var(--radius-2xl); background: #ffab73; box-shadow: -4px 4px 0 var(--color-ink); }
   /* Cards that lift off the page when you point at them */
   .lift { transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out); }
-  .lift:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--color-ink); }
+  .lift:hover { transform: translate(3px, -3px); box-shadow: -6px 6px 0 var(--color-ink); }
   .lift:active { transform: none; box-shadow: none; }
   .tiles > div:nth-child(2) { background: #8ec5ff; }
   .tiles > div:nth-child(3) { background: #7fdfae; }
@@ -250,9 +260,9 @@ main { overflow-x: clip; }
 
 /* Stickers: the front is clipped at a fold line, and the back is the same shape mirrored over that line. */
 @property --peel { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
-.sticker { --peel: 0%; position: relative; display: inline-block; cursor: grab; filter: drop-shadow(0 2px 1px rgb(28 29 59 / 0.28)); transition: --peel 0.35s var(--ease-out), filter 0.35s; }
+.sticker { --peel: 0%; position: relative; display: inline-block; cursor: grab; filter: drop-shadow(-2px 2px 1px rgb(28 29 59 / 0.28)); transition: --peel 0.35s var(--ease-out), filter 0.35s; }
 .sticker:hover, li:hover > .sticker { --peel: 24%; }
-.sticker:active { --peel: 10%; cursor: grabbing; filter: drop-shadow(0 14px 10px rgb(28 29 59 / 0.3)); }
+.sticker:active { --peel: 10%; cursor: grabbing; filter: drop-shadow(-9px 14px 10px rgb(28 29 59 / 0.3)); }
 .sticker-turn, .sticker-front, .sticker-back, .sticker-art { position: absolute; inset: 0; border-radius: 50%; }
 .sticker-turn { transform: rotate(-38deg); border-radius: 0; }
 .sticker-front { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), 0 calc(100% - var(--peel))); }
@@ -265,9 +275,9 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .sticker, .sticker:hover, li:hover > .sticker { --peel: 0%; transition: none; } }
 
 /* Exit ticket: slides out of a slot a line at a time, like a little printer. */
-.ticket-slot { position: relative; z-index: 1; height: 16px; border-radius: 999px; background: var(--color-ink); box-shadow: 0 3px 0 rgb(28 29 59 / 0.25); }
+.ticket-slot { position: relative; z-index: 1; height: 16px; border-radius: 999px; background: var(--color-ink); box-shadow: -2px 3px 0 rgb(28 29 59 / 0.25); }
 .ticket-window { overflow: hidden; margin: -8px 14px 0; padding: 0 8px 14px; }
-.ticket { animation: ticket-out 1.7s steps(14, end) 0.25s both; filter: drop-shadow(0 8px 8px rgb(28 29 59 / 0.2)); }
+.ticket { animation: ticket-out 1.7s steps(14, end) 0.25s both; filter: drop-shadow(-6px 9px 8px rgb(28 29 59 / 0.2)); }
 .ticket-paper {
   --tooth: 12px;
   background: #fff; padding: 1.6rem 1.35rem 1.9rem;
@@ -278,7 +288,7 @@ main { overflow-x: clip; }
 @media print { .ticket { animation: none; filter: none; } .ticket-slot { display: none; } }
 
 /* Notebook: two pages side by side, and a leaf that turns over the spine. On phones the pages stack and just swap. */
-.book { position: relative; display: grid; perspective: 2200px; border-radius: 14px; box-shadow: 0 18px 28px -4px rgb(28 29 59 / 0.32); }
+.book { position: relative; display: grid; perspective: 2200px; border-radius: 14px; box-shadow: -14px 20px 28px -4px rgb(28 29 59 / 0.32); }
 .book .marker { animation: none; }
 @keyframes page-in { from { opacity: 0; transform: translateX(18px); } }
 @media (max-width: 899px) { .book-swap { animation: page-in 0.28s var(--ease-out); } }

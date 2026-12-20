@@ -89,7 +89,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, email, sam
                 {habits.rows.map((g) => (
                   <li key={g.key}>
                     <span className="flex items-baseline justify-between gap-4"><span>{g.label}</span><b>{g.value}%</b></span>
-                    <div className="mt-1.5 h-3 rounded-r bg-[#e4e9fb]"><div className="h-full rounded-r bg-[#3346d3]" style={{ width: `${Math.max(g.value, 1)}%` }} /></div>
+                    <div className="mt-1.5 h-3 rounded-full bg-[#e4e9fb]"><div className="h-full rounded-full bg-[#3346d3]" style={{ width: `${Math.max(g.value, 1)}%` }} /></div>
                   </li>
                 ))}
               </ul>

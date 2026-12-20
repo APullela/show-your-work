@@ -59,7 +59,7 @@ export function CoursePicker({ courses, today }: { courses: Course[]; today: Rea
           {none}
         </motion.div>
       ) : (
-        <motion.div key="unit" className="mx-auto max-w-3xl rounded-3xl border-2 border-ink bg-white px-4 pt-4 shadow-[6px_6px_0_var(--color-ink)] sm:px-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+        <motion.div key="unit" className="mx-auto max-w-3xl rounded-3xl border-2 border-ink bg-white px-4 pt-4 shadow-[-6px_6px_0_var(--color-ink)] sm:px-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
           <div className="flex flex-wrap justify-between gap-x-6">
             <button className="link py-2" onClick={() => setCourse(null)}>Change course</button>
             <Link href={`/mistakes?course=${course.id}`} className="link py-2">Mistakes to expect</Link>
