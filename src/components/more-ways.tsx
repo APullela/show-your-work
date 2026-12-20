@@ -1,5 +1,6 @@
 "use client";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useStill } from "@/lib/use-still";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "./avatar";
@@ -8,7 +9,7 @@ const QUESTION = "Why does ice float on water?";
 
 /** Types a question out once it's on screen. */
 function Typed() {
-  const still = useReducedMotion();
+  const still = useStill();
   const box = useRef<HTMLParagraphElement>(null);
   const seen = useInView(box, { once: true, amount: 0.8 });
   const [n, setN] = useState(0);

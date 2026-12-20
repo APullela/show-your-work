@@ -2,6 +2,8 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **New backgrounds.** Every page sits on stacked sheets of colored school paper, with graph lines, dots and stripes printed on them, real cut edges and small cut-out shapes in the margins. They come in three layouts, so pages don't all look the same.
+- **Two small fixes.** "Overconfident" no longer splits in two on phones, and pages load without an error for people who turned animations off.
 - **Long words wrap.** A very long name or web address no longer runs off the side of a phone.
 - **More room on a sideways phone.** The menu scrolls away with the page there, so it doesn't cover the student's work.
 - **Matching cards.** Course, class and report cards have the same solid shadow as the other buttons.

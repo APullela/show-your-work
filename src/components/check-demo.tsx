@@ -1,5 +1,6 @@
 "use client";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useStill } from "@/lib/use-still";
 import { useEffect, useRef, useState } from "react";
 import { mathText } from "@/lib/math-text";
 
@@ -29,7 +30,7 @@ const STEP_MS = 1100;
 
 /** The check every AI question goes through, played one step at a time. */
 export function CheckDemo() {
-  const still = useReducedMotion();
+  const still = useStill();
   const box = useRef<HTMLDivElement>(null);
   const seen = useInView(box, { once: true, amount: 0.4 });
   const [at, setAt] = useState(0);

@@ -33,7 +33,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
         <Avatar name={studentName} mood={mood} />
         {/* On a phone the question gets its own row, so it isn't squeezed between the face and the button. */}
         <div className="min-w-0 max-sm:contents">
-          <p className="max-sm:min-w-0 max-[350px]:min-w-min! max-sm:flex-1 max-sm:leading-tight"><b>{studentName}</b> <span className="text-soft max-sm:block max-[380px]:text-sm max-[350px]:hidden!"><span className="max-sm:hidden">· </span>{personality}</span></p>
+          <p className="max-sm:min-w-0 max-[350px]:min-w-min! max-sm:flex-1 max-sm:leading-tight"><b>{studentName}</b> <span className="text-soft max-sm:block max-sm:text-sm max-[380px]:hidden!"><span className="max-sm:hidden">· </span>{personality}</span></p>
           <p className="max-sm:order-last max-sm:basis-full whitespace-pre-line text-lg leading-snug font-bold">{mathText(prompt)}</p>
         </div>
         {canRead && <div className="ml-auto flex shrink-0 gap-2">{!isCode && <PrintWriting />}{button}</div>}

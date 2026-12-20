@@ -62,7 +62,7 @@ export default async function Home() {
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <main>
-      <section className="dots overflow-clip bg-desk pt-22"><Paper />
+      <section className="dots overflow-clip bg-desk pt-22"><Paper look="waves" plain />
         <Doodles />
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
@@ -78,7 +78,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-[#c0aaff]"><Paper />
+      <section className="dots border-t-2 border-ink bg-[#c0aaff]"><Paper look="arcs" />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">Your words change what happens next</h2>
           <p className="pt-3 text-lg">Jordan forgot the derivative of the inside. Pick a reply, or type your own.</p>
@@ -86,7 +86,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-clip border-t-2 border-ink bg-[#8ec5ff]"><Paper />
+      <section className="dots overflow-clip border-t-2 border-ink bg-[#8ec5ff]"><Paper look="hills" />
         <div className="wrap py-16 lg:py-20">
           <PopOut>
             <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
@@ -95,7 +95,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-mark"><Paper /><div className="wrap py-16 lg:py-20">
+      <section className="dots border-t-2 border-ink bg-mark"><Paper look="waves" /><div className="wrap py-16 lg:py-20">
         <h2 className="text-4xl font-bold">One round takes a few minutes</h2>
         <ol className="stack pt-9">
           {ROUND.map((step, i) => (
@@ -112,7 +112,7 @@ export default async function Home() {
         <p className="pt-12"><Link href="/sample-report" className="btn btn-quiet">See a sample score report</Link></p>
       </div></section>
 
-      <section className="dots border-t-2 border-ink bg-[#ff9fb8]"><Paper />
+      <section className="dots border-t-2 border-ink bg-[#ff9fb8]"><Paper look="hills" />
         <div className="wrap grid items-center gap-x-14 gap-y-10 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Then take on a whole class</h2>
@@ -123,14 +123,14 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-mark"><Paper />
+      <section className="dots border-t-2 border-ink bg-mark"><Paper look="arcs" />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">More ways to practice</h2>
           <MoreWays />
         </div>
       </section>
 
-      <section className="dots overflow-clip bg-ink py-16 text-white lg:py-20"><Paper />
+      <section className="dots overflow-clip bg-ink py-16 text-white lg:py-20"><Paper look="waves" />
         <div className="wrap pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
           <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
@@ -138,7 +138,7 @@ export default async function Home() {
         <PaperRing papers={papers} />
       </section>
 
-      <section className="dots bg-mark"><Paper />
+      <section className="dots bg-mark"><Paper look="hills" />
         <div className="wrap grid items-center gap-x-14 gap-y-8 py-14 md:grid-cols-[auto_1fr] lg:py-16">
           <dl className="flex gap-9 md:flex-col md:gap-3">
             <div><dt className="text-lg">Teachers</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={181} /></dd></div>
@@ -152,7 +152,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-clip border-t-2 border-ink bg-[#7fdfae]"><Paper />
+      <section className="dots overflow-clip border-t-2 border-ink bg-[#7fdfae]"><Paper look="arcs" />
         <div className="wrap py-16 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-9">
             <div className="md:max-w-2xl">
@@ -165,7 +165,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-desk"><Paper />
+      <section className="dots border-t-2 border-ink bg-desk"><Paper look="waves" />
         <div className="wrap grid items-center gap-x-14 gap-y-12 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
