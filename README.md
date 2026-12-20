@@ -10,11 +10,9 @@ An AI "student" hands in work with one believable, deliberate mistake. A teacher
 
 Most AI tutors give students answers. This flips it: the AI is the student, and the human is the teacher.
 
-![The landing page, with a slider that uncovers the mistake in a student's work](docs/home.png)
+![Demo: a slider uncovers the mistake in Jordan's calculus. Telling Jordan the answer makes the mistake come back a week later. Asking a guiding question makes the idea stick.](docs/demo.gif)
 
 ![The practice screen: a student's handwritten calculus work next to a list of possible misconceptions](docs/practice.png)
-
-![One week later: the student was only given the answer, so the same mistake is back](docs/later.png)
 
 ![A live round: the results on the big screen, and one person's phone next to it](docs/live.png)
 

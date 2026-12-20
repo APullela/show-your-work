@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A moving demo in the README.** 26 seconds, recorded from the front page.
 - **Fairer backup coach.** When the AI is busy, "Not good" no longer counts as encouraging, and "Line 1 is right" does.
 - **How you give feedback.** The score report shows how often you meet each of the four feedback goals, with one tip for the weakest.
 - **Cleaner score reports.** A unit you already have at 100 is no longer listed under "Work on these". Paragraphs stop ending with one lonely word.
