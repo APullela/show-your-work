@@ -1,5 +1,6 @@
 "use client";
 import type { AnswerResult, Mood, Personality } from "@/lib/types";
+import { Scribble } from "./scribble";
 import { Avatar } from "./avatar";
 
 type Props = {
@@ -68,9 +69,8 @@ export function SheetSkeleton({ label }: { label: string }) {
   return (
     <div className="sheet" role="status">
       <div className="flex gap-3 pb-6"><div className="skeleton size-14 rounded-full" /><div className="grow space-y-2 pt-1"><div className="skeleton h-4 w-28" /><div className="skeleton h-5 w-4/5" /></div></div>
-      {[80, 62, 74, 50].map((w) => (
-        <div key={w} className="flex min-h-13 items-center border-b-2 border-rule"><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>
-      ))}
+      <Scribble />
+      <div className="hidden motion-reduce:block">{[80, 62, 74, 50].map((w) => <div key={w} className="flex min-h-13 items-center border-b-2 border-rule"><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>)}</div>
       <p className="pt-5 text-soft">{label}</p>
     </div>
   );
