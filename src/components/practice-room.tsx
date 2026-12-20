@@ -232,7 +232,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
               {step === "line" && (
                 <>
                   <h1 className="text-3xl font-bold">Where does {name}&apos;s thinking go wrong?</h1>
-                  <p className="pt-3 text-lg text-soft">Click that line on the paper. Some students get everything right.</p>
+                  <p className="pt-3 text-lg text-soft">Pick that line on the paper. Some students get everything right.</p>
                   <div className="flex flex-wrap items-center gap-3 pt-6">
                     <button className="btn btn-quiet" disabled={busy} onClick={() => { setLine(null); setMisconception(""); go("feedback"); }}>There&apos;s no mistake</button>
                     {!hint.length && <button className="btn btn-quiet" disabled={busy} onClick={getHint}>Give me a hint</button>}

@@ -27,11 +27,12 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
   const { reading, button } = useReadAloud(studentName, lines);
   return (
     <article className="sheet" aria-label={`${studentName}'s work`}>
-      <header className="flex items-start gap-3 pb-4">
+      <header className="flex items-start gap-3 pb-4 max-sm:flex-wrap max-sm:items-center">
         <Avatar name={studentName} mood={mood} />
-        <div className="min-w-0">
-          <p><b>{studentName}</b> <span className="text-soft">· {personality}</span></p>
-          <p className="whitespace-pre-line text-lg leading-snug font-bold">{prompt}</p>
+        {/* On a phone the question gets its own row, so it isn't squeezed between the face and the button. */}
+        <div className="min-w-0 max-sm:contents">
+          <p className="max-sm:grow"><b>{studentName}</b> <span className="text-soft">· {personality}</span></p>
+          <p className="max-sm:order-last max-sm:basis-full whitespace-pre-line text-lg leading-snug font-bold">{prompt}</p>
         </div>
         {canRead && button}
       </header>
