@@ -5,7 +5,7 @@ import { getDb } from "./db";
 import { Problem } from "./practice";
 import { reportLink, reportShare, user } from "./schema";
 
-const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0, O, 1, I or L
+const LETTERS = "BCDFGHJKMNPQRSTVWXYZ23456789"; // no 0, 1 or L, and no vowels, so it never spells a word
 const MAX_ADDED = 30;
 const newCode = () => Array.from({ length: 10 }, () => LETTERS[randomInt(LETTERS.length)]).join("");
 export const pretty = (code: string) => `${code.slice(0, 5)}-${code.slice(5)}`;

@@ -13,7 +13,8 @@ import { liveAnswer, livePlayer, liveRoom } from "./schema";
 import type { Personality } from "./types";
 import { shuffle } from "./weak-spots";
 
-const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+/** No vowels, so a code on the big screen can never spell a word. No 0 or 1 either, which look like letters. */
+const LETTERS = "BCDFGHJKMNPQRSTVWXYZ23456789";
 const PER_ROUND = 5;
 const MOST_PLAYERS = 200;
 const DAY = 86_400_000;
