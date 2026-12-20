@@ -9,6 +9,7 @@ import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
 import { Confetti } from "./confetti";
+import { MicButton } from "./mic-button";
 import { AnotherClass } from "./new-class";
 import { TryAgain } from "./try-again";
 
@@ -133,6 +134,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                 <p className="text-soft"><b>{misconception}</b> <button type="button" className="link ml-1" disabled={busy} onClick={() => go("name")}>Change</button></p>
                 <label htmlFor="message" className="block pt-3 font-display text-2xl leading-tight font-bold">What would you say to this group?</label>
                 <textarea id="message" autoFocus value={feedback} onChange={(e) => setFeedback(e.target.value)} disabled={busy} rows={5} maxLength={1500} placeholder="One message that helps all of them" className="field mt-4 resize-y text-lg" />
+                <div className="flex flex-wrap pt-3"><MicButton value={feedback} disabled={busy} onChange={setFeedback} /></div>
                 {error && <p role="alert" className="mt-3 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
                 <BusyButton busy={busy} disabled={feedback.trim().length < 5} className="mt-4 w-full">Send to the group</BusyButton>
               </form>
