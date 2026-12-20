@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { classKey, sameKey, type ClassDraft } from "../class-key";
 import { levelOf, type Course, type Unit } from "../courses";
+import { noteCheck } from "../key-checks";
 import { plain } from "../plain";
 import { ask } from "./client";
 import { STUDENT_STYLE } from "./prompts";
@@ -118,6 +119,7 @@ Options:
 ${draft.options.map((o) => `- ${o}`).join("\n")}`,
   });
   const agrees = found.fair && sameKey(draft, found);
+  await noteCheck(agrees);
   if (!agrees) console.warn("Class rejected by the second check:", JSON.stringify({ draft, found }));
   return agrees;
 }

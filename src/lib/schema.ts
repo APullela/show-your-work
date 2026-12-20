@@ -132,6 +132,12 @@ export const aiCall = pgTable("ai_call", {
   createdAt: created(),
 });
 
+export const keyCheck = pgTable("key_check", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  passed: boolean("passed").notNull(),
+  createdAt: created(),
+});
+
 export const classAttempt = pgTable("class_attempt", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull(),

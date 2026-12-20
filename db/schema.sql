@@ -132,6 +132,13 @@ create table if not exists ai_call (
 );
 create index if not exists ai_call_time on ai_call (created_at);
 
+-- What the second AI check decided about each question or class AI wrote. Only the verdict, for "How it works".
+create table if not exists key_check (
+  id bigserial primary key,
+  passed boolean not null,
+  created_at timestamptz not null default now()
+);
+
 -- Whole-class mode: five students, one question. The sets and their answer key are in data/class-sets.json.
 create table if not exists class_attempt (
   id text primary key,

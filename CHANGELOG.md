@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Real numbers for the answer key check.** "How it works" shows how many AI questions the second check has looked at and thrown out on this site, once there are 10.
 - **Better printing.** The red corrections now show up on paper (they were missing), each student's work prints next to the coaching, and buttons and cut-off charts are gone.
 - **Practice log.** The score report shows time practiced, in total and for each session, and prints with every session.
 - **Clear print.** The "Aa" button on a student's paper swaps the handwriting for easy-to-read print on every page, and the browser remembers it.

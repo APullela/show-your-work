@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckDemo } from "@/components/check-demo";
+import { checkTotals } from "@/lib/key-checks";
 import { STUDY } from "@/lib/site";
 import { getTeacher } from "@/lib/auth";
 import seeds from "../../../data/seed-questions.json";
@@ -21,7 +22,8 @@ const NEXT = [
 ];
 
 export default async function HowItWorks() {
-  const start = (await getTeacher()) ? "/setup" : "/today";
+  const [teacher, checks] = await Promise.all([getTeacher(), checkTotals()]);
+  const start = teacher ? "/setup" : "/today";
   return (
     <main>
       <section className="under-nav dots bg-[#c0aaff]">
@@ -29,6 +31,7 @@ export default async function HowItWorks() {
           <h1 className="max-w-3xl text-4xl font-bold sm:text-5xl">Can you trust the answer key?</h1>
           <p className="max-w-2xl pt-4 pb-10 text-lg">AI makes mistakes too, and not on purpose. So every question it writes has to pass a second AI check that never sees the answer.</p>
           <CheckDemo />
+          {checks && <p className="mt-9 max-w-2xl rounded-2xl border-2 border-ink bg-white px-5 py-4 text-lg"><b>On this site so far:</b> the second check has looked at {checks.looked.toLocaleString("en-US")} questions and classes written by AI, and thrown out {checks.out ? checks.out.toLocaleString("en-US") : "none"}.</p>}
           <p className="max-w-2xl pt-9">The starter questions that come with the app get a quick check too, right before they&apos;re first shown. Teachers can report anything that still looks wrong, and a question reported by three teachers with accounts is hidden for everyone.</p>
         </div>
       </section>

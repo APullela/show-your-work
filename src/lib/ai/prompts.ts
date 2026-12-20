@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { levelOf, type Course, type Unit } from "../courses";
 import type { ChatMessage, Coaching, Personality, StudentReply } from "../types";
+import { noteCheck } from "../key-checks";
 import { plain } from "../plain";
 import { quickCoach, quickReply } from "../quick-coach";
 import { AiUnavailable, ask } from "./client";
@@ -159,6 +160,7 @@ export async function verify(draft: Draft, course: Course, userId: string | null
         found.errorLines[0] === draft.wrongLine + 1 &&
         found.misconception === draft.misconception &&
         found.fit === "exact");
+  await noteCheck(agrees);
   if (!agrees) console.warn("Question rejected by the second check:", JSON.stringify({ draft, found }));
   return agrees;
 }
