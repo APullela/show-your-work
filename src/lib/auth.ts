@@ -62,7 +62,7 @@ function createAuth(db: Db) {
         "/sign-up/email": { window: 60, max: 10 },
         "/delete-user": { window: 60, max: 5 },
         "/email-otp/*": { window: 60, max: 5 },
-        "/sign-in/anonymous": { window: 60, max: 60 },
+        "/sign-in/anonymous": { window: 60, max: 120 },
         "/get-session": false,
       },
     },
