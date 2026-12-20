@@ -1,7 +1,7 @@
 "use client";
 import { Paper } from "./paper";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { post } from "@/lib/client";
 import type { LiveState } from "@/lib/live-types";
 import { Avatar } from "./avatar";
@@ -64,6 +64,12 @@ function Turn({ live, player, onSent }: { live: LiveState; player: string; onSen
   const s = student!;
   const mine = me!.answer;
   const open = !mine && !result;
+  // The first tap opens the box with the Send button, which would be below the screen on a phone.
+  const box = useRef<HTMLDivElement>(null);
+  const picked = line !== undefined;
+  useEffect(() => {
+    if (picked) box.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [picked]);
   const send = async () => {
     setBusy(true);
     setError("");
@@ -80,7 +86,7 @@ function Turn({ live, player, onSent }: { live: LiveState; player: string; onSen
       <div aria-live="polite">
         {result ? (
           <div className={`mb-5 rounded-2xl p-4 shadow-md ${mine && mine.line === result.wrongLine ? "bg-[#7fdfae]" : "bg-mark"}`}>
-            <h1 className="text-2xl font-bold">{!mine ? "Time's up" : mine.line === result.wrongLine ? "You got it!" : result.wrongLine === null ? "This one was right" : "Close look next time"}</h1>
+            <h1 className="text-2xl font-bold">{!mine ? "Time's up" : mine.line === result.wrongLine ? "You got it!" : result.wrongLine === null ? "This one was right" : "Not quite this time"}</h1>
             <p className="pt-1">{result.wrongLine === null ? `${s.name} made no mistake here.` : `It was line ${result.wrongLine + 1}. ${result.misconception}.`}</p>
             {mine?.met && <ul className="grid gap-2.5 pt-4 sm:grid-cols-2">{Object.values(LABELS).map(([label], i) => <li key={label} className="flex items-center gap-2.5"><Tick ok={mine.met![i]} />{label}</li>)}</ul>}
           </div>
@@ -94,8 +100,8 @@ function Turn({ live, player, onSent }: { live: LiveState; player: string; onSen
       {open && (
         <div className="pt-5">
           <button aria-pressed={line === null} onClick={() => setLine(null)} className={`lift w-full rounded-2xl border-2 border-ink px-5 py-3 text-lg font-bold ${line === null ? "bg-ink text-white" : "bg-white"}`}>There&apos;s no mistake</button>
-          {line !== undefined && (
-            <div className="pop-card mt-5 bg-white">
+          {picked && (
+            <div ref={box} className="pop-card mt-5 scroll-mb-5 bg-white">
               <label htmlFor="say" className="block text-lg font-bold">What would you say to {s.name}? <span className="font-normal text-soft">(if you like)</span></label>
               <textarea id="say" rows={3} maxLength={300} value={feedback} onChange={(e) => setFeedback(e.target.value)} className="field mt-2" />
               <p className="pt-1 pb-4 text-base text-soft">It may go on the big screen, without your name.</p>
