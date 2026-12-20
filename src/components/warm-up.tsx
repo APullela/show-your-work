@@ -142,7 +142,7 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
         <p className="pt-3 text-lg" aria-live="polite">{!timed ? "No rush, no pressure." : best.beaten ? "That's your new best!" : best.score > right ? `Your best is ${best.score}.` : `You saw ${answers.length} ${answers.length === 1 ? "student" : "students"}.`}</p>
         <div className="flex flex-wrap gap-4 pt-7"><button className="btn" onClick={() => setPhase("start")}>Go again</button><Link href="/today" className="btn btn-quiet">Help a student</Link></div>
         {missed.length > 0 && (
-          <section className="pop-card mt-10 bg-white sm:p-8">
+          <section className="panel mt-10">
             <h2 className="text-2xl font-bold">Worth another look</h2>
             <ul className="divide-y-2 divide-line pt-3">
               {missed.map((c) => (

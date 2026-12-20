@@ -29,7 +29,7 @@ export default async function Dashboard() {
             </div>
             <ReportPeek />
             </div>
-            {classes.length > 0 && <div className="pop-card mt-9 bg-white"><Classes rows={classes} /></div>}
+            {classes.length > 0 && <div className="panel mt-9"><Classes rows={classes} /></div>}
           </div>
         </main>
       </>

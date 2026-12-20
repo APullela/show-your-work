@@ -20,7 +20,7 @@ export function Badges({ list }: { list: Badge[] }) {
         const got = b.have >= b.need;
         const icon = <svg viewBox="0 0 24 24" width={got ? 38 : 30} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={LOOK[b.id].icon} /></svg>;
         return (
-          <li key={b.id} className={`flex flex-col items-center rounded-2xl p-4 text-center ${got ? "border-2 border-ink bg-white" : "bg-wash"}`}>
+          <li key={b.id} className={`flex flex-col items-center rounded-2xl p-4 text-center ${got ? "bg-mark" : "bg-wash"}`}>
             {got ? <Sticker color={LOOK[b.id].color} tilt={[-6, 4, -3, 7][i % 4]}>{icon}</Sticker> : <span className="grid size-[88px] place-items-center rounded-full border-2 border-dashed border-soft text-soft" aria-hidden>{icon}</span>}
             <b className="block pt-3">{b.name}</b>
             <span className={`block text-base leading-snug ${got ? "" : "text-soft"}`}>{b.goal}</span>

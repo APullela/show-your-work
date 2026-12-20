@@ -32,15 +32,15 @@ export default async function HowItWorks() {
           <h1 className="max-w-3xl text-4xl font-bold sm:text-5xl">Can you trust the answer key?</h1>
           <p className="max-w-2xl pt-4 pb-10 text-lg">AI makes mistakes too, and not on purpose. So every question it writes has to pass a second AI check that never sees the answer.</p>
           <CheckDemo />
-          {checks && <p className="mt-9 max-w-2xl rounded-2xl border-2 border-ink bg-white px-5 py-4 text-lg"><b>On this site so far:</b> the second check has looked at {checks.looked.toLocaleString("en-US")} questions and classes written by AI, and thrown out {checks.out ? checks.out.toLocaleString("en-US") : "none"}.</p>}
+          {checks && <p className="mt-9 max-w-2xl rounded-2xl bg-white px-5 py-4 text-lg shadow-md"><b>On this site so far:</b> the second check has looked at {checks.looked.toLocaleString("en-US")} questions and classes written by AI, {checks.out ? `and thrown out ${checks.out.toLocaleString("en-US")}` : "and they all passed"}.</p>}
           <p className="max-w-2xl pt-9">The starter questions that come with the app get a quick check too, right before they&apos;re first shown. Teachers can report anything that still looks wrong, and a question reported by three teachers with accounts is hidden for everyone.</p>
         </div>
       </section>
-      <section className="border-t-2 border-ink"><div className="wrap py-16 lg:py-20">
+      <section className="dots border-t-2 border-ink bg-mark"><Paper /><div className="wrap py-16 lg:py-20">
         <h2 className="text-4xl font-bold">70 of 100 points come from the answer key</h2>
         <ul className="grid gap-5 pt-9 md:grid-cols-[35fr_35fr_30fr]">
           {POINTS.map((p) => (
-            <li key={p.title} className="rounded-2xl border-2 border-ink p-5" style={{ background: p.color }}>
+            <li key={p.title} className="rounded-2xl p-5 shadow-md" style={{ background: p.color }}>
               <span className="font-display text-5xl font-extrabold">{p.points}</span>
               <h3 className="pt-2 text-xl font-bold">{p.title}</h3>
               <p className="pt-1">{p.text}</p>
@@ -48,7 +48,7 @@ export default async function HowItWorks() {
           ))}
         </ul>
         <h3 className="pt-10 text-2xl font-bold">The four feedback goals</h3>
-        <ul className="flex flex-wrap gap-3 pt-4">{GOALS.map((g) => <li key={g} className="rounded-xl bg-goodwash px-4 py-2.5 font-bold text-good">{g}</li>)}</ul>
+        <ul className="flex flex-wrap gap-3 pt-4">{GOALS.map((g) => <li key={g} className="rounded-xl bg-white px-4 py-2.5 shadow-sm font-bold text-good">{g}</li>)}</ul>
         <h3 className="pt-10 text-2xl font-bold">One week later</h3>
         <p className="max-w-2xl pt-2 text-lg">When you skip ahead a week, those same goals decide what happens. If you guided the student, the idea sticks. If you handed over the answer or they never found the mistake, it comes back. It&apos;s a made-up week, so it never changes your score.</p>
       </div></section>
@@ -56,7 +56,7 @@ export default async function HowItWorks() {
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">How it picks your next student</h2>
           <ol className="grid gap-6 pt-9 md:grid-cols-3">
-            {NEXT.map((n) => <li key={n.title} className="pop-card bg-white"><h3 className="text-2xl font-bold">{n.title}</h3><p className="pt-2">{n.text}</p></li>)}
+            {NEXT.map((n) => <li key={n.title} className="panel"><h3 className="text-2xl font-bold">{n.title}</h3><p className="pt-2">{n.text}</p></li>)}
           </ol>
         </div>
       </section>

@@ -207,7 +207,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <p className="font-bold">{question.context}</p>
-          {question.note && <p className="rounded-full border-2 border-ink bg-white px-3 py-0.5 text-base font-bold">{NOTES[question.note]}</p>}
+          {question.note && <p className="rounded-full bg-white px-3 py-1 shadow-sm text-base font-bold">{NOTES[question.note]}</p>}
         </div>
         {question.total > 1 && <div className="flex items-center gap-1.5" role="img" aria-label={`Question ${question.position} of ${question.total}`}>
           {Array.from({ length: question.total }, (_, i) => (

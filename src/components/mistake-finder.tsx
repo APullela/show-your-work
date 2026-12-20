@@ -54,12 +54,12 @@ export function MistakeFinder({ courses, first, record, signedIn }: { courses: C
         {found.length > 0 && <span className="no-print"><PrintButton /></span>}
       </div>
       {error && <p role="alert" className="mt-4 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
-      <ul className="gap-5 pt-5 md:columns-2">
+      <ul className="gap-6 pt-5 md:columns-2">
         {found.slice(0, MOST).map(({ course: c, unit, mistakes }) => {
           const key = `${c.id} ${unit.number}`;
           return (
-            <li key={key} className="mb-5 break-inside-avoid overflow-hidden rounded-2xl border-2 border-ink bg-white">
-              <div className="border-b-2 border-ink px-5 py-4" style={{ background: CATEGORY_COLOR[c.category] }}>
+            <li key={key} className="mb-5 break-inside-avoid overflow-hidden rounded-3xl bg-white shadow-lg print:border print:border-ink print:shadow-none">
+              <div className="px-5 py-4" style={{ background: CATEGORY_COLOR[c.category] }}>
                 {words.length > 0 && <p className="text-base">{c.name}</p>}
                 <h3 className="text-xl leading-snug font-bold"><Marked text={unit.title} words={words} /></h3>
               </div>
@@ -69,7 +69,7 @@ export function MistakeFinder({ courses, first, record, signedIn }: { courses: C
                   return (
                     <li key={m} className="py-3 leading-snug">
                       <Marked text={m} words={words} />
-                      {r && <span className={`mt-1.5 block w-fit rounded-full border-2 border-ink px-2.5 text-base font-bold ${r.caught === r.met ? "bg-[#7fdfae]" : "bg-[#ffab73]"}`}>{r.caught === r.met ? (r.met === 1 ? "You caught this" : `You caught this ${r.met} times`) : r.caught ? `Caught ${r.caught} of ${r.met} times` : "Not caught yet"}</span>}
+                      {r && <span className={`mt-1.5 block w-fit rounded-full px-2.5 text-base font-bold ${r.caught === r.met ? "bg-[#7fdfae]" : "bg-[#ffab73]"}`}>{r.caught === r.met ? (r.met === 1 ? "You caught this" : `You caught this ${r.met} times`) : r.caught ? `Caught ${r.caught} of ${r.met} times` : "Not caught yet"}</span>}
                     </li>
                   );
                 })}

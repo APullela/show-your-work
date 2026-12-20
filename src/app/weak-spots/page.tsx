@@ -119,7 +119,7 @@ export default async function WeakSpots() {
                   <h2 className="text-3xl font-bold">Fixed</h2>
                   <ul className="grid gap-3 pt-5 lg:grid-cols-2">
                     {fixed.slice(0, 12).map((m) => (
-                      <li key={`${m.courseId}${m.unitNumber}${m.misconception}`} className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-white px-4 py-3">
+                      <li key={`${m.courseId}${m.unitNumber}${m.misconception}`} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-md">
                         <Tick ok label="Fixed" /><span><b>{m.misconception}</b><span className="block text-base text-soft">{getCourse(m.courseId)!.name}</span></span>
                       </li>
                     ))}

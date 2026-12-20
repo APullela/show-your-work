@@ -14,7 +14,7 @@ export function CopyResult({ name, lineCorrect, misconceptionCorrect, goals }: {
     `${SITE}/today`,
   ].join("\n");
   return (
-    <div className="rounded-2xl border-2 border-ink bg-[#ff9fb8] p-4 text-center">
+    <div className="rounded-2xl bg-[#ff9fb8] p-4 text-center">
       <p className="font-bold">Everyone gets {name} today. How will your colleagues do?</p>
       <button
         className="btn btn-quiet mt-3"

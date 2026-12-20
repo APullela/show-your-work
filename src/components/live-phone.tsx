@@ -79,13 +79,13 @@ function Turn({ live, player, onSent }: { live: LiveState; player: string; onSen
     <div className="w-full">
       <div aria-live="polite">
         {result ? (
-          <div className={`mb-5 rounded-2xl border-2 border-ink p-4 ${mine && mine.line === result.wrongLine ? "bg-[#7fdfae]" : "bg-mark"}`}>
+          <div className={`mb-5 rounded-2xl p-4 shadow-md ${mine && mine.line === result.wrongLine ? "bg-[#7fdfae]" : "bg-mark"}`}>
             <h1 className="text-2xl font-bold">{!mine ? "Time's up" : mine.line === result.wrongLine ? "You got it!" : result.wrongLine === null ? "This one was right" : "Close look next time"}</h1>
             <p className="pt-1">{result.wrongLine === null ? `${s.name} made no mistake here.` : `It was line ${result.wrongLine + 1}. ${result.misconception}.`}</p>
             {mine?.met && <ul className="grid gap-2.5 pt-4 sm:grid-cols-2">{Object.values(LABELS).map(([label], i) => <li key={label} className="flex items-center gap-2.5"><Tick ok={mine.met![i]} />{label}</li>)}</ul>}
           </div>
         ) : mine ? (
-          <div className="mb-5 flex items-center gap-4 rounded-2xl border-2 border-ink bg-mark p-4"><Avatar name={me!.face} mood="happy" size={52} /><div><h1 className="text-2xl font-bold">Sent!</h1><p>Look up. The results will be on the big screen.</p></div></div>
+          <div className="mb-5 flex items-center gap-4 rounded-2xl bg-mark p-4 shadow-md"><Avatar name={me!.face} mood="happy" size={52} /><div><h1 className="text-2xl font-bold">Sent!</h1><p>Look up. The results will be on the big screen.</p></div></div>
         ) : (
           <div className="pb-4"><h1 className="text-2xl font-bold">Tap the line that goes wrong</h1><p>Student {step + 1} of {total}</p></div>
         )}

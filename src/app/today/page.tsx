@@ -21,11 +21,11 @@ export default async function Today() {
         <h1 className="text-4xl font-bold sm:text-5xl">One student a day</h1>
         <p className="max-w-2xl pt-4 pb-8 text-lg">Every teacher gets the same student today. Help them, then see what everyone else picked.</p>
         <TodayCard today={today} signedIn={Boolean(teacher)} here />
-        {crowd && <div className="mb-12 pop-card bg-white sm:p-7"><CrowdChart crowd={crowd} /></div>}
+        {crowd && <div className="panel mb-12"><CrowdChart crowd={crowd} /></div>}
         <h2 className="text-2xl font-bold">This week</h2>
         <ol className="grid grid-cols-4 gap-3 pt-5 sm:grid-cols-7">
           {week.map((d) => (
-            <li key={d.day} className={`rounded-2xl border-2 border-ink px-2 py-3 text-center ${d.met ? "bg-[#7fdfae]" : "bg-white"}`}>
+            <li key={d.day} className={`rounded-2xl px-2 py-3 shadow-md text-center ${d.met ? "bg-[#7fdfae]" : "bg-white"}`}>
               <span className="block text-base">{d.day}</span>
               <span className="flex justify-center py-1.5" aria-hidden><Avatar name={d.name} size={48} mood={d.met ? "happy" : "neutral"} /></span>
               <b className="block text-base">{d.name}</b>

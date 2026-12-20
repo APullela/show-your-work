@@ -43,7 +43,7 @@ export function CheckDemo() {
   }, [seen, still, step, at]);
 
   const card = (n: number, title: string, text: React.ReactNode, color = "#fff") => (
-    <motion.li key={`${at}-${n}`} initial={false} animate={shown >= n ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className="rounded-2xl border-2 border-ink px-5 py-4" style={{ background: color }} aria-hidden={shown < n}>
+    <motion.li key={`${at}-${n}`} initial={false} animate={shown >= n ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className="rounded-2xl px-5 py-4 shadow-md" style={{ background: color }} aria-hidden={shown < n}>
       <b className="text-lg">{title}</b>
       <p className="pt-0.5">{text}</p>
     </motion.li>

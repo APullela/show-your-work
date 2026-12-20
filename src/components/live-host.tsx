@@ -104,7 +104,7 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
           <h1 className="text-4xl font-bold sm:text-5xl">{all ? `This room found ${share(right, all)}% of them` : "That's the end of the round"}</h1>
           {hardest && (hardest.right === hardest.total ? <p className="pt-4 text-xl">Nobody missed a single one.</p> : onlyOne && <p className="pt-4 text-xl"><b>{hardest.name}</b> fooled the most people.</p>)}
           <div className="grid items-start gap-7 pt-9 lg:grid-cols-[1.5fr_1fr]">
-            <section className="pop-card bg-white">
+            <section className="panel">
               <h2 className="pb-4 text-2xl font-bold">Each student</h2>
               <ul className="space-y-4">
                 {summary.rows.map((r) => (
@@ -116,7 +116,7 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
                 ))}
               </ul>
             </section>
-            <section className="pop-card bg-mark">
+            <section className="panel">
               <h2 className="pb-1 text-2xl font-bold">How the room gives feedback</h2>
               {summary.wroteFeedback ? (
                 <ul className="space-y-3 pt-3">{Object.values(LABELS).map(([label], i) => <li key={label} className="flex items-baseline justify-between gap-4 text-lg"><span>{label}</span><b className="text-2xl tabular-nums">{share(summary.goals[i], summary.wroteFeedback)}%</b></li>)}</ul>
@@ -134,7 +134,7 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
       <div className="wrap py-8">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-6">
           <p className="text-lg font-bold">Student {step + 1} of {total} · {student!.context}</p>
-          <p className="rounded-full border-2 border-ink bg-white px-4 py-1.5 text-lg">Join with <b className="font-mono tracking-widest">{code}</b></p>
+          <p className="rounded-full bg-white px-4 py-1.5 text-lg shadow-md">Join with <b className="font-mono tracking-widest">{code}</b></p>
         </div>
         <div className="grid items-start gap-9 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_1fr]">
           <div className="min-w-0 lg:[zoom:1.15]"><WorkSheet key={step} studentName={student!.name} personality={student!.personality} prompt={student!.prompt} lines={student!.lines} isCode={student!.isCode} mood={result?.wrongLine === null ? "happy" : "neutral"} result={result} /></div>
