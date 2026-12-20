@@ -1,10 +1,9 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { post } from "@/lib/client";
 import { CATEGORY_COLOR, COURSE_SIGN } from "@/lib/looks";
+import { useStart } from "@/lib/use-start";
 import { BusyButton } from "./busy-button";
 import { Tilt } from "./effects";
 import { ModeSwitch } from "./mode-switch";
@@ -15,26 +14,12 @@ type Course = {
   units: { number: number; title: string; summary: string }[];
 };
 
-export function CoursePicker({ courses, today }: { courses: Course[]; today: React.ReactNode }) {
-  const router = useRouter();
+export function CoursePicker({ courses, today, signedIn }: { courses: Course[]; today: React.ReactNode; signedIn: boolean }) {
+  const { busy, error, start } = useStart(signedIn);
   const [course, setCourse] = useState<Course | null>(null);
   const [unit, setUnit] = useState<number | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
 
   const { shown, search, pills, none } = useSubjectFilter(courses);
-
-  async function start() {
-    setBusy(true);
-    setError("");
-    try {
-      const { id } = await post<{ id: string }>("/api/practice", { courseId: course!.id, unitNumber: unit });
-      router.push(`/practice/${id}`);
-    } catch (e) {
-      setError((e as Error).message);
-      setBusy(false);
-    }
-  }
 
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -77,7 +62,7 @@ export function CoursePicker({ courses, today }: { courses: Course[]; today: Rea
           </fieldset>
           <div className="sticky bottom-0 bg-white py-4">
             {error && <p role="alert" className="mb-3 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
-            <BusyButton busy={busy} onClick={start} className="w-full text-lg">Start 5 questions</BusyButton>
+            <BusyButton busy={busy !== null} onClick={() => start({ courseId: course.id, unitNumber: unit })} className="w-full text-lg">Start 5 questions</BusyButton>
           </div>
         </motion.div>
       )}

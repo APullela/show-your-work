@@ -5,13 +5,13 @@ import { AccountPrompt } from "@/components/account-prompt";
 import { CoursePicker } from "@/components/course-picker";
 import { TodayCard } from "@/components/today-card";
 import { getToday } from "@/lib/practice";
-import { requireTeacher } from "@/lib/auth";
+import { getTeacher } from "@/lib/auth";
 import { courses } from "@/lib/courses";
 
 export const metadata: Metadata = { title: "Choose a course" };
 
 export default async function Setup() {
-  const teacher = await requireTeacher();
+  const teacher = await getTeacher();
   const list = courses
     .map(({ id, name, category, unitLabel, units }) => ({
       id, name, category, unitLabel,
@@ -19,8 +19,8 @@ export default async function Setup() {
     }));
   return (
     <>
-      {teacher.isGuest && <AccountPrompt isGuest known={(await cookies()).has("has_account")} />}
-      <main className="under-nav dots grow bg-mark"><Paper /><div className="wrap py-10 sm:py-14"><CoursePicker courses={list} today={<TodayCard today={await getToday(teacher.id)} />} /></div></main>
+      {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={(await cookies()).has("has_account")} />}
+      <main className="under-nav dots grow bg-mark"><Paper /><div className="wrap py-10 sm:py-14"><CoursePicker courses={list} signedIn={Boolean(teacher)} today={<TodayCard today={await getToday(teacher?.id)} signedIn={Boolean(teacher)} />} /></div></main>
     </>
   );
 }

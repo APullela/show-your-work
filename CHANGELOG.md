@@ -7,7 +7,7 @@ Each change is one commit, so any of them can be undone without touching the res
 - **Accessibility in the README.** It now says what works for teachers who use a keyboard, high contrast or less motion.
 - **High contrast mode.** With Windows high contrast on, the current page, tab and choice are outlined, and charts keep their bars, live rounds included.
 - **A refresh doesn't lose your message.** What you've typed to a student or a class is still there after the page reloads.
-- **Look around without logging in.** Whole class, My lesson and Weak spots open for anyone. Picking a class starts it as a guest.
+- **Look around without logging in.** One student, Whole class, My lesson and Weak spots open for anyone. Picking a course or a class starts it as a guest.
 - **See "My lesson" before signing up.** Guests now see an example of a question and what a student did with it. After signing up from a page, you come back to that page.
 - **Sign up without scrolling.** On a short laptop screen, the whole sign-up form now fits, button included.
 - **Fits the smallest phones.** The menu and student cards no longer run over the edge at 320 pixels wide.
