@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **High contrast mode.** With Windows high contrast on, the current page, tab and choice are outlined, and charts keep their bars.
 - **A refresh doesn't lose your message.** What you've typed to a student or a class is still there after the page reloads.
 - **Look around without logging in.** Whole class, My lesson and Weak spots open for anyone. Picking a class starts it as a guest.
 - **See "My lesson" before signing up.** Guests now see an example of a question and what a student did with it. After signing up from a page, you come back to that page.

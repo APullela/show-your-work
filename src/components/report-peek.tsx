@@ -13,7 +13,7 @@ export function ReportPeek() {
         <b className="font-display text-5xl leading-none">{summary(results).score}</b>
       </span>
       <span className="flex h-28 items-end gap-2 pt-5" role="img" aria-label={`Scores go up, from ${scores[0]} to ${scores.at(-1)}`}>
-        {scores.map((s, i) => <span key={i} className="grow rounded-t-md bg-[#3346d3]" style={{ height: `${Math.max(s, 4)}%` }} />)}
+        {scores.map((s, i) => <span key={i} className="mark grow rounded-t-md bg-[#3346d3]" style={{ height: `${Math.max(s, 4)}%` }} />)}
       </span>
       <span className="block border-t-2 border-ink pt-1 text-base text-soft">Score per session</span>
       <span className="block pt-4">

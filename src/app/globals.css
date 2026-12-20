@@ -350,3 +350,12 @@ main { overflow-x: clip; }
 @keyframes slap { from { transform: scale(2.4) rotate(18deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .slap { animation: none; } }
 @media print { .slap { animation: none; } }
+
+/* Windows high contrast mode drops background colors, so mark what's chosen with an outline and let chart bars keep theirs */
+@media (forced-colors: active) {
+  .mark { forced-color-adjust: none; }
+  .panel { border: 1px solid; }
+  svg text { fill: CanvasText; }
+  svg polyline { stroke: CanvasText; }
+  [aria-current="page"], [aria-pressed="true"], [aria-selected="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
+}
