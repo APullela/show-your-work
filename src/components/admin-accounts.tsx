@@ -27,7 +27,7 @@ export function AdminAccounts({ accounts }: { accounts: AccountRow[] }) {
                 <span className="text-base sm:w-44">{a.lastActive ? `Active ${day(a.lastActive)}` : "Hasn't practiced yet"}</span>
                 <span className="text-base sm:w-28">{a.students} {a.students === 1 ? "student" : "students"}</span>
                 <b className="ml-auto w-20 text-right">{a.total ? `${a.total.score} / 100` : "No score"}</b>
-                <span className="text-soft transition-transform group-open:rotate-180" aria-hidden>▾</span>
+                <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 transition-transform group-open:rotate-180" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
               </summary>
               <div className="grid gap-8 border-t-2 border-line px-4 py-6 md:grid-cols-2">
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-4 self-start">

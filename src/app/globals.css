@@ -19,7 +19,7 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Corners step down with size, so a box inside a card curves with it. */
   --radius-sm: 6px; --radius-md: 9px; --radius-lg: 12px; --radius-xl: 14px; --radius-2xl: 18px; --radius-3xl: 26px;
-  /* One light, at the top right. Every shadow falls down and to the left. */
+  /* Every shadow falls down and to the left. */
   --shadow-sm: -1px 2px 3px rgb(28 29 59 / 0.16);
   --shadow-md: -4px 6px 12px -3px rgb(28 29 59 / 0.24);
   --shadow-lg: -7px 12px 20px -6px rgb(28 29 59 / 0.28);
@@ -117,8 +117,6 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 
   /* Graph-paper dots on colored backgrounds */
   .dots { background-image: radial-gradient(rgb(28 29 59 / 0.13) 1.5px, transparent 1.6px); background-size: 22px 22px; }
-  /* The light itself, at the top right of every colored page */
-  .under-nav.dots { background-image: radial-gradient(min(900px, 120vw) 620px at calc(100% + 40px) -120px, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.28) 42%, transparent 72%), radial-gradient(rgb(28 29 59 / 0.13) 1.5px, transparent 1.6px); background-size: 100% 100%, 22px 22px; background-repeat: no-repeat, repeat; background-origin: border-box; }
 
   /* A bright card with a solid shadow, like a sticker */
   .pop-card { border: 2px solid var(--color-ink); border-radius: var(--radius-3xl); padding: 1.5rem; box-shadow: -6px 6px 0 var(--color-ink); }
@@ -129,10 +127,6 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .lift { transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out); }
   .lift:hover { transform: translate(3px, -3px); box-shadow: -6px 6px 0 var(--color-ink); }
   .lift:active { transform: none; box-shadow: none; }
-  /* A shine crosses the card, coming from the light at the top right */
-  .lift { position: relative; overflow: hidden; }
-  .lift::after { content: ""; position: absolute; inset: -60% -20%; pointer-events: none; background: linear-gradient(45deg, transparent 42%, rgb(255 255 255 / 0.55) 50%, transparent 58%); transform: translate(75%, -75%); }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .lift:hover::after { transform: translate(-75%, 75%); transition: transform 0.9s ease-in-out; } }
   .tiles > div:nth-child(2) { background: #8ec5ff; }
   .tiles > div:nth-child(3) { background: #7fdfae; }
   .tiles > div:nth-child(4) { background: #ff9fb8; }
@@ -185,18 +179,6 @@ main { overflow-x: clip; }
 .ticker { display: flex; width: max-content; animation: ticker 150s linear infinite; }
 .ticker:hover { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
-
-/* Beams of light from the top right corner of the front page. Two sets sway against each other. */
-.rays { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.rays::before, .rays::after {
-  content: ""; position: absolute; width: 2600px; height: 2600px; top: -1390px; right: -1370px; border-radius: 50%;
-  mask: radial-gradient(closest-side, #000 12%, rgb(0 0 0 / 0.55) 45%, transparent 88%);
-  background: conic-gradient(from 180deg, transparent 4deg, rgb(255 255 255 / 0.75) 9deg, transparent 15deg 22deg, rgb(255 255 255 / 0.6) 27deg, transparent 34deg 40deg, rgb(255 255 255 / 0.8) 47deg, transparent 55deg 61deg, rgb(255 255 255 / 0.55) 66deg, transparent 72deg 77deg, rgb(255 255 255 / 0.7) 82deg, transparent 90deg);
-  animation: sway 13s ease-in-out infinite alternate;
-}
-.rays::after { opacity: 0.6; animation: sway 17s ease-in-out infinite alternate-reverse; }
-@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
-@media (prefers-reduced-motion: reduce) { .rays::before, .rays::after { animation: none; } }
 
 .sparks { position: fixed; z-index: 100; width: 0; height: 0; pointer-events: none; }
 .sparks > i { position: absolute; left: -3.5px; top: -11px; width: 7px; height: 22px; border-radius: 9px; box-shadow: 0 0 0 1.5px var(--color-ink); }
@@ -304,7 +286,7 @@ main { overflow-x: clip; }
 }
 @keyframes ticket-out { from { transform: translateY(-101%); } }
 @media (prefers-reduced-motion: reduce) { .ticket { animation: none; } }
-@media print { .ticket { animation: none; filter: none; } .ticket-slot { display: none; } }
+@media print { .ticket { animation: none; filter: none; } .ticket-paper { border: 1px solid #999; padding-block: 1rem; mask: none; } .ticket-slot { display: none; } }
 
 /* Notebook: two pages side by side, and a leaf that turns over the spine. On phones the pages stack and just swap. */
 .book { position: relative; display: grid; perspective: 2200px; border-radius: 14px; box-shadow: -14px 20px 28px -4px rgb(28 29 59 / 0.32); }

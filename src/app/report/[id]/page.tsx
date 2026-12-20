@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Avatar } from "@/components/avatar";
 import { notFound, redirect } from "next/navigation";
 import { AccountNeeded } from "@/components/account-needed";
 import { AgainButton } from "@/components/again-button";
@@ -45,12 +46,16 @@ export default async function Report({ params }: { params: Promise<{ id: string 
   return (
     <>
       <main>
-        <div className="under-nav dots bg-desk">
-          <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-center md:gap-16">
+        <div className="under-nav dots bg-desk print:bg-white print:bg-none">
+          <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-center md:gap-16 print:grid-cols-[1fr_auto] print:items-start print:py-0">
             <div>
-              <h1 className="text-xl font-bold">{course.name}: session report</h1>
-              <p className="pt-2 font-display text-8xl leading-none font-extrabold"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p>
-              <p className="pt-2">{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" })}</p>
+              <h1 className="text-2xl font-bold">{course.name}: session report</h1>
+              <p className="pt-3 font-display text-[clamp(7rem,15vw,11rem)] leading-[0.85] font-extrabold print:text-8xl"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p>
+              <p className="pt-6 text-xl font-bold">You got {fixed} of {results.length} right</p>
+              <ul className="flex flex-wrap gap-2 pt-3 pb-4" aria-hidden>
+                {results.map(({ attempt: a, question: q }, i) => <li key={a.id} className="slap rounded-full border-2 border-ink" style={{ animationDelay: `${0.5 + i * 0.12}s` }}><Avatar name={q.studentName} size={54} mood={a.lineCorrect && a.misconceptionCorrect ? "happy" : "confused"} /></li>)}
+              </ul>
+              <p>{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" })}</p>
             </div>
             <ExitTicket
               earned={newBadges(all, id)}
@@ -86,7 +91,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
                 <Tick ok={Boolean(a.lineCorrect && a.misconceptionCorrect)} label={a.lineCorrect && a.misconceptionCorrect ? "Solved" : "Worth another look"} />
                 <span className="min-w-0 grow"><b>{q.studentName}</b><span className="block text-base text-soft">{q.misconception ?? "No mistake"}</span></span>
                 <b>{scoreOf(a)}</b>
-                <span className="no-print text-soft transition-transform group-open:rotate-180" aria-hidden>▾</span>
+                <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="no-print shrink-0 transition-transform group-open:rotate-180" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
               </summary>
               <div className="grid gap-8 pt-3 pb-10 lg:grid-cols-2 print:grid-cols-2 print:gap-5 print:pb-5 print:[zoom:0.7]">
                 <WorkSheet {...q} personality={q.personality as Personality} isCode={q.courseId.includes("computer-science")} result={q} />

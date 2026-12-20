@@ -77,7 +77,6 @@ export default async function Home() {
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <main>
       <section className="dots relative overflow-hidden bg-desk pt-22">
-        <div className="rays" aria-hidden />
         <Doodles />
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
@@ -110,9 +109,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-ink py-16 text-white lg:py-20">
-        <div className="rays opacity-25" aria-hidden />
-        <div className="wrap relative pb-8 text-center">
+      <section className="overflow-hidden bg-ink py-16 text-white lg:py-20">
+        <div className="wrap pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
           <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
         </div>

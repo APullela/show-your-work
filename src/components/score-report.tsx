@@ -42,7 +42,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, email, sam
   return (
     <>
       <main>
-        <div className="under-nav dots bg-desk">
+        <div className="under-nav dots bg-desk print:bg-white print:bg-none">
           <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-8 py-10 sm:py-14">
             <div>
               <h1 className="text-4xl font-bold">{name.split(" ")[0]}&apos;s score report</h1>
@@ -89,7 +89,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, email, sam
                 {habits.rows.map((g) => (
                   <li key={g.key}>
                     <span className="flex items-baseline justify-between gap-4"><span>{g.label}</span><b>{g.value}%</b></span>
-                    <div className="mt-1.5 h-3 rounded-full bg-[#e4e9fb]"><div className="h-full rounded-full bg-[#3346d3]" style={{ width: `${Math.max(g.value, 1)}%` }} /></div>
+                    <div className="mt-1.5 h-3 rounded-full bg-[#e4e9fb]"><div className="grow-line h-full origin-left rounded-full bg-[#3346d3]" style={{ width: `${Math.max(g.value, 1)}%` }} /></div>
                   </li>
                 ))}
               </ul>
