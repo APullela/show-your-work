@@ -19,7 +19,7 @@ export default async function Classes() {
       <main className="under-nav dots grow bg-mark"><Paper />
         <div className="wrap py-10 sm:py-14">
           <ModeSwitch mode="class" />
-          <h1 className="text-4xl font-bold sm:text-5xl">Who shares a misunderstanding?</h1>
+          <h1 className="text-4xl font-bold max-[350px]:text-3xl! sm:text-5xl">Who shares a misunderstanding?</h1>
           <p className="max-w-2xl pt-4 text-lg">Five students answer the same question. Find the ones with the same wrong idea, then help them all at once.</p>
           {aiEnabled() && <WriteClass groups={groups} isGuest={!teacher || teacher.isGuest} />}
           <ClassCards signedIn={Boolean(teacher)} cards={cards.map(({ course, ...rest }) => ({ id: course.id, name: course.name, category: course.category, ...rest }))} />

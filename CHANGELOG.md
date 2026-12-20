@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Long words wrap.** A very long name or web address no longer runs off the side of a phone.
 - **More room on a sideways phone.** The menu scrolls away with the page there, so it doesn't cover the student's work.
 - **Matching cards.** Course, class and report cards have the same solid shadow as the other buttons.
 - **Accessibility in the README.** It now says what works for teachers who use a keyboard, high contrast or less motion.
