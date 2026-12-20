@@ -12,7 +12,7 @@ export function ThenAndNow({ growth: { size, harder, rows } }: { growth: Growth 
       </p>
       <ul className="max-w-3xl space-y-5 pt-6">
         {rows.map(({ label, then, now }) => (
-          <li key={label} className="grid items-center gap-x-6 gap-y-1 sm:grid-cols-[13rem_1fr_7rem]">
+          <li key={label} className="grid items-center gap-x-6 gap-y-1 sm:grid-cols-[13rem_1fr_8rem]">
             <b>{label}</b>
             <span className="relative mx-2.5 h-6" aria-hidden>
               <span className="absolute inset-x-0 top-2.5 h-1 rounded-full bg-line" />
@@ -20,7 +20,7 @@ export function ThenAndNow({ growth: { size, harder, rows } }: { growth: Growth 
               <span className="absolute top-0.5 size-5 -translate-x-1/2 rounded-full border-3 border-ink bg-white" style={{ left: `${then}%` }} />
               <span className="absolute top-0.5 size-5 -translate-x-1/2 rounded-full bg-ink" style={{ left: `${now}%` }} />
             </span>
-            <span className="tabular-nums sm:text-right">{then}% <span aria-hidden>→</span><span className="sr-only">then, now</span> <b>{now}%</b></span>
+            <span className="whitespace-nowrap tabular-nums sm:text-right">{then}% <span aria-hidden>→</span><span className="sr-only">then, now</span> <b>{now}%</b></span>
           </li>
         ))}
       </ul>

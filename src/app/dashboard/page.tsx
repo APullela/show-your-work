@@ -12,7 +12,7 @@ import { requireTeacher } from "@/lib/auth";
 import { classResults } from "@/lib/classroom";
 import { emailEnabled } from "@/lib/email";
 import { getMistakes, getResults } from "@/lib/practice";
-import { badges, byUnit, growth, missedMisconceptions, streak, summary, trend } from "@/lib/report";
+import { badges, byUnit, feedbackHabits, growth, missedMisconceptions, streak, summary, trend, workOn } from "@/lib/report";
 import { classScoreOf } from "@/lib/score";
 
 export const metadata: Metadata = { title: "Score report" };
@@ -41,8 +41,8 @@ export default async function Dashboard() {
   const sessions = trend(results);
   const change = growth(results);
   const days = streak(results.map((r) => r.attempt.submittedAt!));
-  const weak = units.slice(0, 4);
-  const strong = units.slice(4).reverse().slice(0, 4);
+  const habits = feedbackHabits(results);
+  const { split, first, strong } = workOn(units);
   const weakest = results.find((r) => `${r.question.courseId}/${r.question.unitNumber}` === units[0].key)!.question;
   const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
 
@@ -72,7 +72,7 @@ export default async function Dashboard() {
         </div>
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
           {change && <ThenAndNow growth={change} />}
-          <section><h2 className="pb-5 text-2xl font-bold">{strong.length ? "Work on these" : "Score by unit"}</h2><Bars rows={weak} showCourse /></section>
+          <section><h2 className="pb-5 text-2xl font-bold">{split ? "Work on these" : "Score by unit"}</h2><Bars rows={first} showCourse /></section>
           <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} /><p className="no-print flex flex-wrap gap-2.5 pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link><Link href="/notebook" className="link">Open my notebook</Link><Link href="/worksheet" className="link">Make a worksheet</Link></p></section>
           {strong.length > 0 && <section><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}
           {sessions.length > 1 && (
@@ -82,6 +82,20 @@ export default async function Dashboard() {
             <h2 className="pb-4 text-2xl font-bold">Attendance</h2>
             <Attendance dates={[...results.map((r) => r.attempt.submittedAt!), ...classes.map((c) => c.createdAt)]} />
           </section>
+          {habits && (
+            <section>
+              <h2 className="text-2xl font-bold">How you give feedback</h2>
+              <ul className="space-y-4 pt-4">
+                {habits.rows.map((g) => (
+                  <li key={g.key}>
+                    <span className="flex items-baseline justify-between gap-4"><span>{g.label}</span><b>{g.value}%</b></span>
+                    <div className="mt-1.5 h-3 rounded-r bg-[#e4e9fb]"><div className="h-full rounded-r bg-[#3346d3]" style={{ width: `${Math.max(g.value, 1)}%` }} /></div>
+                  </li>
+                ))}
+              </ul>
+              {habits.tip && <p className="mt-5 rounded-xl bg-mark px-4 py-3"><b>Try this next:</b> {habits.tip}</p>}
+            </section>
+          )}
           <section className="md:col-span-2">
             <h2 className="pb-4 text-2xl font-bold">Badges</h2>
             <Badges list={badges(results, days, classes, missed.filter((m) => m.fixed).length)} />

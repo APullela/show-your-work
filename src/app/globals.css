@@ -23,6 +23,7 @@
 html { scroll-padding-top: 5rem; }
 body { background: #fff; color: var(--color-ink); font-size: 17px; line-height: 1.55; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
 /* A pencil for writing. Over anything clickable it turns into an eraser. */
 html {
   cursor: url(/cursors/pencil.png) 3 3, auto;
@@ -109,7 +110,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .pop-card { border: 2px solid var(--color-ink); border-radius: 1.25rem; padding: 1.5rem; box-shadow: 6px 6px 0 var(--color-ink); }
 
   .tiles { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.5rem; }
-  .tiles > div { flex: 1 1 8.5rem; padding: 1rem 1.25rem; border: 2px solid var(--color-ink); border-radius: 1rem; background: #ffab73; box-shadow: 4px 4px 0 var(--color-ink); }
+  .tiles > div { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 8.5rem; padding: 1rem 1.25rem; border: 2px solid var(--color-ink); border-radius: 1rem; background: #ffab73; box-shadow: 4px 4px 0 var(--color-ink); }
   /* Cards that lift off the page when you point at them */
   .lift { transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out); }
   .lift:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--color-ink); }

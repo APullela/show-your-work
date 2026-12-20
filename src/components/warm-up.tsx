@@ -59,7 +59,7 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
     const timer = setInterval(() => {
       const now = Math.max(0, Math.ceil((ends.current - Date.now()) / 1000));
       setLeft(now);
-      if (!now) finish();
+      if (!now) { clearInterval(timer); finish(); }
     }, 200);
     return () => clearInterval(timer);
   }, [phase, timed, finish]);

@@ -26,6 +26,7 @@ export default async function GrandReport() {
   const all = people.flatMap((p) => p.results);
   const total = summary(all);
   const units = byUnit(all);
+  const weak = units.filter((u) => u.value < 100);
 
   return (
     <>
@@ -61,7 +62,7 @@ export default async function GrandReport() {
           </section>
           {all.length > 0 && (
             <div className="grid gap-14 md:grid-cols-2">
-              <section><h2 className="pb-5 text-2xl font-bold">Work on these together</h2><Bars rows={units.slice(0, 6)} showCourse /></section>
+              <section><h2 className="pb-5 text-2xl font-bold">{weak.length ? "Work on these together" : "Score by unit"}</h2><Bars rows={(weak.length ? weak : units).slice(0, 6)} showCourse /></section>
               <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(all)} /></section>
             </div>
           )}

@@ -1,6 +1,6 @@
 import { getCourse } from "./courses";
 import type { Result } from "./practice";
-import { byUnit, missedMisconceptions, summary } from "./report";
+import { byUnit, missedMisconceptions, summary, workOn } from "./report";
 import { scoreOf } from "./score";
 import { NAME, SITE } from "./site";
 
@@ -52,10 +52,10 @@ export function sessionEmail(teacher: string, results: Result[], at: Date, id: s
 export function overallEmail(teacher: string, results: Result[]): Email {
   const total = summary(results);
   const units = byUnit(results);
-  const [weak, strong] = [units.slice(0, 4), units.slice(4).reverse().slice(0, 4)];
+  const { split, first: weak, strong } = workOn(units);
   const missed = missedMisconceptions(results).slice(0, 6).map((m) => ({ label: m.label, value: `missed ${m.missed} of ${m.seen}` }));
   const helped = `${results.length} ${results.length === 1 ? "student" : "students"} helped`;
-  const first = strong.length ? "Work on these" : "Score by unit";
+  const first = split ? "Work on these" : "Score by unit";
   const html = page(`${teacher.split(" ")[0]}'s score report`, `${helped}, ${day(new Date())}`, total.score,
     table("How it's going", parts(total).map(([l, v]) => row(l, "", v))) +
     table(first, weak.map((u) => row(u.label, u.detail, String(u.value)))) +

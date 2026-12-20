@@ -6,7 +6,7 @@ import { courses, getCourse, getMisconceptions, getUnit } from "../src/lib/cours
 import { plain } from "../src/lib/plain";
 import { quickCoach, quickReply } from "../src/lib/quick-coach";
 import { recheck } from "../src/lib/recheck";
-import { streak, newBadges, growth } from "../src/lib/report";
+import { streak, newBadges, growth, feedbackHabits, workOn } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
 import { notebook } from "../src/lib/notebook";
@@ -148,6 +148,24 @@ test("every ready-made student with a mistake has a question for a week later", 
     assert.notEqual(next.prompt, q.prompt, q.id);
     assert.notEqual(next.right, next.wrong, q.id);
   }
+});
+
+test("feedback habits count only work with a mistake, and tip the weakest goal", () => {
+  const one = (wrongLine: number | null, asks: boolean) => ({ question: { wrongLine }, attempt: { coaching: { tip: "", rubric: { withholdsAnswer: { met: true, why: "" }, pointsToStep: { met: true, why: "" }, asksQuestion: { met: asks, why: "" }, encouraging: { met: true, why: "" } } } } });
+  const h = feedbackHabits([one(1, true), one(2, false), one(0, false), one(3, false), one(null, true)])!;
+  assert.equal(h.count, 4);
+  assert.equal(h.rows[2].value, 25);
+  assert.match(h.tip!, /question/);
+  assert.equal(feedbackHabits([one(1, true), one(1, true)]), null);
+  assert.equal(feedbackHabits([one(1, true), one(1, true), one(0, true)])!.tip, null);
+});
+
+test("a unit at 100 is never one to work on", () => {
+  const of = (...v: number[]) => workOn(v.map((value) => ({ value })));
+  assert.deepEqual(of(65, 70, 100, 100, 100).first.map((u) => u.value), [65, 70]);
+  assert.equal(of(65, 70).split, false);
+  assert.equal(of(100, 100, 100, 100, 100).split, false);
+  assert.deepEqual(of(10, 20, 30, 40, 50, 90).strong.map((u) => u.value), [90, 50]);
 });
 
 test("rude words stay off the big screen, and normal feedback gets through", () => {

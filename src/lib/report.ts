@@ -2,6 +2,7 @@ import { getCourse, unitName } from "./courses";
 import type { Result } from "./practice";
 import { dayOf } from "./today";
 import { average, percent, scoreOf } from "./score";
+import type { Coaching, RubricKey } from "./types";
 
 export type Bar = { key: string; label: string; detail: string; value: number; count: number };
 
@@ -121,4 +122,26 @@ export function badges(results: Result[], days: number, classes: { sorted: numbe
     { id: "fixer", name: "Comeback", goal: "Fix 5 of your mistakes", have: fixed, need: 5 },
   ];
   return all.map((b) => ({ ...b, have: Math.min(b.have, b.need) }));
+}
+
+/** Units to work on and the strongest ones, for a report. A unit at 100 never counts as one to work on. */
+export function workOn<T extends { value: number }>(units: T[]) {
+  const weak = units.slice(0, 4).filter((u) => u.value < 100);
+  return units.length > 4 && weak.length ? { split: true, first: weak, strong: units.slice(4).reverse().slice(0, 4) } : { split: false, first: units.slice(0, 4), strong: [] as T[] };
+}
+
+const GOALS: { key: RubricKey; label: string; tip: string }[] = [
+  { key: "withholdsAnswer", label: "Lets them do the thinking", tip: "Stop one step before the answer, and let them take that step." },
+  { key: "pointsToStep", label: "Points to the right step", tip: "Name the line you mean, like \u201cLook at line 3 again.\u201d" },
+  { key: "asksQuestion", label: "Asks a guiding question", tip: "End with a question, like \u201cWhat would happen if you tried it with a small number?\u201d" },
+  { key: "encouraging", label: "Encouraging tone", tip: "Start with something they got right, and be specific about it." },
+];
+
+/** How often the teacher's feedback meets each goal, and a tip for the weakest one. Only for work that had a mistake. */
+export function feedbackHabits(results: { question: { wrongLine: number | null }; attempt: { coaching: Coaching | null } }[]) {
+  const given = results.flatMap((r) => (r.question.wrongLine !== null && r.attempt.coaching ? [r.attempt.coaching.rubric] : []));
+  if (given.length < 3) return null;
+  const rows = GOALS.map((g) => ({ ...g, value: Math.round((given.filter((r) => r[g.key].met).length / given.length) * 100) }));
+  const low = rows.reduce((a, b) => (b.value < a.value ? b : a));
+  return { count: given.length, rows, tip: low.value < 100 ? low.tip : null };
 }
