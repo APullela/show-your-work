@@ -2,6 +2,8 @@
 
 /* Laptop windows that aren't very tall, like a school Chromebook */
 @custom-variant short (@media (min-width: 640px) and (max-height: 720px));
+/* A phone held sideways. The menu scrolls away there, to leave room for the student's work. */
+@custom-variant low (@media (max-height: 480px));
 
 @theme {
   --color-blue: #3346d3;
@@ -32,6 +34,7 @@
 
 :root { color-scheme: light; }
 html { scroll-padding-top: 5rem; }
+@media (max-height: 480px) { html { scroll-padding-top: 0; } }
 /* Wide monitors and projectors get larger type, and everything sized in rem grows with it. */
 @media screen and (min-width: 1500px) { html { font-size: min(calc(100% + (100vw - 1500px) * 0.0095), 162.5%); } }
 @media screen and (min-width: 1800px) { .logo-3d { zoom: 1.2; } }

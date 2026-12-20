@@ -62,7 +62,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
   }, [open]);
 
   return (
-    <header className="no-print pointer-events-none sticky top-0 z-40 -mb-22 h-22 pt-3">
+    <header className="no-print pointer-events-none sticky top-0 low:relative z-40 -mb-22 h-22 pt-3">
       <div className="wrap">
         <div className="pointer-events-auto flex h-16 items-center justify-between gap-1 rounded-full border-2 border-ink bg-white px-1.5 shadow-[-3px_4px_0_var(--color-ink)]">
         <nav ref={row} className="relative flex grow items-center sm:gap-1" aria-label="Main">

@@ -106,7 +106,7 @@ export function ThreeReplies() {
           </li>
         </ul>
       </div>
-      <div ref={card} className="scroll-mt-28 scroll-mb-6 pop-card flex min-h-[23rem] flex-col bg-white" aria-live="polite">
+      <div ref={card} className="scroll-mt-28 low:scroll-mt-3 scroll-mb-6 pop-card flex min-h-[23rem] flex-col bg-white" aria-live="polite">
         <div className="flex items-end gap-4">
           <motion.span key={shown?.mood ?? "waiting"} initial={still ? false : { scale: 0.85 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 16 }}><Avatar name="Jordan" mood={shown?.mood ?? "neutral"} size={92} /></motion.span>
           <p className="mb-2 min-h-13 rounded-2xl rounded-bl-sm border-2 border-ink bg-mark px-4 py-2.5 text-lg leading-snug">
