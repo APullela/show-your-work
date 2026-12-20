@@ -5,7 +5,7 @@ import { AgainButton } from "@/components/again-button";
 import { Tick } from "@/components/coaching-card";
 import { ModeSwitch } from "@/components/mode-switch";
 import { aiEnabled } from "@/lib/ai/client";
-import { requireTeacher } from "@/lib/auth";
+import { getTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
 import { CATEGORY_COLOR } from "@/lib/looks";
 import { FRESH_PER_SESSION, getMistakes, getResults, QUESTIONS_PER_SESSION } from "@/lib/practice";
@@ -22,8 +22,8 @@ const EXAMPLE: [idea: string, note: string, isFixed: boolean][] = [
 ];
 
 export default async function WeakSpots() {
-  const teacher = await requireTeacher("/weak-spots");
-  const [results, all] = await Promise.all([getResults(teacher.id), getMistakes(teacher.id)]);
+  const teacher = await getTeacher();
+  const [results, all] = teacher ? await Promise.all([getResults(teacher.id), getMistakes(teacher.id)]) : [[], []];
   const open = all.filter((m) => !m.fixed);
   const fixed = all.filter((m) => m.fixed);
   const missedIn = [...new Set(open.map((m) => m.courseId))];
@@ -82,7 +82,7 @@ export default async function WeakSpots() {
                 )}
               </section>
 
-              {teacher.isGuest && (
+              {teacher?.isGuest && (
                 <section className="pt-14">
                   <h2 className="text-3xl font-bold">New questions made for you</h2>
                   <div className="pop-card mt-6 max-w-xl bg-white">
@@ -92,7 +92,7 @@ export default async function WeakSpots() {
                 </section>
               )}
 
-              {aiEnabled() && !teacher.isGuest && (
+              {aiEnabled() && !teacher?.isGuest && (
                 <section className="pt-14">
                   <h2 className="text-3xl font-bold">New questions made for you</h2>
                   <p className="max-w-2xl pt-2 text-lg">AI writes {FRESH_PER_SESSION} new students aimed at your lowest units. Each one can take up to a minute. If the AI is busy, you get one from the question bank.</p>

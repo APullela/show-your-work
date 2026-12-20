@@ -38,11 +38,12 @@ const contextOf = (s: ClassSet) => {
 };
 
 /** One card per course: its classes, how many are done, and which one is next. Nothing here hints at the answers. */
-export async function listClasses(userId: string) {
+/** Without a user, the handwritten classes. */
+export async function listClasses(userId?: string) {
   const best = new Map<string, number>();
-  const tried = await (await getDb()).select().from(classAttempt).where(eq(classAttempt.userId, userId));
+  const tried = !userId ? [] : await (await getDb()).select().from(classAttempt).where(eq(classAttempt.userId, userId));
   for (const r of tried) best.set(r.setId, Math.max(best.get(r.setId) ?? 0, classScoreOf(r)));
-  const written = (await isGuest(userId)) ? [] : (await (await getDb()).select().from(classSet).where(or(eq(classSet.madeFor, userId), inArray(classSet.id, [...best.keys(), ""])))).map(asSet);
+  const written = !userId || (await isGuest(userId)) ? [] : (await (await getDb()).select().from(classSet).where(or(eq(classSet.madeFor, userId), inArray(classSet.id, [...best.keys(), ""])))).map(asSet);
   const byCourse = Map.groupBy([...starters, ...written], (s) => s.courseId);
   return courses.filter((c) => byCourse.has(c.id)).map((course) => {
     const all = byCourse.get(course.id)!;
