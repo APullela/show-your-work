@@ -12,7 +12,7 @@ import { MoreWays } from "@/components/more-ways";
 import { ThreeReplies } from "@/components/three-replies";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
-import { getCourse, unitName } from "@/lib/courses";
+import { courses, getCourse, unitName } from "@/lib/courses";
 import { CATEGORY_COLOR } from "@/lib/looks";
 import seeds from "../../data/seed-questions.json";
 
@@ -117,7 +117,7 @@ export default async function Home() {
       <section className="overflow-hidden bg-ink py-16 text-white lg:py-20">
         <div className="wrap pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
-          <p className="pt-3 text-lg">Find it in 42 AP courses. Drag to spin.</p>
+          <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
         </div>
         <PaperRing papers={papers} />
       </section>

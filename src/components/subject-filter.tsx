@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 const SHORT: Record<string, string> = {
   "AP Capstone": "Capstone",
   "AP Career Kickstart": "Career",
+  "Grades 3 to 9": "Grades 3-9",
   "History and Social Sciences": "History",
   "Math and Computer Science": "Math and CS",
   "World Languages and Cultures": "Languages",
@@ -22,7 +23,7 @@ export function useSubjectFilter<T extends { name: string; category: string }>(c
   }, [courses, query, category]);
   const controls = (
     <>
-      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`Search all ${courses.length} AP courses`} aria-label="Search courses" className="field mt-6 max-w-sm text-lg transition-[max-width] duration-300 ease-out focus:max-w-2xl" />
+      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`Search all ${courses.length} courses`} aria-label="Search courses" className="field mt-6 max-w-sm text-lg transition-[max-width] duration-300 ease-out focus:max-w-2xl" />
       <div className="flex flex-wrap gap-2 pt-5" role="group" aria-label="Filter by subject">
         {["All", ...new Set(courses.map((c) => c.category))].map((name) => (
           <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className="relative min-h-11 rounded-full border-2 border-ink bg-white px-4 font-bold">

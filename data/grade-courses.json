@@ -1,0 +1,239 @@
+{
+ "source": "Written for this app. Broad school topics, not tied to one state's standards.",
+ "courses": [
+  {
+   "id": "grades-3-5-math",
+   "name": "Math, Grades 3 to 5",
+   "category": "Grades 3 to 9",
+   "unitLabel": "Unit",
+   "level": "4th grade",
+   "units": [
+    {
+     "number": 1,
+     "title": "Place Value and Decimals",
+     "summary": "Reading, comparing and rounding whole numbers and decimals.",
+     "examWeight": null
+    },
+    {
+     "number": 2,
+     "title": "Fractions",
+     "summary": "What fractions mean, comparing them, and adding and subtracting them.",
+     "examWeight": null
+    },
+    {
+     "number": 3,
+     "title": "Multiplication and Division",
+     "summary": "Equal groups, larger numbers, remainders and story problems.",
+     "examWeight": null
+    },
+    {
+     "number": 4,
+     "title": "Area, Perimeter and Time",
+     "summary": "Measuring length, area, perimeter and time.",
+     "examWeight": null
+    },
+    {
+     "number": 5,
+     "title": "Shapes and Angles",
+     "summary": "Sorting shapes by their sides and angles, and lines of symmetry.",
+     "examWeight": null
+    }
+   ]
+  },
+  {
+   "id": "grades-6-8-math",
+   "name": "Math, Grades 6 to 8",
+   "category": "Grades 3 to 9",
+   "unitLabel": "Unit",
+   "level": "7th grade",
+   "units": [
+    {
+     "number": 1,
+     "title": "Ratios and Percents",
+     "summary": "Ratios, rates, percents and percent change.",
+     "examWeight": null
+    },
+    {
+     "number": 2,
+     "title": "Negative Numbers",
+     "summary": "Ordering, adding, subtracting and multiplying integers.",
+     "examWeight": null
+    },
+    {
+     "number": 3,
+     "title": "Expressions and Equations",
+     "summary": "Simplifying expressions and solving equations.",
+     "examWeight": null
+    },
+    {
+     "number": 4,
+     "title": "Circles, Angles and Volume",
+     "summary": "Circles, angle sums, scale, area and volume.",
+     "examWeight": null
+    },
+    {
+     "number": 5,
+     "title": "Data and Probability",
+     "summary": "Mean, median, spread and simple chance.",
+     "examWeight": null
+    }
+   ]
+  },
+  {
+   "id": "algebra-1",
+   "name": "Algebra 1",
+   "category": "Grades 3 to 9",
+   "unitLabel": "Unit",
+   "level": "9th grade",
+   "units": [
+    {
+     "number": 1,
+     "title": "Linear Equations and Inequalities",
+     "summary": "Solving equations and inequalities with one variable.",
+     "examWeight": null
+    },
+    {
+     "number": 2,
+     "title": "Functions and Linear Graphs",
+     "summary": "Function notation, slope, intercepts and graphs of lines.",
+     "examWeight": null
+    },
+    {
+     "number": 3,
+     "title": "Systems of Equations",
+     "summary": "Solving two equations at once by graphing, substitution and elimination.",
+     "examWeight": null
+    },
+    {
+     "number": 4,
+     "title": "Exponents",
+     "summary": "Exponent rules, zero and negative exponents, and exponential growth.",
+     "examWeight": null
+    },
+    {
+     "number": 5,
+     "title": "Quadratics",
+     "summary": "Expanding, factoring and solving quadratic equations, and their graphs.",
+     "examWeight": null
+    }
+   ]
+  },
+  {
+   "id": "grades-3-5-science",
+   "name": "Science, Grades 3 to 5",
+   "category": "Grades 3 to 9",
+   "unitLabel": "Unit",
+   "level": "4th grade",
+   "units": [
+    {
+     "number": 1,
+     "title": "Matter",
+     "summary": "Solids, liquids and gases, mixing and dissolving.",
+     "examWeight": null
+    },
+    {
+     "number": 2,
+     "title": "Forces and Energy",
+     "summary": "Pushes, pulls, magnets, motion and kinds of energy.",
+     "examWeight": null
+    },
+    {
+     "number": 3,
+     "title": "Plants, Animals and Food Chains",
+     "summary": "What living things need, food chains and how animals survive.",
+     "examWeight": null
+    },
+    {
+     "number": 4,
+     "title": "Weather, Water and Rocks",
+     "summary": "The water cycle, weather and how land slowly changes.",
+     "examWeight": null
+    },
+    {
+     "number": 5,
+     "title": "The Sun, Moon and Earth",
+     "summary": "Day and night, seasons, shadows and the moon.",
+     "examWeight": null
+    }
+   ]
+  },
+  {
+   "id": "grades-6-8-science",
+   "name": "Science, Grades 6 to 8",
+   "category": "Grades 3 to 9",
+   "unitLabel": "Unit",
+   "level": "7th grade",
+   "units": [
+    {
+     "number": 1,
+     "title": "Matter and Chemical Change",
+     "summary": "Atoms, states of matter and chemical reactions.",
+     "examWeight": null
+    },
+    {
+     "number": 2,
+     "title": "Forces and Motion",
+     "summary": "Speed, acceleration, gravity and Newton's laws.",
+     "examWeight": null
+    },
+    {
+     "number": 3,
+     "title": "Cells and Genetics",
+     "summary": "Cells, body systems and how traits are passed on.",
+     "examWeight": null
+    },
+    {
+     "number": 4,
+     "title": "Ecosystems and Evolution",
+     "summary": "Food webs, energy flow, natural selection and fossils.",
+     "examWeight": null
+    },
+    {
+     "number": 5,
+     "title": "Earth and Space",
+     "summary": "Seasons, the moon, plate tectonics, weather and rock layers.",
+     "examWeight": null
+    }
+   ]
+  },
+  {
+   "id": "grades-6-8-reading-writing",
+   "name": "Reading and Writing, Grades 6 to 8",
+   "category": "Grades 3 to 9",
+   "unitLabel": "Unit",
+   "level": "7th grade",
+   "units": [
+    {
+     "number": 1,
+     "title": "Theme and Main Idea",
+     "summary": "Finding what a story or article is really saying.",
+     "examWeight": null
+    },
+    {
+     "number": 2,
+     "title": "Evidence and Inference",
+     "summary": "Using clues and quotes from a text to support an idea.",
+     "examWeight": null
+    },
+    {
+     "number": 3,
+     "title": "Figurative Language",
+     "summary": "Similes, metaphors, personification and what they mean.",
+     "examWeight": null
+    },
+    {
+     "number": 4,
+     "title": "Sentences and Grammar",
+     "summary": "Complete sentences, punctuation and agreement.",
+     "examWeight": null
+    },
+    {
+     "number": 5,
+     "title": "Writing an Argument",
+     "summary": "Claims, reasons, evidence and answering the other side.",
+     "examWeight": null
+    }
+   ]
+  }
+ ]
+}

@@ -26,7 +26,7 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 - **The answer key is checked.** AI writes each question with its key, then a second check solves it without seeing the key. If they don't agree, it's thrown out. [See how it works](https://wrong-on-purpose.vercel.app/how-it-works).
 - **Bring your own lesson.** Paste a question you're about to teach, and a made-up student gets it wrong before your class does.
 - **Take it to your real class.** Print the students you've helped as a "find the mistake" worksheet with an answer key.
-- **Look up the mistakes to expect.** [Search what students often get wrong](https://wrong-on-purpose.vercel.app/mistakes) in all 271 units before you teach one.
+- **Look up the mistakes to expect.** [Search what students often get wrong](https://wrong-on-purpose.vercel.app/mistakes) in every unit of 48 courses before you teach one.
 - **Talk out loud.** Say your feedback into the microphone, and the student answers out loud.
 - **Teach a whole class.** Find which of five students share one wrong idea.
 - **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://wrong-on-purpose.vercel.app/today).
@@ -39,7 +39,7 @@ New teachers often meet common misconceptions for the first time while standing 
 
 ## How a round works
 
-1. **Pick a course and unit.** All 42 AP courses and 271 units are listed.
+1. **Pick a course and unit.** There are 48: math, science, and reading and writing for grades 3 to 8, Algebra 1, and all 42 AP courses.
 2. **Find the line** where the student's thinking goes wrong, or say there's no mistake.
 3. **Name the misconception**, from a list or in your own words.
 4. **Write feedback.** You get coaching, and the student replies in character. Good feedback gets them unstuck, and vague feedback leaves them confused.
@@ -62,7 +62,7 @@ After five students you get a printable report. The Score report page tracks you
 
 **How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. The starter questions get a check too: just before one is first shown, a fast model rechecks its answer key. This takes about a third of a second and never more than two. If it disagrees, a second model gives its opinion, and the question is dropped only if both say the key is wrong. The result is saved, so each one is rechecked only once.
 
-The 254 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 5 for every other course, enough for a full round. After those, AI writes new ones.
+The 284 starter questions were written with AI ahead of time and cover all 48 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 5 for every other course, enough for a full round. After those, AI writes new ones.
 
 **Weak spots:** every missed misconception is kept on a list until the teacher solves a problem with that same idea. "Fix my mistakes" mixes them into one session, using a new problem where it can and the original one if not. "New questions made for you" has AI write three students aimed at the teacher's lowest units.
 
@@ -72,7 +72,7 @@ The 254 starter questions were written with AI ahead of time and cover all 42 co
 
 **Improving feedback:** after the coaching, a teacher can rewrite their feedback up to two times. A better version replaces the old one, the student answers it, and the report shows both.
 
-**Whole class:** five students answer the same question. The teacher finds the ones who share a wrong idea, names it and writes one message for all of them. Sorting the students is worth 35 points and is checked against a saved key, with the same 35 for the misconception and 30 for the message. There are 62 handwritten classes covering all 42 courses, and AI can write new ones for any course. A second AI check sorts the students without seeing the key, and the class is saved only if both agree.
+**Whole class:** five students answer the same question. The teacher finds the ones who share a wrong idea, names it and writes one message for all of them. Sorting the students is worth 35 points and is checked against a saved key, with the same 35 for the misconception and 30 for the message. There are 68 ready-made classes covering all 48 courses, and AI can write new ones for any course. A second AI check sorts the students without seeing the key, and the class is saved only if both agree.
 
 **My lesson:** a teacher pastes a question from their own lesson and picks the course and unit. AI answers it as a student with one real misconception, and it goes through the same second check. "Send another student" brings one with a different idea. These questions are only ever shown to the teacher who wrote them, and they're deleted with the account.
 

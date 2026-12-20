@@ -49,7 +49,7 @@ export function WriteClass({ groups, isGuest }: { groups: [category: string, cou
       <div className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <h2 className="text-2xl font-bold">Get a brand new class</h2>
-          <p className="pt-2 text-soft">AI writes five new students for any AP course. A second check makes sure the answer key is right.</p>
+          <p className="pt-2 text-soft">AI writes five new students for any course. A second check makes sure the answer key is right.</p>
         </div>
         {isGuest ? (
           <Link href="/login?save=1" className="btn lg:justify-self-end">Create a free account to use this</Link>

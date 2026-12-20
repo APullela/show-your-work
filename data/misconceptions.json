@@ -355,6 +355,48 @@
       "6": ["Cree que un personaje ausente no es importante", "Cree que Bernarda representa la libertad", "Confunde al autor con un personaje", "Cree que la casa es solo un decorado", "Cree que la obra termina con una boda"],
       "7": ["Confunde el realismo mágico con la fantasía de mundos inventados", "Confunde el Boom con el Modernismo", "Cree que el narrador explica de dónde viene el viejo", "Cree que el realismo mágico evita la crítica social", "Cree que todo cuento del Boom es autobiográfico"],
       "8": ["Assumes every story about immigrants is the author's own life", "Thinks mixing Spanish and English is a mistake by the author", "Treats magical events as dreams that must be explained", "Ignores the social setting of the text", "Assumes a child narrator understands everything that happens"]
+    },
+    "grades-3-5-math": {
+      "1": ["Thinks a longer decimal is always larger", "Thinks multiplying by 10 adds a zero to any number", "Thinks every decimal is less than zero", "Thinks 0.5 and 0.50 are different amounts", "Mixes up tens and tenths"],
+      "2": ["Adds the tops and the bottoms when adding fractions", "Thinks a larger bottom number means a larger fraction", "Thinks the pieces don't have to be equal", "Thinks two fractions can't be equal if their numbers differ", "Thinks a fraction is always less than 1"],
+      "3": ["Thinks multiplying always makes a number larger", "Thinks division can be done in either order", "Ignores the remainder in a story problem", "Adds when there are equal groups to multiply", "Thinks any number times 0 is that number"],
+      "4": ["Confuses area with perimeter", "Thinks shapes with the same perimeter have the same area", "Counts time as if an hour had 100 minutes", "Adds only the sides that have labels", "Measures from the end of the ruler and not from zero"],
+      "5": ["Thinks a square isn't a rectangle", "Thinks longer sides make a larger angle", "Thinks a shape changes its name when it's turned", "Thinks every shape with four sides is a square", "Thinks a line of symmetry must go straight up and down"]
+    },
+    "grades-6-8-math": {
+      "1": ["Adds the same amount to both parts of a ratio", "Thinks a percent change is undone by the same percent", "Mixes up the order of a ratio", "Thinks a percent can't be more than 100", "Moves the decimal point one place to turn a percent into a decimal"],
+      "2": ["Thinks −8 is greater than −3 because 8 is greater than 3", "Thinks two negatives make a positive, even when adding", "Thinks subtracting always makes a number smaller", "Leaves out a minus sign that comes first", "Thinks absolute value flips the sign of every number"],
+      "3": ["Multiplies only the first term in the parentheses", "Combines terms that aren't alike", "Thinks the equal sign means the answer comes next", "Changes only one side of an equation", "Thinks a letter stands for an object and not a number"],
+      "4": ["Uses the diameter as if it were the radius", "Thinks doubling the sides doubles the area", "Confuses circumference with area", "Thinks the angles of a larger triangle add to more than 180°", "Adds the three edges to find volume"],
+      "5": ["Thinks a coin is due for heads after many tails", "Thinks every outcome is equally likely", "Finds the median without putting the numbers in order", "Confuses the mean with the most common value", "Adds chances that should be multiplied"]
+    },
+    "algebra-1": {
+      "1": ["Forgets to flip the inequality when dividing by a negative", "Thinks every equation has exactly one solution", "Thinks x = 0 means there is no solution", "Divides only one term by the coefficient", "Moves a term across the equal sign without changing its sign"],
+      "2": ["Puts the change in x over the change in y", "Confuses the y-intercept with the slope", "Thinks f(x) means f times x", "Thinks a steeper line always has a larger y-intercept", "Thinks a horizontal line has no slope at all"],
+      "3": ["Thinks the solution is only the x value", "Substitutes into the same equation it came from", "Adds equations before matching the coefficients", "Thinks parallel lines meet somewhere far away", "Thinks a point on one line solves the whole system"],
+      "4": ["Multiplies the exponents when multiplying powers", "Thinks a negative exponent makes a negative number", "Thinks anything to the power 0 is 0", "Multiplies the base by the exponent", "Adds the exponents when adding powers"],
+      "5": ["Squares each term of a sum and skips the middle term", "Gives only the positive square root", "Sets the factors to 0 when the other side isn't 0", "Thinks every parabola opens up", "Mixes up the signs of the solutions and the factors"]
+    },
+    "grades-3-5-science": {
+      "1": ["Thinks sugar is gone once it dissolves", "Thinks air has no weight", "Thinks melting and dissolving are the same", "Thinks breaking something into pieces makes it weigh less", "Thinks the bubbles in boiling water are air"],
+      "2": ["Thinks heavy things always fall faster", "Thinks an object that isn't moving has no forces on it", "Thinks a moving object needs a push the whole time", "Thinks magnets pull on every metal", "Thinks only living things have energy"],
+      "3": ["Thinks plants get their food from the soil", "Thinks plants only use air at night", "Thinks losing one animal changes nothing else in a food chain", "Thinks animals choose to change so they can survive", "Thinks mushrooms are plants"],
+      "4": ["Thinks clouds are made of smoke", "Thinks the water on a cold glass leaked through it", "Thinks the water in a puddle is gone for good when it dries", "Thinks all rivers flow south", "Thinks rocks never change"],
+      "5": ["Thinks the sun moves around Earth each day", "Thinks the moon makes its own light", "Thinks summer comes because Earth is closer to the sun", "Thinks the moon is only out at night", "Thinks Earth's shadow causes the moon's phases"]
+    },
+    "grades-6-8-science": {
+      "1": ["Thinks matter is destroyed when something burns", "Thinks boiling splits water into hydrogen and oxygen", "Thinks atoms get larger when they're heated", "Thinks every color change is a chemical change", "Thinks the space between particles is filled with air"],
+      "2": ["Thinks an object needs a constant push to keep moving", "Confuses speed with acceleration", "Thinks weight and mass are the same thing", "Thinks the heavier object pushes harder in a crash", "Thinks there is no gravity in space"],
+      "3": ["Thinks plant cells have no mitochondria", "Thinks a dominant trait is always the most common", "Thinks larger animals have larger cells", "Thinks children get more genes from the parent they look like", "Thinks all bacteria are harmful"],
+      "4": ["Thinks energy is recycled through a food web", "Thinks an animal changes its own body to fit its home", "Thinks the top predator has the most energy", "Thinks decomposers aren't part of the food web", "Thinks the strongest animal is always the fittest"],
+      "5": ["Thinks seasons come from Earth's distance from the sun", "Thinks Earth's shadow causes the moon's phases", "Thinks continents float on the ocean", "Thinks weather and climate are the same thing", "Thinks all rock layers formed at the same time"]
+    },
+    "grades-6-8-reading-writing": {
+      "1": ["Gives the topic instead of the theme", "Retells the plot instead of stating the theme", "Thinks a story can have only one theme", "Thinks the main idea is always the first sentence", "Picks a small detail as the main idea"],
+      "2": ["Picks a quote that doesn't support the claim", "Makes a guess with no clues from the text", "Thinks a quote explains itself", "Uses their own life as proof in place of the text", "Thinks an inference has to be stated in the text"],
+      "3": ["Takes figurative language literally", "Confuses a simile with a metaphor", "Thinks any sentence with like is a simile", "Names the device without saying what it means", "Confuses personification with a simile"],
+      "4": ["Joins two sentences with only a comma", "Thinks any long sentence is a run-on", "Adds an apostrophe to make a plural", "Thinks a sentence can't start with because", "Matches the verb to the nearest noun, not the subject"],
+      "5": ["Gives an opinion with no reason", "Repeats the claim as if it were a reason", "Thinks naming the other side makes an argument weaker", "Treats one example as proof for everyone", "Attacks the person and not the idea"]
     }
   }
 }

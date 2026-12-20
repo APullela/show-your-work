@@ -55,7 +55,7 @@ export default async function HowItWorks() {
       </section>
       <section className="wrap max-w-3xl py-16 text-center lg:py-20">
         <h2 className="text-4xl font-bold">It still works when the AI is busy</h2>
-        <p className="pt-4 text-lg">{seeds.length} starter students and {classes.length} whole classes are built in, across all 42 AP courses, each with its own key. They were written by AI and haven&apos;t been reviewed by subject experts, so if something looks wrong, trust yourself and report it.</p>
+        <p className="pt-4 text-lg">{seeds.length} starter students and {classes.length} whole classes are built in, from grade 3 to all 42 AP courses, each with its own key. They were written by AI and haven&apos;t been reviewed by subject experts, so if something looks wrong, trust yourself and report it.</p>
         <Link href={start} className="btn mt-8 text-lg">Meet a student</Link>
       </section>
     </main>

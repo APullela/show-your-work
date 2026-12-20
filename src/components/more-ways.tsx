@@ -58,7 +58,7 @@ const CARDS: { href: string; title: string; text: string; color: string; picture
     ),
   },
   {
-    href: "/mistakes", title: "Look up the mistakes to expect", text: "Teaching a unit soon? Search what students often get wrong in every unit of all 42 courses.", color: "#c0aaff", full: true,
+    href: "/mistakes", title: "Look up the mistakes to expect", text: "Teaching a unit soon? Search what students often get wrong in every unit of 48 courses, from grade 3 to AP.", color: "#c0aaff", full: true,
     picture: (
       <div className="flex w-full max-w-2xl flex-wrap justify-center gap-2.5">
         {["Thinks heavy objects always sink", "Confuses weather with climate", "Treats correlation as proof of cause", "Multiplies matrices entry by entry", "Trusts an unreliable narrator's account as fact"].map((m, i) => (

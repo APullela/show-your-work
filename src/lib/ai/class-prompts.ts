@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { classKey, sameKey, type ClassDraft } from "../class-key";
-import type { Course, Unit } from "../courses";
+import { levelOf, type Course, type Unit } from "../courses";
 import { plain } from "../plain";
 import { ask } from "./client";
 import { STUDENT_STYLE } from "./prompts";
@@ -41,7 +41,7 @@ export async function generateClass(input: { course: Course; unit: Unit; names: 
       explanation: z.string().describe("2 short sentences for the teacher: what the group shares, by name, and how the student with their own mistake differs"),
       correction: z.string().describe("The right idea or answer, under 120 characters"),
     }),
-    system: `You write practice material for teachers. Five fictional high school students answer the same question. The teacher must find the ones who share one misunderstanding.
+    system: `You write practice material for teachers. Five fictional ${levelOf(course.name)} students answer the same question. The teacher must find the ones who share one misunderstanding.
 
 Rules:
 - 2 or 3 students are "shared". They hold the same wrong belief, but say it in different words, so it takes reading to notice.
@@ -109,7 +109,7 @@ export async function verifyClass(draft: ClassDraft, course: Course, userId: str
       fair: z.boolean().describe("True if this is one clear question with a definite answer, and every student's lines are on topic and sound like real student work. False if any student's work is nonsense, off topic or contradicts itself"),
     }),
     system:
-      "You check student work for a subject expert. Judge each student on their own. Solve the question yourself first, and check the facts and the arithmetic. Work that is simplified but standard for a high school course is right. Then find the students whose errors come from one shared belief, and pick the option that best explains it.",
+      `You check student work for a subject expert. Judge each student on their own. Solve the question yourself first, and check the facts and the arithmetic. Work that is simplified but standard for a ${levelOf(course.name)} course is right. Then find the students whose errors come from one shared belief, and pick the option that best explains it.`,
     input: `Course: ${course.name}
 Question: ${draft.prompt}
 

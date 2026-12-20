@@ -15,8 +15,7 @@ export default async function Setup() {
     .map(({ id, name, category, unitLabel, units }) => ({
       id, name, category, unitLabel,
       units: units.map(({ number, title, summary }) => ({ number, title, summary })),
-    }))
-    .sort((a, b) => a.category.localeCompare(b.category));
+    }));
   return (
     <>
       {teacher.isGuest && <AccountPrompt isGuest known={(await cookies()).has("has_account")} />}

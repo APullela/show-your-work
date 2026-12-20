@@ -6627,5 +6627,760 @@
   ],
   "explanation": "La voz es muy personal y llena de emoción. Esa subjetividad es un rasgo central del Romanticismo.",
   "correction": "La voz poética es personal y muestra mucha emoción."
+ },
+ {
+  "id": "seed-grades-3-5-math-1",
+  "courseId": "grades-3-5-math",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Benji",
+  "personality": "rushed",
+  "prompt": "Which is greater, 0.35 or 0.8?",
+  "lines": [
+   "I look at the numbers after the point.",
+   "0.35 has two digits and 0.8 has one.",
+   "More digits means more, so 0.35 is greater."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a longer decimal is always larger",
+  "options": [
+   "Thinks a longer decimal is always larger",
+   "Thinks multiplying by 10 adds a zero to any number",
+   "Thinks every decimal is less than zero",
+   "Thinks 0.5 and 0.50 are different amounts",
+   "Mixes up tens and tenths"
+  ],
+  "explanation": "Decimals are compared place by place, starting with tenths. 0.8 has 8 tenths and 0.35 has only 3.",
+  "correction": "8 tenths is more than 3 tenths, so 0.8 is greater."
+ },
+ {
+  "id": "seed-grades-3-5-math-2",
+  "courseId": "grades-3-5-math",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Dahlia",
+  "personality": "careful",
+  "prompt": "What is 1/4 + 2/4?",
+  "lines": [
+   "Both fractions are about fourths.",
+   "I add the tops: 1 + 2 = 3.",
+   "I add the bottoms: 4 + 4 = 8.",
+   "The answer is 3/8."
+  ],
+  "wrongLine": 2,
+  "misconception": "Adds the tops and the bottoms when adding fractions",
+  "options": [
+   "Adds the tops and the bottoms when adding fractions",
+   "Thinks a larger bottom number means a larger fraction",
+   "Thinks the pieces don't have to be equal",
+   "Thinks two fractions can't be equal if their numbers differ",
+   "Thinks a fraction is always less than 1"
+  ],
+  "explanation": "The bottom number says what size the pieces are. Adding fourths to fourths still gives fourths.",
+  "correction": "The pieces are still fourths, so it's 3/4."
+ },
+ {
+  "id": "seed-grades-3-5-math-3",
+  "courseId": "grades-3-5-math",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Otis",
+  "personality": "overconfident",
+  "prompt": "26 students are going on a trip. Each van holds 8. How many vans are needed?",
+  "lines": [
+   "I need groups of 8, so I divide 26 by 8.",
+   "8 × 3 = 24, so that's 3 full vans with 2 students left over.",
+   "Leftovers don't count, so the answer is 3 vans."
+  ],
+  "wrongLine": 2,
+  "misconception": "Ignores the remainder in a story problem",
+  "options": [
+   "Thinks multiplying always makes a number larger",
+   "Thinks division can be done in either order",
+   "Ignores the remainder in a story problem",
+   "Adds when there are equal groups to multiply",
+   "Thinks any number times 0 is that number"
+  ],
+  "explanation": "The division is right. The story decides what to do with the remainder, and here nobody can be left behind.",
+  "correction": "The 2 students left over need a van too, so 4 vans."
+ },
+ {
+  "id": "seed-grades-3-5-math-4",
+  "courseId": "grades-3-5-math",
+  "unitNumber": 4,
+  "difficulty": 1,
+  "studentName": "Luna",
+  "personality": "chatty",
+  "prompt": "A movie starts at 2:45 and lasts 30 minutes. When does it end?",
+  "lines": [
+   "It starts at 2:45, so I add the 30 minutes.",
+   "45 + 30 = 75, easy.",
+   "So the movie ends at 2:75, right before snack."
+  ],
+  "wrongLine": 2,
+  "misconception": "Counts time as if an hour had 100 minutes",
+  "options": [
+   "Confuses area with perimeter",
+   "Thinks shapes with the same perimeter have the same area",
+   "Counts time as if an hour had 100 minutes",
+   "Adds only the sides that have labels",
+   "Measures from the end of the ruler and not from zero"
+  ],
+  "explanation": "An hour has 60 minutes, so 60 of the 75 minutes make a new hour.",
+  "correction": "75 minutes is 1 hour and 15 minutes, so it ends at 3:15."
+ },
+ {
+  "id": "seed-grades-3-5-math-5",
+  "courseId": "grades-3-5-math",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Ellis",
+  "personality": "careful",
+  "prompt": "Is a square also a rectangle? Explain.",
+  "lines": [
+   "A rectangle has four sides and four right angles.",
+   "A square has four sides and four right angles too.",
+   "A square's sides are also all the same length, and that's allowed.",
+   "So yes, a square is a special kind of rectangle."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks a square isn't a rectangle",
+   "Thinks longer sides make a larger angle",
+   "Thinks a shape changes its name when it's turned",
+   "Thinks every shape with four sides is a square",
+   "Thinks a line of symmetry must go straight up and down"
+  ],
+  "explanation": "Everything here is right. Ellis uses what a rectangle is, not what it usually looks like.",
+  "correction": null
+ },
+ {
+  "id": "seed-grades-6-8-math-1",
+  "courseId": "grades-6-8-math",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Wyatt",
+  "personality": "overconfident",
+  "prompt": "A shirt costs $50. The price goes up 20%, then down 20%. What is the final price?",
+  "lines": [
+   "Up 20%: 20% of 50 is 10, so it's $60.",
+   "Down 20% just undoes the up 20%.",
+   "So it's back to $50."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks a percent change is undone by the same percent",
+  "options": [
+   "Adds the same amount to both parts of a ratio",
+   "Thinks a percent change is undone by the same percent",
+   "Mixes up the order of a ratio",
+   "Thinks a percent can't be more than 100",
+   "Moves the decimal point one place to turn a percent into a decimal"
+  ],
+  "explanation": "The second 20% is taken from $60, not from $50, so it takes away more than was added.",
+  "correction": "20% of 60 is 12, so the final price is $48."
+ },
+ {
+  "id": "seed-grades-6-8-math-2",
+  "courseId": "grades-6-8-math",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Nia",
+  "personality": "rushed",
+  "prompt": "What is −5 + (−3)?",
+  "lines": [
+   "Both numbers are negative.",
+   "Two negatives make a positive.",
+   "So it's 5 + 3 = 8."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks two negatives make a positive, even when adding",
+  "options": [
+   "Thinks −8 is greater than −3 because 8 is greater than 3",
+   "Thinks two negatives make a positive, even when adding",
+   "Thinks subtracting always makes a number smaller",
+   "Leaves out a minus sign that comes first",
+   "Thinks absolute value flips the sign of every number"
+  ],
+  "explanation": "That rule is for multiplying and dividing. Adding two negatives goes further below zero.",
+  "correction": "Both move left on the number line, so it's −8."
+ },
+ {
+  "id": "seed-grades-6-8-math-3",
+  "courseId": "grades-6-8-math",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Rosalind",
+  "personality": "careful",
+  "prompt": "Simplify 3(x + 4) + 2x.",
+  "lines": [
+   "First I clear the parentheses.",
+   "3(x + 4) = 3x + 4",
+   "Then I put the x terms together: 3x + 2x = 5x.",
+   "The answer is 5x + 4."
+  ],
+  "wrongLine": 1,
+  "misconception": "Multiplies only the first term in the parentheses",
+  "options": [
+   "Multiplies only the first term in the parentheses",
+   "Combines terms that aren't alike",
+   "Thinks the equal sign means the answer comes next",
+   "Changes only one side of an equation",
+   "Thinks a letter stands for an object and not a number"
+  ],
+  "explanation": "3(x + 4) means three groups of x + 4, so there are three 4s too.",
+  "correction": "3 multiplies both terms: 3x + 12, so the answer is 5x + 12."
+ },
+ {
+  "id": "seed-grades-6-8-math-4",
+  "courseId": "grades-6-8-math",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Caspian",
+  "personality": "overconfident",
+  "prompt": "A square has sides of 3 cm. If the sides are doubled, how many times larger is the area?",
+  "lines": [
+   "The first area is 3 × 3 = 9 cm².",
+   "The sides get 2 times longer, so the area gets 2 times larger.",
+   "So the answer is 2 times, or 18 cm²."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks doubling the sides doubles the area",
+  "options": [
+   "Uses the diameter as if it were the radius",
+   "Thinks doubling the sides doubles the area",
+   "Confuses circumference with area",
+   "Thinks the angles of a larger triangle add to more than 180°",
+   "Adds the three edges to find volume"
+  ],
+  "explanation": "Both directions double, so the area grows by 2 × 2.",
+  "correction": "6 × 6 = 36 cm², which is 4 times larger."
+ },
+ {
+  "id": "seed-grades-6-8-math-5",
+  "courseId": "grades-6-8-math",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Hattie",
+  "personality": "anxious",
+  "prompt": "Find the median of 7, 2, 9, 4, 3.",
+  "lines": [
+   "I think I have to put them in order first: 2, 3, 4, 7, 9.",
+   "There are 5 numbers, so the middle one is the third.",
+   "The third number is 4, so I hope the median is 4."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks a coin is due for heads after many tails",
+   "Thinks every outcome is equally likely",
+   "Finds the median without putting the numbers in order",
+   "Confuses the mean with the most common value",
+   "Adds chances that should be multiplied"
+  ],
+  "explanation": "Hattie sounds unsure, but every step is right. The median is 4.",
+  "correction": null
+ },
+ {
+  "id": "seed-algebra-1-1",
+  "courseId": "algebra-1",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Milo",
+  "personality": "careful",
+  "prompt": "Solve −2x + 3 > 11.",
+  "lines": [
+   "Subtract 3 from both sides: −2x > 8.",
+   "Divide both sides by −2: x > −4.",
+   "So the solution is every number greater than −4."
+  ],
+  "wrongLine": 1,
+  "misconception": "Forgets to flip the inequality when dividing by a negative",
+  "options": [
+   "Forgets to flip the inequality when dividing by a negative",
+   "Thinks every equation has exactly one solution",
+   "Thinks x = 0 means there is no solution",
+   "Divides only one term by the coefficient",
+   "Moves a term across the equal sign without changing its sign"
+  ],
+  "explanation": "Try x = 0: −2(0) + 3 = 3, and 3 isn't greater than 11. The numbers that work are less than −4.",
+  "correction": "Dividing by a negative flips it: x < −4."
+ },
+ {
+  "id": "seed-algebra-1-2",
+  "courseId": "algebra-1",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Juniper",
+  "personality": "rushed",
+  "prompt": "Find the slope of the line through (1, 2) and (4, 8).",
+  "lines": [
+   "x goes up by 3 and y goes up by 6.",
+   "Slope is 3/6.",
+   "So the slope is 1/2."
+  ],
+  "wrongLine": 1,
+  "misconception": "Puts the change in x over the change in y",
+  "options": [
+   "Puts the change in x over the change in y",
+   "Confuses the y-intercept with the slope",
+   "Thinks f(x) means f times x",
+   "Thinks a steeper line always has a larger y-intercept",
+   "Thinks a horizontal line has no slope at all"
+  ],
+  "explanation": "The changes are right but upside down. Slope says how much y changes for each step in x.",
+  "correction": "Slope is the change in y over the change in x: 6/3 = 2."
+ },
+ {
+  "id": "seed-algebra-1-3",
+  "courseId": "algebra-1",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Arturo",
+  "personality": "overconfident",
+  "prompt": "Is (2, 5) a solution of the system y = 2x + 1 and y = x + 4?",
+  "lines": [
+   "I try y = 2x + 1. 2(2) + 1 = 5, so it works.",
+   "It fits one of the lines, so it solves the system.",
+   "Yes, (2, 5) is a solution."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks a point on one line solves the whole system",
+  "options": [
+   "Thinks the solution is only the x value",
+   "Substitutes into the same equation it came from",
+   "Adds equations before matching the coefficients",
+   "Thinks parallel lines meet somewhere far away",
+   "Thinks a point on one line solves the whole system"
+  ],
+  "explanation": "A solution of a system makes both equations true. This point is only on the first line.",
+  "correction": "It has to fit both lines. 2 + 4 = 6, not 5, so it isn't a solution."
+ },
+ {
+  "id": "seed-algebra-1-4",
+  "courseId": "algebra-1",
+  "unitNumber": 4,
+  "difficulty": 1,
+  "studentName": "Fern",
+  "personality": "chatty",
+  "prompt": "What is 2⁻³?",
+  "lines": [
+   "2³ is 2 × 2 × 2, which is 8.",
+   "The exponent is negative, so the answer goes negative too.",
+   "That gives me −8."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks a negative exponent makes a negative number",
+  "options": [
+   "Multiplies the exponents when multiplying powers",
+   "Thinks a negative exponent makes a negative number",
+   "Thinks anything to the power 0 is 0",
+   "Multiplies the base by the exponent",
+   "Adds the exponents when adding powers"
+  ],
+  "explanation": "Going from 2³ to 2² to 2¹ divides by 2 each time. Keep going and 2⁻³ is 1/8, which is small but still positive.",
+  "correction": "A negative exponent means 1 over the power: 1/8."
+ },
+ {
+  "id": "seed-algebra-1-5",
+  "courseId": "algebra-1",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Silas",
+  "personality": "careful",
+  "prompt": "Solve x² − 5x + 6 = 0.",
+  "lines": [
+   "I need two numbers that multiply to 6 and add to −5.",
+   "Those are −2 and −3, so (x − 2)(x − 3) = 0.",
+   "One of the factors must be 0.",
+   "So x = 2 or x = 3."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Squares each term of a sum and skips the middle term",
+   "Gives only the positive square root",
+   "Sets the factors to 0 when the other side isn't 0",
+   "Thinks every parabola opens up",
+   "Mixes up the signs of the solutions and the factors"
+  ],
+  "explanation": "Everything is right. Both answers check: 4 − 10 + 6 = 0 and 9 − 15 + 6 = 0.",
+  "correction": null
+ },
+ {
+  "id": "seed-grades-3-5-science-1",
+  "courseId": "grades-3-5-science",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Tabitha",
+  "personality": "careful",
+  "prompt": "You stir 10 g of sugar into 100 g of water until you can't see it. How much does the sugar water weigh?",
+  "lines": [
+   "The water weighs 100 g.",
+   "I can't see the sugar anymore, so it's gone.",
+   "The sugar water weighs 100 g."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks sugar is gone once it dissolves",
+  "options": [
+   "Thinks sugar is gone once it dissolves",
+   "Thinks air has no weight",
+   "Thinks melting and dissolving are the same",
+   "Thinks breaking something into pieces makes it weigh less",
+   "Thinks the bubbles in boiling water are air"
+  ],
+  "explanation": "Dissolved sugar is spread out in pieces too small to see. You can still taste it, and it still has its weight.",
+  "correction": "The sugar is still there in tiny bits, so it weighs 110 g."
+ },
+ {
+  "id": "seed-grades-3-5-science-2",
+  "courseId": "grades-3-5-science",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Kaya",
+  "personality": "overconfident",
+  "prompt": "A book sits still on a table. What forces act on it?",
+  "lines": [
+   "The book isn't moving at all.",
+   "If it isn't moving, nothing is pushing or pulling it.",
+   "So there are no forces on it."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks an object that isn't moving has no forces on it",
+  "options": [
+   "Thinks heavy things always fall faster",
+   "Thinks an object that isn't moving has no forces on it",
+   "Thinks a moving object needs a push the whole time",
+   "Thinks magnets pull on every metal",
+   "Thinks only living things have energy"
+  ],
+  "explanation": "Forces can cancel out. Take the table away and you'd see gravity was there the whole time.",
+  "correction": "Gravity pulls it down and the table pushes it up by the same amount."
+ },
+ {
+  "id": "seed-grades-3-5-science-3",
+  "courseId": "grades-3-5-science",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Roman",
+  "personality": "chatty",
+  "prompt": "Where does a plant get its food?",
+  "lines": [
+   "A plant has roots that go down in the soil.",
+   "The roots eat the soil, kind of like how we eat lunch.",
+   "That's why my grandma buys the good soil."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks plants get their food from the soil",
+  "options": [
+   "Thinks plants get their food from the soil",
+   "Thinks plants only use air at night",
+   "Thinks losing one animal changes nothing else in a food chain",
+   "Thinks animals choose to change so they can survive",
+   "Thinks mushrooms are plants"
+  ],
+  "explanation": "Roots take in water and small amounts of minerals. The plant's food is sugar it makes in its leaves.",
+  "correction": "It makes its own food from air, water and sunlight."
+ },
+ {
+  "id": "seed-grades-3-5-science-4",
+  "courseId": "grades-3-5-science",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Delphine",
+  "personality": "anxious",
+  "prompt": "A cold glass of lemonade gets wet on the outside. Where does the water come from?",
+  "lines": [
+   "I think the glass was dry when I got it.",
+   "The lemonade inside is wet and really cold.",
+   "So maybe a little of it went through the glass to the outside?"
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the water on a cold glass leaked through it",
+  "options": [
+   "Thinks clouds are made of smoke",
+   "Thinks the water on a cold glass leaked through it",
+   "Thinks the water in a puddle is gone for good when it dries",
+   "Thinks all rivers flow south",
+   "Thinks rocks never change"
+  ],
+  "explanation": "Glass doesn't let lemonade through. The drops aren't sticky or yellow, which is a good clue.",
+  "correction": "It comes from water vapor in the air, which cools on the glass and turns to liquid."
+ },
+ {
+  "id": "seed-grades-3-5-science-5",
+  "courseId": "grades-3-5-science",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Ollie",
+  "personality": "rushed",
+  "prompt": "Why do we have day and night?",
+  "lines": [
+   "Earth spins around once a day.",
+   "The side facing the sun has day.",
+   "The other side has night."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks the sun moves around Earth each day",
+   "Thinks the moon makes its own light",
+   "Thinks summer comes because Earth is closer to the sun",
+   "Thinks the moon is only out at night",
+   "Thinks Earth's shadow causes the moon's phases"
+  ],
+  "explanation": "It's short, but every line is right.",
+  "correction": null
+ },
+ {
+  "id": "seed-grades-6-8-science-1",
+  "courseId": "grades-6-8-science",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Samira",
+  "personality": "careful",
+  "prompt": "A metal rod gets a little longer when it's heated. Why?",
+  "lines": [
+   "Heating gives the atoms more energy.",
+   "Each atom gets larger when it's hot.",
+   "All those larger atoms make the rod longer."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks atoms get larger when they're heated",
+  "options": [
+   "Thinks matter is destroyed when something burns",
+   "Thinks boiling splits water into hydrogen and oxygen",
+   "Thinks atoms get larger when they're heated",
+   "Thinks every color change is a chemical change",
+   "Thinks the space between particles is filled with air"
+  ],
+  "explanation": "It's the space between the atoms that grows, not the atoms.",
+  "correction": "The atoms stay the same size, but they move more and spread apart."
+ },
+ {
+  "id": "seed-grades-6-8-science-2",
+  "courseId": "grades-6-8-science",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Jasper",
+  "personality": "overconfident",
+  "prompt": "A puck slides across ice with almost no friction. What keeps it moving?",
+  "lines": [
+   "The stick hits the puck and gets it going.",
+   "A puck can't keep going unless something keeps pushing it.",
+   "So the push from the stick must still be inside the puck."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks an object needs a constant push to keep moving",
+  "options": [
+   "Thinks an object needs a constant push to keep moving",
+   "Confuses speed with acceleration",
+   "Thinks weight and mass are the same thing",
+   "Thinks the heavier object pushes harder in a crash",
+   "Thinks there is no gravity in space"
+  ],
+  "explanation": "Objects keep their motion on their own. Things around us slow down because of friction, not because a push runs out.",
+  "correction": "Nothing has to push it. It keeps moving until a force, like friction, slows it down."
+ },
+ {
+  "id": "seed-grades-6-8-science-3",
+  "courseId": "grades-6-8-science",
+  "unitNumber": 3,
+  "difficulty": 3,
+  "studentName": "Willa",
+  "personality": "chatty",
+  "prompt": "One kind of extra finger comes from a dominant gene. Do most people have it? Why or why not?",
+  "lines": [
+   "Dominant means one copy of the gene is enough to show the trait.",
+   "Dominant traits always win, so over time most people end up with them.",
+   "So most people should have an extra finger, which is kind of weird."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks a dominant trait is always the most common",
+  "options": [
+   "Thinks plant cells have no mitochondria",
+   "Thinks a dominant trait is always the most common",
+   "Thinks larger animals have larger cells",
+   "Thinks children get more genes from the parent they look like",
+   "Thinks all bacteria are harmful"
+  ],
+  "explanation": "How common a trait is depends on how many people carry the gene, not on whether it's dominant.",
+  "correction": "Dominant means one copy is enough, not that it's common. This gene is rare."
+ },
+ {
+  "id": "seed-grades-6-8-science-4",
+  "courseId": "grades-6-8-science",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Ike",
+  "personality": "chatty",
+  "prompt": "Over many years, a group of lizards living on dark rock became darker. How did that happen?",
+  "lines": [
+   "The light lizards were easy for birds to spot on the dark rock.",
+   "So each lizard slowly made its skin darker to hide better.",
+   "Then they had babies, and now they're pretty much all dark."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks an animal changes its own body to fit its home",
+  "options": [
+   "Thinks energy is recycled through a food web",
+   "Thinks an animal changes its own body to fit its home",
+   "Thinks the top predator has the most energy",
+   "Thinks decomposers aren't part of the food web",
+   "Thinks the strongest animal is always the fittest"
+  ],
+  "explanation": "No single lizard evolved. The group changed because some lizards left more young than others.",
+  "correction": "Lizards that were already darker survived more often and had more babies."
+ },
+ {
+  "id": "seed-grades-6-8-science-5",
+  "courseId": "grades-6-8-science",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Marlowe",
+  "personality": "careful",
+  "prompt": "Why is it summer in Australia when it's winter in the United States?",
+  "lines": [
+   "Earth is tilted as it goes around the sun.",
+   "In December, the southern half is tilted toward the sun.",
+   "It gets more direct light and longer days, so it's summer there.",
+   "The northern half is tilted away, so it's winter in the United States."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Thinks seasons come from Earth's distance from the sun",
+   "Thinks Earth's shadow causes the moon's phases",
+   "Thinks continents float on the ocean",
+   "Thinks weather and climate are the same thing",
+   "Thinks all rock layers formed at the same time"
+  ],
+  "explanation": "Everything is right. The tilt explains why the two halves have opposite seasons.",
+  "correction": null
+ },
+ {
+  "id": "seed-grades-6-8-reading-writing-1",
+  "courseId": "grades-6-8-reading-writing",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Beau",
+  "personality": "rushed",
+  "prompt": "What is the theme of “The Tortoise and the Hare”?",
+  "lines": [
+   "The hare is fast but takes a nap.",
+   "The tortoise keeps going and wins.",
+   "The theme is racing."
+  ],
+  "wrongLine": 2,
+  "misconception": "Gives the topic instead of the theme",
+  "options": [
+   "Gives the topic instead of the theme",
+   "Retells the plot instead of stating the theme",
+   "Thinks a story can have only one theme",
+   "Thinks the main idea is always the first sentence",
+   "Picks a small detail as the main idea"
+  ],
+  "explanation": "A topic is a word or two. A theme is a full idea you could use outside the story.",
+  "correction": "Racing is the topic. A theme says something about it, like steady effort can beat talent."
+ },
+ {
+  "id": "seed-grades-6-8-reading-writing-2",
+  "courseId": "grades-6-8-reading-writing",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Cecily",
+  "personality": "chatty",
+  "prompt": "“Mara checked the window for the fifth time and let her dinner go cold.” How does Mara feel? Use evidence.",
+  "lines": [
+   "Mara feels worried.",
+   "I know because I get so worried when my brother is out late.",
+   "So that shows she's worried about somebody."
+  ],
+  "wrongLine": 1,
+  "misconception": "Uses their own life as proof in place of the text",
+  "options": [
+   "Picks a quote that doesn't support the claim",
+   "Makes a guess with no clues from the text",
+   "Thinks a quote explains itself",
+   "Uses their own life as proof in place of the text",
+   "Thinks an inference has to be stated in the text"
+  ],
+  "explanation": "The idea is right, but the reason comes from Cecily's life. Evidence has to be words from the text.",
+  "correction": "The proof is in the sentence: she checks the window five times and doesn't eat."
+ },
+ {
+  "id": "seed-grades-6-8-reading-writing-3",
+  "courseId": "grades-6-8-reading-writing",
+  "unitNumber": 3,
+  "difficulty": 1,
+  "studentName": "Zadie",
+  "personality": "anxious",
+  "prompt": "What does “The news hit him like a truck” mean?",
+  "lines": [
+   "I think it's a simile because it compares two things with like.",
+   "So I think he got hurt by a truck.",
+   "I hope he's okay. He probably went to the hospital."
+  ],
+  "wrongLine": 1,
+  "misconception": "Takes figurative language literally",
+  "options": [
+   "Takes figurative language literally",
+   "Confuses a simile with a metaphor",
+   "Thinks any sentence with like is a simile",
+   "Names the device without saying what it means",
+   "Confuses personification with a simile"
+  ],
+  "explanation": "Zadie names the simile correctly, then reads it as a real event. It compares a feeling to a crash.",
+  "correction": "The news shocked him. There was no truck."
+ },
+ {
+  "id": "seed-grades-6-8-reading-writing-4",
+  "courseId": "grades-6-8-reading-writing",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Enzo",
+  "personality": "overconfident",
+  "prompt": "Fix this sentence if it needs it: The box of old photos are on the shelf.",
+  "lines": [
+   "I check if the verb matches the subject.",
+   "Photos is plural and it's right before the verb, so are is correct.",
+   "The sentence is already fine."
+  ],
+  "wrongLine": 1,
+  "misconception": "Matches the verb to the nearest noun, not the subject",
+  "options": [
+   "Joins two sentences with only a comma",
+   "Thinks any long sentence is a run-on",
+   "Adds an apostrophe to make a plural",
+   "Thinks a sentence can't start with because",
+   "Matches the verb to the nearest noun, not the subject"
+  ],
+  "explanation": "Of old photos only describes the box. One box is on the shelf.",
+  "correction": "The subject is box, so it's: The box of old photos is on the shelf."
+ },
+ {
+  "id": "seed-grades-6-8-reading-writing-5",
+  "courseId": "grades-6-8-reading-writing",
+  "unitNumber": 5,
+  "difficulty": 4,
+  "studentName": "Poppy",
+  "personality": "careful",
+  "prompt": "Should school start later? Write a claim, a reason, and an answer to the other side.",
+  "lines": [
+   "Claim: Our school should start at 8:30 and not at 7:30.",
+   "Reason: Most teenagers fall asleep later, so an early start means less sleep.",
+   "Some families need an early drop-off, so the library could open at 7:30."
+  ],
+  "wrongLine": null,
+  "misconception": null,
+  "options": [
+   "Gives an opinion with no reason",
+   "Repeats the claim as if it were a reason",
+   "Thinks naming the other side makes an argument weaker",
+   "Treats one example as proof for everyone",
+   "Attacks the person and not the idea"
+  ],
+  "explanation": "All three parts are there and they fit together. The reason supports the claim, and the last line answers a real concern.",
+  "correction": null
  }
 ]

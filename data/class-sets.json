@@ -3951,5 +3951,389 @@
     "issue": null
    }
   ]
+ },
+ {
+  "id": "g35-fractions",
+  "courseId": "grades-3-5-math",
+  "unitNumber": 2,
+  "prompt": "Which is larger, 1/3 or 1/5?",
+  "wrongLine": 1,
+  "misconception": "Thinks a larger bottom number means a larger fraction",
+  "options": [
+   "Adds the tops and the bottoms when adding fractions",
+   "Thinks a larger bottom number means a larger fraction",
+   "Thinks the pieces don't have to be equal",
+   "Thinks two fractions can't be equal if their numbers differ",
+   "Thinks a fraction is always less than 1"
+  ],
+  "explanation": "Ana and Cam both see that 5 is more than 3 and think fifths must be larger. Bela's bars were two different sizes, so the trouble is the whole and not the bottom number.",
+  "correction": "1/3 is larger. Fewer equal pieces means larger pieces.",
+  "students": [
+   {
+    "name": "Ana",
+    "lines": [
+     "Both have a 1 on top.",
+     "5 is more than 3, so 1/5 is larger.",
+     "My answer is 1/5."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Theo",
+    "lines": [
+     "If I cut a pizza in 3, I get large pieces.",
+     "In 5 pieces, each one is smaller.",
+     "So 1/3 is larger."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Cam",
+    "lines": [
+     "I look at the bottom numbers.",
+     "Fifths have a higher number than thirds, so they win.",
+     "It's 1/5."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Bela",
+    "lines": [
+     "I drew one long bar and one short bar.",
+     "1/5 of the long bar matched 1/3 of the short bar.",
+     "So they're the same."
+    ],
+    "issue": "Compares parts of two different wholes"
+   },
+   {
+    "name": "Rui",
+    "lines": [
+     "1/3 = 5/15 and 1/5 = 3/15.",
+     "5/15 is more than 3/15.",
+     "1/3 is larger."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "g68-ratio",
+  "courseId": "grades-6-8-math",
+  "unitNumber": 1,
+  "prompt": "A recipe uses 2 cups of rice for every 3 cups of water. How much water goes with 4 cups of rice?",
+  "wrongLine": 1,
+  "misconception": "Adds the same amount to both parts of a ratio",
+  "options": [
+   "Adds the same amount to both parts of a ratio",
+   "Thinks a percent change is undone by the same percent",
+   "Mixes up the order of a ratio",
+   "Thinks a percent can't be more than 100",
+   "Moves the decimal point one place to turn a percent into a decimal"
+  ],
+  "explanation": "Dana, Elio and Hal all keep the difference the same and get 5. Suki multiplies, which is the right idea, but turns the ratio upside down.",
+  "correction": "The rice doubles, so the water doubles too: 6 cups.",
+  "students": [
+   {
+    "name": "Dana",
+    "lines": [
+     "Rice went from 2 to 4, so that's 2 more.",
+     "Water goes up by 2 as well, so 3 + 2 = 5.",
+     "5 cups."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Marco",
+    "lines": [
+     "4 is double 2.",
+     "So I double the water: 3 × 2 = 6.",
+     "6 cups."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Elio",
+    "lines": [
+     "There's 1 more cup of water than rice.",
+     "So 4 cups of rice needs 4 + 1 = 5 cups of water.",
+     "I got 5."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Suki",
+    "lines": [
+     "It's 2 to 3, so I write 2/3 = w/4.",
+     "w = 4 × 2/3, which is about 2.7.",
+     "About 2.7 cups of water."
+    ],
+    "issue": "Mixes up the order of the ratio"
+   },
+   {
+    "name": "Hal",
+    "lines": [
+     "They added 2 cups of rice.",
+     "To keep it fair I add 2 cups of water, and that makes 5.",
+     "Answer: 5 cups."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "alg-square",
+  "courseId": "algebra-1",
+  "unitNumber": 5,
+  "prompt": "Expand (x + 3)².",
+  "wrongLine": 1,
+  "misconception": "Squares each term of a sum and skips the middle term",
+  "options": [
+   "Squares each term of a sum and skips the middle term",
+   "Gives only the positive square root",
+   "Sets the factors to 0 when the other side isn't 0",
+   "Thinks every parabola opens up",
+   "Mixes up the signs of the solutions and the factors"
+  ],
+  "explanation": "Ivo and Lior both square the x and the 3 and stop there. Kat does multiply everything out but writes 3 + 3 where 3 × 3 belongs.",
+  "correction": "(x + 3)(x + 3) = x² + 6x + 9",
+  "students": [
+   {
+    "name": "Ivo",
+    "lines": [
+     "The square goes on both parts.",
+     "x² and 3², so x² + 9.",
+     "x² + 9 is as simple as it gets."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "June",
+    "lines": [
+     "(x + 3)(x + 3)",
+     "x² + 3x + 3x + 9",
+     "x² + 6x + 9"
+    ],
+    "issue": null
+   },
+   {
+    "name": "Kat",
+    "lines": [
+     "(x + 3)(x + 3)",
+     "x² + 3x + 3x + 6",
+     "x² + 6x + 6"
+    ],
+    "issue": "Adds 3 + 3 where 3 × 3 belongs"
+   },
+   {
+    "name": "Lior",
+    "lines": [
+     "I can do this one in my head.",
+     "Square the x, square the 3, and that's x² + 9.",
+     "Done."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Noa",
+    "lines": [
+     "I use a² + 2ab + b².",
+     "x² + 2(3)x + 3²",
+     "x² + 6x + 9"
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "g35-seasons",
+  "courseId": "grades-3-5-science",
+  "unitNumber": 5,
+  "prompt": "Why is it warmer in summer than in winter?",
+  "wrongLine": 1,
+  "misconception": "Thinks summer comes because Earth is closer to the sun",
+  "options": [
+   "Thinks the sun moves around Earth each day",
+   "Thinks the moon makes its own light",
+   "Thinks summer comes because Earth is closer to the sun",
+   "Thinks the moon is only out at night",
+   "Thinks Earth's shadow causes the moon's phases"
+  ],
+  "explanation": "Bo, Amir and Jonny all think we're closer to the sun in summer. Ruth thinks clouds make the seasons, which is a different idea.",
+  "correction": "Our half of Earth is tilted toward the sun in summer, so we get more direct light and longer days.",
+  "students": [
+   {
+    "name": "Bo",
+    "lines": [
+     "The sun is super hot.",
+     "In summer Earth gets closer to it, so we warm up.",
+     "In winter we're far away."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Lucy",
+    "lines": [
+     "Earth is tilted.",
+     "In summer our half leans toward the sun and gets more direct light.",
+     "The days are longer too."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Amir",
+    "lines": [
+     "It's like sitting by a campfire.",
+     "We move nearer to the sun when it's summer.",
+     "That's why it's hot out."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ruth",
+    "lines": [
+     "In winter it's cloudy all the time.",
+     "Summer is hot because there aren't any clouds.",
+     "Clouds make it cold."
+    ],
+    "issue": "Thinks clouds cause the seasons"
+   },
+   {
+    "name": "Jonny",
+    "lines": [
+     "Earth's path isn't a perfect circle.",
+     "Summer is the part where we're close to the sun.",
+     "Winter is the far part."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "g68-throw",
+  "courseId": "grades-6-8-science",
+  "unitNumber": 2,
+  "prompt": "You throw a ball straight up. After it leaves your hand, what forces act on it on the way up? Ignore the air.",
+  "wrongLine": 1,
+  "misconception": "Thinks the throw keeps pushing after the ball leaves the hand",
+  "options": [
+   "Thinks the throw keeps pushing after the ball leaves the hand",
+   "Thinks gravity only acts on falling objects",
+   "Thinks there is no gravity high in the air",
+   "Confuses speed with force",
+   "Thinks a ball weighs less on the way up"
+  ],
+  "explanation": "Tia and Wynn both think the throw is still pushing the ball up. Dot knows the push has ended but thinks gravity hasn't started.",
+  "correction": "Only gravity, pulling down the whole time.",
+  "students": [
+   {
+    "name": "Tia",
+    "lines": [
+     "My hand pushes the ball up.",
+     "That push stays in the ball as it rises, and gravity pulls down.",
+     "When the push runs out, it falls."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Cruz",
+    "lines": [
+     "Once I let go, nothing is pushing it up.",
+     "Gravity is the only force, and it pulls down.",
+     "So the ball slows down, stops and falls."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Dot",
+    "lines": [
+     "I let go, so there's no more push.",
+     "Gravity hasn't started yet, because the ball is still going up.",
+     "So there are no forces until it falls."
+    ],
+    "issue": "Thinks gravity only starts when the ball falls"
+   },
+   {
+    "name": "Wynn",
+    "lines": [
+     "It's moving up, so there has to be a force up.",
+     "The force of the throw is larger than gravity on the way up.",
+     "At the top they're the same."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Gil",
+    "lines": [
+     "There's only gravity after I let go.",
+     "It points down the whole time.",
+     "The ball still rises because it was already moving."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "g68-theme",
+  "courseId": "grades-6-8-reading-writing",
+  "unitNumber": 1,
+  "prompt": "A boy lies about seeing a wolf. Later a real wolf comes, and nobody believes him. What is the theme?",
+  "wrongLine": 1,
+  "misconception": "Gives the topic instead of the theme",
+  "options": [
+   "Gives the topic instead of the theme",
+   "Retells the plot instead of stating the theme",
+   "Thinks a story can have only one theme",
+   "Thinks the main idea is always the first sentence",
+   "Picks a small detail as the main idea"
+  ],
+  "explanation": "Pru and Kit each give one word, which is a topic. Fay retells what happens, which is a different problem.",
+  "correction": "A full idea, like: people stop believing you when you lie.",
+  "students": [
+   {
+    "name": "Pru",
+    "lines": [
+     "The boy says there's a wolf a few times.",
+     "The theme is lying.",
+     "It's what the whole story is about."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Sol",
+    "lines": [
+     "People stop trusting the boy.",
+     "If you lie, people may not believe you when it matters.",
+     "That's true outside the story too."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Kit",
+    "lines": [
+     "Nobody comes when the wolf is real.",
+     "So the theme is honesty.",
+     "I think one word covers it."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Fay",
+    "lines": [
+     "A boy watches sheep and gets bored.",
+     "The theme is that he yells wolf for fun and then a real one shows up.",
+     "Then nobody helps him."
+    ],
+    "issue": "Retells the plot instead of stating the theme"
+   },
+   {
+    "name": "Ren",
+    "lines": [
+     "The village gave up on him, and that's the lesson.",
+     "Trust is hard to get back once you break it.",
+     "The ending shows it."
+    ],
+    "issue": null
+   }
+  ]
  }
 ]

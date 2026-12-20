@@ -112,6 +112,11 @@ test("every class set has a fair answer key", () => {
   }
 });
 
+test("every course has a whole class ready", () => {
+  for (const c of courses) assert.ok(classSets.some((s) => s.courseId === c.id), c.id);
+  for (const s of classSets) assert.ok(getUnit(getCourse(s.courseId)!, s.unitNumber), s.id);
+});
+
 test("class scores use the same weights", () => {
   assert.equal(classScoreOf({ sorted: 5, misconceptionCorrect: true, feedbackScore: 4 }), 100);
   assert.equal(classScoreOf({ sorted: 5, misconceptionCorrect: true, feedbackScore: null }), 100);

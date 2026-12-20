@@ -4,6 +4,7 @@ export const CATEGORY_COLOR: Record<string, string> = {
   "AP Career Kickstart": "#b7c4ff",
   Arts: "#ffd23f",
   English: "#ff9fb8",
+  "Grades 3 to 9": "#cdea78",
   "History and Social Sciences": "#ffab73",
   "Math and Computer Science": "#8ec5ff",
   Sciences: "#7fdfae",
@@ -11,6 +12,7 @@ export const CATEGORY_COLOR: Record<string, string> = {
 };
 
 export const COURSE_SIGN: Record<string, string> = {
+  "grades-3-5-math": "1/2", "grades-6-8-math": "%", "algebra-1": "x =", "grades-3-5-science": "☀", "grades-6-8-science": "↻", "grades-6-8-reading-writing": "abc",
   "ap-research": "?", "ap-seminar": "“ ”", "ap-business-personal-finance": "$", "ap-cybersecurity": "***",
   "ap-2-d-art-and-design": "2-D", "ap-3-d-art-and-design": "3-D", "ap-art-history": "Art", "ap-drawing": "2B", "ap-music-theory": "♪",
   "ap-english-language-and-composition": "¶", "ap-english-literature-and-composition": "Ch. 1",
