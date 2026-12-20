@@ -1,7 +1,7 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { post } from "@/lib/client";
 import type { LiveState } from "@/lib/live-types";
 import { Avatar } from "./avatar";
@@ -57,6 +57,16 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
     }
     setBusy(false);
   };
+  // A presentation clicker sends Page Down. The right arrow works too.
+  useEffect(() => {
+    const press = (e: KeyboardEvent) => {
+      if ((e.key !== "ArrowRight" && e.key !== "PageDown") || e.repeat || busy || done) return;
+      e.preventDefault();
+      go();
+    };
+    window.addEventListener("keydown", press);
+    return () => window.removeEventListener("keydown", press);
+  });
   const last = step === total - 1;
   const main = (label: string) => <><BusyButton busy={busy} onClick={() => go()} className="w-full text-xl">{label}</BusyButton>{error && <p role="alert" className="pt-3 font-bold text-pen">{error}</p>}</>;
 
@@ -73,7 +83,7 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
             <p className="mt-3 inline-block rounded-2xl border-2 border-ink bg-desk px-7 py-2 font-mono text-6xl font-bold tracking-[0.2em] sm:text-7xl" aria-label={`Code ${code.split("").join(" ")}`}>{code}</p>
             <p className="pt-7 pb-3 text-xl font-bold" aria-live="polite">{joined ? `${people(joined)} here` : "Waiting for the first phone…"}</p>
             <div className="min-h-14"><Faces faces={faces} joined={joined} /></div>
-            <div className="max-w-sm pt-7">{main("Meet the first student")}</div>
+            <div className="max-w-sm pt-7">{main("Meet the first student")}<p className="pt-5">You can also use the right arrow key or a clicker.</p></div>
           </div>
         </div>
       </main>

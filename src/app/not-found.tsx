@@ -2,14 +2,18 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <>
-    <main className="under-nav grid grow place-items-center bg-desk px-5 text-center">
-      <div>
-        <h1 className="text-5xl font-extrabold">This page is wrong, but not on purpose</h1>
-        <p className="py-5 text-lg">It may have moved, or it belongs to another teacher.</p>
-        <Link href="/" className="btn">Go home</Link>
+    <main className="under-nav dots grid grow place-items-center bg-desk px-5 py-14">
+      <div className="w-full max-w-xl">
+        <h1 className="text-center text-4xl font-extrabold sm:text-5xl">This page is wrong, but not on purpose</h1>
+        <div className="sheet mt-9">
+          <p className="text-lg font-bold">Find the mistake.</p>
+          <div className="hand-neat pt-3 text-2xl">
+            <p className="border-b-2 border-rule py-2">I clicked a link.</p>
+            <p className="border-b-2 border-rule py-2"><span className="line-through decoration-pen decoration-[3px]">So there must be a page here.</span><span className="wipe block pt-1 font-bold text-pen" style={{ animationDelay: "0.5s" }}>It moved, or it belongs to another teacher.</span></p>
+          </div>
+        </div>
+        <p className="pt-9 text-center"><Link href="/" className="btn text-lg">Go home</Link></p>
       </div>
     </main>
-    </>
   );
 }
