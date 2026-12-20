@@ -84,7 +84,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
                 ["book", "/notebook", "Open my notebook", "A page for every misconception you've met", "#8ec5ff"],
                 ["print", "/worksheet", "Make a worksheet", "Print your students' work for your real class", "#7fdfae"],
               ] as const).map(([icon, href, title, text, color]) => (
-                <li key={href}><Link href={href} className="lift flex h-full items-center gap-4 rounded-2xl border-2 border-ink p-4" style={{ background: color }}>
+                <li key={href}><Link href={href} className="lift raised flex h-full items-center gap-4 rounded-2xl border-2 border-ink p-4" style={{ background: color }}>
                   <span className="grid size-13 shrink-0 place-items-center rounded-full border-2 border-ink bg-white"><FeatureIcon name={icon} size={26} /></span>
                   <span><b className="block font-display text-xl leading-tight">{title}</b><span className="block pt-0.5 leading-snug">{text}</span></span>
                 </Link></li>

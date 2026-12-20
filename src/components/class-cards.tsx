@@ -39,7 +39,7 @@ export function ClassCards({ cards, signedIn }: { cards: Card[]; signedIn: boole
       <ul className="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map(({ id, name, category, total, done, next }) => (
           <motion.li key={id} layout="position" transition={{ duration: 0.25 }}>
-            <Link href={`/class/${next.id}`} prefetch={signedIn ? undefined : false} onClick={(e) => open(e, next.id)} aria-busy={opening === next.id} className="aria-busy:opacity-60 flex h-full flex-col justify-between gap-5 rounded-2xl border-2 border-ink lift p-5" style={{ background: CATEGORY_COLOR[category] }}>
+            <Link href={`/class/${next.id}`} prefetch={signedIn ? undefined : false} onClick={(e) => open(e, next.id)} aria-busy={opening === next.id} className="aria-busy:opacity-60 flex h-full flex-col justify-between gap-5 rounded-2xl border-2 border-ink lift raised p-5" style={{ background: CATEGORY_COLOR[category] }}>
               <span>
                 <span className="flex items-start justify-between gap-3 text-base"><span>{name}</span><b className="shrink-0 rounded-full bg-white px-3">{done ? `${done} of ${total} done` : `${total} ${total === 1 ? "class" : "classes"}`}</b></span>
                 <b className="block pt-2 text-xl leading-snug">{next.prompt}</b>

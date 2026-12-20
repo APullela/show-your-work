@@ -48,7 +48,7 @@ export function CoursePicker({ courses, today }: { courses: Course[]; today: Rea
             {shown.map((c) => (
                 <motion.li key={c.id} layout="position" transition={{ duration: 0.25 }}>
                   <Tilt className="h-full">
-                    <button onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className="group flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl border-2 border-ink lift p-4 text-left sm:p-5" style={{ background: CATEGORY_COLOR[c.category] }}>
+                    <button onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className="group flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl border-2 border-ink lift raised p-4 text-left sm:p-5" style={{ background: CATEGORY_COLOR[c.category] }}>
                       <span className="origin-left font-display text-5xl leading-none font-extrabold whitespace-nowrap transition-transform duration-300 ease-out group-hover:scale-115 group-hover:-rotate-4" aria-hidden>{COURSE_SIGN[c.id]}</span>
                       <b className="leading-tight">{c.name}</b>
                     </button>

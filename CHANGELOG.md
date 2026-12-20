@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Matching cards.** Course, class and report cards have the same solid shadow as the other buttons.
 - **Accessibility in the README.** It now says what works for teachers who use a keyboard, high contrast or less motion.
 - **High contrast mode.** With Windows high contrast on, the current page, tab and choice are outlined, and charts keep their bars, live rounds included.
 - **A refresh doesn't lose your message.** What you've typed to a student or a class is still there after the page reloads.

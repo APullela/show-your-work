@@ -7,7 +7,7 @@ export function ReportPeek() {
   const results = sampleResults();
   const scores = trend(results).map((s) => s.score);
   return (
-    <Link href="/sample-report" className="lift block rounded-3xl border-2 border-ink bg-white p-6 sm:p-7 lg:rotate-2">
+    <Link href="/sample-report" className="lift raised block rounded-3xl border-2 border-ink bg-white p-6 sm:p-7 lg:rotate-2">
       <span className="flex items-start justify-between gap-4">
         <span><b className="block font-display text-2xl leading-tight">Riley&apos;s score report</b><span className="text-soft">A sample, after {results.length} students</span></span>
         <b className="font-display text-5xl leading-none">{summary(results).score}</b>
