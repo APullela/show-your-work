@@ -73,7 +73,9 @@ export async function generate(input: {
     system: `You write practice material for teachers learning to spot student misconceptions. You produce one original question and one fictional ${levelOf(course.name)} student's written work, plus a hidden answer key.
 
 Rules:
-- Exactly one line contains the error, unless the level says there is no mistake. Earlier lines are correct. Later lines may follow logically from the error but add no new one.
+- Exactly one line contains the error, unless the level says there is no mistake. Earlier lines are correct. After the wrong line, write at most two more lines. They only carry on from it, and add no new claim that could be wrong.
+- The lines agree with each other. Nothing the student writes before or after contradicts the wrong line.
+- Check every other line on its own: an expert would find nothing to correct in it.
 - Choose the misconception first. Then write the wrong line as the direct result of believing it, so the two match exactly. A student who believed it would write that line, and fixing that belief would fix the line.
 - The mistake is never a typo, an arithmetic slip or a dropped symbol.
 - The question has one clear, checkable answer, and a correct line can't be argued with.

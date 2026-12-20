@@ -52,12 +52,11 @@ export function classKey(written: Written, names: string[]): ClassDraft | null {
   };
 }
 
-type Checked = { students: { name: string; correct: boolean }[]; sharedBy: string[]; sharedBelief: string };
+type Checked = { students: { name: string; correct: boolean; belief: string }[] };
 
 /** Does a checker who never saw the key sort the students the same way, and name the same idea? */
 export const sameKey = (key: ClassDraft, found: Checked) =>
-  found.sharedBelief.trim() === key.misconception &&
   key.students.every((s) => {
     const seen = found.students.find((f) => f.name === s.name);
-    return seen !== undefined && seen.correct === (s.issue === null) && found.sharedBy.includes(s.name) === (s.issue === "group");
+    return seen !== undefined && seen.correct === (s.issue === null) && (!seen.correct && seen.belief.trim() === key.misconception) === (s.issue === "group");
   });

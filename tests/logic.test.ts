@@ -225,13 +225,14 @@ test("an AI class needs a complete answer key, and a checker who agrees with it"
   assert.equal(classKey({ ...written, misconception: "Thinks V" }, names), null);
   assert.equal(classKey({ ...written, students: written.students.map((s) => ({ ...s, kind: "shared" as const })) }, names), null);
 
-  const found = { students: key.students.map((s) => ({ name: s.name, correct: s.issue === null })), sharedBy: ["A", "D"], sharedBelief: "Thinks X" };
+  const found = { students: key.students.map((s) => ({ name: s.name, correct: s.issue === null, belief: s.issue === "group" ? "Thinks X" : s.issue ? "other" : "none" })) };
+  const change = (name: string, to: object) => ({ students: found.students.map((s) => (s.name === name ? { ...s, ...to } : s)) });
   assert.ok(sameKey(key, found));
   // The other mistake looks like the shared one, a right answer looks wrong, or another idea fits better: not fair to a teacher.
-  assert.ok(!sameKey(key, { ...found, sharedBy: ["A", "C", "D"] }));
-  assert.ok(!sameKey(key, { ...found, students: found.students.map((s) => (s.name === "B" ? { ...s, correct: false } : s)) }));
-  assert.ok(!sameKey(key, { ...found, sharedBelief: "Thinks Y" }));
-  assert.ok(!sameKey(key, { ...found, students: found.students.slice(1) }));
+  assert.ok(!sameKey(key, change("C", { belief: "Thinks X" })));
+  assert.ok(!sameKey(key, change("B", { correct: false })));
+  assert.ok(!sameKey(key, change("A", { belief: "Thinks Y" })));
+  assert.ok(!sameKey(key, { students: found.students.slice(1) }));
 });
 
 test("then and now compares the first students with the latest, without overlap", () => {

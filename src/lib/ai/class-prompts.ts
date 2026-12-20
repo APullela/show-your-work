@@ -45,7 +45,7 @@ export async function generateClass(input: { course: Course; unit: Unit; names: 
 
 Rules:
 - 2 or 3 students are "shared". They hold the same wrong belief, but say it in different words, so it takes reading to notice.
-- Exactly 1 student is "own". They answer the same question, but are wrong for a clearly different reason that nobody could mistake for the shared one. It doesn't have to be one of the options.
+- Exactly 1 student is "own". They answer the same question, but are wrong for a clearly different reason that nobody could mistake for the shared one. It's the kind of mistake real students make on this very question, with the same numbers and facts. It doesn't have to be one of the options, so never force one in.
 - Everyone else is "right". Their work has no errors at all.
 - Choose the misconception first. A shared student's wrong line must be the direct result of believing it.
 - A mistake is never a typo, an arithmetic slip or a dropped symbol.
@@ -102,14 +102,13 @@ export async function verifyClass(draft: ClassDraft, course: Course, userId: str
           name: z.string(),
           reasoning: z.string().describe("Under 20 words: is the work right, and if not, what belief causes the error"),
           correct: z.boolean().describe("True if every line is right"),
+          belief: z.string().describe("If wrong: the option that best explains the error, word for word, or 'other' if no option fits. If right: 'none'"),
         }),
       ),
-      sharedBy: z.array(z.string()).describe("Names of the students who are wrong because of the same belief. Leave out anyone wrong for a different reason"),
-      sharedBelief: z.string().describe("The option that best explains that shared error, word for word, or 'none' if they all miss it"),
-      fair: z.boolean().describe("True if this is one clear question with a definite answer, and every student's lines are on topic and sound like real student work. False if any student's work is nonsense, off topic or contradicts itself"),
+      fair: z.boolean().describe("True if this is one clear question with a definite answer, and every student's lines are on topic and sound like real student work. A wrong belief is expected and is still fair. False only if some work is nonsense, off topic or contradicts itself"),
     }),
     system:
-      `You check student work for a subject expert. Judge each student on their own. Solve the question yourself first, and check the facts and the arithmetic. Work that is simplified but standard for a ${levelOf(course.name)} course is right. Then find the students whose errors come from one shared belief, and pick the option that best explains it.`,
+      `You check student work for a subject expert. Judge each student on their own. Solve the question yourself first, and check the facts and the arithmetic. Work that is simplified but standard for a ${levelOf(course.name)} course is right. For each wrong one, pick the belief that led to it. Two students can have the same belief.`,
     input: `Course: ${course.name}
 Question: ${draft.prompt}
 
