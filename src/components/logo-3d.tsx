@@ -2,12 +2,12 @@
 import { useEffect, useRef } from "react";
 import shape from "@/lib/logo.json";
 
-const SECONDS_PER_TURN = 16;
+const SECONDS_PER_TURN = 5;
 const REST_TILT = -10;
 const INK = "#1c1d3b";
 
 /**
- * The logo as a thick 3D badge. It turns slowly by itself, and anyone can grab it and spin it any way they like.
+ * The logo as a thick 3D badge. It turns by itself, and anyone can grab it and spin it any way they like.
  * It's built from the picture itself, stacked in thin slices, so it needs no 3D library. New picture: see scripts/make-logo.mjs.
  */
 export function Logo3D({ width, className = "" }: { width: number; className?: string }) {
@@ -35,7 +35,7 @@ export function Logo3D({ width, className = "" }: { width: number; className?: s
       const seconds = Math.min(0.05, (now - before) / 1000);
       before = now;
       if (!held) {
-        // A flick carries on, then eases back to the slow turn.
+        // A flick carries on, then eases back to the usual turn.
         const ease = 1 - Math.exp(-seconds * 1.6);
         speed.turn += ((still.matches ? 0 : idle) - speed.turn) * ease;
         speed.tilt += (0 - speed.tilt) * ease;
