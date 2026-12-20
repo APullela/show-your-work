@@ -183,6 +183,10 @@ main { overflow-x: clip; }
 .sparks { position: fixed; z-index: 100; width: 0; height: 0; pointer-events: none; }
 .sparks > i { position: absolute; left: -3.5px; top: -11px; width: 7px; height: 22px; border-radius: 9px; box-shadow: 0 0 0 1.5px var(--color-ink); }
 
+/* The steps of a round pile up like cards as the page scrolls. Each one stops a little lower, so the one under it shows. */
+.stack > li { margin-bottom: 1.75rem; }
+@media screen and (min-height: 640px) { .stack > li { position: sticky; top: calc(6.5rem + var(--i) * 1.1rem); margin-bottom: 4.5rem; } .stack > li:last-child { margin-bottom: 0; } }
+
 /* Marker stroke behind the last words of the headline */
 .marker { background: linear-gradient(#ff9fb8, #ff9fb8) no-repeat 0 78% / 100% 34%; animation: marker 0.7s var(--ease-out) 0.75s both; }
 @keyframes marker { from { background-size: 0 34%; } }

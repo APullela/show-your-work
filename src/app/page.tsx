@@ -6,6 +6,7 @@ import { MagneticLink } from "@/components/effects";
 import { CountIn } from "@/components/count-in";
 import { STUDY } from "@/lib/site";
 import { ClassTeaser } from "@/components/class-teaser";
+import { DotGrid } from "@/components/dot-grid";
 import { Doodles } from "@/components/doodles";
 import { Logo3D } from "@/components/logo-3d";
 import { FlipBook } from "@/components/flip-book";
@@ -76,7 +77,8 @@ export default async function Home() {
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <main>
-      <section className="dots relative overflow-hidden bg-desk pt-22">
+      <section className="relative overflow-hidden bg-desk pt-22">
+        <DotGrid />
         <Doodles />
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
@@ -133,16 +135,19 @@ export default async function Home() {
 
       <section className="wrap py-16 lg:py-20">
         <h2 className="text-4xl font-bold">One round takes a few minutes</h2>
-        <ol className="grid gap-10 pt-10 md:grid-cols-3">
+        <ol className="stack pt-9">
           {ROUND.map((step, i) => (
-            <li key={step.title} className="rise-in">
-              <div className="pop-card flex h-60 items-center" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
-              <h3 className="pt-6 text-2xl font-bold">{step.title}</h3>
-              <p className="pt-2 text-soft">{step.text}</p>
+            <li key={step.title} className="pop-card grid items-center gap-x-14 gap-y-6 sm:p-10 md:grid-cols-2" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i], "--i": i } as React.CSSProperties}>
+              <div>
+                <p className="grid size-11 place-items-center rounded-full bg-ink font-display text-xl font-bold text-white" aria-hidden>{i + 1}</p>
+                <h3 className="pt-4 text-3xl font-bold sm:text-4xl">{step.title}</h3>
+                <p className="pt-3 text-lg">{step.text}</p>
+              </div>
+              <div className="mx-auto flex min-h-44 w-full max-w-md items-center" aria-hidden>{PICTURES[i]}</div>
             </li>
           ))}
         </ol>
-        <p className="pt-9"><Link href="/sample-report" className="btn btn-quiet">See a sample score report</Link></p>
+        <p className="pt-12"><Link href="/sample-report" className="btn btn-quiet">See a sample score report</Link></p>
       </section>
 
       <section className="dots bg-[#ff9fb8]">
