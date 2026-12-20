@@ -16,8 +16,9 @@ import { MoreWays } from "@/components/more-ways";
 import { ThreeReplies } from "@/components/three-replies";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
-import { courses, getCourse, unitName } from "@/lib/courses";
+import { courses, getCourse } from "@/lib/courses";
 import { CATEGORY_COLOR } from "@/lib/looks";
+import { sampleNotebook } from "@/lib/sample-notebook";
 import seeds from "../../data/seed-questions.json";
 
 const ROUND = [
@@ -52,22 +53,6 @@ const THOUGHTS = seeds
   .filter((_, i) => i % 5 === 0)
   .map((s) => s.misconception!)
   .slice(0, 12);
-
-/** Sample notebook pages, with the kind of feedback that gets a student unstuck. */
-const WROTE: [name: string, feedback: string][] = [
-  ["Kai", "You know exactly what the antibiotic does. Look at line 2 again. Could a few of the bacteria have been different before it arrived?"],
-  ["Andre", "You picked the right method. Try it on paper: which letters do you get from 0, 2? Count them."],
-  ["Max", "Your carbon path is clear. In line 3, where does a rabbit’s body heat go? Can a plant use it again?"],
-];
-const SAMPLE = WROTE.map(([name, feedback]) => {
-  const q = seeds.find((s) => s.studentName === name)!;
-  const course = getCourse(q.courseId)!;
-  return {
-    id: name, at: new Date(0), courseId: q.courseId, unitNumber: q.unitNumber, misconception: q.misconception!, students: [name], prompt: q.prompt,
-    line: q.lines[q.wrongLine!].trim(), lineNumber: q.wrongLine! + 1, correction: q.correction, explanation: q.explanation, feedback, goals: 4, times: 1,
-    course: course.name, context: `${course.name} · ${unitName(course, q.unitNumber)}`, isCode: q.courseId.includes("computer-science"),
-  };
-});
 
 export default async function Home() {
   const teacher = await getTeacher();
@@ -173,7 +158,7 @@ export default async function Home() {
             <h2 className="text-4xl font-bold">Every mistake you meet goes in your notebook</h2>
             <p className="pt-3 text-lg">Each page keeps the student&apos;s line, what&apos;s right and what you wrote back. Print it and take it to your real class.</p>
           </div>
-          <FlipBook pages={SAMPLE} sample />
+          <FlipBook pages={sampleNotebook} sample />
         </div>
       </section>
 

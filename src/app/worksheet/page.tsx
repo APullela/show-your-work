@@ -1,6 +1,6 @@
 import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ExampleNote } from "@/components/example-note";
 import { WorksheetMaker } from "@/components/worksheet-maker";
 import { requireTeacher } from "@/lib/auth";
 import { getCourse } from "@/lib/courses";
@@ -33,11 +33,7 @@ export default async function Worksheet() {
           <h1 className="text-4xl font-bold sm:text-5xl">Make a worksheet</h1>
           <p className="max-w-2xl pt-4 text-lg">Print work from students you&apos;ve helped and let your real class find the mistakes. The answer key prints on its own page.</p>
         </div>
-        {isExample && (
-          <p className="no-print panel mt-7 max-w-3xl bg-white px-5 py-4">
-            <b>These three are examples.</b> {teacher.isGuest ? <><Link href="/login?save=1" className="link">Make a free account</Link> to use the students you help.</> : <><Link href="/setup" className="link">Help a student</Link> and they&apos;ll be here to use next time.</>}
-          </p>
-        )}
+        {isExample && <div className="pt-7"><ExampleNote title="These three are examples." isGuest={teacher.isGuest} toUse="to use the students you help." toFill="and they'll be here to use next time." /></div>}
         <WorksheetMaker students={students} />
       </div>
     </main>

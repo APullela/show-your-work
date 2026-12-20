@@ -1,11 +1,12 @@
 import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AccountNeeded } from "@/components/account-needed";
+import { ExampleNote } from "@/components/example-note";
 import { FlipBook } from "@/components/flip-book";
 import { PrintButton } from "@/components/print-button";
 import { requireTeacher } from "@/lib/auth";
 import { getClassResults } from "@/lib/classroom";
+import { sampleNotebook } from "@/lib/sample-notebook";
 import { getCourse, unitName } from "@/lib/courses";
 import { listNames } from "@/lib/names";
 import { notebook } from "@/lib/notebook";
@@ -15,8 +16,7 @@ export const metadata: Metadata = { title: "My notebook" };
 
 export default async function Notebook() {
   const teacher = await requireTeacher();
-  if (teacher.isGuest) return <AccountNeeded />;
-  const pages = notebook(...(await Promise.all([getResults(teacher.id), getClassResults(teacher.id)]))).map((e) => {
+  const pages = teacher.isGuest ? [] : notebook(...(await Promise.all([getResults(teacher.id), getClassResults(teacher.id)]))).map((e) => {
     const course = getCourse(e.courseId)!;
     return { ...e, course: course.name, context: `${course.name} · ${unitName(course, e.unitNumber)}`, isCode: e.courseId.includes("computer-science") };
   });
@@ -30,7 +30,8 @@ export default async function Notebook() {
           </div>
           {pages.length > 0 && <div className="no-print flex flex-wrap items-center gap-3"><Link href="/worksheet" className="btn btn-quiet">Make a class worksheet</Link><PrintButton /></div>}
         </div>
-        {pages.length ? <FlipBook pages={pages} /> : <div className="pop-card max-w-xl bg-white"><h2 className="text-2xl font-bold">The first page is empty</h2><p className="pt-2 pb-5">Help your first student to fill it.</p><Link href="/setup" className="btn">Start practicing</Link></div>}
+        {!pages.length && <ExampleNote title="These pages are examples." isGuest={teacher.isGuest} toUse="to start your own notebook." toFill="to fill your first page." />}
+        <FlipBook pages={pages.length ? pages : sampleNotebook} />
         <ol className="hidden space-y-5 print:block">
           {pages.map((p) => (
             <li key={p.id} className="border-b border-ink pb-4">
