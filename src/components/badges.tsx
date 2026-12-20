@@ -1,4 +1,5 @@
 import type { Badge } from "@/lib/report";
+import { Sticker } from "./sticker";
 
 const LOOK: Record<Badge["id"], { color: string; icon: string }> = {
   first: { color: "#ffd23f", icon: "M12 4l2.400 5 5.500.700-4 3.800 1 5.500-4.900-2.700L7.100 19l1-5.500-4-3.800 5.500-.700z" },
@@ -11,17 +12,16 @@ const LOOK: Record<Badge["id"], { color: string; icon: string }> = {
   fixer: { color: "#ffd23f", icon: "M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5M9 12.500l2.200 2.200L15.500 10" },
 };
 
-/** Earned badges are in color. The rest show how far along the teacher is. */
+/** Earned badges are stickers that can be peeled off and stuck back. The rest show how far along the teacher is. */
 export function Badges({ list }: { list: Badge[] }) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {list.map((b) => {
+      {list.map((b, i) => {
         const got = b.have >= b.need;
+        const icon = <svg viewBox="0 0 24 24" width={got ? 38 : 30} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={LOOK[b.id].icon} /></svg>;
         return (
-          <li key={b.id} className="rounded-2xl p-4 text-center" style={{ background: got ? LOOK[b.id].color : "var(--color-wash)" }}>
-            <span className={`mx-auto grid size-14 place-items-center rounded-full ${got ? "pulse-once bg-white" : "bg-line text-soft"}`} aria-hidden>
-              <svg viewBox="0 0 24 24" width="28" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={LOOK[b.id].icon} /></svg>
-            </span>
+          <li key={b.id} className={`flex flex-col items-center rounded-2xl p-4 text-center ${got ? "border-2 border-ink bg-white" : "bg-wash"}`}>
+            {got ? <Sticker color={LOOK[b.id].color} tilt={[-6, 4, -3, 7][i % 4]}>{icon}</Sticker> : <span className="grid size-[88px] place-items-center rounded-full border-2 border-dashed border-soft text-soft" aria-hidden>{icon}</span>}
             <b className="block pt-3">{b.name}</b>
             <span className={`block text-base leading-snug ${got ? "" : "text-soft"}`}>{b.goal}</span>
             <span className="block pt-1 text-base font-bold">{got ? "Earned" : `${b.have} of ${b.need}`}</span>

@@ -195,3 +195,38 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 .paper-ring { position: relative; width: var(--w); height: 250px; transform-style: preserve-3d; }
 .ring-card { position: absolute; inset: 0; backface-visibility: hidden; }
 @media (max-width: 640px) { .ring-stage { --w: 210px; --r: 335px; perspective: 900px; } }
+
+/* Stickers: the front is clipped at a fold line, and the back is the same shape mirrored over that line. */
+@property --peel { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.sticker { --peel: 0%; position: relative; display: inline-block; cursor: grab; filter: drop-shadow(0 2px 1px rgb(28 29 59 / 0.28)); transition: --peel 0.35s var(--ease-out), filter 0.35s; }
+.sticker:hover, li:hover > .sticker { --peel: 24%; }
+.sticker:active { --peel: 10%; cursor: grabbing; filter: drop-shadow(0 14px 10px rgb(28 29 59 / 0.3)); }
+.sticker-turn, .sticker-front, .sticker-back, .sticker-art { position: absolute; inset: 0; border-radius: 50%; }
+.sticker-turn { transform: rotate(-38deg); border-radius: 0; }
+.sticker-front { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), 0 calc(100% - var(--peel))); }
+.sticker-art { transform: rotate(38deg); border: 5px solid #fff; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--color-ink); }
+.sticker-back {
+  background: linear-gradient(to top, #fff 0%, #d9dae8 calc(var(--peel) * 1.1), #f4f4fa 100%);
+  clip-path: polygon(0 calc(100% - var(--peel)), 100% calc(100% - var(--peel)), 100% 100%, 0 100%);
+  transform: translateY(calc(100% - 2 * var(--peel))) scaleY(-1);
+}
+@media (prefers-reduced-motion: reduce) { .sticker, .sticker:hover, li:hover > .sticker { --peel: 0%; transition: none; } }
+
+/* Stickers stamped on the front page. They slap on, stay a moment, then peel away. */
+.stamped { position: absolute; pointer-events: none; animation: stamp-on 0.28s var(--ease-out) both, stamp-off 0.7s ease-in 3.2s forwards; }
+@keyframes stamp-on { from { scale: 1.9; opacity: 0; } }
+@keyframes stamp-off { to { translate: 40px 160px; rotate: 60deg; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stamped { animation: none; } }
+
+/* Exit ticket: slides out of a slot a line at a time, like a little printer. */
+.ticket-slot { position: relative; z-index: 1; height: 16px; border-radius: 999px; background: var(--color-ink); box-shadow: 0 3px 0 rgb(28 29 59 / 0.25); }
+.ticket-window { overflow: hidden; margin: -8px 14px 0; padding: 0 8px 14px; }
+.ticket { animation: ticket-out 1.7s steps(14, end) 0.25s both; filter: drop-shadow(0 8px 8px rgb(28 29 59 / 0.2)); }
+.ticket-paper {
+  --tooth: 12px;
+  background: #fff; padding: 1.6rem 1.35rem 1.9rem;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--tooth) 51% repeat-x, linear-gradient(#000 0 0) top / 100% 51% no-repeat;
+}
+@keyframes ticket-out { from { transform: translateY(-101%); } }
+@media (prefers-reduced-motion: reduce) { .ticket { animation: none; } }
+@media print { .ticket { animation: none; filter: none; } .ticket-slot { display: none; } }
