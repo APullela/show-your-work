@@ -9,19 +9,22 @@ export function PencilCursor() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     let timer: ReturnType<typeof setInterval> | undefined;
     let stopped = false;
-    let eraser = false;
-    const page = document.documentElement;
+    // Only what's right under the pencil gets the new picture. Changing it on the whole page made everything restyle.
+    let under: HTMLElement | SVGElement | null = null;
     const over = (e: PointerEvent) => {
-      eraser = Boolean((e.target as Element).closest?.("a, button, summary, label, [role=button], input[type=range]"));
+      const next = e.target as HTMLElement | SVGElement;
+      if (next === under) return;
+      if (under) under.style.cursor = "";
+      under = next.style && !next.closest("a, button, summary, label, [role=button], input[type=range], .ring-stage, .logo-3d, .cursor-ew-resize") ? next : null;
     };
     void import("@/lib/pencil-frames").then(({ PENCIL_FRAMES }) => {
       if (stopped) return;
       const looks = PENCIL_FRAMES.map((frame) => `image-set(url("${frame}") 2x) 3 3, auto`);
       let n = 0;
       timer = setInterval(() => {
-        if (eraser || document.hidden) return;
+        if (!under || document.hidden) return;
         n = (n + 1) % looks.length;
-        page.style.cursor = looks[n];
+        under.style.cursor = looks[n];
       }, FRAME_MS);
       document.addEventListener("pointerover", over, { passive: true });
     });
@@ -29,7 +32,7 @@ export function PencilCursor() {
       stopped = true;
       clearInterval(timer);
       document.removeEventListener("pointerover", over);
-      page.style.cursor = "";
+      if (under) under.style.cursor = "";
     };
   }, []);
   return null;
