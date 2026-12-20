@@ -167,6 +167,7 @@ alter table practice add column if not exists mode text;
 alter table practice add column if not exists focus jsonb;
 alter table question add column if not exists made_for text references "user"(id) on delete set null;
 alter table attempt add column if not exists note text;
+alter table attempt add column if not exists later jsonb;
 create index if not exists question_made_for on question (made_for);
 
 -- Whole classes written by AI. Saved once a second check agrees with the answer key.

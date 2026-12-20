@@ -21,7 +21,7 @@ let client: Anthropic | undefined;
 
 /** Every AI request goes through here, so the daily caps cover all of them. */
 export async function ask<T extends z.ZodType>(options: {
-  kind: "generate" | "verify" | "match" | "grade" | "reply" | "chat" | "recheck";
+  kind: "generate" | "verify" | "match" | "grade" | "reply" | "chat" | "later" | "recheck";
   userId: string | null;
   schema: T;
   system: string;

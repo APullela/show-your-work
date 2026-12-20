@@ -14,6 +14,8 @@ export type StudentReply = { text: string; understood: boolean };
 export type FirstTry = { feedback: string; score: number };
 /** How many times a teacher can improve their feedback to one student. */
 export const MAX_RETRIES = 2;
+/** A new question on the same idea, a week after the feedback. `wrongLine` is null if the idea stuck. */
+export type Later = { outcome: "stuck" | "told" | "lost"; prompt: string; lines: string[]; wrongLine: number | null; correction: string | null };
 export type Retry = { coaching: Coaching; before: number; score: number; improved: boolean };
 export type ChatMessage = { from: "teacher" | "student"; text: string; understood?: boolean };
 /** How many more messages a teacher can send after the first reply. */

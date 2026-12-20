@@ -1,16 +1,18 @@
 import "server-only";
+import weekLaterJson from "../../data/week-later.json";
 import { randomUUID } from "node:crypto";
 import { and, asc, count, desc, eq, gte, isNotNull, isNull, lt, ne, sql } from "drizzle-orm";
 import { level, missRate, pick, type Past } from "./adaptive";
 import { aiEnabled, AiUnavailable } from "./ai/client";
-import { chat, generate, gradeWithReply, keyLooksRight, reply, sameMeaning, verify, type Case } from "./ai/prompts";
+import { laterWork, chat, generate, gradeWithReply, keyLooksRight, reply, sameMeaning, verify, type Case } from "./ai/prompts";
 import { recheck, RECHECK_MS } from "./recheck";
 import { getCourse, getMisconceptions, getUnit, isAP, unitName, type Course } from "./courses";
 import { getDb } from "./db";
 import { attempt, practice, question, questionFlag, user } from "./schema";
-import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Focus, type Personality, type PracticeMode, type PublicQuestion, type QuestionNote, type Retry } from "./types";
+import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Focus, type Later, type Personality, type PracticeMode, type PublicQuestion, type QuestionNote, type Retry } from "./types";
 import { mayUse, NEEDS_ACCOUNT } from "./access";
 import { crowd, DAY, DAY_ZONE, dayAround, studentOfTheDay } from "./today";
+import { outcomeOf } from "./later";
 import { mistakes, shuffle } from "./weak-spots";
 import seeds from "../../data/seed-questions.json";
 
@@ -578,6 +580,28 @@ export async function retryFeedback(userId: string, attemptId: string, feedback:
     .returning({ id: attempt.id });
   if (!saved.length) throw new Problem("Two messages were sent at once. Please send that again.", 409);
   return { coaching, before, score, improved };
+}
+
+/** New questions for the ready-made students, written ahead of time. */
+const weekLaterSet = weekLaterJson as Record<string, { prompt: string; lines: string[]; right: string; wrong: string }>;
+
+/** The same student a week later, on a new question about the same idea. The AI only writes it for students it made up. Never scored. */
+export async function weekLater(userId: string, attemptId: string): Promise<Later> {
+  const { attempt: row, question: q } = await getAttempt(userId, attemptId);
+  if (!row.coaching || !row.studentReply) throw new Problem("The student hasn't replied yet.", 409);
+  if (q.wrongLine === null) throw new Problem("This student had it right all along.", 409);
+  // A better second try, or a good talk, can change the result. Then there's a new question.
+  const outcome = outcomeOf(row.coaching, row.chat);
+  if (row.later?.outcome === outcome) return row.later;
+  const stuck = outcome === "stuck";
+  const ready = weekLaterSet[q.id];
+  const work = ready
+    ? { prompt: ready.prompt, lines: [...ready.lines, stuck ? ready.right : ready.wrong], wrongLine: stuck ? null : ready.lines.length, correction: stuck ? null : ready.right }
+    : await laterWork(toCase(row, q), stuck, userId);
+  if (!work) throw new Problem("That didn't work this time. Please try again.", 503);
+  const later: Later = { outcome, ...work };
+  await (await getDb()).update(attempt).set({ later }).where(and(eq(attempt.id, attemptId), eq(attempt.userId, userId)));
+  return later;
 }
 
 /** Rules out a few lines that are fine. The same question always gives the same hint. */

@@ -312,6 +312,43 @@ ${
   return { text: plain(result.text), understood: helpful };
 }
 
+/** A new question on the same idea. If it stuck, the work is right. If not, the same belief shows up again. */
+export async function laterWork(c: Case, stuck: boolean, userId: string) {
+  const isCode = /computer science/i.test(c.course);
+  const draft = await ask({
+    kind: "later",
+    userId,
+    effort: "medium",
+    schema: z.object({
+      prompt: z.string().describe("The new question, under 140 characters"),
+      answer: z.string().describe("The correct answer, worked out before writing the student's lines"),
+      lines: z.array(z.string()).describe("The student's work: 2 to 4 short lines"),
+      wrongLine: z.number().int().nullable().describe("1-based number of the line that shows the old belief, or null if every line is right"),
+      correction: z.string().nullable().describe("What that line should say, under 90 characters, or null if every line is right"),
+    }),
+    system: `You write one more question for ${c.studentName}, a fictional ${levelOf(c.course)} student, a week after a teacher helped them. ${VOICES[c.personality]}
+
+Rules:
+- Test the same idea as the old question, with different numbers, words or examples. Keep it short, with one clear, checkable answer. Work out the answer first.
+- ${stuck ? "The student now understands the idea. Every line is right, and the answer is right." : "The student still holds the old misconception. Exactly one line shows it, as the direct result of believing it. Earlier lines are right, and later ones only follow from it."}
+- Each line is one step or sentence, under 110 characters, plain text. Use Unicode math such as x², √, π. Never use LaTeX or Markdown.
+- Don't mention the teacher, last week or the old question. The student never hints that something is wrong.
+- For programming courses the lines are code, one statement per line. For world language courses the work is in the target language.
+${STUDENT_STYLE}`,
+    input: `Course: ${c.course}
+Old question: ${c.prompt}
+Old work:
+${number(c.lines)}
+Misconception: ${c.misconception}
+Why it's wrong: ${c.explanation}`,
+  });
+  const tidy = isCode ? (text: string) => text : plain;
+  const lines = draft.lines.map(tidy).filter((l) => l.trim());
+  const wrongLine = stuck ? null : (draft.wrongLine ?? 0) - 1;
+  if (lines.length < 2 || lines.length > 6 || !draft.prompt.trim() || (stuck && draft.wrongLine !== null) || (wrongLine !== null && !lines[wrongLine])) return null;
+  return { prompt: tidy(draft.prompt), lines, wrongLine, correction: stuck || !draft.correction ? null : tidy(draft.correction) };
+}
+
 /** The teacher keeps talking after the first reply. This doesn't change their score. */
 export async function chat(c: Case, history: ChatMessage[], message: string, userId: string): Promise<StudentReply> {
   const said = [...history, { from: "teacher" as const, text: message }];

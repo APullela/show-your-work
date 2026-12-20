@@ -6,9 +6,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { NEEDS_ACCOUNT } from "@/lib/access";
 import { post, PostError } from "@/lib/client";
 import { MAX_RETRIES, type AnswerResult, type ChatMessage, type Coaching, type PublicQuestion, type QuestionNote, type Retry, type StudentReply } from "@/lib/types";
+import { outcomeOf } from "@/lib/later";
 import { speak } from "@/lib/voice";
 import { Avatar } from "./avatar";
 import { Chat } from "./chat";
+import { WeekLater } from "./week-later";
 import { CopyResult } from "./copy-result";
 import { Confetti } from "./confetti";
 import { BusyButton } from "./busy-button";
@@ -329,6 +331,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                           <p className="rounded-2xl rounded-tl-sm bg-wash px-4 py-3 text-soft">{name} is writing back…</p>
                         </div>
                       )}
+                      {coaching && chat.length > 0 && !clean && !coachError && <WeekLater key={`${question.attemptId}-${outcomeOf(coaching, chat)}`} attemptId={question.attemptId} name={name} personality={question.personality} isCode={question.isCode} />}
                       {coachError && <p role="alert" className="rounded-lg bg-penwash px-4 py-3">{coachError} <button className="link" onClick={() => coach(question.attemptId)}>Try again</button></p>}
                     </>
                   )}

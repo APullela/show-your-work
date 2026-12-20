@@ -2,6 +2,8 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **One web address.** The old wrong-on-purpose link now forwards to show-your-work-app.vercel.app.
+- **One week later.** After a student replies, skip ahead a week and give them a new question on the same idea. If the teacher guided them, it stuck. If they were handed the answer, the mistake is back.
 - **Type your own reply.** On the front page, visitors can write to Jordan in their own words and see the reaction.
 - **A livelier heart.** It pours in with waves and bubbles. A full one pops, shines, throws off small hearts and keeps beating.
 - **Smoother notebook pages.** The turn stays even on slow laptops, light moves across the paper, and quick clicks no longer get lost.

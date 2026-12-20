@@ -23,6 +23,7 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 ## What makes it different
 
 - **You're the teacher.** Students make believable mistakes and you work out why. Some make no mistake at all.
+- **See if it stuck.** Skip ahead one week and the student tries a new question on the same idea. If you only gave them the answer, the mistake comes back.
 - **The answer key is checked.** AI writes each question with its key, then a second check solves it without seeing the key. If they don't agree, it's thrown out. [See how it works](https://show-your-work-app.vercel.app/how-it-works).
 - **Bring your own lesson.** Paste a question you're about to teach, and a made-up student gets it wrong before your class does.
 - **Take it to your real class.** Print the students you've helped as a "find the mistake" worksheet with an answer key.

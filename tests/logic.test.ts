@@ -14,6 +14,8 @@ import { crowd, dayAround, studentOfTheDay } from "../src/lib/today";
 import { overallEmail, sessionEmail } from "../src/lib/report-email";
 import type { Result } from "../src/lib/practice";
 import { askJordan } from "../src/lib/jordan";
+import { outcomeOf } from "../src/lib/later";
+import weekLater from "../data/week-later.json";
 import classSets from "../data/class-sets.json";
 import { classKey, sameKey } from "../src/lib/class-key";
 import seeds from "../data/seed-questions.json";
@@ -124,6 +126,26 @@ test("Jordan on the front page reacts to a visitor's own words", () => {
   assert.equal(mood("Good job! The answer is 30x(3x² + 1)⁴"), "neutral");
   for (const t of ["this is wrong", "asdf", "Good try! Check your work.", "Are you sure?"]) assert.equal(mood(t), "confused", t);
   assert.deepEqual(askJordan("Nice job on the power. What does the inside do when x changes?").met, [true, true, true, true]);
+});
+
+test("an idea sticks only when the teacher guided the student to it", () => {
+  const coaching = (...met: boolean[]) => ({ tip: "", rubric: { withholdsAnswer: { met: met[0], why: "" }, pointsToStep: { met: met[1], why: "" }, asksQuestion: { met: met[2], why: "" }, encouraging: { met: met[3], why: "" } } });
+  assert.equal(outcomeOf(coaching(true, true, true, true), []), "stuck");
+  assert.equal(outcomeOf(coaching(false, true, true, true), []), "told");
+  assert.equal(outcomeOf(coaching(true, false, false, true), []), "lost");
+  // Talking it through afterwards can still get there.
+  assert.equal(outcomeOf(coaching(true, false, false, true), [{ from: "teacher", text: "Look at line 2" }, { from: "student", text: "Oh!", understood: true }]), "stuck");
+});
+
+test("every ready-made student with a mistake has a question for a week later", () => {
+  const later = weekLater as Record<string, { prompt: string; lines: string[]; right: string; wrong: string }>;
+  for (const q of seeds) {
+    if (q.wrongLine === null) continue;
+    const next = later[q.id];
+    assert.ok(next?.lines.length, q.id);
+    assert.notEqual(next.prompt, q.prompt, q.id);
+    assert.notEqual(next.right, next.wrong, q.id);
+  }
 });
 
 test("report emails escape what people wrote and show the score", () => {

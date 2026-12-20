@@ -15,6 +15,7 @@ import { WorkSheet } from "@/components/work-sheet";
 import { requireTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
 import { emailEnabled } from "@/lib/email";
+import { outcomeOf, whyOf } from "@/lib/later";
 import { getPractice, getResults } from "@/lib/practice";
 import { byUnit, missedMisconceptions, newBadges, summary } from "@/lib/report";
 import { scoreOf } from "@/lib/score";
@@ -96,6 +97,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
                   {a.coaching && <CoachingCard coaching={a.coaching} clean={q.wrongLine === null} />}
                   {q.source === "seed" && <SendStudent id={q.id} name={q.studentName} />}
                   {a.studentReply && <ChatLog name={q.studentName} messages={[{ from: "student", ...a.studentReply }, ...a.chat]} />}
+                  {a.later && a.coaching && a.later.outcome === outcomeOf(a.coaching, a.chat) && <p className={`rounded-xl px-4 py-3 ${a.later.outcome === "stuck" ? "bg-goodwash" : "bg-mark"}`}><b>One week later:</b> {whyOf(a.later.outcome, q.studentName)} <span className="text-soft">New question: {a.later.prompt}</span></p>}
                 </div>
               </div>
             </details>
