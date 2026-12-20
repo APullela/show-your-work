@@ -199,6 +199,8 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
   const name = question.studentName;
   const clean = result?.wrongLine === null;
   const solved = Boolean(result?.lineCorrect && result.misconceptionCorrect);
+  const talking = step === "result" && Boolean(result?.aiEnabled) && !(coachError && !chat.length);
+  const onward = question.position >= question.total ? (isGuest ? "Finish" : "See my report") : "Next student";
   const latest = chat.findLast((m) => m.from === "student");
   return (
     <>
@@ -214,8 +216,8 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
         </div>
       </div>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <motion.div key={question.attemptId} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="min-w-0 lg:sticky lg:top-26">
+      <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
+        <motion.div key={question.attemptId} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className={`min-w-0 ${step === "result" ? "" : "lg:sticky lg:top-26"}`}>
           <WorkSheet
             {...question}
             mood={latest ? (latest.understood ? "happy" : "confused") : "neutral"}
@@ -226,7 +228,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
           />
         </motion.div>
 
-        <div ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-26 pop-card bg-white outline-none sm:p-7" aria-live="polite">
+        <div ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-26 pop-card bg-white outline-none sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.section key={step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
               {step === "line" && (
@@ -323,28 +325,37 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                           <div className="space-y-3" role="status" aria-label="Reading your feedback">{[90, 75, 82, 60].map((w) => <div key={w} className="flex items-center gap-3"><div className="skeleton size-7 rounded-full" /><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>)}</div>
                         )}
                       </div>
-                      {chat.length > 0 ? (
-                        <Chat attemptId={question.attemptId} name={name} messages={chat} onChange={setChat} outLoud={question.canRead && spoken} />
-                      ) : coaching && !coachError && (
-                        <div className="flex items-start gap-3">
-                          <Avatar name={name} size={44} />
-                          <p className="rounded-2xl rounded-tl-sm bg-wash px-4 py-3 text-soft">{name} is writing back…</p>
-                        </div>
-                      )}
-                      {coaching && chat.length > 0 && !clean && !coachError && <WeekLater key={`${question.attemptId}-${outcomeOf(coaching, chat)}`} attemptId={question.attemptId} name={name} personality={question.personality} isCode={question.isCode} />}
                       {coachError && <p role="alert" className="rounded-lg bg-penwash px-4 py-3">{coachError} <button className="link" onClick={() => coach(question.attemptId)}>Try again</button></p>}
                     </>
                   )}
                   {!result.aiEnabled && <p className="rounded-xl bg-wash px-4 py-3 text-soft">Feedback coaching and student replies need AI, which isn&apos;t set up here yet. Your diagnosis still counts.</p>}
                   {question.note === "today" && <CrowdFor attemptId={question.attemptId} />}
                   {question.note === "today" && (!result.aiEnabled || coaching || coachError) && <CopyResult name={name} lineCorrect={result.lineCorrect} misconceptionCorrect={result.misconceptionCorrect} goals={coaching ? Object.values(coaching.rubric).filter((r) => r.met).length : undefined} />}
-                  <button className="btn w-full text-lg" onClick={next}>{question.position >= question.total ? (isGuest ? "Finish" : "See my report") : "Next student"}</button>
+                  <button className={`btn w-full text-lg ${talking ? "max-lg:hidden" : ""}`} onClick={next}>{onward}</button>
                   <FlagButton key={question.attemptId} attemptId={question.attemptId} />
                 </div>
               )}
             </motion.section>
           </AnimatePresence>
         </div>
+
+        {/* The student's side of it sits right under their paper, so the reply is never below the fold. */}
+        {talking && (
+          <motion.div key={`talk-${question.attemptId}`} initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 26 }} className="min-w-0 space-y-5 lg:col-start-1 lg:row-start-2" aria-live="polite">
+            <div className="pop-card bg-white">
+              {chat.length > 0 ? (
+                <Chat attemptId={question.attemptId} name={name} messages={chat} onChange={setChat} outLoud={question.canRead && spoken} />
+              ) : (
+                <div className="flex items-start gap-3">
+                  <Avatar name={name} size={44} />
+                  <p className="rounded-2xl rounded-tl-sm bg-wash px-4 py-3 text-soft">{name} is {coaching ? "writing back" : "reading your message"}…</p>
+                </div>
+              )}
+            </div>
+            {coaching && chat.length > 0 && !clean && <WeekLater key={`${question.attemptId}-${outcomeOf(coaching, chat)}`} attemptId={question.attemptId} name={name} personality={question.personality} isCode={question.isCode} />}
+            <button className="btn w-full text-lg lg:hidden" onClick={next}>{onward}</button>
+          </motion.div>
+        )}
       </div>
     </>
   );

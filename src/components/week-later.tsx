@@ -33,7 +33,7 @@ export function WeekLater({ attemptId, name, personality, isCode }: { attemptId:
   const [error, setError] = useState("");
   const stuck = later?.outcome === "stuck";
   return (
-    <section className={`rounded-2xl border-2 border-ink p-4 transition-colors sm:p-5 ${later ? (stuck ? "bg-[#7fdfae]" : "bg-[#ffab73]") : "bg-[#c0aaff]"}`}>
+    <section className={`pop-card transition-colors ${later ? (stuck ? "bg-[#7fdfae]" : "bg-[#ffab73]") : "bg-[#c0aaff]"}`}>
       <div className="flex items-center gap-4">
         <Calendar running={busy} done={Boolean(later)} />
         <div>

@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **The student's reply up front.** After you send feedback, the reply, the chat and "Skip ahead one week" sit right under the student's paper. Before, they were at the bottom of a long column.
 - **Code boxes.** Codes for live rounds and emails have one box per character. The course search moved beside the heading, so more courses show right away.
 - **No more plain white sections.** The whole front page sits on cut paper, with the same dividing line between every part.
 - **Cards on every report page.** The session report, Credits and the end of How it works match the new score report. A printed session report keeps each student's name with their work.
