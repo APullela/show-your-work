@@ -73,7 +73,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
               onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) setClicked(t.href); }}
               aria-current={t.active ? "page" : undefined}
               data-current={t.href === current || undefined}
-              className={`relative flex h-12 items-center rounded-full font-bold whitespace-nowrap transition-colors ${t.href === current ? (mark ? "" : "bg-desk") : "hover:bg-mark"} ${"home" in t ? "mr-auto px-2 font-display text-lg sm:pr-5 sm:pl-3" : "px-2.5 sm:px-5"} ${"widest" in t ? "max-[900px]:hidden" : "wide" in t ? "max-[600px]:hidden" : !teacher && t.href === "/sample-report" ? "max-[400px]:hidden" : ""}`}
+              className={`relative flex h-12 items-center rounded-full font-bold whitespace-nowrap transition-colors ${t.href === current ? (mark ? "" : "bg-desk") : "hover:bg-mark"} ${"home" in t ? "mr-auto px-2 max-[350px]:px-0.5 font-display text-lg sm:pr-5 sm:pl-3" : "px-2.5 max-[350px]:px-1.5 max-[350px]:text-base sm:px-5"} ${"widest" in t ? "max-[900px]:hidden" : "wide" in t ? "max-[600px]:hidden" : !teacher && t.href === "/sample-report" ? "max-[400px]:hidden" : ""}`}
             >
               {"home" in t && <Logo3D width={38} className="sm:mr-2.5" />}
               <span className={"home" in t ? "max-[760px]:sr-only" : ""}>{t.label}</span>

@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Fits the smallest phones.** The menu and student cards no longer run over the edge at 320 pixels wide.
 - **How a live round goes.** The Live round page shows it in three small pictures.
 - **See what a reply leads to.** On the front page, the empty panel next to Jordan's work now shows what you'll see, including "One week later". Cards under "More ways to practice" have the same solid shadow as other buttons.
 - **Wrong line, no tick.** If feedback sends the student back to a line that's fine, "Points to the right step" is never ticked, even if the AI would allow it.
