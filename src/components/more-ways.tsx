@@ -1,0 +1,76 @@
+"use client";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Avatar } from "./avatar";
+
+const QUESTION = "Why does ice float on water?";
+
+/** Types a question out once it's on screen. */
+function Typed() {
+  const still = useReducedMotion();
+  const box = useRef<HTMLParagraphElement>(null);
+  const seen = useInView(box, { once: true, amount: 0.8 });
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!seen || still || n >= QUESTION.length) return;
+    const timer = setTimeout(() => setN(n + 1), 45);
+    return () => clearTimeout(timer);
+  }, [seen, still, n]);
+  return (
+    <div className="sheet w-full max-w-sm py-5!">
+      <p ref={box} className="min-h-7 text-lg leading-snug font-bold">{still ? QUESTION : QUESTION.slice(0, n)}</p>
+      <motion.p initial={false} animate={{ opacity: still || n >= QUESTION.length ? 1 : 0 }} transition={{ delay: 0.4 }} className="hand-neat pt-3 text-xl leading-snug">Ice floats because it weighs less than water.</motion.p>
+    </div>
+  );
+}
+
+const CARDS: { href: string; title: string; text: string; color: string; picture: React.ReactNode; wide?: boolean }[] = [
+  { href: "/my-lesson", title: "Bring your own lesson", text: "Paste a question you're about to teach. A made-up student gets it wrong before your class does.", color: "#8ec5ff", wide: true, picture: <Typed /> },
+  {
+    href: "/setup", title: "Say it out loud", text: "Talk to the student, and they talk back.", color: "#ff9fb8",
+    picture: (
+      <div className="flex items-center gap-4">
+        <Avatar name="Maya" size={72} mood="happy" />
+        <span className="flex h-16 items-center gap-1.5">{[0.35, 0.7, 1, 0.55, 0.85, 0.4, 0.65].map((h, i) => <span key={i} className="sound-bar w-2 rounded-full bg-ink" style={{ height: `${h * 100}%`, animationDelay: `${i * 0.11}s` }} />)}</span>
+      </div>
+    ),
+  },
+  {
+    href: "/today", title: "One student a day", text: "Every teacher gets the same one. See which line fooled everyone else.", color: "#ffd23f",
+    picture: (
+      <div className="w-full max-w-60 space-y-2">
+        {[18, 62, 12, 8].map((w, i) => <span key={w} className="block h-5 rounded-md bg-white"><span className={`grow-line block h-full origin-left rounded-md ${i === 1 ? "bg-[#2fae7b]" : "bg-ink/35"}`} style={{ width: `${w}%`, animationDelay: `${0.2 + i * 0.1}s` }} /></span>)}
+      </div>
+    ),
+  },
+  {
+    href: "/worksheet", title: "Take it to your real class", text: "Print the students you've helped as a “find the mistake” worksheet, with an answer key.", color: "#7fdfae", wide: true,
+    picture: (
+      <div className="relative h-36 w-64">
+        {["-rotate-6 left-0", "rotate-3 left-24"].map((place, i) => (
+          <div key={place} className={`absolute top-1 w-36 rounded-md bg-white p-3 shadow-lg transition-transform duration-300 group-hover:-translate-y-2 ${place}`}>
+            <b className="text-sm">{i ? "Answer key" : "Find the mistake"}</b>
+            {[80, 95, 60, 88].map((w, n) => <span key={w} className={`mt-2 block h-1.5 rounded ${i && n === 1 ? "bg-[#2fae7b]" : "bg-ink/30"}`} style={{ width: `${w}%` }} />)}
+          </div>
+        ))}
+      </div>
+    ),
+  },
+];
+
+/** Four more things to try, each with a small picture of itself. */
+export function MoreWays() {
+  return (
+    <ul className="grid gap-5 pt-10 md:grid-cols-5">
+      {CARDS.map((c) => (
+        <li key={c.title} className={c.wide ? "md:col-span-3" : "md:col-span-2"}>
+          <Link href={c.href} className="group flex h-full flex-col gap-6 rounded-3xl border-2 border-ink lift p-6 sm:p-7" style={{ background: c.color }}>
+            <span className="flex h-40 items-center justify-center" aria-hidden>{c.picture}</span>
+            <span><b className="block font-display text-2xl">{c.title}</b><span className="block pt-1 text-lg leading-snug">{c.text}</span></span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

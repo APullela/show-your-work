@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **More ways to practice** on the front page: your own lesson, talking out loud, one student a day and the worksheet.
 - **40 more starter students,** 254 in total. Every course now has at least 5, so a guest can finish a full round anywhere.
 - **Class worksheet.** Print work from students you've helped as a "find the mistake" sheet for a real class, with an answer key on its own page.
 - **How it works.** A page that plays the check every AI question goes through, with one that passes and one that gets thrown out, plus how scoring and the next student are decided.

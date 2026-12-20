@@ -8,6 +8,7 @@ import { Logo3D } from "@/components/logo-3d";
 import { FlipBook } from "@/components/flip-book";
 import { HeroSlider } from "@/components/hero-slider";
 import { PopOut } from "@/components/pop-out";
+import { MoreWays } from "@/components/more-ways";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
@@ -151,6 +152,13 @@ export default async function Home() {
             <p className="pt-3 text-lg">Each page keeps the student&apos;s line, what&apos;s right and what you wrote back. Print it and take it to your real class.</p>
           </div>
           <FlipBook pages={SAMPLE} sample />
+        </div>
+      </section>
+
+      <section className="border-t-2 border-ink">
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="text-4xl font-bold">More ways to practice</h2>
+          <MoreWays />
         </div>
       </section>
 
