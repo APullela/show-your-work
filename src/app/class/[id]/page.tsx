@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClassRoom } from "@/components/class-room";
@@ -14,7 +15,7 @@ export default async function ClassPage({ params }: { params: Promise<{ id: stri
   if (!question) notFound();
   return (
     <>
-      <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[getCourse(question.courseId)!.category] }}>
+      <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[getCourse(question.courseId)!.category] }}><Paper />
         <div className="wrap py-8 sm:py-10"><ClassRoom key={question.id} question={question} isGuest={teacher.isGuest} /></div>
       </main>
     </>

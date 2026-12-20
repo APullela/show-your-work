@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import { NAME } from "@/lib/site";
 import type { Metadata } from "next";
 
@@ -57,7 +58,7 @@ const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
       { name: "Next.js and React", url: "https://nextjs.org", what: "The website itself. By Vercel and Meta. MIT License." },
       { name: "Tailwind CSS", url: "https://tailwindcss.com", what: "Styling. MIT License." },
       { name: "ReactDrops", url: "https://reactdrops.dev", what: "Inspired the glossy buttons and the 3D logo. The code for both was written for this app." },
-      { name: "React Bits Pro", url: "https://pro.reactbits.dev", what: "Inspired the moving dots and stacking cards on the front page, the click sparks, the peel-off badges, the printed exit ticket and the notebook's turning pages. The code for all of them was written for this app." },
+      { name: "React Bits Pro", url: "https://pro.reactbits.dev", what: "Inspired the cut-paper backgrounds, the stacking cards on the front page, the click sparks, the peel-off badges, the printed exit ticket and the notebook's turning pages. The code for all of them was written for this app." },
       { name: "qrcode", url: "https://github.com/soldair/node-qrcode", what: "The code to scan in a live round. MIT License." },
       { name: "Motion", url: "https://motion.dev", what: "Animation. MIT License." },
       { name: "Better Auth and node-rs/argon2", url: "https://better-auth.com", what: "Secure login and password hashing. MIT License." },
@@ -82,7 +83,7 @@ export default function Credits() {
   return (
     <>
       <main>
-        <div className="under-nav dots bg-desk">
+        <div className="under-nav dots bg-desk"><Paper />
           <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-6 py-10 sm:py-14 print:py-6">
             <div>
               <h1 className="text-5xl font-bold">Credits</h1>

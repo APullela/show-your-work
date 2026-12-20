@@ -1,4 +1,5 @@
 "use client";
+import { Paper } from "./paper";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -72,7 +73,7 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
 
   if (step < 0 && !done) {
     return (
-      <main className="under-nav dots grow bg-[#7fdfae]">
+      <main className="under-nav dots grow bg-[#7fdfae]"><Paper />
         <div className="wrap grid items-center gap-12 py-10 lg:grid-cols-[auto_1fr] lg:py-14">
           <div className="pop-card mx-auto w-full max-w-sm bg-white">
             <svg viewBox={`-1 -1 ${qr.size + 2} ${qr.size + 2}`} role="img" aria-label="QR code to join this round" shapeRendering="crispEdges" className="w-full"><path d={qr.d} fill="#1c1d3b" /></svg>
@@ -97,7 +98,7 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
     const [hardest, next] = [...answeredRows].sort((a, b) => a.right / a.total - b.right / b.total);
     const onlyOne = hardest && (!next || hardest.right / hardest.total < next.right / next.total);
     return (
-      <main className="under-nav dots grow bg-[#7fdfae]">
+      <main className="under-nav dots grow bg-[#7fdfae]"><Paper />
         <div className="wrap relative max-w-5xl py-10 sm:py-14">
           {right > 0 && <Confetti />}
           <h1 className="text-4xl font-bold sm:text-5xl">{all ? `This room found ${share(right, all)}% of them` : "That's the end of the round"}</h1>
@@ -129,7 +130,7 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
   }
 
   return (
-    <main className="under-nav dots grow bg-[#8ec5ff]">
+    <main className="under-nav dots grow bg-[#8ec5ff]"><Paper />
       <div className="wrap py-8">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-6">
           <p className="text-lg font-bold">Student {step + 1} of {total} · {student!.context}</p>

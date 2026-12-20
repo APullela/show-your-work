@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { AccountPrompt } from "@/components/account-prompt";
@@ -6,7 +7,6 @@ import { MagneticLink } from "@/components/effects";
 import { CountIn } from "@/components/count-in";
 import { STUDY } from "@/lib/site";
 import { ClassTeaser } from "@/components/class-teaser";
-import { DotGrid } from "@/components/dot-grid";
 import { Doodles } from "@/components/doodles";
 import { Logo3D } from "@/components/logo-3d";
 import { FlipBook } from "@/components/flip-book";
@@ -77,8 +77,7 @@ export default async function Home() {
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <main>
-      <section className="relative overflow-hidden bg-desk pt-22">
-        <DotGrid />
+      <section className="dots overflow-hidden bg-desk pt-22"><Paper />
         <Doodles />
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
@@ -94,7 +93,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-hidden border-t-2 border-ink bg-[#8ec5ff]">
+      <section className="dots overflow-hidden border-t-2 border-ink bg-[#8ec5ff]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <PopOut>
             <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
@@ -103,7 +102,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-[#c0aaff]">
+      <section className="dots border-t-2 border-ink bg-[#c0aaff]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">Your words change what happens next</h2>
           <p className="pt-3 text-lg">Jordan forgot the derivative of the inside. Pick a reply, or type your own.</p>
@@ -111,7 +110,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-ink py-16 text-white lg:py-20">
+      <section className="dots overflow-hidden bg-ink py-16 text-white lg:py-20"><Paper />
         <div className="wrap pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
           <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
@@ -119,7 +118,7 @@ export default async function Home() {
         <PaperRing papers={papers} />
       </section>
 
-      <section className="dots border-b-2 border-ink bg-mark">
+      <section className="dots border-b-2 border-ink bg-mark"><Paper />
         <div className="wrap grid items-center gap-x-14 gap-y-8 py-14 md:grid-cols-[auto_1fr] lg:py-16">
           <dl className="flex gap-9 md:flex-col md:gap-3">
             <div><dt className="text-lg">Teachers</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={181} /></dd></div>
@@ -150,7 +149,7 @@ export default async function Home() {
         <p className="pt-12"><Link href="/sample-report" className="btn btn-quiet">See a sample score report</Link></p>
       </section>
 
-      <section className="dots bg-[#ff9fb8]">
+      <section className="dots bg-[#ff9fb8]"><Paper />
         <div className="wrap grid items-center gap-x-14 gap-y-10 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Then take on a whole class</h2>
@@ -161,7 +160,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-hidden border-t-2 border-ink bg-[#7fdfae]">
+      <section className="dots overflow-hidden border-t-2 border-ink bg-[#7fdfae]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <div className="pb-9 md:max-w-2xl">
             <h2 className="text-4xl font-bold">Every mistake you meet goes in your notebook</h2>
@@ -178,7 +177,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-desk">
+      <section className="dots border-t-2 border-ink bg-desk"><Paper />
         <div className="wrap grid items-center gap-x-14 gap-y-12 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>

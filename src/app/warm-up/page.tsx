@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import { ModeSwitch } from "@/components/mode-switch";
 import { WarmUp } from "@/components/warm-up";
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: "Warm-up", description: "Read a stude
 
 export default async function WarmUpPage() {
   return (
-    <main className="under-nav dots grow bg-[#ffab73]">
+    <main className="under-nav dots grow bg-[#ffab73]"><Paper />
       <div className="wrap py-10 sm:py-14">
         {(await getTeacher()) && <ModeSwitch mode="warm" />}
         <WarmUp subjects={SUBJECTS} />

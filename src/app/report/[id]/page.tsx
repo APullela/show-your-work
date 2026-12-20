@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
@@ -46,7 +47,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
   return (
     <>
       <main>
-        <div className="under-nav dots bg-desk print:bg-white print:bg-none">
+        <div className="under-nav dots bg-desk print:bg-white print:bg-none"><Paper />
           <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-center md:gap-16 print:grid-cols-[1fr_auto] print:items-start print:py-0">
             <div>
               <h1 className="text-2xl font-bold">{course.name}: session report</h1>

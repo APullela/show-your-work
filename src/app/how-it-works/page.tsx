@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckDemo } from "@/components/check-demo";
@@ -26,7 +27,7 @@ export default async function HowItWorks() {
   const start = teacher ? "/setup" : "/today";
   return (
     <main>
-      <section className="under-nav dots bg-[#c0aaff]">
+      <section className="under-nav dots bg-[#c0aaff]"><Paper />
         <div className="wrap py-10 sm:py-14">
           <h1 className="max-w-3xl text-4xl font-bold sm:text-5xl">Can you trust the answer key?</h1>
           <p className="max-w-2xl pt-4 pb-10 text-lg">AI makes mistakes too, and not on purpose. So every question it writes has to pass a second AI check that never sees the answer.</p>
@@ -51,7 +52,7 @@ export default async function HowItWorks() {
         <h3 className="pt-10 text-2xl font-bold">One week later</h3>
         <p className="max-w-2xl pt-2 text-lg">When you skip ahead a week, those same goals decide what happens. If you guided the student, the idea sticks. If you handed over the answer or they never found the mistake, it comes back. It&apos;s a made-up week, so it never changes your score.</p>
       </section>
-      <section className="dots border-y-2 border-ink bg-[#8ec5ff]">
+      <section className="dots border-y-2 border-ink bg-[#8ec5ff]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">How it picks your next student</h2>
           <ol className="grid gap-6 pt-9 md:grid-cols-3">

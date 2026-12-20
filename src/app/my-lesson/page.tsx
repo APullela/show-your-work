@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import { LessonForm, LessonNeedsAccount } from "@/components/lesson-form";
 import { ModeSwitch } from "@/components/mode-switch";
@@ -17,7 +18,7 @@ export default async function MyLesson() {
   }));
   const list = courses.map(({ id, name, category, units }) => ({ id, name, category, units: units.map(({ number, title }) => ({ number, title })) }));
   return (
-    <main className="under-nav dots grow bg-mark">
+    <main className="under-nav dots grow bg-mark"><Paper />
       <div className="wrap py-10 sm:py-14">
         <ModeSwitch mode="mine" />
         <h1 className="text-4xl font-bold sm:text-5xl">How could your students get it wrong?</h1>

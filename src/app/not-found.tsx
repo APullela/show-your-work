@@ -1,8 +1,9 @@
+import { Paper } from "@/components/paper";
 import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="under-nav dots grid grow place-items-center bg-desk px-5 py-14">
+    <main className="under-nav dots grid grow place-items-center bg-desk px-5 py-14"><Paper />
       <div className="w-full max-w-xl">
         <h1 className="text-center text-4xl font-extrabold sm:text-5xl">This page is wrong, but not on purpose</h1>
         <div className="sheet mt-9">

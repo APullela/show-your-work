@@ -15,8 +15,8 @@ export function MagneticLink({ href, className = "", children }: { href: string;
       onPointerMove={(e) => {
         if (!fine()) return;
         const box = e.currentTarget.getBoundingClientRect();
-        x.set((e.clientX - box.left - box.width / 2) * 0.22);
-        y.set((e.clientY - box.top - box.height / 2) * 0.3);
+        x.set((e.clientX - box.left - box.width / 2) * 0.09);
+        y.set((e.clientY - box.top - box.height / 2) * 0.16);
       }}
       onPointerLeave={() => { x.set(0); y.set(0); }}
     >

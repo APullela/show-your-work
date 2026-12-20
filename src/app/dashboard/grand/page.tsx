@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountNeeded } from "@/components/account-needed";
@@ -31,7 +32,7 @@ export default async function GrandReport() {
   return (
     <>
       <main>
-        <div className="under-nav dots bg-desk print:bg-white print:bg-none">
+        <div className="under-nav dots bg-desk print:bg-white print:bg-none"><Paper />
           <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-end md:gap-16">
             <div>
               <Link href="/dashboard" className="link no-print mb-5">Back to my score report</Link>

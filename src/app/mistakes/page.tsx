@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import { MistakeFinder } from "@/components/mistake-finder";
 import { getTeacher } from "@/lib/auth";
@@ -19,7 +20,7 @@ export default async function Mistakes({ searchParams }: { searchParams: Promise
   }
   const asked = getCourse((await searchParams).course ?? "")?.id;
   return (
-    <main className="under-nav dots grow bg-[#8ec5ff] print:bg-white print:bg-none">
+    <main className="under-nav dots grow bg-[#8ec5ff] print:bg-white print:bg-none"><Paper />
       <div className="wrap py-10 sm:py-14 print:p-0">
         <MistakeFinder
           first={asked ?? results.at(-1)?.question.courseId ?? "ap-biology"}

@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import { AdminAccounts } from "@/components/admin-accounts";
 import { Stat } from "@/components/report-bits";
@@ -15,7 +16,7 @@ export default async function Admin() {
   return (
     <>
       <main className="grow">
-        <div className="under-nav dots bg-desk">
+        <div className="under-nav dots bg-desk"><Paper />
           <div className="wrap py-10 sm:py-14">
             <h1 className="text-4xl font-bold sm:text-5xl">All accounts</h1>
             <dl className="tiles max-w-3xl">

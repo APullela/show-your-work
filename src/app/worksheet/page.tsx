@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountNeeded } from "@/components/account-needed";
@@ -18,7 +19,7 @@ export default async function Worksheet() {
   }]));
   const students = [...met.values()].reverse();
   return (
-    <main className="under-nav dots grow bg-[#ffab73] print:bg-white print:bg-none">
+    <main className="under-nav dots grow bg-[#ffab73] print:bg-white print:bg-none"><Paper />
       <div className="wrap py-10 sm:py-14 print:p-0">
         <div className="no-print">
           <h1 className="text-4xl font-bold sm:text-5xl">Make a worksheet</h1>

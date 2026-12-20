@@ -1,3 +1,4 @@
+import { Paper } from "./paper";
 import Link from "next/link";
 import type { classResults } from "@/lib/classroom";
 import type { Result } from "@/lib/practice";
@@ -42,7 +43,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, email, sam
   return (
     <>
       <main>
-        <div className="under-nav dots bg-desk print:bg-white print:bg-none">
+        <div className="under-nav dots bg-desk print:bg-white print:bg-none"><Paper />
           <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-8 py-10 sm:py-14">
             <div>
               <h1 className="text-4xl font-bold">{name.split(" ")[0]}&apos;s score report</h1>

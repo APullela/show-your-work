@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import { LiveStart } from "@/components/live-start";
 import { ModeSwitch } from "@/components/mode-switch";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Live round", description: "Put a stu
 export default async function Live() {
   const teacher = await getTeacher();
   return (
-    <main className="under-nav dots grow bg-[#7fdfae]">
+    <main className="under-nav dots grow bg-[#7fdfae]"><Paper />
       <div className="wrap py-10 sm:py-14">
         {teacher && <ModeSwitch mode="live" />}
         <h1 className="text-4xl font-bold sm:text-5xl">Live round</h1>

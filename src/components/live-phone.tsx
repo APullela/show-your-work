@@ -1,4 +1,5 @@
 "use client";
+import { Paper } from "./paper";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { post } from "@/lib/client";
@@ -51,7 +52,7 @@ export function LivePhone({ code }: { code: string }) {
   } else if (live.step < 0) body = <Center face={live.me.face} title="You're in!">This is your face on the big screen. The first student will show up here soon.</Center>;
   else body = <Turn key={live.step} live={live} player={player} onSent={setLive} />;
 
-  return <main className="under-nav dots flex grow bg-[#8ec5ff]"><div className="wrap flex max-w-2xl py-6">{body}</div></main>;
+  return <main className="under-nav dots flex grow bg-[#8ec5ff]"><Paper /><div className="wrap flex max-w-2xl py-6">{body}</div></main>;
 }
 
 function Turn({ live, player, onSent }: { live: LiveState; player: string; onSent: (s: LiveState) => void }) {

@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,7 @@ export default async function SentStudent({ params }: Props) {
   const teacher = await getTeacher();
   const course = getCourse(q.courseId)!;
   return (
-    <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[course.category] }}>
+    <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[course.category] }}><Paper />
       <div className="wrap max-w-3xl py-8 sm:py-10">
         <div className="pop-card bg-white text-center sm:px-10 sm:py-7">
           <p className="text-lg">A colleague sent you a student</p>
