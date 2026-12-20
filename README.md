@@ -76,6 +76,8 @@ The 284 starter questions were written with AI ahead of time and cover all 48 co
 
 **Weak spots:** every missed misconception is kept on a list until the teacher solves a problem with that same idea. "Fix my mistakes" mixes them into one session, using a new problem where it can and the original one if not. "New questions made for you" has AI write three students aimed at the teacher's lowest units.
 
+**Made for every teacher:** all the main pages work with only a keyboard, on screens as narrow as 320 pixels, and in Windows high contrast mode. Students' handwriting can switch to print, and their work can be read out loud. Animations turn off for anyone whose computer asks for less motion. If the internet drops while a teacher is sending a message, or they refresh the page by accident, the message is still there.
+
 **Guests and free accounts:** guests can practice with every starter question, with coaching and student replies. Questions written by AI, and score reports, come with a free account. The limit is in `src/lib/access.ts` and is enforced on the server.
 
 **When the AI is busy:** a small rule-based coach checks the same four goals (does it name the right line, ask a question, sound kind and leave the fix to the student?), and the student still answers. The page says when this happens.
