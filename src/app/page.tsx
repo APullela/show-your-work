@@ -60,6 +60,7 @@ export default async function Home() {
       <section className="dots overflow-clip bg-desk pt-22"><Paper look="corner" plain scene="school" />
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
+            <p className="max-w-[26ch] pb-5 text-2xl leading-snug font-bold short:pb-3 short:text-xl">Where do new teachers practice saying something better than &ldquo;wrong&rdquo;?</p>
             <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold" aria-label="This student is wrong on purpose.">
               <PopTitle lines={["This student", "is wrong", "on purpose."]} marked={2} />
             </h1>
