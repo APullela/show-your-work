@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Gabarito, Kalam, Patrick_Hand } from "next/font/google";
 import { Motion } from "@/components/motion";
 import { Nav } from "@/components/nav";
+import { ClickSparks } from "@/components/click-sparks";
 import { PencilCursor } from "@/components/pencil-cursor";
 import { getTeacher } from "@/lib/auth";
 import { unstable_rethrow } from "next/navigation";
@@ -39,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Before anything shows, so the handwriting doesn't flash first for teachers who chose print. */}
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.print)document.documentElement.dataset.print=""}catch{}` }} />
         <PencilCursor />
+        <ClickSparks />
         <Motion>
           {/* Here and not in each page, so it stays put while pages change under it. */}
           <Nav teacher={teacher && { name: teacher.name, isGuest: teacher.isGuest, isAdmin: teacher.isAdmin }} />

@@ -2,9 +2,9 @@
 import { motion, useScroll, useTransform } from "motion/react";
 
 const STICKERS = [
-  { at: "top-[16%] left-[45%]", turn: -12, speed: -70, size: 62, art: <><path d="M32 5l8 17 19 2-14 13 4 19-17-9-17 9 4-19L5 24l19-2z" fill="#ff9fb8" /></> },
+  { at: "top-[21%] left-[45%]", turn: -12, speed: -70, size: 62, art: <><path d="M32 5l8 17 19 2-14 13 4 19-17-9-17 9 4-19L5 24l19-2z" fill="#ff9fb8" /></> },
   { at: "bottom-[7%] left-[1.5%]", turn: 10, speed: -120, size: 74, art: <><circle cx="32" cy="32" r="26" fill="#7fdfae" /><path d="M19 33l9 9 18-20" fill="none" strokeWidth="6" /></> },
-  { at: "top-[13%] right-[1.5%]", turn: 14, speed: -50, size: 70, art: <><rect x="6" y="10" width="52" height="44" rx="12" fill="#8ec5ff" /><path d="M22 22l20 20M42 22L22 42" strokeWidth="6" /></> },
+  { at: "top-[25%] right-[1.5%]", turn: 14, speed: -50, size: 70, art: <><rect x="6" y="10" width="52" height="44" rx="12" fill="#8ec5ff" /><path d="M22 22l20 20M42 22L22 42" strokeWidth="6" /></> },
   { at: "bottom-[9%] right-[46%]", turn: -8, speed: -90, size: 60, art: <><path d="M32 4c15 0 27 10 27 24S47 52 32 52l-13 9 2-12C11 45 5 37 5 28 5 14 17 4 32 4z" fill="#fff" /><path d="M25 23c0-9 14-9 14 0 0 6-7 6-7 12M32 42v.5" fill="none" strokeWidth="5" /></> },
 ];
 
