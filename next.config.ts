@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { OLD_SITES, SITE } from "./src/lib/site";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
@@ -7,6 +8,15 @@ const nextConfig: NextConfig = {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
+  },
+  // The app's old addresses forward to the new one.
+  async redirects() {
+    return OLD_SITES.map((old) => ({
+      source: "/:path((?!api/).*)",
+      has: [{ type: "host" as const, value: new URL(old).host }],
+      destination: `${SITE}/:path`,
+      permanent: false,
+    }));
   },
   async headers() {
     return [
