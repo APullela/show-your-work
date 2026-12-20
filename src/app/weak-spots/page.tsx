@@ -22,7 +22,7 @@ const EXAMPLE: [idea: string, note: string, isFixed: boolean][] = [
 ];
 
 export default async function WeakSpots() {
-  const teacher = await requireTeacher();
+  const teacher = await requireTeacher("/weak-spots");
   const [results, all] = await Promise.all([getResults(teacher.id), getMistakes(teacher.id)]);
   const open = all.filter((m) => !m.fixed);
   const fixed = all.filter((m) => m.fixed);

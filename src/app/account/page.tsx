@@ -9,7 +9,7 @@ import { emailEnabled } from "@/lib/email";
 export const metadata: Metadata = { title: "Your account" };
 
 export default async function Account() {
-  const teacher = await requireTeacher();
+  const teacher = await requireTeacher("/account");
   if (teacher.isGuest) redirect("/login?save=1");
   return (
     <>

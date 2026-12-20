@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ExampleNote } from "@/components/example-note";
 import { FlipBook } from "@/components/flip-book";
 import { PrintButton } from "@/components/print-button";
-import { requireTeacher } from "@/lib/auth";
+import { getTeacher } from "@/lib/auth";
 import { getClassResults } from "@/lib/classroom";
 import { sampleNotebook } from "@/lib/sample-notebook";
 import { getCourse, unitName } from "@/lib/courses";
@@ -15,8 +15,8 @@ import { getResults } from "@/lib/practice";
 export const metadata: Metadata = { title: "My notebook" };
 
 export default async function Notebook() {
-  const teacher = await requireTeacher();
-  const pages = teacher.isGuest ? [] : notebook(...(await Promise.all([getResults(teacher.id), getClassResults(teacher.id)]))).map((e) => {
+  const teacher = await getTeacher();
+  const pages = !teacher || teacher.isGuest ? [] : notebook(...(await Promise.all([getResults(teacher.id), getClassResults(teacher.id)]))).map((e) => {
     const course = getCourse(e.courseId)!;
     return { ...e, course: course.name, context: `${course.name} · ${unitName(course, e.unitNumber)}`, isCode: e.courseId.includes("computer-science") };
   });
@@ -30,7 +30,7 @@ export default async function Notebook() {
           </div>
           {pages.length > 0 && <div className="no-print flex flex-wrap items-center gap-3"><Link href="/worksheet" className="btn btn-quiet">Make a class worksheet</Link><PrintButton /></div>}
         </div>
-        {!pages.length && <ExampleNote title="These pages are examples." isGuest={teacher.isGuest} toUse="to start your own notebook." toFill="to fill your first page." />}
+        {!pages.length && <ExampleNote title="These pages are examples." isGuest={!teacher || teacher.isGuest} toUse="to start your own notebook." toFill="to fill your first page." />}
         <FlipBook pages={pages.length ? pages : sampleNotebook} />
         <ol className="hidden space-y-5 print:block">
           {pages.map((p) => (

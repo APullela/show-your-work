@@ -26,8 +26,8 @@ import type { Personality } from "@/lib/types";
 export const metadata: Metadata = { title: "Session report" };
 
 export default async function Report({ params }: { params: Promise<{ id: string }> }) {
-  const teacher = await requireTeacher();
   const { id } = await params;
+  const teacher = await requireTeacher(`/report/${id}`);
   const run = await getPractice(teacher.id, id);
   if (!run) notFound();
   const all = await getResults(teacher.id);

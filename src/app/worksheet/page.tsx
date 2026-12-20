@@ -2,7 +2,7 @@ import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import { ExampleNote } from "@/components/example-note";
 import { WorksheetMaker } from "@/components/worksheet-maker";
-import { requireTeacher } from "@/lib/auth";
+import { getTeacher } from "@/lib/auth";
 import { getCourse } from "@/lib/courses";
 import { getResults } from "@/lib/practice";
 import type { Result } from "@/lib/practice";
@@ -21,8 +21,8 @@ const EXAMPLES = seeds.filter((q) => q.courseId === "algebra-1" && q.wrongLine !
 
 /** Only students this teacher has already helped, so making a worksheet never spoils one. Until then, and for guests, three examples. */
 export default async function Worksheet() {
-  const teacher = await requireTeacher();
-  const results = teacher.isGuest ? [] : await getResults(teacher.id);
+  const teacher = await getTeacher();
+  const results = !teacher || teacher.isGuest ? [] : await getResults(teacher.id);
   const helped = [...new Map(results.map(({ question: q }) => [q.id, toStudent(q)])).values()].reverse();
   const isExample = !helped.length;
   const students = isExample ? EXAMPLES : helped;
@@ -33,7 +33,7 @@ export default async function Worksheet() {
           <h1 className="text-4xl font-bold sm:text-5xl">Make a worksheet</h1>
           <p className="max-w-2xl pt-4 text-lg">Print work from students you&apos;ve helped and let your real class find the mistakes. The answer key prints on its own page.</p>
         </div>
-        {isExample && <div className="pt-7"><ExampleNote title="These three are examples." isGuest={teacher.isGuest} toUse="to use the students you help." toFill="and they'll be here to use next time." /></div>}
+        {isExample && <div className="pt-7"><ExampleNote title="These three are examples." isGuest={!teacher || teacher.isGuest} toUse="to use the students you help." toFill="and they'll be here to use next time." /></div>}
         <WorksheetMaker students={students} />
       </div>
     </main>

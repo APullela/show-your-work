@@ -11,7 +11,7 @@ import { courses } from "@/lib/courses";
 export const metadata: Metadata = { title: "Whole class" };
 
 export default async function Classes() {
-  const teacher = await requireTeacher();
+  const teacher = await requireTeacher("/class");
   const cards = await listClasses(teacher.id);
   const groups = [...Map.groupBy(courses, (c) => c.category)].map(([category, all]): [string, { id: string; name: string }[]] => [category, all.map(({ id, name }) => ({ id, name }))]);
   return (

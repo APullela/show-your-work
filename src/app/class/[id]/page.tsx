@@ -10,8 +10,9 @@ import { CATEGORY_COLOR } from "@/lib/looks";
 export const metadata: Metadata = { title: "Whole class" };
 
 export default async function ClassPage({ params }: { params: Promise<{ id: string }> }) {
-  const teacher = await requireTeacher();
-  const question = await getClass(teacher.id, (await params).id);
+  const { id } = await params;
+  const teacher = await requireTeacher(`/class/${id}`);
+  const question = await getClass(teacher.id, id);
   if (!question) notFound();
   return (
     <>

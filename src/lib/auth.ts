@@ -56,12 +56,13 @@ function createAuth(db: Db) {
       storage: "database",
       window: 60,
       max: 60,
+      // Each limit is per internet address, and a whole staff room shares one. Guests have no password to guess, so many can start at once.
       customRules: {
-        "/sign-in/email": { window: 60, max: 5 },
-        "/sign-up/email": { window: 60, max: 5 },
+        "/sign-in/email": { window: 60, max: 10 },
+        "/sign-up/email": { window: 60, max: 10 },
         "/delete-user": { window: 60, max: 5 },
         "/email-otp/*": { window: 60, max: 5 },
-        "/sign-in/anonymous": { window: 60, max: 5 },
+        "/sign-in/anonymous": { window: 60, max: 60 },
         "/get-session": false,
       },
     },
@@ -122,9 +123,10 @@ export const getTeacher = cache(async (): Promise<Teacher | null> => {
   return { ...teacher, isAdmin: isAdmin(teacher, process.env.ADMIN_EMAILS || process.env.EMAIL_USER) };
 });
 
-export async function requireTeacher(): Promise<Teacher> {
+/** `page` is where to go once they're in. */
+export async function requireTeacher(page?: string): Promise<Teacher> {
   const teacher = await getTeacher();
-  if (!teacher) redirect("/login");
+  if (!teacher) redirect(page ? `/login?next=${encodeURIComponent(page)}` : "/login");
   return teacher;
 }
 

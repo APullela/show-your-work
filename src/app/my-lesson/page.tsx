@@ -10,7 +10,7 @@ import { getLessons, getResults } from "@/lib/practice";
 export const metadata: Metadata = { title: "My lesson" };
 
 export default async function MyLesson() {
-  const teacher = await requireTeacher();
+  const teacher = await requireTeacher("/my-lesson");
   const [written, results] = await Promise.all([getLessons(teacher.id), getResults(teacher.id)]);
   const lessons = [...Map.groupBy(written, (q) => q.prompt)].map(([question, all]) => ({
     question, courseId: all[0].courseId, unitNumber: all[0].unitNumber, students: all.map((q) => q.studentName),

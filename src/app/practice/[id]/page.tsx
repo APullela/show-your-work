@@ -11,8 +11,8 @@ import { getPractice } from "@/lib/practice";
 export const metadata: Metadata = { title: "Practice" };
 
 export default async function Practice({ params }: { params: Promise<{ id: string }> }) {
-  const teacher = await requireTeacher();
   const { id } = await params;
+  const teacher = await requireTeacher(`/practice/${id}`);
   const run = await getPractice(teacher.id, id);
   if (!run) notFound();
   if (run.finishedAt) redirect(`/report/${id}`);

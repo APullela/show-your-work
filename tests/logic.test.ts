@@ -17,6 +17,7 @@ import type { Result } from "../src/lib/practice";
 import { askJordan } from "../src/lib/jordan";
 import { sampleResults } from "../src/lib/sample-report";
 import { isPolite } from "../src/lib/polite";
+import { safeNext } from "../src/lib/next-page";
 import { deal, SUBJECTS } from "../src/lib/warm-up";
 import { outcomeOf } from "../src/lib/later";
 import weekLater from "../data/week-later.json";
@@ -352,4 +353,9 @@ test("each student in a class reacts to what really happened", () => {
   assert.match(react(false, true, true)!.text, /was mine wrong/);
   assert.equal(react(false, false, true), null);
   assert.notEqual(react(true, true, false, coaching(true, true), 0)!.text, react(true, true, false, coaching(true, true), 1)!.text);
+});
+
+test("signing in only leads to our own pages", () => {
+  assert.equal(safeNext("/class/calc-chain"), "/class/calc-chain");
+  for (const bad of [undefined, "", "/", "//evil.com", "/\\evil.com", "https://evil.com", "javascript:alert(1)", "/login", "/api/auth/sign-out", "/a?b=//c"]) assert.equal(safeNext(bad), null);
 });

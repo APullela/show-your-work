@@ -12,7 +12,7 @@ import { getMistakes, getResults } from "@/lib/practice";
 export const metadata: Metadata = { title: "Score report" };
 
 export default async function Dashboard() {
-  const teacher = await requireTeacher();
+  const teacher = await requireTeacher("/dashboard");
   if (teacher.isGuest) return <AccountNeeded />;
   const [results, classes, missed] = await Promise.all([getResults(teacher.id), classResults(teacher.id), getMistakes(teacher.id)]);
 

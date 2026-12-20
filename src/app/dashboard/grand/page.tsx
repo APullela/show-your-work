@@ -15,7 +15,7 @@ import { addedTeachers, sharing } from "@/lib/share";
 export const metadata: Metadata = { title: "Grand score report" };
 
 export default async function GrandReport() {
-  const teacher = await requireTeacher();
+  const teacher = await requireTeacher("/dashboard/grand");
   if (teacher.isGuest) return <AccountNeeded />;
   const [added, mine] = await Promise.all([addedTeachers(teacher.id), sharing(teacher.id)]);
   const people = await Promise.all(

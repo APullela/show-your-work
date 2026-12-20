@@ -2,6 +2,8 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A whole room can start at once.** 60 guests a minute can start on the same Wi-Fi. It was 5.
+- **Links open the page you wanted.** If a link asks you to sign in first, you land on that page afterwards. Anyone can see the example worksheet and notebook.
 - **More room in the warm-up.** The practice tabs step aside while you play, so the answers fit on a phone while the clock runs. The end screen now opens at your score.
 - **Send comes to you in a live round.** After you tap a line on a phone, the page scrolls to the Send button.
 - **AI classes get through more often.** When a second answer choice also fits the group's mistake, it comes off the list, and the class is kept. Good classes are also no longer thrown out because one right student repeats part of the question.
