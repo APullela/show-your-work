@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Live results fit a projector.** What the room would say sits under the student's paper, in bigger text, so the next button stays in view.
 - **Warm-up results make sense on their own.** Each missed line shows the question it answers, and confetti is saved for a good score.
 - **Tidier pages.** The practice tabs stay put when you switch pages, dropdown arrows have room, and an empty notebook or worksheet tells you what to do first.
 - **Class page fits a laptop.** The question box sits beside the students and stays in view while you scroll.

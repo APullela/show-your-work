@@ -135,16 +135,15 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
           <p className="text-lg font-bold">Student {step + 1} of {total} · {student!.context}</p>
           <p className="rounded-full border-2 border-ink bg-white px-4 py-1.5 text-lg">Join with <b className="font-mono tracking-widest">{code}</b></p>
         </div>
-        <div className="grid items-start gap-9 lg:grid-cols-[1.25fr_1fr]">
-          <div className="lg:[zoom:1.15]"><WorkSheet key={step} studentName={student!.name} personality={student!.personality} prompt={student!.prompt} lines={student!.lines} isCode={student!.isCode} mood={result?.wrongLine === null ? "happy" : "neutral"} result={result} /></div>
-          <section className="pop-card bg-white sm:p-7" aria-live="polite">
+        <div className="grid items-start gap-9 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_1fr]">
+          <div className="min-w-0 lg:[zoom:1.15]"><WorkSheet key={step} studentName={student!.name} personality={student!.personality} prompt={student!.prompt} lines={student!.lines} isCode={student!.isCode} mood={result?.wrongLine === null ? "happy" : "neutral"} result={result} /></div>
+          <section className="pop-card bg-white sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-live="polite">
             {result ? (
               <>
                 <h1 className="text-3xl font-bold">{result.wrongLine === null ? "There was no mistake!" : `It was line ${result.wrongLine + 1}`}</h1>
                 {result.misconception && <p className="pt-2 text-lg font-bold">{result.misconception}.</p>}
                 <p className="pt-2 text-lg">{result.explanation}</p>
                 <ul className="space-y-2 pt-5">{result.picks.map((p, i) => <Bar key={String(p.line)} label={p.line === null ? "No mistake" : `Line ${p.line + 1}`} n={p.count} of={answered} right={p.line === result.wrongLine} delay={0.1 + i * 0.07} />)}</ul>
-                {result.words.length > 0 && <><h2 className="pt-6 pb-3 text-xl font-bold">What people here would say</h2><ul className="space-y-3">{result.words.map((w, i) => <motion.li key={w + i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.25 }} className="rounded-2xl rounded-bl-sm border-2 border-ink bg-mark px-4 py-2.5 text-lg leading-snug break-words">{w}</motion.li>)}</ul></>}
                 <div className="pt-7">{main(last ? "See how the room did" : "Next student")}</div>
                 {!last && <p className="pt-4 text-center"><button className="link" disabled={busy} onClick={() => go(true)}>Finish here</button></p>}
               </>
@@ -159,6 +158,12 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
               </>
             )}
           </section>
+          {result && result.words.length > 0 && (
+            <section>
+              <h2 className="pb-3 text-2xl font-bold">What people here would say</h2>
+              <ul className="space-y-3">{result.words.map((w, i) => <motion.li key={w + i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.25 }} className="w-fit max-w-full rounded-2xl rounded-bl-sm border-2 border-ink bg-mark px-5 py-3 text-xl leading-snug break-words">{w}</motion.li>)}</ul>
+            </section>
+          )}
         </div>
       </div>
     </main>
