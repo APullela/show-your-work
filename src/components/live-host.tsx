@@ -34,7 +34,7 @@ function Bar({ label, n, of, right, delay = 0 }: { label: string; n: number; of:
     <li className="grid grid-cols-[6.5rem_1fr_3rem] items-center gap-3 text-lg">
       <span className={right ? "font-bold" : ""}>{label}</span>
       <span className="relative flex h-9 items-center overflow-hidden rounded-lg bg-wash">
-        <motion.span className={`absolute inset-0 origin-left forced-colors:border-r-4 ${right ? "bg-[#7fdfae]" : "bg-[#c9cadb]"}`} initial={still ? false : { scaleX: 0 }} animate={{ scaleX: share(n, of) / 100 }} transition={{ type: "spring", stiffness: 110, damping: 20, delay }} />
+        <motion.span className={`absolute inset-0 origin-left forced-colors:border-x-8 forced-colors:border-y-2 ${right ? "bg-[#7fdfae]" : "bg-[#c9cadb]"}`} initial={still ? false : { scaleX: 0 }} animate={{ scaleX: share(n, of) / 100 }} transition={{ type: "spring", stiffness: 110, damping: 20, delay }} />
         {right && <b className="relative pl-3">Right</b>}
       </span>
       <b className="text-right tabular-nums">{n}</b>
