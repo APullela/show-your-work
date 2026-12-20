@@ -7,6 +7,7 @@ import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
 import { Tick } from "./coaching-card";
 import { Confetti } from "./confetti";
+import { mathText } from "@/lib/math-text";
 
 const SECONDS = 60;
 const CALM = 10;
@@ -151,8 +152,8 @@ export function WarmUp({ subjects, tabs }: { subjects: string[]; /** Out of the 
               {missed.map((c) => (
                 <li key={c.id} className="py-4">
                   <p className="text-soft">{c.name} · {c.course}</p>
-                  <p className="whitespace-pre-line">{c.prompt}</p>
-                  <p className={`pt-1 ${c.isCode ? "hand-code text-xl" : "hand-neat text-xl"}`}>{c.line}</p>
+                  <p className="whitespace-pre-line">{mathText(c.prompt)}</p>
+                  <p className={`pt-1 ${c.isCode ? "hand-code text-xl" : "hand-neat text-xl"}`}>{mathText(c.line)}</p>
                   <p className="mt-2 w-fit rounded-lg bg-mark px-3 py-1"><b>{c.answer}</b></p>
                 </li>
               ))}
@@ -177,9 +178,9 @@ export function WarmUp({ subjects, tabs }: { subjects: string[]; /** Out of the 
           <article className="sheet">
             <header className="flex items-start gap-3">
               <Avatar name={card.name} mood={picked === card.answer ? "happy" : "neutral"} size={48} />
-              <div className="min-w-0"><p className="leading-snug text-soft max-sm:text-base">{card.name} · {card.course}</p><p className="leading-snug font-bold whitespace-pre-line sm:text-lg">{card.prompt}</p></div>
+              <div className="min-w-0"><p className="leading-snug text-soft max-sm:text-base">{card.name} · {card.course}</p><p className="leading-snug font-bold whitespace-pre-line sm:text-lg">{mathText(card.prompt)}</p></div>
             </header>
-            <p className={`mt-3 border-b-2 border-rule pb-2 max-sm:leading-snug sm:mt-4 ${card.isCode ? "hand-code" : "hand-neat"} text-xl sm:text-2xl`}>{card.line}</p>
+            <p className={`mt-3 border-b-2 border-rule pb-2 max-sm:leading-snug sm:mt-4 ${card.isCode ? "hand-code" : "hand-neat"} text-xl sm:text-2xl`}>{mathText(card.line)}</p>
           </article>
         </motion.div>
       </AnimatePresence>

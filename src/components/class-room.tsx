@@ -76,7 +76,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
   return (
     <>
       <p className="font-bold">{question.context}{question.byAi && <span className="ml-3 inline-block rounded-full bg-white px-3 text-base shadow-sm">Written by AI</span>}</p>
-      <h1 className="max-w-3xl pt-2 pb-7 text-3xl font-bold sm:text-4xl">{question.prompt}</h1>
+      <h1 className="max-w-3xl pt-2 pb-7 text-3xl font-bold sm:text-4xl">{mathText(question.prompt)}</h1>
       <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] lg:grid-rows-[auto_auto_1fr]">
         {order.map((i) => {
           const on = picked.includes(i);

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Avatar } from "./avatar";
 import { Confetti } from "./confetti";
 import { Tick } from "./coaching-card";
+import { mathText } from "@/lib/math-text";
 
 const CLASS: { name: string; line: string; shared: boolean; why?: string }[] = [
   { name: "Maya", line: "4(3x² + 1)³", shared: true },
@@ -46,7 +47,7 @@ export function ClassTeaser() {
               <button type="button" disabled={on || out || won} onClick={() => tap(s)} className={`lift relative flex h-full w-full flex-col rounded-2xl border-2 border-ink p-3 text-left sm:p-4 ${on ? "bg-desk" : out ? "bg-[#7fdfae]" : "bg-white"}`}>
                 <Avatar name={s.name} size={44} mood={on ? "confused" : out || won ? "happy" : "neutral"} />
                 <b className="block pt-1">{s.name}</b>
-                <span className="hand-neat block leading-snug">{s.line}</span>
+                <span className="hand-neat block leading-snug">{mathText(s.line)}</span>
                 {(on || out) && <span className="absolute top-3 right-3">{on ? <span className="tick-in grid size-7 place-items-center rounded-full bg-ink text-white"><svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" aria-hidden><path d="M5 13l5 5L19 7" /></svg></span> : <Tick ok />}</span>}
               </button>
             </motion.li>

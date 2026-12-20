@@ -6,6 +6,7 @@ import { Avatar } from "./avatar";
 import { LABELS, Tick } from "./coaching-card";
 import { LiquidHeart } from "./effects";
 import { Calendar } from "./week-later";
+import { mathText } from "@/lib/math-text";
 
 const REPLIES: (Reaction & { say: string })[] = [
   { say: "That's wrong. The answer is 30x(3x² + 1)⁴.", answer: "Oh. Okay, I'll write that down.", mood: "neutral", after: "Jordan has the answer, but will make the same mistake on the next one.", met: [false, false, false, false] },
@@ -85,7 +86,7 @@ export function ThreeReplies() {
         <ul className="space-y-3">
           {REPLIES.map((r, i) => (
             <li key={r.say}>
-              <button aria-pressed={picked === i} onClick={() => say(i)} className={`lift w-full rounded-2xl border-2 border-ink px-5 py-3.5 text-left text-lg leading-snug ${picked === i ? "bg-ink text-white" : "bg-white"}`}>{r.say}</button>
+              <button aria-pressed={picked === i} onClick={() => say(i)} className={`lift w-full rounded-2xl border-2 border-ink px-5 py-3.5 text-left text-lg leading-snug ${picked === i ? "bg-ink text-white" : "bg-white"}`}>{mathText(r.say)}</button>
             </li>
           ))}
           <li>

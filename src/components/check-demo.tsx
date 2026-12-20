@@ -1,6 +1,7 @@
 "use client";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { mathText } from "@/lib/math-text";
 
 type Example = { tab: string; prompt: string; lines: string[]; key: { line: number; idea: string }; found: { line: number | null; idea: string }; saved: boolean; why: string };
 
@@ -57,7 +58,7 @@ export function CheckDemo() {
       </div>
       <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="sheet">
-          <p className="pb-3 text-lg leading-snug font-bold">{ex.prompt}</p>
+          <p className="pb-3 text-lg leading-snug font-bold">{mathText(ex.prompt)}</p>
           <ol className="hand-neat text-[1.3rem] leading-snug">
             {ex.lines.map((line, i) => (
               <li key={line} className="relative flex min-h-13 items-center border-b-2 border-rule px-2 py-2">

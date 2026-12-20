@@ -34,7 +34,7 @@ export function WorksheetMaker({ students }: { students: Student[] }) {
                   <label className={`flex items-center gap-3 rounded-xl border-2 border-ink px-3 py-2.5 transition-colors has-focus-visible:outline-3 has-focus-visible:outline-[#3346d3] ${on ? "bg-desk" : "hover:bg-mark"} ${!on && chosen.length >= MOST ? "opacity-50" : ""}`}>
                     <input type="checkbox" checked={on} disabled={!on && chosen.length >= MOST} onChange={() => setPicked(on ? picked.filter((id) => id !== s.id) : [...picked, s.id])} className="size-5 shrink-0 accent-ink" />
                     <Avatar name={s.name} size={36} />
-                    <span className="min-w-0"><b>{s.name}</b><span className="block text-base leading-snug">{s.prompt}</span></span>
+                    <span className="min-w-0"><b>{s.name}</b><span className="block text-base leading-snug">{mathText(s.prompt)}</span></span>
                   </label>
                 </li>
               );
@@ -53,7 +53,7 @@ export function WorksheetMaker({ students }: { students: Student[] }) {
           {!chosen.length && <p className="py-10 text-soft">Pick a student to start.</p>}
           {chosen.map((s, n) => (
             <section key={s.id} className="break-inside-avoid pt-6">
-              <p className="text-lg font-bold"><span className="mr-2">{n + 1}.</span>{s.name} was asked: <span className="whitespace-pre-line">{s.prompt}</span></p>
+              <p className="text-lg font-bold"><span className="mr-2">{n + 1}.</span>{s.name} was asked: <span className="whitespace-pre-line">{mathText(s.prompt)}</span></p>
               <ol className={`mt-3 rounded-lg border-2 border-ink/40 px-4 ${s.isCode ? "hand-code" : "hand-neat text-xl"}`}>
                 {s.lines.map((l, i) => <li key={i} className="flex gap-3 border-b border-ink/20 py-2 last:border-0"><span className="w-5 shrink-0 font-sans text-base text-soft">{i + 1}</span><span className="whitespace-pre-wrap">{mathText(l)}</span></li>)}
               </ol>

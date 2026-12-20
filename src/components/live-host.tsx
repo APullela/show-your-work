@@ -11,6 +11,7 @@ import { Confetti } from "./confetti";
 import { LABELS } from "./coaching-card";
 import { useLive } from "./use-live";
 import { WorkSheet } from "./work-sheet";
+import { mathText } from "@/lib/math-text";
 
 const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
 const share = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
@@ -110,7 +111,7 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
                 {summary.rows.map((r) => (
                   <li key={r.prompt} className="flex items-center gap-4">
                     <Avatar name={r.name} size={52} />
-                    <span className="min-w-0 grow"><b className="block leading-snug">{r.prompt}</b><span className="text-soft">{r.name}</span></span>
+                    <span className="min-w-0 grow"><b className="block leading-snug">{mathText(r.prompt)}</b><span className="text-soft">{r.name}</span></span>
                     <b className="text-2xl tabular-nums">{r.total ? `${share(r.right, r.total)}%` : "–"}</b>
                   </li>
                 ))}

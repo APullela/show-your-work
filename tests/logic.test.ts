@@ -18,6 +18,7 @@ import { askJordan } from "../src/lib/jordan";
 import { sampleResults } from "../src/lib/sample-report";
 import { isPolite } from "../src/lib/polite";
 import { safeNext } from "../src/lib/next-page";
+import { mathText } from "../src/lib/math-text";
 import { deal, SUBJECTS } from "../src/lib/warm-up";
 import { outcomeOf } from "../src/lib/later";
 import weekLater from "../data/week-later.json";
@@ -358,4 +359,12 @@ test("each student in a class reacts to what really happened", () => {
 test("signing in only leads to our own pages", () => {
   assert.equal(safeNext("/class/calc-chain"), "/class/calc-chain");
   for (const bad of [undefined, "", "/", "//evil.com", "/\\evil.com", "https://evil.com", "javascript:alert(1)", "/login", "/api/auth/sign-out", "/a?b=//c"]) assert.equal(safeNext(bad), null);
+});
+
+test("short math stays on one line", () => {
+  const shown = (text: string) => mathText(text).replaceAll("\u00a0", "_");
+  assert.equal(shown("The answer is 30x(3x² + 1)⁴."), "The answer is 30x(3x²_+_1)⁴.");
+  assert.equal(shown("So 2 × 3 is 6"), "So 2_×_3 is 6");
+  assert.equal(shown("Solve 3(x - 2) + 4 = 10"), "Solve 3(x_-_2) + 4 = 10");
+  assert.equal(shown("Cells (like skin) divide"), "Cells (like skin) divide");
 });

@@ -2,6 +2,7 @@
 import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform, type AnimationPlaybackControls } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Avatar } from "./avatar";
+import { mathText } from "@/lib/math-text";
 
 const WORK = ["The outside is something to the 5th.", "The inside is 3x² + 1.", "dy/dx = 5(3x² + 1)⁴", "Done!"];
 const WRONG = 2;
@@ -11,7 +12,7 @@ function Paper({ marked }: { marked: boolean }) {
     <div className={`sheet h-full ${marked ? "" : "shadow-none"}`}>
       <div className="flex items-center gap-3 pb-3">
         <Avatar name="Jordan" size={44} />
-        <p className="leading-tight"><b>Jordan</b><br /><span className="text-soft">Find dy/dx if y = (3x² + 1)⁵</span></p>
+        <p className="leading-tight"><b>Jordan</b><br /><span className="text-soft">{mathText("Find dy/dx if y = (3x² + 1)⁵")}</span></p>
       </div>
       <ol className="hand-quick text-[clamp(1.05rem,2.1vw,1.35rem)]">
         {WORK.map((line, i) => (
