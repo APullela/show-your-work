@@ -36,7 +36,7 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 - **Look up the mistakes to expect.** [Search what students often get wrong](https://show-your-work-app.vercel.app/mistakes) in every unit of 48 courses before you teach one.
 - **Easy to read.** One button turns every student's handwriting into clear print.
 - **Talk out loud.** Say your feedback into the microphone, and the student answers out loud.
-- **Teach a whole class.** Find which of five students share one wrong idea.
+- **Teach a whole class.** Find which of five students share one wrong idea, then see how each one takes your message.
 - **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://show-your-work-app.vercel.app/today).
 - **Practice with colleagues.** Send any starter student to another teacher with a link. They can help them without an account.
 - **Get it by email.** Send yourself any session report, or the whole score report.

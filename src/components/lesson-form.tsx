@@ -10,6 +10,13 @@ import { Scribble } from "./scribble";
 type Course = { id: string; name: string; category: string; units: { number: number; title: string }[] };
 type Lesson = { courseId: string; unitNumber: number; question: string; context: string; students: string[] };
 
+/** One tap fills in the whole form, for anyone who just wants to see it work. */
+const EXAMPLES = [
+  { question: "Solve 2(x + 3) = 14.", courseId: "algebra-1", unit: "1" },
+  { question: "Why do giraffes have long necks?", courseId: "ap-biology", unit: "7" },
+  { question: "Why did Southern states leave the Union in 1860 and 1861?", courseId: "ap-united-states-history", unit: "5" },
+];
+
 function useLesson() {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
@@ -42,6 +49,14 @@ export function LessonForm({ courses, lessons, recent }: { courses: Course[]; le
             <span className="block pb-2 text-2xl font-bold">A question from your lesson</span>
             <textarea required minLength={8} maxLength={400} rows={4} value={question} disabled={busy !== null} onChange={(e) => setQuestion(e.target.value)} placeholder="Type or paste one question with a clear answer" className="field resize-y text-lg" />
           </label>
+          {!question && (
+            <div className="flex flex-wrap items-center gap-2 pt-3" role="group" aria-label="Examples">
+              <span className="w-full text-base text-soft">Or try one of these</span>
+              {EXAMPLES.map((e) => (
+                <button key={e.question} type="button" className="min-h-11 rounded-full border-2 border-ink bg-white px-4 py-1.5 text-left text-base leading-snug font-bold hover:bg-mark" onClick={() => { setQuestion(e.question); setCourseId(e.courseId); setUnit(e.unit); }}>{e.question}</button>
+              ))}
+            </div>
+          )}
           <div className="grid gap-4 pt-4 sm:grid-cols-2">
             <label className="block min-w-0">
               <span className="block pb-1 font-bold">Course</span>
