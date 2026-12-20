@@ -1,3 +1,4 @@
+import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountNeeded } from "@/components/account-needed";
@@ -17,12 +18,15 @@ export default async function Dashboard() {
   if (!results.length) {
     return (
       <>
-        <main className="under-nav wrap max-w-xl grow py-24 text-center">
-          <h1 className="text-4xl font-bold">Your score report will show up here</h1>
-          <p className="py-5 text-lg text-soft">Answer a few questions and you&apos;ll see your strongest units and what to work on next.</p>
-          <Link href="/setup" className="btn">Start practicing</Link>
-          <p className="pt-5"><Link href="/dashboard/grand" className="link">Grand score report</Link></p>
-          {classes.length > 0 && <div className="pt-14 text-left"><Classes rows={classes} /></div>}
+        <main className="under-nav dots grow bg-desk"><Paper />
+          <div className="wrap py-10 sm:py-14">
+            <div className="pop-card max-w-2xl bg-white sm:p-9">
+              <h1 className="text-4xl font-bold">Your score report will show up here</h1>
+              <p className="pt-4 text-lg">Help one student and you&apos;ll see your score, your strongest units and what to work on next.</p>
+              <div className="flex flex-wrap gap-3 pt-6"><Link href="/setup" className="btn">Start practicing</Link><Link href="/sample-report" className="btn btn-quiet">See a sample</Link><Link href="/dashboard/grand" className="btn btn-quiet">Grand score report</Link></div>
+            </div>
+            {classes.length > 0 && <div className="pop-card mt-9 bg-white"><Classes rows={classes} /></div>}
+          </div>
         </main>
       </>
     );

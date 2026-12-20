@@ -77,7 +77,7 @@ export default async function Home() {
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <main>
-      <section className="dots overflow-hidden bg-desk pt-22"><Paper />
+      <section className="dots overflow-clip bg-desk pt-22"><Paper />
         <Doodles />
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
@@ -101,7 +101,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-hidden border-t-2 border-ink bg-[#8ec5ff]"><Paper />
+      <section className="dots overflow-clip border-t-2 border-ink bg-[#8ec5ff]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <PopOut>
             <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
@@ -145,7 +145,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-hidden bg-ink py-16 text-white lg:py-20"><Paper />
+      <section className="dots overflow-clip bg-ink py-16 text-white lg:py-20"><Paper />
         <div className="wrap pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
           <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
@@ -167,7 +167,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-hidden border-t-2 border-ink bg-[#7fdfae]"><Paper />
+      <section className="dots overflow-clip border-t-2 border-ink bg-[#7fdfae]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <div className="pb-9 md:max-w-2xl">
             <h2 className="text-4xl font-bold">Every mistake you meet goes in your notebook</h2>
