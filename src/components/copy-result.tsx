@@ -1,16 +1,17 @@
 "use client";
+import { NAME, SITE } from "@/lib/site";
 import { useState } from "react";
 
 /** Copies a short result to send to a colleague. It never says which line or what the mistake was. */
 export function CopyResult({ name, lineCorrect, misconceptionCorrect, goals }: { name: string; lineCorrect: boolean; misconceptionCorrect: boolean; goals?: number }) {
   const [done, setDone] = useState<"" | "copied" | "failed">("");
   const text = [
-    `Wrong on Purpose, ${new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" })}`,
+    `${NAME}, ${new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" })}`,
     `Today's student: ${name}`,
     `${lineCorrect ? "✅" : "🟨"} Found the line`,
     `${misconceptionCorrect ? "✅" : "🟨"} Named the idea`,
     ...(goals === undefined ? [] : [`${"💛".repeat(goals)}${"🤍".repeat(4 - goals)} Feedback`]),
-    "https://wrong-on-purpose.vercel.app/today",
+    `${SITE}/today`,
   ].join("\n");
   return (
     <div className="rounded-2xl border-2 border-ink bg-[#ff9fb8] p-4 text-center">

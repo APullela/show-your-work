@@ -1,3 +1,4 @@
+import { NAME, OLD_SITES, SITE } from "./site";
 import "server-only";
 import { hash, verify } from "@node-rs/argon2";
 import { betterAuth } from "better-auth";
@@ -22,8 +23,9 @@ function baseURL() {
 
 function createAuth(db: Db) {
   return betterAuth({
-    appName: "Wrong on Purpose",
+    appName: NAME,
     baseURL: baseURL(),
+    trustedOrigins: [SITE, ...OLD_SITES],
     database: drizzleAdapter(db, { provider: "pg", schema }),
     emailAndPassword: {
       enabled: true,

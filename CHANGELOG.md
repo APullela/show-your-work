@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **One place for the name.** The app's name and web address are in `src/lib/site.ts`, so renaming it is quick.
 - **Courses for grades 3 to 9.** Math and science for grades 3 to 8, reading and writing for grades 6 to 8, and Algebra 1. They have 30 new starter students and 6 whole classes, and work everywhere AP courses do. The AI now writes students at the right age.
 - **Send a student to a colleague.** The session report has a link for each starter student. It opens without an account and gives nothing away.
 - **Three replies.** On the front page, visitors pick one of three things to say to Jordan and see what each one does.

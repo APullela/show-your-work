@@ -1,4 +1,5 @@
 "use client";
+import { SITE } from "@/lib/site";
 import { useState } from "react";
 
 /** Copies a link to one student, for a colleague to try. The link gives nothing away. */
@@ -17,7 +18,7 @@ export function SendStudent({ id, name }: { id: string; name: string }) {
         }
       }}>{state === "copied" ? "Link copied" : `Copy a link to ${name}`}</button>
       <p role="status" className="sr-only">{state === "copied" ? "Link copied" : ""}</p>
-      {state === "failed" && <p className="basis-full break-all">https://wrong-on-purpose.vercel.app{path}</p>}
+      {state === "failed" && <p className="basis-full break-all">{SITE}{path}</p>}
     </div>
   );
 }

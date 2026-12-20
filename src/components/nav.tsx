@@ -1,4 +1,5 @@
 "use client";
+import { NAME } from "@/lib/site";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -25,7 +26,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
     window.location.assign("/");
   };
   const tabs = [
-    { href: "/", label: "Wrong on Purpose", active: path === "/", home: true },
+    { href: "/", label: NAME, active: path === "/", home: true },
     { href: "/setup", label: "Practice", active: /^\/(setup|today|practice|my-lesson|mistakes|student|class|weak-spots)/.test(path) },
     { href: "/dashboard", label: "Score report", active: /^\/(dashboard|report|notebook|worksheet)/.test(path) },
     { href: "/credits", label: "Credits", active: path === "/credits", wide: true },

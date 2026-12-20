@@ -1,6 +1,7 @@
+import { NAME } from "@/lib/site";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Credits", description: "Who and what helped make Wrong on Purpose." };
+export const metadata: Metadata = { title: "Credits", description: `Who and what helped make ${NAME}.` };
 
 type Credit = { name: string; url?: string; what: string };
 
@@ -84,7 +85,7 @@ export default function Credits() {
           <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-6 py-10 sm:py-14 print:py-6">
             <div>
               <h1 className="text-5xl font-bold">Credits</h1>
-              <p className="max-w-[50ch] pt-3 text-lg">The people, companies and open-source projects behind Wrong on Purpose. Thank you to all of them.</p>
+              <p className="max-w-[50ch] pt-3 text-lg">The people, companies and open-source projects behind {NAME}. Thank you to all of them.</p>
             </div>
             <a href="/wrong-on-purpose-credits.pdf" download className="btn glow no-print">Download as PDF</a>
           </div>

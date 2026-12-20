@@ -1,3 +1,4 @@
+import { NAME } from "./site";
 import "server-only";
 import nodemailer from "nodemailer";
 
@@ -5,7 +6,7 @@ import nodemailer from "nodemailer";
 export const emailEnabled = () => Boolean(process.env.EMAIL_USER && process.env.EMAIL_APP_PASSWORD);
 
 const COPY = {
-  "email-verification": { subject: "is your Wrong on Purpose code", line: "Type this code to confirm your email." },
+  "email-verification": { subject: `is your ${NAME} code`, line: "Type this code to confirm your email." },
   "forget-password": { subject: "is your password reset code", line: "Type this code to choose a new password." },
 };
 export type CodeFor = keyof typeof COPY;
@@ -23,10 +24,10 @@ export async function sendCode(to: string, code: string, type: CodeFor) {
   const { subject, line } = COPY[type];
   const after = "It works for 10 minutes. If you didn't ask for it, you can ignore this email. Please don't reply, nobody reads this inbox.";
   await transport.sendMail({
-    from: { name: "Wrong on Purpose", address: process.env.EMAIL_USER! },
+    from: { name: NAME, address: process.env.EMAIL_USER! },
     to,
     subject: `${code} ${subject}`,
     text: `${line}\n\n${code}\n\n${after}`,
-    html: `<div style="background:#ffd23f;padding:32px 16px;font-family:Arial,sans-serif;color:#1c1d3b"><div style="max-width:420px;margin:auto;background:#fff;border:2px solid #1c1d3b;border-radius:18px;padding:28px"><p style="margin:0;font-weight:bold">Wrong on Purpose</p><p style="font-size:17px">${line}</p><p style="font-size:34px;font-weight:bold;letter-spacing:8px;margin:18px 0">${code}</p><p style="color:#55567a">${after}</p></div></div>`,
+    html: `<div style="background:#ffd23f;padding:32px 16px;font-family:Arial,sans-serif;color:#1c1d3b"><div style="max-width:420px;margin:auto;background:#fff;border:2px solid #1c1d3b;border-radius:18px;padding:28px"><p style="margin:0;font-weight:bold">${NAME}</p><p style="font-size:17px">${line}</p><p style="font-size:34px;font-weight:bold;letter-spacing:8px;margin:18px 0">${code}</p><p style="color:#55567a">${after}</p></div></div>`,
   });
 }
