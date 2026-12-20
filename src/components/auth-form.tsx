@@ -50,11 +50,11 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
 
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-7">
-    <div className="pop-card w-full max-w-md bg-white sm:p-9">
+    <div className="pop-card w-full max-w-md bg-white sm:p-9 short:py-6!">
       <h1 className="text-3xl font-bold">{saving ? "Get your score report" : signup ? "Create your free account" : "Welcome back"}</h1>
-      <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "Save your scores and get a report after every session. Only you and the person who runs this site can see it, unless you share it." : "Log in to pick up where you left off."}</p>
+      <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "Get a score report after every session. Only you and the person who runs this site can see it, unless you share it." : "Log in to pick up where you left off."}</p>
       <form
-        className="space-y-4 pt-6"
+        className="space-y-4 pt-6 short:space-y-3 short:pt-4"
         onSubmit={(e) => {
           e.preventDefault();
           const data = new FormData(e.currentTarget);
@@ -77,9 +77,8 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
           <input name="email" type="email" required autoComplete="email" className="field" />
         </label>
         <label className="block">
-          <span className="block pb-1 font-bold">Password</span>
+          <span className="block pb-1 font-bold">Password{signup && <span className="text-base font-normal text-soft">, at least 10 characters</span>}</span>
           <input name="password" type="password" required minLength={signup ? 10 : undefined} maxLength={128} autoComplete={signup ? "new-password" : "current-password"} className="field" />
-          {signup && <span className="block pt-1 text-base text-soft">At least 10 characters</span>}
         </label>
         {!signup && emailOn && <button type="button" className="link" onClick={() => { setError(""); setStep("reset"); }}>Forgot password?</button>}
         {error && <p role="alert" className="rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
