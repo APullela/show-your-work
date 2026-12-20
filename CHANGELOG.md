@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Send is always in view.** The Send button sits right under the text box, so it isn't cut off on a short laptop screen.
 - **Larger on a big screen.** On wide monitors and projectors, everything grows to fill the space. Laptops, tablets and phones look the same as before.
 - **Joining comes first on phones.** On the live round page, the code boxes are at the top of a phone screen, and long button text is centered.
 - **An example before the warm-up.** The start screen shows one finished card and your best score so far.

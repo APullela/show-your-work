@@ -278,9 +278,12 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                   </p>
                   <label htmlFor="feedback"><h1 className="pt-2 text-3xl font-bold">What would you say to {name}?</h1></label>
                   <textarea id="feedback" autoFocus value={feedback} onChange={(e) => setFeedback(e.target.value)} disabled={busy} rows={5} maxLength={1500} placeholder="Help them find it without giving it away" className="field mt-5 resize-y text-lg" />
-                  <div className="flex flex-wrap pt-3"><MicButton value={feedback} disabled={busy} onChange={(text) => { setFeedback(text); setSpoken(true); }} /></div>
+                  <div className="flex flex-wrap gap-3 pt-3">
+                    <MicButton value={feedback} disabled={busy} onChange={(text) => { setFeedback(text); setSpoken(true); }} />
+                    <BusyButton busy={busy} disabled={feedback.trim().length < 5} className="grow text-lg">Send to {name}</BusyButton>
+                  </div>
                   {!feedback && (
-                    <div className="flex flex-wrap items-center gap-2 pt-3" role="group" aria-label="Ways to begin">
+                    <div className="flex flex-wrap items-center gap-2 pt-5" role="group" aria-label="Ways to begin">
                       {STARTERS.map((s) => (
                         <button key={s} type="button" className="min-h-11 rounded-full border-2 border-ink bg-white px-4 text-base font-bold hover:bg-mark" onClick={() => {
                           setFeedback(s);
@@ -292,7 +295,6 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                     </div>
                   )}
                   {error && <p role="alert" className="mt-3 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
-                  <BusyButton busy={busy} disabled={feedback.trim().length < 5} className="mt-4 w-full text-lg">Send to {name}</BusyButton>
                 </form>
               )}
 

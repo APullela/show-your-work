@@ -33,9 +33,8 @@ export function TryAgain({ url, name, what = "feedback", feedback, tries, onDone
     <motion.form initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="pt-5" onSubmit={(e) => { e.preventDefault(); void send(); }}>
       <label htmlFor="retry" className="block pb-2 font-bold">Say it again to {name}, your way</label>
       <textarea id="retry" autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} disabled={busy} rows={4} maxLength={1500} className="field resize-y text-lg" />
-      <div className="flex flex-wrap pt-3"><MicButton value={draft} disabled={busy} onChange={setDraft} /></div>
+      <div className="flex flex-wrap gap-3 pt-3"><MicButton value={draft} disabled={busy} onChange={setDraft} /><BusyButton busy={busy} disabled={draft.trim().length < 5 || draft.trim() === feedback.trim()} className="grow">Send the new version</BusyButton></div>
       {error && <p role="alert" className="mt-3 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
-      <BusyButton busy={busy} disabled={draft.trim().length < 5 || draft.trim() === feedback.trim()} className="mt-3 w-full">Send the new version</BusyButton>
       <p className="pt-2 text-base text-soft">Your score can only go up.{MAX_RETRIES - tries === 1 ? " This is your last try." : ""}</p>
     </motion.form>
   );
