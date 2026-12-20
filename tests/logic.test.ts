@@ -11,6 +11,8 @@ import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
 import { notebook } from "../src/lib/notebook";
 import { crowd, dayAround, studentOfTheDay } from "../src/lib/today";
+import { overallEmail, sessionEmail } from "../src/lib/report-email";
+import type { Result } from "../src/lib/practice";
 import classSets from "../data/class-sets.json";
 import { classKey, sameKey } from "../src/lib/class-key";
 import seeds from "../data/seed-questions.json";
@@ -110,6 +112,16 @@ test("every class set has a fair answer key", () => {
     assert.equal(new Set(s.options).size, 5, s.id);
     assert.ok(s.options.includes(s.misconception), s.id);
   }
+});
+
+test("report emails escape what people wrote and show the score", () => {
+  const q = seeds.find((s) => s.studentName === "Kai")!;
+  const result = { question: q, practice: {}, attempt: { lineCorrect: true, misconceptionCorrect: false, feedbackScore: 2, feedback: "<img src=x onerror=alert(1)>", coaching: null, hintUsed: false } } as unknown as Result;
+  const one = sessionEmail("Sam <b>Rivera</b>", [result], new Date("2026-12-19T18:00:00Z"), "abc");
+  const all = overallEmail("<i>Sam", [result]);
+  for (const e of [one, all]) assert.ok(!/<img|<b>Rivera|<i>/.test(e.html) && e.subject.includes("of 100"));
+  assert.ok(one.html.includes("&#60;img") && one.text.includes("December 19, 2026") && one.html.includes("/report/abc"));
+  assert.ok(all.html.includes("Misconceptions to review"));
 });
 
 test("every course has a whole class ready", () => {

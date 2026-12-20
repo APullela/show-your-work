@@ -6,6 +6,7 @@ import { AgainButton } from "@/components/again-button";
 import { CoachingCard, Tick } from "@/components/coaching-card";
 import { ChatLog } from "@/components/chat";
 import { CountUp } from "@/components/effects";
+import { EmailReport } from "@/components/email-report";
 import { ExitTicket } from "@/components/exit-ticket";
 import { PrintButton } from "@/components/print-button";
 import { Bars, Missed } from "@/components/report-bits";
@@ -13,6 +14,7 @@ import { SendStudent } from "@/components/send-student";
 import { WorkSheet } from "@/components/work-sheet";
 import { requireTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
+import { emailEnabled } from "@/lib/email";
 import { getPractice, getResults } from "@/lib/practice";
 import { byUnit, missedMisconceptions, newBadges, summary } from "@/lib/report";
 import { scoreOf } from "@/lib/score";
@@ -63,6 +65,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           </div>
           <div className="no-print flex flex-wrap items-center gap-6">
             <AgainButton courseId={course.id} unitNumber={focus ?? run.unitNumber}>{focus === null ? "Keep practicing" : "Practice this unit"}</AgainButton>
+            {emailEnabled() && <EmailReport practiceId={id} confirmed={teacher.confirmed} />}
             <PrintButton />
           </div>
           </div>
@@ -70,7 +73,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
 
         <section className="wrap grid gap-12 py-10 md:grid-cols-2">
           <div><h2 className="pb-5 text-2xl font-bold">Score by {course.unitLabel.toLowerCase()}</h2><Bars rows={units} /></div>
-          <div><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} />{missed.length > 0 && <p className="no-print pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link> <Link href="/notebook" className="link ml-2">Open my notebook</Link></p>}</div>
+          <div><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} />{missed.length > 0 && <p className="no-print flex flex-wrap gap-2.5 pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link><Link href="/notebook" className="link">Open my notebook</Link></p>}</div>
         </section>
 
         <section className="wrap pb-16">

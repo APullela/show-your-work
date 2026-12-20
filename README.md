@@ -31,6 +31,7 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 - **Teach a whole class.** Find which of five students share one wrong idea.
 - **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://show-your-work-app.vercel.app/today).
 - **Practice with colleagues.** Send any starter student to another teacher with a link. They can help them without an account.
+- **Get it by email.** Send yourself any session report, or the whole score report.
 - **See yourself improve.** The score report compares your first students with your latest ones.
 
 ## The problem

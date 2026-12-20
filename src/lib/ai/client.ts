@@ -1,7 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import { and, count, eq, gte } from "drizzle-orm";
+import { and, count, eq, gte, ne } from "drizzle-orm";
 import type { z } from "zod";
 import { getDb } from "../db";
 import { aiCall } from "../schema";
@@ -33,13 +33,13 @@ export async function ask<T extends z.ZodType>(options: {
   if (!aiEnabled()) throw new AiUnavailable("No API key is set.");
   const db = await getDb();
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
-  const [all] = await db.select({ n: count() }).from(aiCall).where(gte(aiCall.createdAt, since));
+  const [all] = await db.select({ n: count() }).from(aiCall).where(and(gte(aiCall.createdAt, since), ne(aiCall.kind, "email")));
   if (all.n >= limit("AI_DAILY_LIMIT", 600)) throw new AiUnavailable("The daily AI limit has been reached.");
   if (options.userId) {
     const [mine] = await db
       .select({ n: count() })
       .from(aiCall)
-      .where(and(eq(aiCall.userId, options.userId), gte(aiCall.createdAt, since)));
+      .where(and(eq(aiCall.userId, options.userId), ne(aiCall.kind, "email"), gte(aiCall.createdAt, since)));
     if (mine.n >= limit("AI_DAILY_LIMIT_PER_USER", 120)) throw new AiUnavailable("Your daily AI limit has been reached.");
   }
   await db.insert(aiCall).values({ userId: options.userId, kind: options.kind });
