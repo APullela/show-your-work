@@ -67,7 +67,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
 
         <section className="wrap grid gap-12 py-10 md:grid-cols-2">
           <div><h2 className="pb-5 text-2xl font-bold">Score by {course.unitLabel.toLowerCase()}</h2><Bars rows={units} /></div>
-          <div><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} />{missed.length > 0 && <p className="no-print pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link></p>}</div>
+          <div><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} />{missed.length > 0 && <p className="no-print pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link> <Link href="/notebook" className="link ml-2">Open my notebook</Link></p>}</div>
         </section>
 
         <section className="wrap pb-16">

@@ -27,7 +27,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
   const tabs = [
     { href: "/", label: "Wrong on Purpose", active: path === "/", home: true },
     { href: "/setup", label: "Practice", active: /^\/(setup|practice|class|weak-spots)/.test(path) },
-    { href: "/dashboard", label: "Score report", active: /^\/(dashboard|report)/.test(path) },
+    { href: "/dashboard", label: "Score report", active: /^\/(dashboard|report|notebook)/.test(path) },
     { href: "/credits", label: "Credits", active: path === "/credits", wide: true },
   ];
   // A clicked tab lights up right away, before its page has loaded.

@@ -9,6 +9,7 @@ import { recheck } from "../src/lib/recheck";
 import { streak } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
+import { notebook } from "../src/lib/notebook";
 import { studentOfTheDay } from "../src/lib/today";
 import classSets from "../data/class-sets.json";
 import { classKey, sameKey } from "../src/lib/class-key";
@@ -184,4 +185,11 @@ test("today's student changes every day and doesn't repeat until everyone has ha
   assert.equal(new Set(Array.from({ length: 30 }, (_, n) => day(n))).size, 30);
   assert.equal(day(0), day(30));
   assert.equal(studentOfTheDay([...all].reverse(), new Date(1_800_000_000_000)).id, day(0));
+});
+
+test("the notebook has one page per misconception and never shows unanswered students", () => {
+  const row = (id: string, misconception: string | null, day: number | null, score: number, prompt = "Q") =>
+    ({ attempt: { id, submittedAt: day === null ? null : new Date(day), feedback: id, feedbackScore: score }, question: { courseId: "c", unitNumber: 1, misconception, wrongLine: misconception ? 1 : null, lines: ["a", "b"], prompt, studentName: "Sam", correction: "c", explanation: "e" } }) as unknown as Parameters<typeof notebook>[0][number];
+  const pages = notebook([row("old", "Thinks X", 1, 4), row("new", "Thinks X", 5, 2), row("y", "Thinks Y", 3, 1), row("clean", null, 4, 4), row("waiting", "Thinks Z", null, 0)]);
+  assert.deepEqual(pages.map((p) => [p.misconception, p.times, p.feedback, p.lineNumber]), [["Thinks X", 2, "old", 2], ["Thinks Y", 1, "y", 2]]);
 });

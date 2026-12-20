@@ -2,6 +2,8 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Attendance chart.** The score report puts up a star for every day with practice.
+- **My notebook.** A book with turning pages that keeps every misconception a teacher has met, what's right and what they wrote back. It prints as a plain list.
 - **Today's student.** One new student every day, the same for everyone, at the top of the practice page.
 - **Exit ticket.** A session report prints its results out of a slot.
 - **Stamps.** Click an empty spot at the top of the front page to stick a grading sticker there.

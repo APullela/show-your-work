@@ -230,3 +230,25 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 @keyframes ticket-out { from { transform: translateY(-101%); } }
 @media (prefers-reduced-motion: reduce) { .ticket { animation: none; } }
 @media print { .ticket { animation: none; filter: none; } .ticket-slot { display: none; } }
+
+/* Notebook: two pages side by side, and a leaf that turns over the spine. On phones the pages stack and just swap. */
+.book { position: relative; display: grid; perspective: 2200px; filter: drop-shadow(0 18px 16px rgb(28 29 59 / 0.28)); }
+.book-page {
+  display: flex; flex-direction: column; padding: 1.6rem 1.5rem; border: 2px solid var(--color-ink);
+  background: repeating-linear-gradient(#0000 0 31px, rgb(188 214 242 / 0.4) 31px 32px), #fff;
+}
+.book-left { border-radius: 14px 14px 0 0; border-bottom: 0; }
+.book-right { border-radius: 0 0 14px 14px; }
+.book-leaf { display: none; }
+@media (min-width: 900px) {
+  .book { grid-template-columns: 1fr 1fr; height: 470px; }
+  .book-page { height: 470px; padding: 2rem 2.2rem; overflow-y: auto; }
+  .book-left { border-radius: 14px 0 0 14px; border: 2px solid var(--color-ink); border-right-width: 1px; box-shadow: inset -22px 0 22px -20px rgb(28 29 59 / 0.35); }
+  .book-right { border-radius: 0 14px 14px 0; border-left-width: 1px; box-shadow: inset 22px 0 22px -20px rgb(28 29 59 / 0.35); }
+  .book-leaf { display: block; position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left; transform-style: preserve-3d; }
+  .book-face { position: absolute; inset: 0; backface-visibility: hidden; }
+  .book-face-back { transform: rotateY(180deg); }
+}
+.star { animation: star-on 0.35s var(--ease-out) both; }
+@keyframes star-on { from { scale: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .star { animation: none; } }

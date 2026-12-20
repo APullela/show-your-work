@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountNeeded } from "@/components/account-needed";
 import { AgainButton } from "@/components/again-button";
+import { Attendance } from "@/components/attendance";
 import { Badges } from "@/components/badges";
 import { Bars, Missed, Stat } from "@/components/report-bits";
 import { TrendChart } from "@/components/trend-chart";
@@ -66,11 +67,15 @@ export default async function Dashboard() {
         </div>
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
           <section><h2 className="pb-5 text-2xl font-bold">{strong.length ? "Work on these" : "Score by unit"}</h2><Bars rows={weak} showCourse /></section>
-          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} /><p className="no-print pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link></p></section>
+          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} /><p className="no-print pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link> <Link href="/notebook" className="link ml-2">Open my notebook</Link></p></section>
           {strong.length > 0 && <section><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}
           {sessions.length > 1 && (
-            <section><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>
+            <section className="min-w-0"><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>
           )}
+          <section className="min-w-0">
+            <h2 className="pb-4 text-2xl font-bold">Attendance</h2>
+            <Attendance dates={[...results.map((r) => r.attempt.submittedAt!), ...classes.map((c) => c.createdAt)]} />
+          </section>
           <section className="md:col-span-2">
             <h2 className="pb-4 text-2xl font-bold">Badges</h2>
             <Badges list={badges(results, days, classes, missed.filter((m) => m.fixed).length)} />
