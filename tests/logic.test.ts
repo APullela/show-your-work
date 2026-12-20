@@ -6,7 +6,7 @@ import { courses, getCourse, getMisconceptions, getUnit } from "../src/lib/cours
 import { plain } from "../src/lib/plain";
 import { quickCoach, quickReply } from "../src/lib/quick-coach";
 import { recheck } from "../src/lib/recheck";
-import { streak, newBadges, growth, feedbackHabits, workOn } from "../src/lib/report";
+import { streak, newBadges, growth, feedbackHabits, minutesOf, timeText, workOn } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
 import { notebook } from "../src/lib/notebook";
@@ -158,6 +158,15 @@ test("feedback habits count only work with a mistake, and tip the weakest goal",
   assert.match(h.tip!, /question/);
   assert.equal(feedbackHabits([one(1, true), one(1, true)]), null);
   assert.equal(feedbackHabits([one(1, true), one(1, true), one(0, true)])!.tip, null);
+});
+
+test("time practiced is capped for each student", () => {
+  const of = (...mins: (number | null)[]) => minutesOf(mins.map((m) => ({ attempt: { createdAt: new Date(0), submittedAt: m === null ? null : new Date(m * 60_000) } })));
+  assert.equal(of(3, 4), 7);
+  assert.equal(of(3, 900), 13);
+  assert.equal(of(0.1), 1);
+  assert.equal(of(null), 0);
+  assert.deepEqual([timeText(5), timeText(60), timeText(80)], ["5 min", "1 h", "1 h 20 min"]);
 });
 
 test("a unit at 100 is never one to work on", () => {

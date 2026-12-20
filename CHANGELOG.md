@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Practice log.** The score report shows time practiced, in total and for each session, and prints with every session.
 - **Clear print.** The "Aa" button on a student's paper swaps the handwriting for easy-to-read print on every page, and the browser remembers it.
 - **Easier to read on a phone.** The question on a student's paper gets the full width.
 - **A moving demo in the README.** 26 seconds, recorded from the front page.

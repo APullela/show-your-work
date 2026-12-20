@@ -72,6 +72,14 @@ export function growth(results: Result[]): Growth | null {
   };
 }
 
+/** Minutes spent with students. Each one counts for 10 at most, so a tab left open all night doesn't add up. */
+export function minutesOf(results: { attempt: { createdAt: Date; submittedAt: Date | null } }[]) {
+  const ms = results.reduce((sum, { attempt: a }) => sum + (a.submittedAt ? Math.min(600_000, Math.max(0, a.submittedAt.getTime() - a.createdAt.getTime())) : 0), 0);
+  return ms ? Math.max(1, Math.round(ms / 60_000)) : 0;
+}
+
+export const timeText = (minutes: number) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`);
+
 /** One point per session, oldest first. */
 export function trend(results: Result[]) {
   return [...group(results, (r) => r.practice.id)].map(([id, rows]) => ({
@@ -80,6 +88,7 @@ export function trend(results: Result[]) {
     course: getCourse(rows[0].practice.courseId)!.name,
     score: average(rows.map((r) => scoreOf(r.attempt))),
     count: rows.length,
+    minutes: minutesOf(rows),
   }));
 }
 

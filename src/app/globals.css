@@ -117,6 +117,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .lift:active { transform: none; box-shadow: none; }
   .tiles > div:nth-child(2) { background: #8ec5ff; }
   .tiles > div:nth-child(3) { background: #7fdfae; }
+  .tiles > div:nth-child(4) { background: #ff9fb8; }
   .tiles dt { color: var(--color-ink); line-height: 1.25; padding-bottom: 0.25rem; }
 
   .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--color-soft); animation: hop 0.9s ease-in-out infinite; }
