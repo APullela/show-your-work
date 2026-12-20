@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { post } from "@/lib/client";
+import { reactionOf } from "@/lib/class-react";
 import { listNames } from "@/lib/names";
 import { MAX_RETRIES, type ClassResult, type Coaching, type PublicClass, type Retry } from "@/lib/types";
 import { Avatar } from "./avatar";
@@ -79,6 +80,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
           const on = picked.includes(i);
           const issue = result?.issues[i];
           const missed = result && inGroup(i) !== on;
+          const reaction = result && coaching ? reactionOf({ inGroup: inGroup(i), gotMessage: on, isRight: issue === null, place: group.indexOf(i), coaching }) : null;
           return (
             <motion.div key={i} layout className="min-w-0" transition={{ type: "spring", stiffness: 260, damping: 30 }}>
               <button
@@ -89,7 +91,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                 className={`flex w-full flex-col gap-3 rounded-2xl border-2 border-ink p-5 text-left transition-[background-color,box-shadow,transform] duration-200 disabled:cursor-default ${(result ? inGroup(i) : on) ? "bg-mark shadow-[0_0_0_4px_var(--color-desk)]" : "bg-white"} ${step === "sort" ? "hover:-translate-y-0.5 hover:shadow-lg" : ""}`}
               >
                 <span className="flex w-full items-center gap-3">
-                  <span className="rounded-full border-2 border-white"><Avatar name={nameOf(i)} size={44} mood={result ? (issue === null ? "happy" : "confused") : "neutral"} /></span>
+                  <span className="rounded-full border-2 border-white"><Avatar name={nameOf(i)} size={44} mood={reaction?.mood ?? (result ? (issue === null ? "happy" : "confused") : "neutral")} /></span>
                   <b className="grow text-lg">{nameOf(i)}</b>
                   <span className={`grid size-8 place-items-center rounded-full border-2 border-ink ${on ? "bg-ink text-white" : "bg-white"} ${result ? "hidden" : ""}`} aria-hidden>
                     {on && <svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l5 5L19 7" /></svg>}
@@ -103,6 +105,11 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                     {issue === null ? "This work is right" : issue === "group" ? "Shares the misunderstanding" : issue}
                     {missed && <span className="block font-normal">{on ? "You put them in the group" : "You left them out"}</span>}
                   </span>
+                )}
+                {reaction && (
+                  <motion.span key={reaction.text} initial={{ opacity: 0, y: 10, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 380, damping: 24, delay: 0.5 + order.indexOf(i) * 0.35 }} className="block w-fit origin-top-left rounded-2xl rounded-tl-sm border-2 border-ink bg-white px-3.5 py-2 leading-snug">
+                    <span className="sr-only">{nameOf(i)} says: </span>{reaction.text}
+                  </motion.span>
                 )}
               </button>
             </motion.div>

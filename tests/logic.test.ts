@@ -10,6 +10,7 @@ import { streak, newBadges, growth, feedbackHabits, minutesOf, timeText, workOn 
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
 import { notebook } from "../src/lib/notebook";
+import { reactionOf } from "../src/lib/class-react";
 import { crowd, dayAround, studentOfTheDay } from "../src/lib/today";
 import { overallEmail, sessionEmail } from "../src/lib/report-email";
 import type { Result } from "../src/lib/practice";
@@ -331,4 +332,16 @@ test("a session shows only the badges it earned", () => {
   assert.deepEqual(newBadges(all, "b").map((b) => b.id), ["clean"]);
   assert.deepEqual(newBadges(all, "c"), []);
   assert.deepEqual(newBadges(all, "none"), []);
+});
+
+test("each student in a class reacts to what really happened", () => {
+  const coaching = (withholds: boolean, points: boolean) => ({ rubric: { withholdsAnswer: { met: withholds, why: "" }, pointsToStep: { met: points, why: "" }, asksQuestion: { met: points, why: "" }, encouraging: { met: true, why: "" } }, tip: "" });
+  const react = (inGroup: boolean, gotMessage: boolean, isRight: boolean, c = coaching(true, true), place = 0) => reactionOf({ inGroup, gotMessage, isRight, place, coaching: c });
+  assert.equal(react(true, true, false)?.mood, "happy");
+  assert.equal(react(true, true, false, coaching(false, true))?.mood, "neutral");
+  assert.equal(react(true, true, false, { ...coaching(true, false) })?.mood, "confused");
+  assert.match(react(true, false, false)!.text, /for me too/);
+  assert.match(react(false, true, true)!.text, /was mine wrong/);
+  assert.equal(react(false, false, true), null);
+  assert.notEqual(react(true, true, false, coaching(true, true), 0)!.text, react(true, true, false, coaching(true, true), 1)!.text);
 });
