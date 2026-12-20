@@ -3,6 +3,8 @@ import Link from "next/link";
 import { AccountPrompt } from "@/components/account-prompt";
 import { Avatar } from "@/components/avatar";
 import { MagneticLink } from "@/components/effects";
+import { CountIn } from "@/components/count-in";
+import { STUDY } from "@/lib/site";
 import { ClassTeaser } from "@/components/class-teaser";
 import { Doodles } from "@/components/doodles";
 import { Logo3D } from "@/components/logo-3d";
@@ -113,6 +115,20 @@ export default async function Home() {
           <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
         </div>
         <PaperRing papers={papers} />
+      </section>
+
+      <section className="dots border-b-2 border-ink bg-mark">
+        <div className="wrap grid items-center gap-x-14 gap-y-8 py-14 md:grid-cols-[auto_1fr] lg:py-16">
+          <dl className="flex gap-9 md:flex-col md:gap-3">
+            <div><dt className="text-lg">Teachers</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={181} /></dd></div>
+            <div><dt className="text-lg">Students</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={9556} /></dd></div>
+          </dl>
+          <div>
+            <h2 className="text-4xl font-bold">Students learn more when teachers know the wrong answers</h2>
+            <p className="pt-4 text-lg">A 2013 study looked at middle school science classes. On questions with a popular wrong answer, students gained much more when their teacher knew that wrong answer, and not only the right one.</p>
+            <a href={STUDY} target="_blank" rel="noreferrer" className="link mt-5 inline-block">Read about the study</a>
+          </div>
+        </div>
       </section>
 
       <section className="wrap py-16 lg:py-20">

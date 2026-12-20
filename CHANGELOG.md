@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Why it matters.** The front page and How it works share a study of 181 teachers and 9,556 students, with a link.
 - **Small fixes.** The exit ticket counts ideas that stuck, the weak spots page skips units you already have at 100, and clearer labels on Mistakes to expect.
 - **A tiny class game on the front page.** Tap the three students who share one wrong idea. Cards also rise into place as you scroll.
 - **Better AI-written students.** Every line has to fit the mistake, and the second check now judges what each student in a class believes.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckDemo } from "@/components/check-demo";
+import { STUDY } from "@/lib/site";
 import { getTeacher } from "@/lib/auth";
 import seeds from "../../../data/seed-questions.json";
 import classes from "../../../data/class-sets.json";
@@ -54,6 +55,12 @@ export default async function HowItWorks() {
             {NEXT.map((n) => <li key={n.title} className="pop-card bg-white"><h3 className="text-2xl font-bold">{n.title}</h3><p className="pt-2">{n.text}</p></li>)}
           </ol>
         </div>
+      </section>
+      <section className="wrap max-w-4xl pt-16 lg:pt-20">
+        <h2 className="text-4xl font-bold">Why practice with wrong answers?</h2>
+        <p className="pt-4 text-lg">In 2013, Philip Sadler and his colleagues tested 181 middle school science teachers and 9,556 of their students. The teachers gave the right answer to each question, and also guessed which wrong answer students would pick most. Where one wrong answer was popular, students gained much more if their teacher could name it.</p>
+        <p className="pt-3 text-lg">That study was about science in middle school, and it didn&apos;t test this app. It&apos;s the reason this app has you practice finding the idea behind a mistake.</p>
+        <a href={STUDY} target="_blank" rel="noreferrer" className="link mt-5 inline-block">Read about the study</a>
       </section>
       <section className="wrap max-w-3xl py-16 text-center lg:py-20">
         <h2 className="text-4xl font-bold">It still works when the AI is busy</h2>

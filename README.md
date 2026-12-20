@@ -44,6 +44,8 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 
 New teachers often meet common misconceptions for the first time while standing in front of a class. Noticing *what* a student misunderstands, and answering without giving it away, takes practice that's hard to get safely.
 
+It matters, too. In a 2013 study of 181 middle school science teachers and 9,556 students, students gained much more on questions with a popular wrong answer when their teacher could name that wrong answer, and not only the right one ([Sadler and Sonnert explain it here](https://www.aft.org/node/11050)). That study didn't test this app. It's the reason the app exists.
+
 ## How a round works
 
 1. **Pick a course and unit.** There are 48: math, science, and reading and writing for grades 3 to 8, Algebra 1, and all 42 AP courses.
