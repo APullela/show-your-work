@@ -30,7 +30,7 @@ export function ShareReport({ start }: { start: Sharing }) {
         <h2 className="text-2xl font-bold">Add a score report</h2>
         <label htmlFor="code" className="block pt-2 pb-4">Type the code from the other account.</label>
         <div className="flex gap-2">
-          <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={14} autoComplete="off" spellCheck={false} placeholder="ABCDE-23456" className="field min-w-0 font-mono" />
+          <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={14} autoComplete="off" spellCheck={false} placeholder="BCDFG-23456" className="field min-w-0 font-mono" />
           <BusyButton busy={busy === "add"} disabled={busy !== null || code.trim().length < 10}>Add</BusyButton>
         </div>
         {problem("add")}

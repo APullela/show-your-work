@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Missing buttons in Safari.** "Practice this unit" now shows in both columns of "Mistakes to expect".
 - **Codes never spell a word.** Live round and sharing codes no longer use vowels.
 - **Formulas stay in one piece.** "(3x² + 1)" no longer splits across two lines on a phone.
 - **A whole room can start at once.** 120 guests can start on the same Wi-Fi at once. It was 5.

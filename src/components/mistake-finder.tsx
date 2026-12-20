@@ -16,6 +16,15 @@ function Marked({ text, words }: { text: string; words: string[] }) {
   return parts.map((p, i) => (i % 2 ? <mark key={i} className="rounded bg-desk px-0.5 text-ink">{p}</mark> : p));
 }
 
+/** Splits the units into two columns of about the same height, in reading order. */
+function halves<T extends { mistakes: string[] }>(units: T[]): T[][] {
+  const tall = (list: T[]) => list.reduce((sum, u) => sum + u.mistakes.length + 3, 0);
+  const half = tall(units) / 2;
+  let cut = 0;
+  while (cut < units.length && tall(units.slice(0, cut + 1)) - half <= half - tall(units.slice(0, cut))) cut++;
+  return [units.slice(0, cut), units.slice(cut)].filter((list) => list.length);
+}
+
 export function MistakeFinder({ courses, first, record, signedIn }: { courses: Course[]; first: string; record: Record<string, { met: number; caught: number }>; signedIn: boolean }) {
   const [courseId, setCourseId] = useState(first);
   const [query, setQuery] = useState("");
@@ -54,11 +63,14 @@ export function MistakeFinder({ courses, first, record, signedIn }: { courses: C
         {found.length > 0 && <span className="no-print"><PrintButton /></span>}
       </div>
       {error && <p role="alert" className="mt-4 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
-      <ul className="gap-6 pt-5 md:columns-2">
-        {found.slice(0, MOST).map(({ course: c, unit, mistakes }) => {
+      {/* Two real columns. With CSS columns, Safari loses the buttons in the second one. */}
+      <div className="grid items-start gap-x-6 pt-5 md:grid-cols-2">
+      {halves(found.slice(0, MOST)).map((half, side) => <ul key={side} className="min-w-0">
+        {half.map(({ course: c, unit, mistakes }) => {
           const key = `${c.id} ${unit.number}`;
           return (
-            <li key={key} className="mb-5 break-inside-avoid overflow-hidden rounded-3xl bg-white shadow-lg print:border print:border-ink print:shadow-none">
+            <li key={key} className="break-inside-avoid pb-6">
+              <div className="overflow-hidden rounded-3xl bg-white shadow-md print:border print:border-ink print:shadow-none">
               <div className="px-5 py-4" style={{ background: CATEGORY_COLOR[c.category] }}>
                 {words.length > 0 && <p className="text-base">{c.name}</p>}
                 <h3 className="text-xl leading-snug font-bold"><Marked text={unit.title} words={words} /></h3>
@@ -75,10 +87,12 @@ export function MistakeFinder({ courses, first, record, signedIn }: { courses: C
                 })}
               </ul>
               <div className="no-print px-5 pt-1 pb-5"><BusyButton quiet busy={busy === key} disabled={busy !== null} onClick={() => start({ courseId: c.id, unitNumber: unit.number }, key)}>Practice this unit</BusyButton></div>
+              </div>
             </li>
           );
         })}
-      </ul>
+      </ul>)}
+      </div>
       {found.length > MOST && <p className="font-bold">Showing the first {MOST}. Add another word to narrow it down.</p>}
     </>
   );
