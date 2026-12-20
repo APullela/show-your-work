@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Gabarito, Kalam, Patrick_Hand } from "next/font/google";
 import { Motion } from "@/components/motion";
+import { Nav } from "@/components/nav";
 import { PencilCursor } from "@/components/pencil-cursor";
+import { getTeacher } from "@/lib/auth";
+import { unstable_rethrow } from "next/navigation";
 import "./globals.css";
 
 const body = Atkinson_Hyperlegible_Next({ variable: "--font-body", subsets: ["latin"] });
@@ -17,12 +20,27 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#ffd23f" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** If the database is down, pages still get a navbar and their own error message. */
+async function whoIsHere() {
+  try {
+    return await getTeacher();
+  } catch (error) {
+    unstable_rethrow(error);
+    return null;
+  }
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const teacher = await whoIsHere();
   return (
     <html lang="en" className={`${body.variable} ${title.variable} ${code.variable} ${quick.variable} ${neat.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <PencilCursor />
-        <Motion>{children}</Motion>
+        <Motion>
+          {/* Here and not in each page, so it stays put while pages change under it. */}
+          <Nav teacher={teacher && { name: teacher.name, isGuest: teacher.isGuest, isAdmin: teacher.isAdmin }} />
+          {children}
+        </Motion>
       </body>
     </html>
   );

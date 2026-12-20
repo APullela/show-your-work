@@ -108,7 +108,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
         })}
 
         <motion.div layout="position" className={result ? "sm:col-span-2 lg:col-span-1 max-lg:order-first lg:col-start-3 lg:row-span-3 lg:row-start-1" : step === "sort" ? "max-lg:sticky max-lg:bottom-3 max-lg:z-10" : ""}>
-          <div ref={panel} tabIndex={-1} aria-live="polite" className="scroll-mt-4 pop-card bg-white outline-none">
+          <div ref={panel} tabIndex={-1} aria-live="polite" className="scroll-mt-26 pop-card bg-white outline-none">
             {step === "sort" && (
               <>
                 <h2 className="text-2xl font-bold">Who has the same wrong idea?</h2>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { Nav } from "@/components/nav";
 import { PracticeRoom } from "@/components/practice-room";
 import { aiEnabled } from "@/lib/ai/client";
 import { requireTeacher } from "@/lib/auth";
@@ -18,8 +17,7 @@ export default async function Practice({ params }: { params: Promise<{ id: strin
   if (run.finishedAt) redirect(`/report/${id}`);
   return (
     <>
-      <Nav teacher={teacher} />
-      <main className="dots grow" style={{ backgroundColor: CATEGORY_COLOR[getCourse(run.courseId)!.category] }}>
+      <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[getCourse(run.courseId)!.category] }}>
         <div className="wrap py-8 sm:py-10"><PracticeRoom practiceId={id} aiEnabled={aiEnabled()} isGuest={teacher.isGuest} /></div>
       </main>
     </>

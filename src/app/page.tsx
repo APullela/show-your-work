@@ -6,7 +6,6 @@ import { MagneticLink } from "@/components/effects";
 import { Doodles } from "@/components/doodles";
 import { Logo3D } from "@/components/logo-3d";
 import { HeroSlider } from "@/components/hero-slider";
-import { Nav } from "@/components/nav";
 import { PopOut } from "@/components/pop-out";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
@@ -62,11 +61,10 @@ export default async function Home() {
   return (
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
-      <Nav teacher={teacher} />
       <main>
-      <div className="dots relative overflow-hidden bg-desk">
+      <div className="under-nav dots relative overflow-hidden bg-desk">
         <Doodles />
-        <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-12 lg:pb-24">
+        <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
             <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold" aria-label="This student is wrong on purpose.">
               {["This student", "is wrong", "on purpose."].map((t, i) => <span key={t} className="mask" aria-hidden><span style={{ animationDelay: `${i * 0.09}s` }}>{i === 2 ? <span className="marker">{t}</span> : t}</span></span>)}
@@ -82,27 +80,28 @@ export default async function Home() {
 
       <section className="dots overflow-hidden border-t-2 border-ink bg-[#8ec5ff]">
         <div className="wrap py-16 lg:py-20">
-          <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
-          <p className="pt-3 pb-8 text-lg">Scroll to pop the paper apart, then pick a layer.</p>
-          <PopOut />
+          <PopOut>
+            <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
+            <p className="pt-3 text-lg">Scroll to pop the paper apart, then pick a layer.</p>
+          </PopOut>
         </div>
       </section>
 
-      <section className="overflow-hidden bg-ink pt-14 pb-10 text-white">
-        <div className="wrap text-center">
+      <section className="overflow-hidden bg-ink py-16 text-white lg:py-20">
+        <div className="wrap pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
           <p className="pt-3 text-lg">Find it in 42 AP courses. Drag to spin.</p>
         </div>
         <PaperRing papers={papers} />
       </section>
 
-      <section className="wrap py-16 lg:py-24">
+      <section className="wrap py-16 lg:py-20">
         <h2 className="text-4xl font-bold">One round takes a few minutes</h2>
         <ol className="grid gap-10 pt-10 md:grid-cols-3">
           {ROUND.map((step, i) => (
             <li key={step.title}>
               <div className="pop-card flex h-60 items-center" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
-              <h3 className="pt-4 text-2xl font-bold">{step.title}</h3>
+              <h3 className="pt-6 text-2xl font-bold">{step.title}</h3>
               <p className="pt-2 text-soft">{step.text}</p>
             </li>
           ))}
@@ -110,7 +109,7 @@ export default async function Home() {
       </section>
 
       <section className="dots bg-[#ff9fb8]">
-        <div className="wrap grid items-center gap-10 py-16 md:grid-cols-2 lg:py-20">
+        <div className="wrap grid items-center gap-x-14 gap-y-10 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Then take on a whole class</h2>
             <p className="pt-4 text-lg">Five students answer the same question. Some of them share one wrong idea. Find them, and help them all with one message.</p>
@@ -129,16 +128,16 @@ export default async function Home() {
       </section>
 
       <section className="dots bg-desk">
-        <div className="wrap grid gap-10 py-16 md:grid-cols-2 lg:py-20">
+        <div className="wrap grid items-center gap-x-14 gap-y-12 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
-            <div className="flex justify-center pt-12"><Logo3D width={270} /></div>
-            <p className="pt-8 text-center font-bold">Grab the books and spin them</p>
+            <p className="pt-5 text-lg">Every question is saved with its answer key: which line is wrong, and why. That&apos;s what your diagnosis is scored against.</p>
+            <p className="pt-4 text-lg">The misconceptions you miss come back more often, and the mistakes get harder to see as you improve. Your weak spots page keeps each one until you&apos;ve fixed it.</p>
+            <Link href={start} className="btn mt-7">Try a round</Link>
           </div>
-          <div className="space-y-4 text-lg">
-            <p>Every question is saved with its answer key: which line is wrong, and why. That&apos;s what your diagnosis is scored against.</p>
-            <p>The misconceptions you miss come back more often, and the mistakes get harder to see as you improve. Your weak spots page keeps each one until you&apos;ve fixed it.</p>
-            <Link href={start} className="btn mt-4">Try a round</Link>
+          <div>
+            <div className="flex justify-center"><Logo3D width={270} /></div>
+            <p className="pt-8 text-center font-bold">Grab the books and spin them</p>
           </div>
         </div>
       </section>

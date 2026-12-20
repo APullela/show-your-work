@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClassRoom } from "@/components/class-room";
-import { Nav } from "@/components/nav";
 import { requireTeacher } from "@/lib/auth";
 import { courseOfClass, getClass } from "@/lib/classroom";
 import { CATEGORY_COLOR } from "@/lib/looks";
@@ -14,8 +13,7 @@ export default async function ClassPage({ params }: { params: Promise<{ id: stri
   if (!question) notFound();
   return (
     <>
-      <Nav teacher={teacher} />
-      <main className="dots grow" style={{ backgroundColor: CATEGORY_COLOR[courseOfClass(question.id)!.category] }}>
+      <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[courseOfClass(question.id)!.category] }}>
         <div className="wrap py-8 sm:py-10"><ClassRoom question={question} isGuest={teacher.isGuest} /></div>
       </main>
     </>

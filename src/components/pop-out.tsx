@@ -15,7 +15,7 @@ const WORK = ["The outside is something to the 5th.", "The inside is 3x² + 1.",
 function Layer({ index, open, picked, children }: { index: number; open: MotionValue<number>; picked: number | null; children: React.ReactNode }) {
   const lift = useSpring(0, { stiffness: 260, damping: 22 });
   useEffect(() => lift.set(picked === index ? 34 : 0), [lift, picked, index]);
-  const z = useTransform(() => open.get() * index * 104 + lift.get());
+  const z = useTransform(() => open.get() * index * 92 + lift.get());
   return (
     <motion.div className="absolute inset-0 transition-opacity duration-300" style={{ z, opacity: picked === null || picked === index ? 1 : 0.22 }}>
       {index > 0 && <span className="absolute inset-0 rounded-lg border-2 border-ink/50 bg-white/20" />}
@@ -25,7 +25,7 @@ function Layer({ index, open, picked, children }: { index: number; open: MotionV
 }
 
 /** Exploded view: one paper lifts apart into its layers as it scrolls into view. */
-export function PopOut() {
+export function PopOut({ children }: { children: React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [picked, setPicked] = useState<number | null>(null);
@@ -37,8 +37,9 @@ export function PopOut() {
   const spread = reduced ? still : open;
 
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.25fr]">
-      <ol className="space-y-3 max-lg:order-2" onPointerLeave={() => setPicked(null)}>
+    <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-[1fr_auto_auto_1fr]">
+      <div className="lg:row-start-2">{children}</div>
+      <ol className="space-y-3 max-lg:order-2 lg:row-start-3" onPointerLeave={() => setPicked(null)}>
         {LAYERS.map((l, i) => (
           <li key={l.title}>
             <button
@@ -60,7 +61,7 @@ export function PopOut() {
       <div
         ref={box}
         aria-hidden
-        className="pop-stage"
+        className="pop-stage lg:col-start-2 lg:row-span-4 lg:row-start-1"
         onPointerMove={(e) => {
           if (reduced || e.pointerType !== "mouse") return;
           const r = e.currentTarget.getBoundingClientRect();

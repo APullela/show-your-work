@@ -2,6 +2,10 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Floating navbar.** One full-width pill with even spacing. It stays put while pages change, and a tab lights up the moment it's clicked.
+- **Even spacing on the front page,** with the 3D paper next to its list.
+- **Faster 3D logo.** One turn takes 5 seconds instead of 16.
+- **Smoother pages.** The rolling pencil no longer makes the whole page restyle.
 - **Faster pencil.** The cursor rolls about twice a second.
 - **Cleaner navbar.** One pill holds all the tabs, and Wrong on Purpose is now the tab for the front page.
 - **One navbar on every page,** which stays at the top while scrolling.

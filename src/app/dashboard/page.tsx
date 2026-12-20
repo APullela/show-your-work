@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AccountNeeded } from "@/components/account-needed";
 import { AgainButton } from "@/components/again-button";
 import { Badges } from "@/components/badges";
-import { Nav } from "@/components/nav";
 import { Bars, Missed, Stat } from "@/components/report-bits";
 import { TrendChart } from "@/components/trend-chart";
 import { requireTeacher } from "@/lib/auth";
@@ -16,14 +15,13 @@ export const metadata: Metadata = { title: "Score report" };
 
 export default async function Dashboard() {
   const teacher = await requireTeacher();
-  if (teacher.isGuest) return <><Nav teacher={teacher} /><AccountNeeded /></>;
+  if (teacher.isGuest) return <AccountNeeded />;
   const [results, classes, missed] = await Promise.all([getResults(teacher.id), classResults(teacher.id), getMistakes(teacher.id)]);
 
   if (!results.length) {
     return (
       <>
-        <Nav teacher={teacher} />
-        <main className="wrap max-w-xl grow py-24 text-center">
+        <main className="under-nav wrap max-w-xl grow py-24 text-center">
           <h1 className="text-4xl font-bold">Your score report will show up here</h1>
           <p className="py-5 text-lg text-soft">Answer a few questions and you&apos;ll see your strongest units and what to work on next.</p>
           <Link href="/setup" className="btn">Start practicing</Link>
@@ -45,9 +43,8 @@ export default async function Dashboard() {
 
   return (
     <>
-      <Nav teacher={teacher} />
       <main>
-        <div className="dots bg-desk">
+        <div className="under-nav dots bg-desk">
           <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-8 py-10 sm:py-14">
             <div>
               <h1 className="text-4xl font-bold">{teacher.name.split(" ")[0]}&apos;s score report</h1>

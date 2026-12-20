@@ -199,7 +199,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <motion.div key={question.attemptId} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="min-w-0 lg:sticky lg:top-22">
+        <motion.div key={question.attemptId} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="min-w-0 lg:sticky lg:top-26">
           <WorkSheet
             {...question}
             mood={latest ? (latest.understood ? "happy" : "confused") : "neutral"}
@@ -210,7 +210,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
           />
         </motion.div>
 
-        <div ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-4 pop-card bg-white outline-none sm:p-7" aria-live="polite">
+        <div ref={panel} tabIndex={-1} className="min-w-0 scroll-mt-26 pop-card bg-white outline-none sm:p-7" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.section key={step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
               {step === "line" && (

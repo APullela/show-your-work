@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/nav";
-import { getTeacher } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Credits", description: "Who and what helped make Wrong on Purpose." };
 
@@ -77,13 +75,11 @@ const NOTES = [
   "The logo was supplied by APullela. The student portraits and icons were drawn in code for this app.",
 ];
 
-export default async function Credits() {
-  const teacher = await getTeacher();
+export default function Credits() {
   return (
     <>
-      <Nav teacher={teacher} />
       <main>
-        <div className="dots bg-desk">
+        <div className="under-nav dots bg-desk">
           <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-6 py-10 sm:py-14 print:py-6">
             <div>
               <h1 className="text-5xl font-bold">Credits</h1>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { ModeSwitch } from "@/components/mode-switch";
-import { Nav } from "@/components/nav";
 import { requireTeacher } from "@/lib/auth";
 import { classResults, listClasses } from "@/lib/classroom";
 import { CATEGORY_COLOR } from "@/lib/looks";
@@ -16,8 +15,7 @@ export default async function Classes() {
   for (const r of await classResults(teacher.id)) best.set(r.setId, Math.max(best.get(r.setId) ?? 0, classScoreOf(r)));
   return (
     <>
-      <Nav teacher={teacher} />
-      <main className="dots grow bg-mark">
+      <main className="under-nav dots grow bg-mark">
         <div className="wrap py-10 sm:py-14">
           <ModeSwitch mode="class" />
           <h1 className="text-4xl font-bold sm:text-5xl">Who shares a misunderstanding?</h1>

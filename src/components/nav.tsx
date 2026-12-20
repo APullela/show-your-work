@@ -2,7 +2,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HoldButton } from "./effects";
 import { Logo3D } from "./logo-3d";
 import { authClient } from "@/lib/auth-client";
@@ -12,6 +12,14 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLElement>(null);
+  const [clicked, setClicked] = useState<string | null>(null);
+  const [seen, setSeen] = useState(path);
+  if (seen !== path) {
+    setSeen(path);
+    setClicked(null);
+  }
+  const [mark, setMark] = useState<{ x: number; width: number } | null>(null);
   const leave = async () => {
     await authClient.signOut();
     window.location.assign("/");
@@ -22,6 +30,19 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
     { href: "/dashboard", label: "Score report", active: /^\/(dashboard|report)/.test(path) },
     { href: "/credits", label: "Credits", active: path === "/credits", wide: true },
   ];
+  // A clicked tab lights up right away, before its page has loaded.
+  const current = clicked ?? tabs.find((t) => t.active)?.href;
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const tab = row.current?.querySelector<HTMLElement>("[data-current]");
+      setMark(tab?.offsetWidth ? { x: tab.offsetLeft, width: tab.offsetWidth } : null);
+    };
+    measure();
+    const watcher = new ResizeObserver(measure);
+    watcher.observe(row.current!);
+    return () => watcher.disconnect();
+  }, [current]);
 
   useEffect(() => {
     if (!open) return;
@@ -37,26 +58,27 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
   }, [open]);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b-2 border-line bg-white">
-      <div className="wrap flex h-16 items-center justify-between gap-2">
-        <nav className="flex rounded-full border-2 border-ink bg-white p-0.5" aria-label="Main">
+    <header className="no-print pointer-events-none sticky top-0 z-40 -mb-22 h-22 pt-3">
+      <div className="wrap">
+        <div className="pointer-events-auto flex h-16 items-center justify-between gap-1 rounded-full border-2 border-ink bg-white px-1.5 shadow-[0_4px_0_var(--color-ink)]">
+        <nav ref={row} className="relative flex grow items-center sm:gap-1" aria-label="Main">
+          {mark && <span aria-hidden className="absolute inset-y-0 left-0 rounded-full bg-desk transition-[transform,width] duration-300 ease-out motion-reduce:transition-none" style={{ width: mark.width, transform: `translateX(${mark.x}px)` }} />}
           {tabs.map((t) => (
             <Link
               key={t.href}
               href={t.href}
               draggable={false}
+              onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) setClicked(t.href); }}
               aria-current={t.active ? "page" : undefined}
-              className={`group relative flex h-11 items-center rounded-full font-bold whitespace-nowrap ${"home" in t ? "px-2 font-display sm:pr-5" : "px-2.5 sm:px-5"} ${"wide" in t ? "max-[520px]:hidden" : !teacher && t.href === "/dashboard" ? "max-[388px]:hidden" : ""}`}
+              data-current={t.href === current || undefined}
+              className={`relative flex h-12 items-center rounded-full font-bold whitespace-nowrap transition-colors ${t.href === current ? (mark ? "" : "bg-desk") : "hover:bg-mark"} ${"home" in t ? "mr-auto px-2 font-display text-lg sm:pr-5 sm:pl-3" : "px-2.5 sm:px-5"} ${"wide" in t ? "max-[600px]:hidden" : !teacher && t.href === "/dashboard" ? "max-[400px]:hidden" : ""}`}
             >
-              {t.active
-                ? <motion.span layoutId="tab" className="absolute inset-0 rounded-full bg-desk" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
-                : <span className="absolute inset-0 rounded-full bg-mark opacity-0 transition-opacity group-hover:opacity-100" />}
-              {"home" in t && <Logo3D width={38} className="relative sm:mr-2" />}
-              <span className={`relative ${"home" in t ? "max-[720px]:sr-only" : ""}`}>{t.label}</span>
+              {"home" in t && <Logo3D width={38} className="sm:mr-2.5" />}
+              <span className={"home" in t ? "max-[760px]:sr-only" : ""}>{t.label}</span>
             </Link>
           ))}
         </nav>
-          {!teacher && path !== "/login" && <Link href="/login?mode=login" className="flex h-12 items-center rounded-full bg-ink px-3 font-bold whitespace-nowrap text-white sm:px-6">Log in</Link>}
+          {!teacher && path !== "/login" && <Link href="/login?mode=login" className="flex h-12 items-center shrink-0 rounded-full bg-ink px-3.5 font-bold whitespace-nowrap text-white sm:px-6">Log in</Link>}
           {teacher && <div ref={menu} className="relative">
             <button
               onClick={() => setOpen(!open)}
@@ -73,10 +95,10 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 z-30 mt-2 w-60 origin-top-right rounded-xl border-2 border-line bg-white p-2 shadow-xl space-y-2"
+                  className="absolute right-0 z-30 mt-4 w-60 origin-top-right rounded-xl border-2 border-line bg-white p-2 shadow-xl space-y-2"
                 >
                   <p className="truncate px-3 py-2 text-soft">{teacher.name}</p>
-                  <Link href="/credits" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark min-[521px]:hidden">Credits</Link>
+                  <Link href="/credits" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark min-[601px]:hidden">Credits</Link>
                   {teacher.isGuest && (
                     <Link href="/login?save=1" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark">Create a free account</Link>
                   )}
@@ -94,6 +116,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
               )}
             </AnimatePresence>
           </div>}
+        </div>
       </div>
     </header>
   );

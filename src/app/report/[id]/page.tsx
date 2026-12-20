@@ -6,7 +6,6 @@ import { AgainButton } from "@/components/again-button";
 import { CoachingCard, Tick } from "@/components/coaching-card";
 import { ChatLog } from "@/components/chat";
 import { CountUp } from "@/components/effects";
-import { Nav } from "@/components/nav";
 import { PrintButton } from "@/components/print-button";
 import { Bars, Missed, Stat } from "@/components/report-bits";
 import { WorkSheet } from "@/components/work-sheet";
@@ -26,7 +25,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
   if (!run) notFound();
   const results = await getResults(teacher.id, id);
   if (!results.length) redirect(`/practice/${id}`);
-  if (teacher.isGuest) return <><Nav teacher={teacher} /><AccountNeeded reportId={id} helped={results.length} /></>;
+  if (teacher.isGuest) return <AccountNeeded reportId={id} helped={results.length} />;
 
   const course = getCourse(run.courseId)!;
   const total = summary(results);
@@ -38,9 +37,8 @@ export default async function Report({ params }: { params: Promise<{ id: string 
 
   return (
     <>
-      <Nav teacher={teacher} />
       <main>
-        <div className="dots bg-desk">
+        <div className="under-nav dots bg-desk">
           <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-end md:gap-16">
             <div>
               <h1 className="text-xl font-bold">{course.name}: session report</h1>

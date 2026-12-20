@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/auth-form";
-import { Nav } from "@/components/nav";
 import { getTeacher } from "@/lib/auth";
 import { emailEnabled } from "@/lib/email";
 
@@ -18,8 +17,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   const start = !saving && (mode === "login" || (known && mode !== "signup")) ? "login" : "signup";
   const next = !saving ? "/setup" : report && /^[0-9a-f-]{36}$/.test(report) ? `/report/${report}` : "/dashboard";
   return (
-    <div className="flex grow flex-col dots bg-desk">
-      <Nav teacher={teacher} />
+    <div className="under-nav flex grow flex-col dots bg-desk">
       <main className="grid grow place-items-center px-5 pt-10 pb-16"><AuthForm saving={saving} next={next} start={start} emailOn={emailEnabled()} /></main>
     </div>
   );

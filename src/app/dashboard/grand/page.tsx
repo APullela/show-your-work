@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AccountNeeded } from "@/components/account-needed";
 import { Avatar } from "@/components/avatar";
 import { CountUp } from "@/components/effects";
-import { Nav } from "@/components/nav";
 import { PrintButton } from "@/components/print-button";
 import { Bars, Missed, Stat } from "@/components/report-bits";
 import { RemoveReport, ShareReport } from "@/components/share-report";
@@ -16,7 +15,7 @@ export const metadata: Metadata = { title: "Grand score report" };
 
 export default async function GrandReport() {
   const teacher = await requireTeacher();
-  if (teacher.isGuest) return <><Nav teacher={teacher} /><AccountNeeded /></>;
+  if (teacher.isGuest) return <AccountNeeded />;
   const [added, mine] = await Promise.all([addedTeachers(teacher.id), sharing(teacher.id)]);
   const people = await Promise.all(
     [{ id: teacher.id, name: teacher.name }, ...added].map(async (p) => {
@@ -30,9 +29,8 @@ export default async function GrandReport() {
 
   return (
     <>
-      <Nav teacher={teacher} />
       <main>
-        <div className="dots bg-desk">
+        <div className="under-nav dots bg-desk">
           <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-end md:gap-16">
             <div>
               <Link href="/dashboard" className="link no-print mb-5">Back to my score report</Link>

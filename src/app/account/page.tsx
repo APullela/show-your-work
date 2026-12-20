@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ConfirmLater } from "@/components/confirm-later";
 import { DeleteAccount } from "@/components/delete-account";
-import { Nav } from "@/components/nav";
 import { requireTeacher } from "@/lib/auth";
 import { emailEnabled } from "@/lib/email";
 
@@ -13,8 +12,7 @@ export default async function Account() {
   if (teacher.isGuest) redirect("/login?save=1");
   return (
     <>
-      <Nav teacher={teacher} />
-      <main className="dots grow bg-mark px-5 py-10 sm:py-14">
+      <main className="under-nav dots grow bg-mark px-5 py-10 sm:py-14">
         <div className="mx-auto max-w-xl pop-card bg-white sm:p-9">
           <h1 className="text-4xl font-bold">Your account</h1>
           <dl className="space-y-3 pt-6 text-lg">

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AgainButton } from "@/components/again-button";
 import { Tick } from "@/components/coaching-card";
 import { ModeSwitch } from "@/components/mode-switch";
-import { Nav } from "@/components/nav";
 import { aiEnabled } from "@/lib/ai/client";
 import { requireTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
@@ -26,8 +25,7 @@ export default async function WeakSpots() {
 
   return (
     <>
-      <Nav teacher={teacher} />
-      <main className="dots grow bg-mark">
+      <main className="under-nav dots grow bg-mark">
         <div className="wrap py-10 sm:py-14">
           <ModeSwitch mode="weak" />
           <h1 className="text-4xl font-bold sm:text-5xl">Work on your weak spots</h1>

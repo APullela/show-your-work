@@ -37,6 +37,9 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 :focus-visible:not([tabindex="-1"]) { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
 
 @layer components {
+  /* The navbar floats over the top of each page. This leaves room for it in the page's own color. */
+  .under-nav { border-top: 5.5rem solid transparent; }
+
   .wrap { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: max(20px, 4vw); }
 
   .btn {
@@ -154,6 +157,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 
 @media print {
   .no-print { display: none !important; }
+  .under-nav { border-top: 0; }
   .sheet { box-shadow: none; border: 1px solid #999; }
   article, tr, li { break-inside: avoid; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -181,12 +185,12 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 @keyframes pop-in { from { opacity: 0; transform: translateY(18px) scale(0.94); } }
 
 /* Exploded view at the bottom of the landing page */
-.pop-stage { height: 620px; display: grid; place-items: center; perspective: 1500px; }
-.pop-paper { position: relative; width: 390px; height: 290px; margin-top: 250px; transform-style: preserve-3d; }
-@media (max-width: 640px) { .pop-stage { height: 600px; zoom: 0.72; } }
+.pop-stage { height: 540px; display: grid; place-items: center; perspective: 1500px; }
+.pop-paper { position: relative; width: 390px; height: 290px; margin-top: 190px; transform-style: preserve-3d; }
+@media (max-width: 640px) { .pop-stage { height: 540px; zoom: 0.72; } }
 
 /* Cylinder carousel */
-.ring-stage { --w: 250px; --r: 400px; height: 350px; perspective: 1500px; overflow: hidden; display: grid; place-items: center; }
+.ring-stage { --w: 250px; --r: 400px; height: 270px; perspective: 1500px; overflow: hidden; display: grid; place-items: center; }
 .ring-back { transform: translateZ(calc(var(--r) * -1)); transform-style: preserve-3d; }
 .paper-ring { position: relative; width: var(--w); height: 250px; transform-style: preserve-3d; }
 .ring-card { position: absolute; inset: 0; backface-visibility: hidden; }
