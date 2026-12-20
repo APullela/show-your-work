@@ -7,7 +7,11 @@ import { mathText } from "@/lib/math-text";
 const WORK = ["The outside is something to the 5th.", "The inside is 3x² + 1.", "dy/dx = 5(3x² + 1)⁴", "Done!"];
 const WRONG = 2;
 
-function Paper({ marked }: { marked: boolean }) {
+/** Where the cover rests at first: far enough over that it hides the circled line. */
+const REST = 84;
+const OPEN = 12;
+
+function Paper({ marked, answer = false }: { marked: boolean; answer?: boolean }) {
   return (
     <div className={`sheet h-full ${marked ? "" : "shadow-none"}`}>
       <div className="flex items-center gap-3 pb-3">
@@ -26,8 +30,8 @@ function Paper({ marked }: { marked: boolean }) {
           </li>
         ))}
       </ol>
-      <p className={`min-h-18 pt-4 font-sans leading-snug font-bold ${marked ? "pl-[34%] text-pen" : "text-soft"}`}>
-        {marked ? "Forgot the derivative of the inside: times 6x" : "Looks done…"}
+      <p className="min-h-20 pt-4 pl-[34%] font-sans leading-snug font-bold text-pen" aria-live={marked ? "polite" : undefined}>
+        {answer && <span className="rise-soft block">Forgot the derivative of the inside: times 6x</span>}
       </p>
     </div>
   );
@@ -44,13 +48,16 @@ export function HeroSlider() {
   const glide = useRef<AnimationPlaybackControls | null>(null);
   const pointer = useRef<number | null>(null);
   const intro = useRef<{ stop: () => void } | null>(null);
-  const [shown, setShown] = useState(38);
+  const [shown, setShown] = useState(REST);
+  /** Dragging only circles the line. What went wrong stays hidden until it's asked for, so visitors get to guess. */
+  const [answer, setAnswer] = useState(false);
+  const range = useRef<HTMLInputElement>(null);
   const clipPath = useMotionTemplate`inset(-40px ${useTransform(at, (v) => 100 - v)}% -40px -40px)`;
   const x = useTransform(at, (v) => `${v}%`);
 
   useEffect(() => {
-    if (reduced) return at.set(38);
-    intro.current = animate(at, 38, { duration: 1.6, delay: 0.5, ease: [0.5, 0, 0.2, 1] });
+    if (reduced) return at.set(REST);
+    intro.current = animate(at, REST, { duration: 0.9, delay: 0.5, ease: [0.5, 0, 0.2, 1] });
     return () => intro.current?.stop();
   }, [reduced, at]);
 
@@ -87,6 +94,15 @@ export function HeroSlider() {
     follow();
   }
 
+  function reveal(byKeyboard: boolean) {
+    intro.current?.stop();
+    setAnswer(true);
+    setShown(OPEN);
+    animate(at, OPEN, { duration: reduced ? 0 : 0.7, ease: [0.5, 0, 0.2, 1] });
+    // The button is about to go away, so the keyboard moves to the slider.
+    if (byKeyboard) range.current?.focus({ preventScroll: true });
+  }
+
   function drop() {
     if (pointer.current === null) return;
     const gliding = glide.current?.state === "running";
@@ -97,6 +113,7 @@ export function HeroSlider() {
 
   return (
     <figure>
+      <div className="relative">
       <div
         onPointerDown={grab}
         onPointerMove={(e) => e.buttons > 0 && drag(e)}
@@ -104,7 +121,7 @@ export function HeroSlider() {
         onPointerCancel={drop}
         className="relative cursor-ew-resize touch-pan-y rounded-md select-none has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-4 has-[input:focus-visible]:outline-ink"
       >
-        <Paper marked />
+        <Paper marked answer={answer} />
         <motion.div className="absolute inset-0 will-change-[clip-path]" style={{ clipPath }} aria-hidden>
           <Paper marked={false} />
         </motion.div>
@@ -119,6 +136,7 @@ export function HeroSlider() {
         </motion.div>
         {/* For the keyboard and screen readers. The pointer is handled above. */}
         <input
+          ref={range}
           type="range"
           min={0}
           max={100}
@@ -134,7 +152,14 @@ export function HeroSlider() {
           className="pointer-events-none absolute inset-0 size-full opacity-0"
         />
       </div>
-      <figcaption className="pt-4 text-center font-bold">Drag to uncover the mistake</figcaption>
+      {!answer && (
+        <button onClick={(e) => reveal(e.detail === 0)} className="btn btn-quiet absolute right-5 bottom-5 min-h-12! px-4! py-2! sm:right-7">
+          <svg viewBox="0 0 24 24" width="20" className="mr-2" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+          What went wrong?
+        </button>
+      )}
+      </div>
+      <figcaption className="pt-4 text-center font-bold">{answer ? "Drag to compare" : "Can you spot the mistake? Drag to check"}</figcaption>
     </figure>
   );
 }
