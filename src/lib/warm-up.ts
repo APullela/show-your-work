@@ -6,6 +6,8 @@ import { shuffle } from "./weak-spots";
 export type Card = { id: string; course: string; courseId: string; unit: number; name: string; prompt: string; line: string; options: string[]; answer: string; isCode: boolean };
 
 const next = later as Record<string, { prompt: string; wrong: string }>;
+/** These lines only make sense next to the rest of the work. */
+const NEEDS_MORE = new Set(["seed-csa-2-2", "seed-csa-2-3", "seed-csa-2-3-later", "seed-csa-4-4-later", "seed-algebra-1-3-later", "seed-ap-calculus-bc-1-later"]);
 /** The line has to make sense without the ones before it, so long code and very short lines stay out. */
 const clear = (line: string) => line.trim().length >= 12;
 
@@ -16,7 +18,7 @@ const ALL = seeds.filter((q) => q.wrongLine !== null).flatMap((q) => {
   return [
     { ...base, id: q.id, prompt: q.prompt, line: q.lines[q.wrongLine!].trim() },
     { ...base, id: `${q.id}-later`, prompt: next[q.id].prompt, line: next[q.id].wrong.trim() },
-  ].filter((c) => clear(c.line) && c.prompt.length < 190);
+  ].filter((c) => !NEEDS_MORE.has(c.id) && clear(c.line) && c.prompt.length < 190);
 });
 
 export const SUBJECTS = [...new Set(ALL.map((c) => c.category))];
