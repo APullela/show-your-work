@@ -6,8 +6,9 @@ import { AgainButton } from "@/components/again-button";
 import { CoachingCard, Tick } from "@/components/coaching-card";
 import { ChatLog } from "@/components/chat";
 import { CountUp } from "@/components/effects";
+import { ExitTicket } from "@/components/exit-ticket";
 import { PrintButton } from "@/components/print-button";
-import { Bars, Missed, Stat } from "@/components/report-bits";
+import { Bars, Missed } from "@/components/report-bits";
 import { WorkSheet } from "@/components/work-sheet";
 import { requireTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
@@ -39,17 +40,16 @@ export default async function Report({ params }: { params: Promise<{ id: string 
     <>
       <main>
         <div className="under-nav dots bg-desk">
-          <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-end md:gap-16">
+          <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-center md:gap-16">
             <div>
               <h1 className="text-xl font-bold">{course.name}: session report</h1>
               <p className="pt-2 font-display text-8xl leading-none font-extrabold"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p>
               <p className="pt-2">{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long" })}</p>
             </div>
-            <dl className="tiles">
-              <Stat label="Found the line" value={`${total.line}%`} />
-              <Stat label="Named the misconception" value={`${total.misconception}%`} />
-              {total.feedback !== null && <Stat label="Feedback quality" value={`${total.feedback}%`} />}
-            </dl>
+            <ExitTicket
+              rows={results.map(({ attempt: a, question: q }) => ({ name: q.studentName, score: scoreOf(a), solved: Boolean(a.lineCorrect && a.misconceptionCorrect) }))}
+              stats={[["Found the line", `${total.line}%`], ["Named the misconception", `${total.misconception}%`], ...(total.feedback === null ? [] : [["Feedback quality", `${total.feedback}%`] as [string, string]])]}
+            />
           </div>
         </div>
 
