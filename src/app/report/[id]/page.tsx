@@ -39,6 +39,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
   const missed = missedMisconceptions(results);
   const weakest = units[0];
   const fixed = results.filter((r) => r.attempt.lineCorrect && r.attempt.misconceptionCorrect).length;
+  const weeks = results.filter(({ attempt: a }) => a.later && a.coaching && a.later.outcome === outcomeOf(a.coaching, a.chat));
   const focus = weakest.value < 80 ? results.find((r) => `${r.question.courseId}/${r.question.unitNumber}` === weakest.key)!.question.unitNumber : null;
 
   return (
@@ -54,7 +55,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
             <ExitTicket
               earned={newBadges(all, id)}
               rows={results.map(({ attempt: a, question: q }) => ({ name: q.studentName, score: scoreOf(a), solved: Boolean(a.lineCorrect && a.misconceptionCorrect) }))}
-              stats={[["Found the line", `${total.line}%`], ["Named the misconception", `${total.misconception}%`], ...(total.feedback === null ? [] : [["Feedback quality", `${total.feedback}%`] as [string, string]])]}
+              stats={[["Found the line", `${total.line}%`], ["Named the misconception", `${total.misconception}%`], ...(total.feedback === null ? [] : [["Feedback quality", `${total.feedback}%`] as [string, string]]), ...(weeks.length ? [["Stuck a week later", `${weeks.filter((r) => r.attempt.later!.outcome === "stuck").length} of ${weeks.length}`] as [string, string]] : [])]}
             />
           </div>
         </div>

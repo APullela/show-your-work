@@ -44,6 +44,8 @@ export default async function HowItWorks() {
         </ul>
         <h3 className="pt-10 text-2xl font-bold">The four feedback goals</h3>
         <ul className="flex flex-wrap gap-3 pt-4">{GOALS.map((g) => <li key={g} className="rounded-xl bg-goodwash px-4 py-2.5 font-bold text-good">{g}</li>)}</ul>
+        <h3 className="pt-10 text-2xl font-bold">One week later</h3>
+        <p className="max-w-2xl pt-2 text-lg">When you skip ahead a week, those same goals decide what happens. If you guided the student, the idea sticks. If you handed over the answer or they never found the mistake, it comes back. It&apos;s a made-up week, so it never changes your score.</p>
       </section>
       <section className="dots border-y-2 border-ink bg-[#8ec5ff]">
         <div className="wrap py-16 lg:py-20">

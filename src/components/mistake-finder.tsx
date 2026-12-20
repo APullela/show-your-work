@@ -69,7 +69,7 @@ export function MistakeFinder({ courses, first, record, signedIn }: { courses: C
                   return (
                     <li key={m} className="py-3 leading-snug">
                       <Marked text={m} words={words} />
-                      {r && <span className={`mt-1.5 block w-fit rounded-full border-2 border-ink px-2.5 text-base font-bold ${r.caught === r.met ? "bg-[#7fdfae]" : "bg-[#ffab73]"}`}>{r.caught === r.met ? (r.met === 1 ? "You caught this" : `You caught this ${r.met} times`) : `You caught this ${r.caught} of ${r.met} times`}</span>}
+                      {r && <span className={`mt-1.5 block w-fit rounded-full border-2 border-ink px-2.5 text-base font-bold ${r.caught === r.met ? "bg-[#7fdfae]" : "bg-[#ffab73]"}`}>{r.caught === r.met ? (r.met === 1 ? "You caught this" : `You caught this ${r.met} times`) : r.caught ? `Caught ${r.caught} of ${r.met} times` : "Not caught yet"}</span>}
                     </li>
                   );
                 })}

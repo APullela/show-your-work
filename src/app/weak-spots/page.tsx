@@ -82,7 +82,7 @@ export default async function WeakSpots() {
                   <ul className="grid items-start gap-6 pt-6 lg:grid-cols-2">
                     {practiced.slice(0, SHOWN).map((id) => {
                       const course = getCourse(id)!;
-                      const weakest = byUnit(results.filter((r) => r.question.courseId === id)).slice(0, 2);
+                      const weakest = byUnit(results.filter((r) => r.question.courseId === id)).slice(0, 2).filter((u, i) => !i || u.value < 100);
                       return (
                         <li key={id} className="pop-card" style={{ background: CATEGORY_COLOR[course.category] }}>
                           <h3 className="text-xl font-bold">{course.name}</h3>
