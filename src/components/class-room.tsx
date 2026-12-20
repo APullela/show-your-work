@@ -74,7 +74,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
     <>
       <p className="font-bold">{question.context}{question.byAi && <span className="ml-3 inline-block rounded-full border-2 border-ink bg-white px-3 text-base">Written by AI</span>}</p>
       <h1 className="max-w-3xl pt-2 pb-7 text-3xl font-bold sm:text-4xl">{question.prompt}</h1>
-      <div className={`grid items-start gap-5 sm:grid-cols-2 ${result ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] lg:grid-rows-[auto_auto_1fr]" : "lg:grid-cols-3"}`}>
+      <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] lg:grid-rows-[auto_auto_1fr]">
         {order.map((i) => {
           const on = picked.includes(i);
           const issue = result?.issues[i];
@@ -109,7 +109,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
           );
         })}
 
-        <motion.div layout="position" className={result ? "sm:col-span-2 lg:col-span-1 max-lg:order-first lg:col-start-3 lg:row-span-3 lg:row-start-1" : step === "sort" ? "max-lg:sticky max-lg:bottom-3 max-lg:z-10" : ""}>
+        <motion.div layout="position" className={`lg:col-start-3 lg:row-span-3 lg:row-start-1 ${result ? "sm:col-span-2 lg:col-span-1 max-lg:order-first" : `lg:sticky lg:top-28 ${step === "sort" ? "max-lg:sticky max-lg:bottom-3 max-lg:z-10" : ""}`}`}>
           <div ref={panel} tabIndex={-1} aria-live="polite" className="scroll-mt-26 pop-card bg-white outline-none">
             {step === "sort" && (
               <>
