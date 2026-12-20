@@ -72,6 +72,8 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
               key={t.href}
               href={t.href}
               draggable={false}
+              // These load ahead of time, so they open at once. Practice and the score report change with every round, so they're always fetched fresh.
+              prefetch={/^\/($|how|credits|sample)/.test(t.href) ? true : undefined}
               onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) setClicked(t.href); }}
               aria-current={t.active ? "page" : undefined}
               data-current={t.href === current || undefined}

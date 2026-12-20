@@ -46,7 +46,7 @@ export default async function GrandReport() {
             </dl>
           </div>
         </div>
-        <div className="dots bg-mark print:bg-white print:bg-none"><Paper />
+        <div className="dots bg-mark print:bg-white print:bg-none"><Paper scene="school" />
         <div className="wrap space-y-5 py-10">
           <ShareReport start={mine} />
           <section className="panel">

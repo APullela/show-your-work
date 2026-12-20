@@ -32,7 +32,7 @@ export default async function WeakSpots() {
 
   return (
     <>
-      <main className="under-nav dots grow bg-mark"><Paper />
+      <main className="under-nav dots grow bg-mark"><Paper scene="school" />
         <div className="wrap py-10 sm:py-14">
           <ModeSwitch mode="weak" />
           <h1 className="text-4xl font-bold sm:text-5xl">Work on your weak spots</h1>

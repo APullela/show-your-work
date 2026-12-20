@@ -60,7 +60,7 @@ export default async function HowItWorks() {
           </ol>
         </div>
       </section>
-      <div className="dots bg-mark"><Paper /><div className="wrap max-w-5xl space-y-5 py-16 lg:py-20">
+      <div className="dots bg-mark"><Paper scene="school" /><div className="wrap max-w-5xl space-y-5 py-16 lg:py-20">
       <section className="panel sm:p-12">
         <h2 className="text-4xl font-bold">Why practice with wrong answers?</h2>
         <p className="pt-4 text-lg">In 2013, Philip Sadler and his colleagues tested 181 middle school science teachers and 9,556 of their students. The teachers gave the right answer to each question, and also guessed which wrong answer students would pick most. Where one wrong answer was popular, students gained much more if their teacher could name it.</p>

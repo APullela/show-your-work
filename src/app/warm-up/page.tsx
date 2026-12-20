@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Warm-up", description: "Read a stude
 
 export default async function WarmUpPage() {
   return (
-    <main className="under-nav dots grow bg-[#ffab73]"><Paper />
+    <main className="under-nav dots grow bg-[#ffab73]"><Paper scene="history" />
       <div className="wrap py-10 sm:py-14">
         <WarmUp subjects={SUBJECTS} tabs={(await getTeacher()) && <ModeSwitch mode="warm" />} />
       </div>

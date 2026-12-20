@@ -19,7 +19,7 @@ export default async function Dashboard() {
   if (!results.length) {
     return (
       <>
-        <main className="under-nav dots grow bg-desk"><Paper />
+        <main className="under-nav dots grow bg-desk"><Paper scene="school" />
           <div className="wrap py-10 sm:py-14">
             <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[1.25fr_1fr]">
             <div className="pop-card bg-white sm:p-9">

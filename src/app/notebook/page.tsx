@@ -21,7 +21,7 @@ export default async function Notebook() {
     return { ...e, course: course.name, context: `${course.name} · ${unitName(course, e.unitNumber)}`, isCode: e.courseId.includes("computer-science") };
   });
   return (
-    <main className="under-nav dots grow bg-[#8ec5ff] print:bg-white print:bg-none"><Paper />
+    <main className="under-nav dots grow bg-[#8ec5ff] print:bg-white print:bg-none"><Paper scene="math" />
       <div className="wrap py-10 sm:py-14">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8">
           <div>

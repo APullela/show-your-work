@@ -20,7 +20,7 @@ export default async function Mistakes({ searchParams }: { searchParams: Promise
   }
   const asked = getCourse((await searchParams).course ?? "")?.id;
   return (
-    <main className="under-nav dots grow bg-[#8ec5ff] print:bg-white print:bg-none"><Paper />
+    <main className="under-nav dots grow bg-[#8ec5ff] print:bg-white print:bg-none"><Paper scene="math" />
       <div className="wrap py-10 sm:py-14 print:p-0">
         <MistakeFinder
           first={asked ?? results.at(-1)?.question.courseId ?? "ap-biology"}

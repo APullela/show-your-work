@@ -32,6 +32,8 @@ export function Logo3D({ width, className = "" }: { width: number; className?: s
 
     const draw = () => { body.style.transform = `rotateX(${tilt.toFixed(2)}deg) rotateY(${turn.toFixed(2)}deg)`; };
     const step = (now: number) => {
+      // The small one in the menu is on every page, so it moves at half the frame rate to leave more time for clicks.
+      if (width < 60 && !held && now - before < 30) { request = requestAnimationFrame(step); return; }
       const seconds = Math.min(0.05, (now - before) / 1000);
       before = now;
       if (!held) {

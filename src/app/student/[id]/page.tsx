@@ -6,7 +6,7 @@ import { Avatar } from "@/components/avatar";
 import { MeetStudent } from "@/components/meet-student";
 import { getTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
-import { CATEGORY_COLOR } from "@/lib/looks";
+import { CATEGORY_COLOR, sceneFor } from "@/lib/looks";
 import { getSent } from "@/lib/practice";
 
 type Props = { params: Promise<{ id: string }> };
@@ -23,7 +23,7 @@ export default async function SentStudent({ params }: Props) {
   const teacher = await getTeacher();
   const course = getCourse(q.courseId)!;
   return (
-    <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[course.category] }}><Paper />
+    <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[course.category] }}><Paper scene={sceneFor(course.category)} />
       <div className="wrap max-w-3xl py-8 sm:py-10">
         <div className="pop-card bg-white text-center sm:px-10 sm:py-7">
           <p className="text-lg">A colleague sent you a student</p>

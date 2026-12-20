@@ -1,3 +1,5 @@
+import type { Scene } from "@/components/scenery";
+
 /** A color per subject area and a small "sign" per course, used on the course cards. */
 export const CATEGORY_COLOR: Record<string, string> = {
   "AP Capstone": "#74ddd9",
@@ -10,6 +12,12 @@ export const CATEGORY_COLOR: Record<string, string> = {
   Sciences: "#7fdfae",
   "World Languages and Cultures": "#c0aaff",
 };
+
+/** The landscape that goes behind each kind of course. */
+export const sceneFor = (category: string): Scene => ({
+  "AP Capstone": "career", "AP Career Kickstart": "career", Arts: "arts", English: "english", "History and Social Sciences": "history",
+  "Math and Computer Science": "math", Sciences: "science", "World Languages and Cultures": "language",
+} as Record<string, Scene>)[category] ?? "school";
 
 export const COURSE_SIGN: Record<string, string> = {
   "grades-3-5-math": "1/2", "grades-6-8-math": "%", "algebra-1": "x =", "grades-3-5-science": "☀", "grades-6-8-science": "↻", "grades-6-8-reading-writing": "abc",

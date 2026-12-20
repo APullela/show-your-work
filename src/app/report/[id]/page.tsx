@@ -66,7 +66,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           </div>
         </div>
 
-        <div className="dots bg-mark print:bg-white print:bg-none"><Paper /><div className="wrap space-y-5 py-10 print:space-y-8 print:py-6">
+        <div className="dots bg-mark print:bg-white print:bg-none"><Paper scene="school" /><div className="wrap space-y-5 py-10 print:space-y-8 print:py-6">
         <section className="panel"><div className="flex flex-wrap items-center justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="text-2xl font-bold">What to practice next</h2>

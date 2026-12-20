@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="under-nav dots grid grow place-items-center bg-desk px-5 py-14"><Paper />
+    <main className="under-nav dots grid grow place-items-center bg-desk px-5 py-14"><Paper scene="school" />
       <div className="w-full max-w-xl">
         <h1 className="text-center text-4xl font-extrabold sm:text-5xl">This page is wrong, but not on purpose</h1>
         <div className="sheet mt-9">

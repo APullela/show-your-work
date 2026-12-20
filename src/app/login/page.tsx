@@ -19,7 +19,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   const start = !saving && (mode === "login" || (known && mode !== "signup")) ? "login" : "signup";
   const next = report && saving && /^[0-9a-f-]{36}$/.test(report) ? `/report/${report}` : (safeNext(asked) ?? (saving ? "/dashboard" : "/setup"));
   return (
-    <div className="under-nav flex grow flex-col dots bg-desk"><Paper />
+    <div className="under-nav flex grow flex-col dots bg-desk"><Paper scene="school" />
       <main className="grid grow place-items-center px-5 pt-10 pb-16 short:pt-4"><AuthForm saving={saving} next={next} start={start} emailOn={emailEnabled()} /></main>
     </div>
   );

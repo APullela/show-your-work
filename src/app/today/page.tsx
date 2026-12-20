@@ -16,7 +16,7 @@ export default async function Today() {
   const crowd = teacher && today.attemptId ? await crowdFor(teacher.id, today.attemptId) : null;
   const week = await getWeek(teacher?.id);
   return (
-    <main className="under-nav dots grow bg-mark"><Paper />
+    <main className="under-nav dots grow bg-mark"><Paper scene="school" />
       <div className="wrap max-w-4xl py-10 sm:py-14">
         <h1 className="text-4xl font-bold sm:text-5xl">One student a day</h1>
         <p className="max-w-2xl pt-4 pb-8 text-lg">Every teacher gets the same student today. Help them, then see what everyone else picked.</p>

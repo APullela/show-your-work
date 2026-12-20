@@ -7,7 +7,6 @@ import { MagneticLink } from "@/components/effects";
 import { CountIn } from "@/components/count-in";
 import { STUDY } from "@/lib/site";
 import { ClassTeaser } from "@/components/class-teaser";
-import { Doodles } from "@/components/doodles";
 import { Logo3D } from "@/components/logo-3d";
 import { FlipBook } from "@/components/flip-book";
 import { HeroSlider } from "@/components/hero-slider";
@@ -62,8 +61,7 @@ export default async function Home() {
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <main>
-      <section className="dots overflow-clip bg-desk pt-22"><Paper look="waves" plain />
-        <Doodles />
+      <section className="dots overflow-clip bg-desk pt-22"><Paper look="corner" plain scene="school" />
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
             <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold" aria-label="This student is wrong on purpose.">
@@ -130,7 +128,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-clip bg-ink py-16 text-white lg:py-20"><Paper look="waves" />
+      <section className="dots overflow-clip bg-ink py-16 text-white lg:py-20"><Paper scene="night" />
         <div className="wrap pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
           <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
@@ -165,7 +163,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-desk"><Paper look="waves" />
+      <section className="dots border-t-2 border-ink bg-desk"><Paper scene="math" />
         <div className="wrap grid items-center gap-x-14 gap-y-12 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>

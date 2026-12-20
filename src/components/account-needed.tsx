@@ -6,7 +6,7 @@ import { ReportPeek } from "./report-peek";
 /** Shown to guests in place of a score report. */
 export function AccountNeeded({ reportId, helped = 0 }: { reportId?: string; helped?: number }) {
   return (
-    <main className="under-nav dots grid grow place-items-center bg-desk px-5 py-12"><Paper />
+    <main className="under-nav dots grid grow place-items-center bg-desk px-5 py-12"><Paper scene="school" />
       <div className="grid w-full max-w-5xl items-center justify-items-center gap-x-14 gap-y-10 lg:grid-cols-[1.15fr_1fr]">
       <div className="w-full max-w-lg pop-card bg-white text-center sm:p-10">
         <div className="flex justify-center -space-x-3 pb-5" aria-hidden>

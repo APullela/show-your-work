@@ -75,7 +75,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
             </div>
           </div>
         </div>
-        <div className="dots bg-mark print:bg-white print:bg-none"><Paper />
+        <div className="dots bg-mark print:bg-white print:bg-none"><Paper scene="school" />
         {!sample && (
           <nav aria-label="Use your results" className="wrap no-print pt-10">
             <ul className="grid gap-4 md:grid-cols-3">

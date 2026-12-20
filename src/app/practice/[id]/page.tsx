@@ -5,7 +5,7 @@ import { PracticeRoom } from "@/components/practice-room";
 import { aiEnabled } from "@/lib/ai/client";
 import { requireTeacher } from "@/lib/auth";
 import { getCourse } from "@/lib/courses";
-import { CATEGORY_COLOR } from "@/lib/looks";
+import { CATEGORY_COLOR, sceneFor } from "@/lib/looks";
 import { getPractice } from "@/lib/practice";
 
 export const metadata: Metadata = { title: "Practice" };
@@ -18,7 +18,7 @@ export default async function Practice({ params }: { params: Promise<{ id: strin
   if (run.finishedAt) redirect(`/report/${id}`);
   return (
     <>
-      <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[getCourse(run.courseId)!.category] }}><Paper />
+      <main className="under-nav dots grow" style={{ backgroundColor: CATEGORY_COLOR[getCourse(run.courseId)!.category] }}><Paper scene={sceneFor(getCourse(run.courseId)!.category)} />
         <div className="wrap py-8 sm:py-10"><PracticeRoom practiceId={id} aiEnabled={aiEnabled()} isGuest={teacher.isGuest} /></div>
       </main>
     </>

@@ -27,7 +27,7 @@ export default async function Admin() {
             </dl>
           </div>
         </div>
-        <div className="dots grow bg-mark"><Paper /><div className="wrap py-10"><AdminAccounts accounts={accounts} /></div></div>
+        <div className="dots grow bg-mark"><Paper scene="school" /><div className="wrap py-10"><AdminAccounts accounts={accounts} /></div></div>
       </main>
     </>
   );

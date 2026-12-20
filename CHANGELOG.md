@@ -2,6 +2,8 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A pop-up book world.** A paper landscape stands up along the bottom of the pages, with a school, flasks, temples, globes or instruments to match the subject. The hills shift with the mouse and a paper plane flies by. It replaces the stickers on the front page.
+- **Faster menu clicks.** Backgrounds are drawn once and then stay still, pages that don't change load ahead of time, and animations you can't see are paused.
 - **New backgrounds.** Every page sits on stacked sheets of colored school paper, with graph lines, dots and stripes printed on them, real cut edges and small cut-out shapes in the margins. They come in three layouts, so pages don't all look the same.
 - **Two small fixes.** "Overconfident" no longer splits in two on phones, and pages load without an error for people who turned animations off.
 - **Long words wrap.** A very long name or web address no longer runs off the side of a phone.

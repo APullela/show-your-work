@@ -13,7 +13,7 @@ export default async function Account() {
   if (teacher.isGuest) redirect("/login?save=1&next=/account");
   return (
     <>
-      <main className="under-nav dots grow bg-mark px-5 py-10 sm:py-14"><Paper />
+      <main className="under-nav dots grow bg-mark px-5 py-10 sm:py-14"><Paper scene="school" />
         <div className="mx-auto max-w-xl pop-card bg-white sm:p-9">
           <h1 className="text-4xl font-bold">Your account</h1>
           <dl className="space-y-3 pt-6 text-lg">

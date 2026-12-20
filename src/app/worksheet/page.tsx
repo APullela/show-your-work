@@ -27,7 +27,7 @@ export default async function Worksheet() {
   const isExample = !helped.length;
   const students = isExample ? EXAMPLES : helped;
   return (
-    <main className="under-nav dots grow bg-[#ffab73] print:bg-white print:bg-none"><Paper />
+    <main className="under-nav dots grow bg-[#ffab73] print:bg-white print:bg-none"><Paper scene="english" />
       <div className="wrap py-10 sm:py-14 print:p-0">
         <div className="no-print">
           <h1 className="text-4xl font-bold sm:text-5xl">Make a worksheet</h1>
