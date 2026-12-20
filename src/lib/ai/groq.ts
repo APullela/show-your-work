@@ -14,7 +14,7 @@ function toSchema(schema: z.ZodType) {
 /** For checks that must be fast: which models to try, and when to give up. */
 export type Quick = { models: string[]; timeoutMs: number };
 
-/** For work that must be good: only these models, and a short wait when one has hit its limit for this minute. */
+/** For work that must be good: only these models, and short waits when one has hit its limit for this minute. */
 export type Patient = { models: string[] };
 const PATIENT_MS = 35_000;
 
@@ -38,7 +38,6 @@ export async function askGroq<T extends z.ZodType>(options: {
   const deadline = Date.now() + limit;
   const signal = AbortSignal.timeout(limit);
   const queue = [...models];
-  const waited = new Set<string>();
   for (let model = queue.shift(); model; model = queue.shift()) {
     try {
       const response = await fetch(`${base}/chat/completions`, {
@@ -61,8 +60,7 @@ export async function askGroq<T extends z.ZodType>(options: {
         console.error(`Groq ${model} returned ${response.status}: ${message.slice(0, 300)}`);
         if (response.status === 401) return null;
         // Leave time to write the answer after the wait.
-        if (options.patient && response.status === 429 && !waited.has(model) && Date.now() + waitTime(message) < deadline - 8_000) {
-          waited.add(model);
+        if (options.patient && response.status === 429 && Date.now() + waitTime(message) < deadline - 8_000) {
           await new Promise((done) => setTimeout(done, waitTime(message)));
           queue.unshift(model);
         }

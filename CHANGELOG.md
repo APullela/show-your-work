@@ -2,6 +2,8 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **AI-written classes succeed more often.** Choices that would also be right are taken off the list, and the app waits its turn when the free AI is busy instead of giving up.
+- **Stacking steps and moving dots.** On the front page, the three steps of a round pile up like cards as you scroll, and the dots behind the headline step out of the pencil's way.
 - **A bigger finish.** The session report opens with a large score, how many you got right and the students' faces. It prints on white paper, without the big colored block.
 - **New link preview.** Sharing the link shows a student's paper with the mistake circled.
 - **Click sparks.** Buttons throw a few sparks when pressed. They're off for people who turn off motion.

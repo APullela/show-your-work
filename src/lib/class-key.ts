@@ -40,7 +40,7 @@ export function classKey(written: Written, names: string[]): ClassDraft | null {
     prompt.length <= 260 &&
     !copied(students) &&
     new Set(options).size === options.length &&
-    options.length >= 4 &&
+    options.length >= 3 &&
     options.includes(misconception) &&
     [prompt, explanation, correction].every((t) => t.trim());
   if (!fair) return null;

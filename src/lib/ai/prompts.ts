@@ -145,7 +145,7 @@ export async function verify(draft: Draft, course: Course, userId: string | null
       misconception: z.string().nullable().describe("The option that best explains the error, word for word, or null"),
       fit: z
         .enum(["exact", "loose", "none"])
-        .describe("exact: holding this belief directly produces this line. loose: related topic, but a different belief explains it better. none: no option fits, or there is no error"),
+        .describe("exact: holding this belief directly produces this line. loose: related topic, but a different belief explains it better. none: only when misconception is null"),
       fair: z.boolean().describe("True if the question is clear, has a definite answer, and every other line is accurate or follows from the error"),
     }),
     system:

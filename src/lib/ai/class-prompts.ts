@@ -30,6 +30,7 @@ export async function generateClass(input: { course: Course; unit: Unit; names: 
       prompt: z.string().describe("The question the class was given, under 160 characters"),
       misconception: z.string().describe("The shared misunderstanding. Exactly one of the options"),
       options: z.array(z.string()).describe("5 distinct misconceptions students have in this unit"),
+      alsoFits: z.array(z.string()).describe("The other options that a teacher could also defend as the reason for the shared wrong line, word for word. A general one such as 'Confuses A with B' often covers a specific one. Empty if none"),
       students: z.array(
         z.object({
           name: z.string(),
@@ -49,7 +50,8 @@ Rules:
 - Exactly 1 student is "own". They answer the same question, but are wrong for a clearly different reason that nobody could mistake for the shared one. It's the kind of mistake real students make on this very question, with the same numbers and facts. It doesn't have to be one of the options, so never force one in. Their last line must still answer the question that was asked.
 - Everyone else is "right". Their work has no errors at all.
 - Choose the misconception first. A shared student's wrong line must be the direct result of believing it.
-- Only one option may explain the shared students' wrong line. Read the other options before you write. If another one would explain that line just as well, pick a different misconception or question.
+- Prefer a misconception that says exactly what the students believe over a general one such as "Confuses A with B".
+- Only one option may explain the shared students' wrong line. Read the other options before you write. If another one would also explain that line, list it under alsoFits. More than 2 there means you should pick a different misconception or question.
 - A mistake is never a typo, an arithmetic slip or a dropped symbol.
 - Ask ONE short question, the kind a teacher writes on the board. It has one clear, checkable answer that fits in 3 short lines.
 - Every line answers that question and makes sense as something a real student would hand in. Stay on the topic.
@@ -75,6 +77,8 @@ ${avoid.length ? `These questions are already used. Don't repeat them or combine
   });
 
   const tidy = course.id.includes("computer-science") ? (text: string) => text : plain;
+  // A choice that would also be right can't stay on the list, or a teacher could lose points for a good answer.
+  const clear = (list: string[]) => list.filter((o) => o === draft.misconception || !draft.alsoFits.includes(o));
   const key = classKey(
     {
       ...draft,
@@ -82,7 +86,7 @@ ${avoid.length ? `These questions are already used. Don't repeat them or combine
       explanation: tidy(draft.explanation),
       correction: tidy(draft.correction),
       misconception: options ? draft.misconception : plain(draft.misconception).trim(),
-      options: options ?? draft.options.map((o) => plain(o).trim()),
+      options: options ? clear(options) : clear(draft.options).map((o) => plain(o).trim()),
       students: draft.students.map((s) => ({ ...s, lines: s.lines.map(tidy), ownMistake: s.ownMistake && plain(s.ownMistake) })),
     },
     names,
