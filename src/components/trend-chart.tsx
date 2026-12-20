@@ -39,7 +39,7 @@ export function TrendChart({ points }: { points: Point[] }) {
           if (e.key === "ArrowLeft") setActive(Math.max((active ?? last + 1) - 1, 0));
         }}
       >
-        <svg width="100%" height={H} aria-hidden className="block" fontSize="14">
+        <svg viewBox={`0 0 ${width} ${H}`} preserveAspectRatio="xMinYMid" width="100%" height={H} aria-hidden className="block" fontSize="14">
           {[0, 50, 100].map((v) => (
             <g key={v}><line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} stroke="#dcdde8" /><text x={PAD.left - 8} y={y(v) + 5} textAnchor="end" fill="#55567a">{v}</text></g>
           ))}

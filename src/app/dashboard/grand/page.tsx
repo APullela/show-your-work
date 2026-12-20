@@ -46,13 +46,14 @@ export default async function GrandReport() {
             </dl>
           </div>
         </div>
-        <div className="wrap space-y-14 py-12">
+        <div className="dots bg-mark print:bg-white print:bg-none"><Paper />
+        <div className="wrap space-y-5 py-10">
           <ShareReport start={mine} />
-          <section>
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5"><h2 className="text-2xl font-bold">Who&apos;s in this report</h2>{all.length > 0 && <span className="no-print"><PrintButton /></span>}</div>
+          <section className="panel">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-5"><h2 className="text-2xl font-bold">Who&apos;s in this report</h2>{all.length > 0 && <span className="no-print"><PrintButton className="btn btn-quiet" /></span>}</div>
             <ul className="space-y-3">
               {people.map((p) => (
-                <li key={p.id} className="flex min-h-16 items-center gap-4 rounded-2xl border-2 border-ink px-4 py-3">
+                <li key={p.id} className="flex min-h-16 items-center gap-4 rounded-2xl bg-wash px-4 py-3">
                   <Avatar name={p.name} size={44} mood="happy" />
                   <span className="min-w-0 grow"><b className="wrap-anywhere">{p.name}</b>{p.isMe && " (you)"}<span className="block text-base text-soft">{p.results.length} {p.results.length === 1 ? "student" : "students"} helped</span></span>
                   <b className="font-display text-3xl">{p.results.length ? p.total.score : "–"}</b>
@@ -62,11 +63,12 @@ export default async function GrandReport() {
             </ul>
           </section>
           {all.length > 0 && (
-            <div className="grid gap-14 md:grid-cols-2">
-              <section><h2 className="pb-5 text-2xl font-bold">{weak.length ? "Work on these together" : "Score by unit"}</h2><Bars rows={(weak.length ? weak : units).slice(0, 6)} showCourse /></section>
-              <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(all)} /></section>
+            <div className="grid gap-5 md:grid-cols-2">
+              <section className="panel"><h2 className="pb-5 text-2xl font-bold">{weak.length ? "Work on these together" : "Score by unit"}</h2><Bars rows={(weak.length ? weak : units).slice(0, 6)} showCourse /></section>
+              <section className="panel"><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(all)} /></section>
             </div>
           )}
+        </div>
         </div>
       </main>
     </>

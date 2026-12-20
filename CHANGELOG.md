@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Score reports on cards.** Each part of the score report and the grand score report sits on its own white card, on the cut paper. Printed reports are a page shorter, and the score chart no longer runs off the paper.
 - **AI-written classes succeed more often.** Choices that would also be right are taken off the list, and the app waits its turn when the free AI is busy instead of giving up.
 - **Easier to find.** "How it works" is in the menu. Fix my mistakes, the notebook and the worksheet are big cards at the top of the score report. The front page shows the live round and your own lesson much sooner, and each practice tab has an icon.
 - **Cut-paper backgrounds.** Every colored page sits on layers of paper that drift slowly and rise a little under the pencil. Computers that can't draw them keep the plain dots, and people who turn off motion get a still picture.

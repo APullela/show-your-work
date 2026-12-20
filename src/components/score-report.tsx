@@ -29,7 +29,7 @@ type Props = {
   sample?: string;
 };
 
-const ROW = "flex min-h-14 items-center justify-between gap-4 rounded-xl border-2 border-ink px-4 py-2";
+const ROW = "flex min-h-14 items-center justify-between gap-4 rounded-xl border-2 px-4 py-2";
 const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
 
 /** Everything about one teacher's practice so far. */
@@ -75,6 +75,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
             </div>
           </div>
         </div>
+        <div className="dots bg-mark print:bg-white print:bg-none"><Paper />
         {!sample && (
           <nav aria-label="Use your results" className="wrap no-print pt-10">
             <ul className="grid gap-4 md:grid-cols-3">
@@ -91,20 +92,20 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
             </ul>
           </nav>
         )}
-        <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
+        <div className="wrap grid gap-5 py-10 md:grid-cols-2 print:gap-10 print:py-6">
           {change && <ThenAndNow growth={change} />}
-          <section><h2 className="pb-5 text-2xl font-bold">{split ? "Work on these" : "Score by unit"}</h2><Bars rows={first} showCourse /></section>
-          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} /></section>
-          {strong.length > 0 && <section><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}
+          <section className="panel"><h2 className="pb-5 text-2xl font-bold">{split ? "Work on these" : "Score by unit"}</h2><Bars rows={first} showCourse /></section>
+          <section className="panel"><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} /></section>
+          {strong.length > 0 && <section className="panel"><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}
           {sessions.length > 1 && (
-            <section className="min-w-0 print:col-span-2"><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>
+            <section className="panel min-w-0"><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>
           )}
-          <section className="min-w-0 print:col-span-2">
+          <section className="panel min-w-0">
             <h2 className="pb-4 text-2xl font-bold">Attendance</h2>
             <Attendance dates={[...results.map((r) => r.attempt.submittedAt!), ...classes.map((c) => c.createdAt)]} />
           </section>
           {habits && (
-            <section>
+            <section className="panel">
               <h2 className="text-2xl font-bold">How you give feedback</h2>
               <ul className="space-y-4 pt-4">
                 {habits.rows.map((g) => (
@@ -117,24 +118,25 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
               {habits.tip && <p className="mt-5 rounded-xl bg-mark px-4 py-3"><b>Try this next:</b> {habits.tip}</p>}
             </section>
           )}
-          <section className="no-print md:col-span-2">
+          <section className="panel no-print md:col-span-2">
             <h2 className="pb-4 text-2xl font-bold">Badges</h2>
             <Badges list={badges(results, days, classes, fixed)} />
           </section>
-          {classes.length > 0 && <section className="md:col-span-2"><Classes rows={classes} /></section>}
-          <section className="md:col-span-2">
+          {classes.length > 0 && <section className="panel md:col-span-2"><Classes rows={classes} /></section>}
+          <section className="panel md:col-span-2">
             <div className="flex flex-wrap items-end justify-between gap-3 pb-4">
               <div><h2 className="text-2xl font-bold">Practice log</h2><p className="pt-1 text-soft">Each student counts for up to 10 minutes.</p></div>
               <span className="no-print"><PrintButton className="btn btn-quiet" /></span>
             </div>
-            <ul>
+            <ul className="print:grid print:grid-cols-2 print:gap-x-4">
               {[...sessions].reverse().map((s, i) => (
                 <li key={s.id} className={`pb-3 ${i >= 10 ? "hidden print:block" : ""}`}>
-                  {sample ? <div className={ROW}><Session s={s} /></div> : <Link href={`/report/${s.id}`} className={`${ROW} hover:bg-mark`}><Session s={s} /></Link>}
+                  {sample ? <div className={`${ROW} border-line`}><Session s={s} /></div> : <Link href={`/report/${s.id}`} className={`${ROW} border-ink hover:bg-mark`}><Session s={s} /></Link>}
                 </li>
               ))}
             </ul>
           </section>
+        </div>
         </div>
       </main>
     </>

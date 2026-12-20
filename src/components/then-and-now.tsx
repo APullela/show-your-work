@@ -5,12 +5,12 @@ export function ThenAndNow({ growth: { size, harder, rows } }: { growth: Growth 
   const best = [...rows].sort((a, b) => b.now - b.then - (a.now - a.then))[0];
   const gain = best.now - best.then;
   return (
-    <section className="md:col-span-2">
+    <section className="panel md:col-span-2">
       <h2 className="text-2xl font-bold">Then and now</h2>
       <p className="pt-2 text-lg">
         {gain > 0 ? <>You went from {best.then}% to <b>{best.now}%</b> at {best.doing}.</> : "You're holding steady so far."} {harder && "The students got harder to read along the way, too."}
       </p>
-      <ul className="max-w-3xl space-y-5 pt-6">
+      <ul className="space-y-5 pt-6">
         {rows.map(({ label, then, now }) => (
           <li key={label} className="grid items-center gap-x-6 gap-y-1 sm:grid-cols-[13rem_1fr_8rem]">
             <b>{label}</b>
