@@ -160,7 +160,7 @@ export default async function Home() {
             <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
             <p className="pt-5 text-lg">Every question is saved with its answer key: which line is wrong, and why. That&apos;s what your diagnosis is scored against.</p>
             <p className="pt-4 text-lg">The misconceptions you miss come back more often, and the mistakes get harder to see as you improve. Your weak spots page keeps each one until you&apos;ve fixed it.</p>
-            <Link href={start} className="btn mt-7">Try a round</Link>
+            <div className="flex flex-wrap gap-3 pt-7"><Link href={start} className="btn">Try a round</Link><Link href="/how-it-works" className="btn btn-quiet">See how it&apos;s checked</Link></div>
           </div>
           <div>
             <div className="flex justify-center"><Logo3D width={270} /></div>
@@ -175,7 +175,7 @@ export default async function Home() {
       </div>
       </main>
       <footer className="wrap py-8 text-base text-soft">
-        Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project. <Link href="/credits" className="link ml-2">Credits</Link>
+        Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project. <Link href="/how-it-works" className="link ml-2">How it works</Link> <Link href="/credits" className="link ml-2">Credits</Link>
       </footer>
     </>
   );

@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CheckDemo } from "@/components/check-demo";
+import { getTeacher } from "@/lib/auth";
+import seeds from "../../../data/seed-questions.json";
+import classes from "../../../data/class-sets.json";
+
+export const metadata: Metadata = { title: "How it works", description: "How every question gets checked before a teacher sees it, and how scoring works." };
+
+const POINTS = [
+  { points: 35, title: "The right line", text: "Checked against the saved key.", color: "#8ec5ff" },
+  { points: 35, title: "The right idea", text: "Checked against the saved key. If you use your own words, AI checks that they mean the same thing.", color: "#ffab73" },
+  { points: 30, title: "Your feedback", text: "Coached by AI on four goals, listed below.", color: "#7fdfae" },
+];
+const GOALS = ["Let the student do the thinking", "Point at the right step", "Ask a guiding question", "Keep a kind tone"];
+const NEXT = [
+  { title: "What you miss comes back", text: "Ideas and units you get wrong are picked more often. A few easy ones stay in the mix." },
+  { title: "It gets harder", text: "First clear mistakes, then subtle ones, then right answers with wrong reasoning." },
+  { title: "Some work is perfect", text: "Now and then nothing is wrong, so you don't start seeing mistakes that aren't there." },
+];
+
+export default async function HowItWorks() {
+  const start = (await getTeacher()) ? "/setup" : "/today";
+  return (
+    <main>
+      <section className="under-nav dots bg-[#c0aaff]">
+        <div className="wrap py-10 sm:py-14">
+          <h1 className="max-w-3xl text-4xl font-bold sm:text-5xl">Can you trust the answer key?</h1>
+          <p className="max-w-2xl pt-4 pb-10 text-lg">AI makes mistakes too, and not on purpose. So every question it writes has to pass a second AI check that never sees the answer.</p>
+          <CheckDemo />
+          <p className="max-w-2xl pt-9">The starter questions that come with the app get a quick check too, right before they&apos;re first shown. Teachers can report anything that still looks wrong, and a question reported by three teachers with accounts is hidden for everyone.</p>
+        </div>
+      </section>
+      <section className="wrap py-16 lg:py-20">
+        <h2 className="text-4xl font-bold">70 of 100 points come from the answer key</h2>
+        <ul className="grid gap-5 pt-9 md:grid-cols-[35fr_35fr_30fr]">
+          {POINTS.map((p) => (
+            <li key={p.title} className="rounded-2xl border-2 border-ink p-5" style={{ background: p.color }}>
+              <span className="font-display text-5xl font-extrabold">{p.points}</span>
+              <h3 className="pt-2 text-xl font-bold">{p.title}</h3>
+              <p className="pt-1">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 className="pt-10 text-2xl font-bold">The four feedback goals</h3>
+        <ul className="flex flex-wrap gap-3 pt-4">{GOALS.map((g) => <li key={g} className="rounded-xl bg-goodwash px-4 py-2.5 font-bold text-good">{g}</li>)}</ul>
+      </section>
+      <section className="dots border-y-2 border-ink bg-[#8ec5ff]">
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="text-4xl font-bold">How it picks your next student</h2>
+          <ol className="grid gap-6 pt-9 md:grid-cols-3">
+            {NEXT.map((n) => <li key={n.title} className="pop-card bg-white"><h3 className="text-2xl font-bold">{n.title}</h3><p className="pt-2">{n.text}</p></li>)}
+          </ol>
+        </div>
+      </section>
+      <section className="wrap max-w-3xl py-16 text-center lg:py-20">
+        <h2 className="text-4xl font-bold">It still works when the AI is busy</h2>
+        <p className="pt-4 text-lg">{seeds.length} starter students and {classes.length} whole classes are built in, across all 42 AP courses, each with its own key. They were written by AI and haven&apos;t been reviewed by subject experts, so if something looks wrong, trust yourself and report it.</p>
+        <Link href={start} className="btn mt-8 text-lg">Meet a student</Link>
+      </section>
+    </main>
+  );
+}
