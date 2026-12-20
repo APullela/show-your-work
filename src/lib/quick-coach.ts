@@ -14,6 +14,12 @@ function linesNamed(text: string) {
   return named;
 }
 
+/** True if the teacher sends the student to look again at a line, and it isn't the one with the mistake. Praise for another line is fine. */
+export function sendsToWrongLine(text: string, wrongLine: number) {
+  const sent = [...text.matchAll(/\b(?:look(?:ing)?(?:\s+(?:again|closely|carefully|back))?\s+(?:at|over)|(?:re-?)?(?:check|read|think about)|revisit|go back to|redo|fix)\s+(?:your\s+|the\s+)?(?:line|step)\s*#?(\d)\b/gi)].map((m) => Number(m[1]) - 1);
+  return sent.length > 0 && !sent.includes(wrongLine) && !linesNamed(text).includes(wrongLine);
+}
+
 /**
  * A backup for when the AI is busy or out of free requests. It checks the same four goals with simple rules,
  * so a teacher always gets something useful. The page says so when it's used.

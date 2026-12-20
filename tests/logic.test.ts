@@ -4,7 +4,7 @@ import { isAdmin, mayUse } from "../src/lib/access";
 import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
 import { courses, getCourse, getMisconceptions, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
-import { quickCoach, quickReply } from "../src/lib/quick-coach";
+import { quickCoach, quickReply, sendsToWrongLine } from "../src/lib/quick-coach";
 import { recheck } from "../src/lib/recheck";
 import { streak, newBadges, growth, feedbackHabits, minutesOf, timeText, workOn } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
@@ -367,4 +367,9 @@ test("short math stays on one line", () => {
   assert.equal(shown("So 2 × 3 is 6"), "So 2_×_3 is 6");
   assert.equal(shown("Solve 3(x - 2) + 4 = 10"), "Solve 3(x_-_2) + 4 = 10");
   assert.equal(shown("Cells (like skin) divide"), "Cells (like skin) divide");
+});
+
+test("feedback that sends the student to the wrong line is caught", () => {
+  for (const t of ["Nice start. Look at line 2 again. What do you notice?", "Can you check step 1?", "Go back to line 4"]) assert.equal(sendsToWrongLine(t, 2), true, t);
+  for (const t of ["Look at line 3 again.", "Line 1 is great. What happens after that?", "Read line 2, then line 3. Do they agree?", "Look at what happens to the inside.", "Check your work"]) assert.equal(sendsToWrongLine(t, 2), false, t);
 });

@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Wrong line, no tick.** If feedback sends the student back to a line that's fine, "Points to the right step" is never ticked, even if the AI would allow it.
 - **Missing buttons in Safari.** "Practice this unit" now shows in both columns of "Mistakes to expect".
 - **Codes never spell a word.** Live round and sharing codes no longer use vowels.
 - **Formulas stay in one piece.** "(3x² + 1)" no longer splits across two lines on a phone.

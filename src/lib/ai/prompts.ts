@@ -4,7 +4,7 @@ import { levelOf, type Course, type Unit } from "../courses";
 import type { ChatMessage, Coaching, Personality, StudentReply } from "../types";
 import { noteCheck } from "../key-checks";
 import { plain } from "../plain";
-import { quickCoach, quickReply } from "../quick-coach";
+import { quickCoach, quickReply, sendsToWrongLine } from "../quick-coach";
 import { AiUnavailable, ask } from "./client";
 import type { Quick } from "./groq";
 
@@ -278,6 +278,10 @@ ${STUDENT_STYLE}`
   });
   const rubric = result.rubric;
   for (const item of Object.values(rubric)) item.why = plain(item.why);
+  // The saved key settles which line it is, so the AI can't pass feedback that sends the student to another one.
+  if (c.wrongLine !== null && rubric.pointsToStep.met && sendsToWrongLine(c.feedback, c.wrongLine)) {
+    rubric.pointsToStep = { met: false, why: `Next time, point to line ${c.wrongLine + 1}. That's where the thinking goes off track.` };
+  }
   const coaching: Coaching = { rubric, tip: plain(result.tip) };
   const text = "studentReply" in result && typeof result.studentReply === "string" ? plain(result.studentReply).trim() : "";
   return { coaching, studentReply: text && isHelpful(c, coaching) ? { text, understood: true } : null };
