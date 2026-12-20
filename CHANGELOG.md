@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Worksheets work right away.** The worksheet maker starts with three example students, so new teachers and guests can try it and print one.
 - **Small text fixes.** Short math like 2 × 2 stays on one line, Print on Mistakes to expect is a real button, and one physics starter no longer has a second line that sounds wrong.
 - **Practice tabs fit on tablets.** They no longer stick out past the edge on screens about 768 pixels wide.
 - **Backgrounds follow the page.** The big screen in a live round changes color when the first student appears. Before, it kept the old one.
