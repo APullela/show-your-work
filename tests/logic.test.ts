@@ -192,6 +192,10 @@ test("the notebook has one page per misconception and never shows unanswered stu
     ({ attempt: { id, submittedAt: day === null ? null : new Date(day), feedback: id, feedbackScore: score }, question: { courseId: "c", unitNumber: 1, misconception, wrongLine: misconception ? 1 : null, lines: ["a", "b"], prompt, studentName: "Sam", correction: "c", explanation: "e" } }) as unknown as Parameters<typeof notebook>[0][number];
   const pages = notebook([row("old", "Thinks X", 1, 4), row("new", "Thinks X", 5, 2), row("y", "Thinks Y", 3, 1), row("clean", null, 4, 4), row("waiting", "Thinks Z", null, 0)]);
   assert.deepEqual(pages.map((p) => [p.misconception, p.times, p.feedback, p.lineNumber]), [["Thinks X", 2, "old", 2], ["Thinks Y", 1, "y", 2]]);
+  // A whole class shares one page, with everyone in the group on it.
+  const set = classSets[0];
+  const [first] = notebook([row("old", "Thinks X", 1, 4)], [{ attempt: { id: "k", createdAt: new Date(9), feedback: "hi", feedbackScore: 3 }, set }] as unknown as Parameters<typeof notebook>[1]);
+  assert.deepEqual([first.misconception, first.students, first.line], [set.misconception, ["Maya", "Leo", "Zoe"], set.students[0].lines[set.wrongLine]]);
 });
 
 test("a session shows only the badges it earned", () => {

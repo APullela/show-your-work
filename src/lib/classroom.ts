@@ -11,6 +11,7 @@ import { grade } from "./ai/prompts";
 import type { ClassDraft } from "./class-key";
 import { courses, getCourse, getMisconceptions, unitName, type Course } from "./courses";
 import { getDb } from "./db";
+import { listNames } from "./names";
 import { courseHistory, goalsMet, isGuest, mostNeeded, Problem, tryToCreate } from "./practice";
 import { classAttempt, classSet } from "./schema";
 import { classScoreOf } from "./score";
@@ -49,6 +50,17 @@ export async function listClasses(userId: string) {
     // With none left, the one that went worst is the one to do again.
     const next = left[0] ?? all.toSorted((a, b) => best.get(a.id)! - best.get(b.id)!)[0];
     return { course, total: all.length, done: all.length - left.length, next: { id: next.id, prompt: next.prompt, names: next.students.map((x) => x.name), best: best.get(next.id) } };
+  });
+}
+
+/** Every class this teacher has answered, with its key. */
+export async function getClassResults(userId: string) {
+  const db = await getDb();
+  const tried = await db.select().from(classAttempt).where(eq(classAttempt.userId, userId));
+  const written = (await db.select().from(classSet).where(inArray(classSet.id, [...tried.map((a) => a.setId), ""]))).map(asSet);
+  return tried.flatMap((attempt) => {
+    const set = [...starters, ...written].find((s) => s.id === attempt.setId);
+    return set ? [{ attempt, set }] : [];
   });
 }
 
@@ -141,8 +153,6 @@ export async function submitClass(userId: string, answer: { setId: string; picke
   };
 }
 
-const names = new Intl.ListFormat("en", { type: "conjunction" });
-
 async function getClassAttempt(userId: string, attemptId: string) {
   const [row] = await (await getDb()).select().from(classAttempt).where(and(eq(classAttempt.id, attemptId), eq(classAttempt.userId, userId)));
   const s = row && (await find(row.setId, userId));
@@ -161,7 +171,7 @@ function gradeMessage(s: ClassSet, feedback: string, userId: string) {
       wrongLine: s.wrongLine,
       misconception: s.misconception,
       explanation: s.explanation,
-      studentName: names.format(group.map((x) => x.name)),
+      studentName: listNames(group.map((x) => x.name)),
       personality: "careful",
       feedback,
       correction: s.correction,

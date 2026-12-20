@@ -2,6 +2,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useEffectEvent, useState } from "react";
 import type { Entry } from "@/lib/notebook";
+import { listNames } from "@/lib/names";
 import { Avatar } from "./avatar";
 
 type Page = Entry & { context: string; course: string; isCode: boolean };
@@ -10,8 +11,8 @@ function Left({ page }: { page: Page }) {
   return (
     <div className="book-page book-left">
       <p className="text-base text-soft">{page.context}</p>
-      <div className="flex items-center gap-3 pt-4"><Avatar name={page.student} size={52} mood="confused" /><p><b>{page.student}</b><span className="block text-base leading-snug text-soft">{page.prompt}</span></p></div>
-      <p className="pt-6 text-base font-bold">Line {page.lineNumber} of their work</p>
+      <div className="flex items-center gap-3 pt-4"><span className="flex shrink-0 -space-x-5">{page.students.map((n) => <Avatar key={n} name={n} size={52} mood="confused" />)}</span><p><b>{listNames(page.students)}</b><span className="block text-base leading-snug text-soft">{page.prompt}</span></p></div>
+      <p className="pt-6 text-base font-bold">Line {page.lineNumber} of {page.students.length > 1 ? `${page.students[0]}’s` : "their"} work</p>
       <p className={`mt-2 rounded-lg bg-penwash px-4 py-3 leading-snug ${page.isCode ? "hand-code" : "hand-quick text-xl"}`}>{page.line}</p>
       {page.correction && <><p className="pt-5 text-base font-bold">What&apos;s right</p><p className={`mt-2 rounded-lg bg-goodwash px-4 py-3 leading-snug ${page.isCode ? "hand-code" : "hand-quick text-xl"}`}>{page.correction}</p></>}
     </div>

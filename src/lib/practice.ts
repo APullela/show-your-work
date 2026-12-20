@@ -217,6 +217,7 @@ function toPublic(row: typeof attempt.$inferSelect, q: QuestionRow, total: numbe
     lines: q.lines,
     options: [...q.options].sort(),
     isCode: q.courseId.includes("computer-science"),
+    canRead: !q.courseId.includes("computer-science") && course.category !== "World Languages and Cultures",
     note: row.note,
   };
 }

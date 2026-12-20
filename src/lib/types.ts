@@ -31,6 +31,8 @@ export type PublicQuestion = {
   lines: string[];
   options: string[];
   isCode: boolean;
+  /** Can be read aloud in English: code and other languages can't */
+  canRead: boolean;
   note: QuestionNote | null;
 };
 

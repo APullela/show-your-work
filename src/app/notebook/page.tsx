@@ -4,7 +4,9 @@ import { AccountNeeded } from "@/components/account-needed";
 import { FlipBook } from "@/components/flip-book";
 import { PrintButton } from "@/components/print-button";
 import { requireTeacher } from "@/lib/auth";
+import { getClassResults } from "@/lib/classroom";
 import { getCourse, unitName } from "@/lib/courses";
+import { listNames } from "@/lib/names";
 import { notebook } from "@/lib/notebook";
 import { getResults } from "@/lib/practice";
 
@@ -13,7 +15,7 @@ export const metadata: Metadata = { title: "My notebook" };
 export default async function Notebook() {
   const teacher = await requireTeacher();
   if (teacher.isGuest) return <AccountNeeded />;
-  const pages = notebook(await getResults(teacher.id)).map((e) => {
+  const pages = notebook(...(await Promise.all([getResults(teacher.id), getClassResults(teacher.id)]))).map((e) => {
     const course = getCourse(e.courseId)!;
     return { ...e, course: course.name, context: `${course.name} · ${unitName(course, e.unitNumber)}`, isCode: e.courseId.includes("computer-science") };
   });
@@ -33,7 +35,7 @@ export default async function Notebook() {
             <li key={p.id} className="border-b border-ink pb-4">
               <b className="text-lg">{p.misconception}</b>
               <p className="text-base text-soft">{p.context}</p>
-              <p><b>{p.student} wrote:</b> {p.line}</p>
+              <p><b>{listNames(p.students)} wrote:</b> {p.line}</p>
               {p.correction && <p><b>What&apos;s right:</b> {p.correction}</p>}
               <p>{p.explanation}</p>
               {p.feedback && <p><b>You wrote back:</b> {p.feedback}</p>}

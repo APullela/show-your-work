@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { post } from "@/lib/client";
+import { listNames } from "@/lib/names";
 import { MAX_RETRIES, type ClassResult, type Coaching, type PublicClass, type Retry } from "@/lib/types";
 import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
@@ -12,7 +13,6 @@ import { AnotherClass } from "./new-class";
 import { TryAgain } from "./try-again";
 
 type Step = "sort" | "name" | "feedback" | "result";
-const list = new Intl.ListFormat("en", { type: "conjunction" });
 
 /** Five answers to one question. The sixth tile always holds the next thing to do. */
 export function ClassRoom({ question, isGuest }: { question: PublicClass; isGuest: boolean }) {
@@ -119,7 +119,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
             )}
             {step === "name" && (
               <>
-                <h2 className="text-2xl font-bold">What do {list.format([...picked].sort().map(nameOf))} misunderstand?</h2>
+                <h2 className="text-2xl font-bold">What do {listNames([...picked].sort().map(nameOf))} misunderstand?</h2>
                 <ul className="space-y-2 pt-4">
                   {question.options.map((o) => (
                     <li key={o}><button onClick={() => { setMisconception(o); go("feedback"); }} className="min-h-12 w-full rounded-xl border-2 border-ink px-4 py-2.5 text-left leading-snug transition-colors hover:bg-mark">{o}</button></li>
@@ -143,7 +143,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                   {solved && <Confetti />}
                   <h2 className="text-3xl font-bold">{solved ? "You read the whole class!" : result.sorted === 5 ? "You found the group" : result.misconceptionCorrect ? "You named the right idea" : "This class was tricky"}</h2>
                   <ul className="space-y-2 pt-4">
-                    <li className="flex gap-3"><Tick ok={result.sorted === 5} /><b>{list.format(group.map(nameOf))} belong together.</b></li>
+                    <li className="flex gap-3"><Tick ok={result.sorted === 5} /><b>{listNames(group.map(nameOf))} belong together.</b></li>
                     <li className="flex gap-3"><Tick ok={result.misconceptionCorrect} /><b>{result.misconception}.</b></li>
                   </ul>
                   <p className="pt-3">{result.explanation}</p>

@@ -1,6 +1,7 @@
 "use client";
 import type { AnswerResult, Mood, Personality } from "@/lib/types";
 import { Scribble } from "./scribble";
+import { useReadAloud } from "./read-aloud";
 import { Avatar } from "./avatar";
 
 type Props = {
@@ -9,6 +10,7 @@ type Props = {
   prompt: string;
   lines: string[];
   isCode: boolean;
+  canRead?: boolean;
   mood?: Mood;
   selected?: number | null;
   /** Lines a hint has ruled out */
@@ -21,7 +23,8 @@ const handFor = (personality: Personality, isCode: boolean) =>
   isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
 
 /** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
-export function WorkSheet({ studentName, personality, prompt, lines, isCode, mood, selected = null, cleared = [], onSelect, result }: Props) {
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result }: Props) {
+  const { reading, button } = useReadAloud(studentName, lines);
   return (
     <article className="sheet" aria-label={`${studentName}'s work`}>
       <header className="flex items-start gap-3 pb-4">
@@ -30,6 +33,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, moo
           <p><b>{studentName}</b> <span className="text-soft">· {personality}</span></p>
           <p className="whitespace-pre-line text-lg leading-snug font-bold">{prompt}</p>
         </div>
+        {canRead && button}
       </header>
       <ol className={`${handFor(personality, isCode)} text-[1.3rem] leading-snug`}>
         {lines.map((line, i) => {
@@ -38,6 +42,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, moo
           const text = (
             <>
               <span className="absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft" aria-hidden>{i + 1}</span>
+              {reading === i && <span className="absolute inset-x-0 inset-y-1 rounded bg-goodwash" />}
               {selected === i && <span className="highlight absolute inset-x-0 inset-y-1 rounded bg-desk/70" />}
               <span className={`relative ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`}>{line}</span>
               {fine && <span className="tick-in relative ml-auto grid size-7 shrink-0 place-items-center rounded-full bg-good text-white" aria-hidden><svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l5 5L19 7" /></svg></span>}
