@@ -1712,7 +1712,7 @@
    "Thinks only lab experiments count as research"
   ],
   "explanation": "This question is too broad and has an obvious answer. A research question needs a specific group and something that can be measured.",
-  "correction": "Does phone use after 10 p.m. change how long 11th graders at my school sleep?"
+  "correction": "Do 11th graders at my school who use a phone after 10 p.m. sleep less?"
  },
  {
   "id": "seed-ap-research-2",
@@ -4087,7 +4087,7 @@
   "difficulty": 2,
   "studentName": "Micah",
   "personality": "careful",
-  "prompt": "昨天你用手机做了什么?(What did you do on your phone yesterday?)",
+  "prompt": "昨天你用手机做了什么？(What did you do on your phone yesterday?)",
   "lines": [
    "昨天我用手机看了一部电影。",
    "我也给妈妈打了电话。",
@@ -4191,7 +4191,7 @@
   "difficulty": 1,
   "studentName": "Cal",
   "personality": "rushed",
-  "prompt": "Warum ist deine Familie dir wichtig? (Why is your family important to you?)",
+  "prompt": "Warum ist dir deine Familie wichtig? (Why is your family important to you?)",
   "lines": [
    "Meine Familie ist groß.",
    "Sie ist mir wichtig, weil sie hilft mir immer.",
@@ -4841,12 +4841,12 @@
   "difficulty": 4,
   "studentName": "Emory",
   "personality": "anxious",
-  "prompt": "Name the chord with the notes E, G and C, with E in the bass.",
+  "prompt": "Name the chord with the notes F, A and D, with F in the bass.",
   "lines": [
-   "I stacked the notes in thirds and got C, E, G.",
-   "So the root is C even though E is at the bottom.",
-   "It's a C major chord.",
-   "E is the third, so it's in first inversion."
+   "I stacked the notes in thirds and got D, F, A.",
+   "So the root is D even though F is at the bottom.",
+   "It's a D minor chord.",
+   "F is the third, so it's in first inversion."
   ],
   "wrongLine": null,
   "misconception": null,
@@ -5387,11 +5387,11 @@
   "difficulty": 4,
   "studentName": "Elodie",
   "personality": "careful",
-  "prompt": "你周末做了什么?(What did you do on the weekend?)",
+  "prompt": "你周末做了什么？(What did you do on the weekend?)",
   "lines": [
    "星期六我去了图书馆。",
    "我在那儿看了两本书。",
-   "星期天我没去学校,因为学校不上课。",
+   "星期天我没去学校，因为学校不上课。",
    "我在家帮妈妈做饭。"
   ],
   "wrongLine": null,
@@ -6245,7 +6245,7 @@
   "difficulty": 2,
   "studentName": "Hester",
   "personality": "careful",
-  "prompt": "Predict a height of 80 cm at age 2 and 88 cm at age 3. The line is height = 64 + 8(age). What does it say for age 40?",
+  "prompt": "A child is 80 cm tall at age 2 and 88 cm at age 3. The line through those points is height = 64 + 8(age). What does it say for age 40?",
   "lines": [
    "At age 2 it gives 64 + 16 = 80 cm.",
    "At age 3 it gives 64 + 24 = 88 cm.",
@@ -6427,7 +6427,7 @@
   "difficulty": 2,
   "studentName": "Margot",
   "personality": "careful",
-  "prompt": "你的朋友在做什么?(What is your friend doing?)",
+  "prompt": "你的朋友在做什么？(What is your friend doing?)",
   "lines": [
    "我的朋友叫小明。",
    "他喜欢看书。",
