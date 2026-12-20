@@ -117,7 +117,7 @@ export default async function Home() {
           <div>
             <h2 className="text-4xl font-bold">Then take on a whole class</h2>
             <p className="pt-4 text-lg">Five students answer the same question, and some of them share one wrong idea. Find them, and help them all with one message.</p>
-            <Link href={teacher ? "/class" : "/login"} className="btn btn-quiet mt-6">See the classes</Link>
+            <Link href="/class" className="btn btn-quiet mt-6">See the classes</Link>
           </div>
           <ClassTeaser />
         </div>

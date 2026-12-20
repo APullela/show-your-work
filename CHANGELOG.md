@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **How a live round goes.** The Live round page shows it in three small pictures.
 - **See what a reply leads to.** On the front page, the empty panel next to Jordan's work now shows what you'll see, including "One week later". Cards under "More ways to practice" have the same solid shadow as other buttons.
 - **Wrong line, no tick.** If feedback sends the student back to a line that's fine, "Points to the right step" is never ticked, even if the AI would allow it.
 - **Missing buttons in Safari.** "Practice this unit" now shows in both columns of "Mistakes to expect".
