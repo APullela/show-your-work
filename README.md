@@ -54,7 +54,6 @@ It matters, too. In a 2013 study of 181 middle school science teachers and 9,556
 2. **Find the line** where the student's thinking goes wrong, or say there's no mistake.
 3. **Name the misconception**, from a list or in your own words.
 4. **Write feedback.** You get coaching, and the student replies in character. Good feedback gets them unstuck, and vague feedback leaves them confused.
-
 5. **Keep talking if you want.** Send the student up to six more messages. This is for practice and doesn't change your score.
 
 **Stuck?** A hint rules out some of the lines that are fine. It doesn't lower your score, but your report notes it. **Question looks wrong?** Report it and you won't see it again. Once three teachers with accounts report the same question, nobody sees it.
@@ -151,7 +150,7 @@ Import the repo in Vercel, connect a Postgres database (which sets `DATABASE_URL
 
 - Login uses [Better Auth](https://better-auth.com), with Argon2 password hashing, httpOnly cookies and rate-limited sign-in.
 - Answer keys stay on the server until an answer is submitted.
-- Every query for a teacher's work is limited to the signed-in teacher. The one exception is the admin page.
+- Every query for a teacher's work is limited to the signed-in teacher. The two exceptions are the admin page, and scores a teacher chose to share with a code.
 - `/admin` lists every registered account with its scores and progress. It opens only for emails in `ADMIN_EMAILS` (or `EMAIL_USER` if that's empty) that have been confirmed with a code. Everyone else gets "page not found". It never loads passwords, feedback or chats.
 - Daily caps on AI requests, per person and overall, limit spending.
 
