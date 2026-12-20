@@ -2,6 +2,8 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Larger on a big screen.** On wide monitors and projectors, everything grows to fill the space. Laptops, tablets and phones look the same as before.
+- **Joining comes first on phones.** On the live round page, the code boxes are at the top of a phone screen, and long button text is centered.
 - **An example before the warm-up.** The start screen shows one finished card and your best score so far.
 - **Empty pages show what's coming.** Before you help anyone, the score report page shows a small sample report, weak spots shows an example list, and the grand score report no longer says 0 out of 100.
 - **The notebook is never empty.** New teachers and guests see three example pages they can turn. Their own pages replace them.

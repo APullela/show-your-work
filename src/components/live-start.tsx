@@ -47,7 +47,7 @@ export function LiveStart({ canHost, courses }: { canHost: boolean; courses: { i
         )}
         {error && <p role="alert" className="pt-4 font-bold text-pen">{error}</p>}
       </section>
-      <section className="pop-card bg-mark sm:p-7">
+      <section className="pop-card bg-mark max-md:order-first sm:p-7">
         <h2 className="text-2xl font-bold">Join one</h2>
         <p className="pt-1">No account needed. The code is on the big screen.</p>
         <form className="space-y-5 pt-5" onSubmit={(e) => { e.preventDefault(); router.push(`/live/${code}`); }}>

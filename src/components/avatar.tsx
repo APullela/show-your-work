@@ -12,7 +12,7 @@ export function Avatar({ name, mood = "neutral", size = 56 }: { name: string; mo
   const style = (hash >>> 6) % 3;
   const mouth = { neutral: "M27 41h10", confused: "M26 42q3-3 6 0t6 0", happy: "M25 39q7 8 14 0" }[mood];
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden className="shrink-0 rounded-full">
+    <svg viewBox="0 0 64 64" style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }} aria-hidden className="shrink-0 rounded-full">
       <rect width="64" height="64" fill="#fff0a8" />
       {style === 1 && <path d="M14 30q0-20 18-20t18 20v18H14z" fill={hair} />}
       <path d="M10 66q0-16 22-16t22 16z" fill={SHIRT[(hash >>> 9) % 5]} />
