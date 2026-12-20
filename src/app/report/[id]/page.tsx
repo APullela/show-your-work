@@ -66,28 +66,29 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           </div>
         </div>
 
-        <section className="wrap"><div className="flex flex-wrap items-center justify-between gap-6 border-b-2 border-line py-8">
+        <div className="dots bg-mark print:bg-white print:bg-none"><Paper /><div className="wrap space-y-5 py-10 print:space-y-8 print:py-6">
+        <section className="panel"><div className="flex flex-wrap items-center justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="text-2xl font-bold">What to practice next</h2>
             <p className="pt-1">{run.mode === "fix" && <b className="block pb-1">You fixed {fixed} of {results.length} {results.length === 1 ? "mistake" : "mistakes"}. </b>}{focus === null ? "You did well across the board. Keep going and the mistakes will get harder to spot." : `${unitName(course, focus)} is a good place to focus next.`}</p>
           </div>
-          <div className="no-print flex flex-wrap items-center gap-6">
+          <div className="no-print flex flex-wrap items-center gap-3">
             <AgainButton courseId={course.id} unitNumber={focus ?? run.unitNumber}>{focus === null ? "Keep practicing" : "Practice this unit"}</AgainButton>
             {emailEnabled() && <EmailReport practiceId={id} confirmed={teacher.confirmed} />}
-            <PrintButton />
+            <PrintButton className="btn btn-quiet" />
           </div>
           </div>
         </section>
 
-        <section className="wrap grid gap-12 py-10 md:grid-cols-2">
-          <div><h2 className="pb-5 text-2xl font-bold">Score by {course.unitLabel.toLowerCase()}</h2><Bars rows={units} /></div>
-          <div><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} />{missed.length > 0 && <p className="no-print flex flex-wrap gap-2.5 pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link><Link href="/notebook" className="link">Open my notebook</Link></p>}</div>
+        <section className="grid gap-5 md:grid-cols-2 print:gap-10">
+          <div className="panel"><h2 className="pb-5 text-2xl font-bold">Score by {course.unitLabel.toLowerCase()}</h2><Bars rows={units} /></div>
+          <div className="panel"><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} />{missed.length > 0 && <p className="no-print flex flex-wrap gap-2.5 pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link><Link href="/notebook" className="link">Open my notebook</Link></p>}</div>
         </section>
 
-        <section className="wrap pb-16">
-          <h2 className="pb-2 text-2xl font-bold">Each student</h2>
+        <section className="panel">
+          <h2 className="pb-4 text-2xl font-bold">Each student</h2>
           {results.map(({ attempt: a, question: q }) => (
-            <details key={a.id} className="group pb-3">
+            <details key={a.id} className="group pb-3 last:pb-0">
               <summary className="flex min-h-16 list-none items-center gap-3 rounded-xl border-2 border-ink px-4 py-3 print:min-h-0 print:py-1 hover:bg-mark [&::-webkit-details-marker]:hidden">
                 <Tick ok={Boolean(a.lineCorrect && a.misconceptionCorrect)} label={a.lineCorrect && a.misconceptionCorrect ? "Solved" : "Worth another look"} />
                 <span className="min-w-0 grow"><b>{q.studentName}</b><span className="block text-base text-soft">{q.misconception ?? "No mistake"}</span></span>
@@ -110,6 +111,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
             </details>
           ))}
         </section>
+        </div></div>
       </main>
     </>
   );

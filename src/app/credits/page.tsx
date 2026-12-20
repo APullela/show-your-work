@@ -92,9 +92,9 @@ export default function Credits() {
             <a href="/show-your-work-credits.pdf" download className="btn glow no-print">Download as PDF</a>
           </div>
         </div>
-        <div className="wrap space-y-12 py-12 print:space-y-7 print:py-7">
+        <div className="dots bg-mark print:bg-white print:bg-none"><Paper /><div className="wrap space-y-5 py-10 print:space-y-7 print:py-7">
           {SECTIONS.map((s) => (
-            <section key={s.title} className="grid gap-x-10 gap-y-5 md:grid-cols-[15rem_1fr]">
+            <section key={s.title} className="panel grid gap-x-10 gap-y-5 md:grid-cols-[15rem_1fr]">
               <h2 className="self-start rounded-2xl px-5 py-4 text-2xl font-bold" style={{ background: s.color }}>{s.title}</h2>
               <ul className="divide-y-2 divide-line">
                 {s.items.map((c) => (
@@ -106,11 +106,11 @@ export default function Credits() {
               </ul>
             </section>
           ))}
-          <section className="grid gap-x-10 gap-y-5 md:grid-cols-[15rem_1fr]">
+          <section className="panel grid gap-x-10 gap-y-5 md:grid-cols-[15rem_1fr]">
             <h2 className="self-start rounded-2xl bg-[#ffab73] px-5 py-4 text-2xl font-bold">Notes</h2>
             <ul className="list-disc space-y-3 pl-5 md:pt-3">{NOTES.map((n) => <li key={n}>{n}</li>)}</ul>
           </section>
-        </div>
+        </div></div>
       </main>
     </>
   );

@@ -129,6 +129,8 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .panel { border-radius: var(--radius-3xl); background: #fff; padding: 1.5rem 1.25rem; box-shadow: var(--shadow-lg); }
   @media (min-width: 640px) { .panel { padding: 1.75rem 2rem; } }
 
+  .panel .sheet { border: 1px solid var(--color-line); box-shadow: var(--shadow-md); }
+
   /* A bright card with a solid shadow, like a sticker */
   .pop-card { border: 2px solid var(--color-ink); border-radius: var(--radius-3xl); padding: 1.5rem; box-shadow: -6px 6px 0 var(--color-ink); }
 
@@ -213,7 +215,7 @@ main { overflow-x: clip; }
   .sheet { box-shadow: none; border: 1px solid #999; }
   .panel { box-shadow: none; padding: 0; border-radius: 0; }
   h2 { break-after: avoid; }
-  article, tr, li, .panel svg, .panel p { break-inside: avoid; }
+  article, details, tr, li, .panel svg, .panel p { break-inside: avoid; }
   /* Paper can't wait for an animation to finish, so everything is in its final place. */
   *, ::before, ::after { animation: none !important; transition: none !important; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
