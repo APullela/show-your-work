@@ -41,8 +41,8 @@ export function LiveStart({ canHost, courses }: { canHost: boolean; courses: { i
           </form>
         ) : (
           <>
-            <Link href="/login?mode=signup" className="btn mt-5 w-full">Create a free account to start</Link>
-            <p className="pt-4">Already have one? <Link href="/login?mode=login" className="link">Log in</Link></p>
+            <Link href="/login?mode=signup&next=/live" className="btn mt-5 w-full">Create a free account to start</Link>
+            <p className="pt-4">Already have one? <Link href="/login?mode=login&next=/live" className="link">Log in</Link></p>
           </>
         )}
         {error && <p role="alert" className="pt-4 font-bold text-pen">{error}</p>}

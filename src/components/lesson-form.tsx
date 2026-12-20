@@ -6,6 +6,7 @@ import { post } from "@/lib/client";
 import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
 import { Scribble } from "./scribble";
+import { WorkSheet } from "./work-sheet";
 
 type Course = { id: string; name: string; category: string; units: { number: number; title: string }[] };
 type Lesson = { courseId: string; unitNumber: number; question: string; context: string; students: string[] };
@@ -115,9 +116,21 @@ export function LessonForm({ courses, lessons, recent }: { courses: Course[]; le
 
 export function LessonNeedsAccount() {
   return (
-    <div className="pop-card mt-8 max-w-xl bg-white">
-      <p className="text-lg">This comes with a free account, so your questions stay saved and private.</p>
-      <Link href="/login?save=1" className="btn mt-5">Create a free account</Link>
+    <div className="grid items-start gap-x-14 gap-y-10 pt-8 lg:grid-cols-2">
+      <div className="pop-card bg-white">
+        <h2 className="text-2xl font-bold">Try it with your question</h2>
+        <p className="pt-2 text-lg">This comes with a free account, so your questions stay saved and private.</p>
+        <Link href="/login?save=1&next=/my-lesson" className="btn mt-6">Create a free account</Link>
+      </div>
+      <section>
+        <h2 className="pb-3 text-2xl font-bold">What you&apos;d get back</h2>
+        <WorkSheet
+          studentName="Theo" personality="rushed" prompt={EXAMPLES[0].question} isCode={false}
+          lines={["2 times the parentheses is 2x + 3.", "So 2x + 3 = 14, and 2x = 11.", "x = 5.5"]}
+          result={{ wrongLine: 0, correction: "2(x + 3) = 2x + 6, so x = 4." }}
+        />
+        <p className="pt-4">You&apos;d find that line yourself, then tell Theo what to look at.</p>
+      </section>
     </div>
   );
 }

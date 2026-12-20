@@ -23,7 +23,7 @@ function useNewClass() {
   const note = (
     <div aria-live="polite">
       {busy && <p className="pt-3 text-base text-soft">Getting your class ready. A new one can take up to a minute.</p>}
-      {problem && <p className="mt-3 rounded-lg bg-penwash px-4 py-3 font-bold">{problem.text} {problem.account && <Link href="/login?save=1" className="link">Create a free account</Link>}</p>}
+      {problem && <p className="mt-3 rounded-lg bg-penwash px-4 py-3 font-bold">{problem.text} {problem.account && <Link href="/login?save=1&next=/class" className="link">Create a free account</Link>}</p>}
     </div>
   );
   return { busy, open, note };
@@ -52,7 +52,7 @@ export function WriteClass({ groups, isGuest }: { groups: [category: string, cou
           <p className="pt-2 text-soft">AI writes five new students for any course. A second check makes sure the answer key is right.</p>
         </div>
         {isGuest ? (
-          <Link href="/login?save=1" className="btn lg:justify-self-end">Create a free account to use this</Link>
+          <Link href="/login?save=1&next=/class" className="btn lg:justify-self-end">Create a free account to use this</Link>
         ) : (
           <form className="flex gap-3 max-sm:flex-col" onSubmit={(e) => { e.preventDefault(); void open(courseId, true); }}>
             <select aria-label="Course" required value={courseId} disabled={busy} onChange={(e) => setCourseId(e.target.value)} className="field min-w-0 grow">

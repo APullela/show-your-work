@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Your account" };
 
 export default async function Account() {
   const teacher = await requireTeacher("/account");
-  if (teacher.isGuest) redirect("/login?save=1");
+  if (teacher.isGuest) redirect("/login?save=1&next=/account");
   return (
     <>
       <main className="under-nav dots grow bg-mark px-5 py-10 sm:py-14"><Paper />

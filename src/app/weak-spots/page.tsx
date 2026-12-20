@@ -87,7 +87,7 @@ export default async function WeakSpots() {
                   <h2 className="text-3xl font-bold">New questions made for you</h2>
                   <div className="pop-card mt-6 max-w-xl bg-white">
                     <p className="text-lg">With a free account, AI writes new students aimed at your lowest units. As a guest you get the starter questions.</p>
-                    <Link href="/login?save=1" className="btn mt-5">Create a free account</Link>
+                    <Link href="/login?save=1&next=/weak-spots" className="btn mt-5">Create a free account</Link>
                   </div>
                 </section>
               )}

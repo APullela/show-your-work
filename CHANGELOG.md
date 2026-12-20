@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **See "My lesson" before signing up.** Guests now see an example of a question and what a student did with it. After signing up from a page, you come back to that page.
 - **Sign up without scrolling.** On a short laptop screen, the whole sign-up form now fits, button included.
 - **Fits the smallest phones.** The menu and student cards no longer run over the edge at 320 pixels wide.
 - **How a live round goes.** The Live round page shows it in three small pictures.
