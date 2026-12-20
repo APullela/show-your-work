@@ -14,6 +14,10 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 
 ![The practice screen: a student's handwritten calculus work next to a list of possible misconceptions](docs/practice.png)
 
+![One week later: the student was only given the answer, so the same mistake is back](docs/later.png)
+
+![A live round: the results on the big screen, and one person's phone next to it](docs/live.png)
+
 ![How each AI question is checked: AI writes the work and the key, a second check works without the key, and the question is saved only if they agree](docs/check.png)
 
 ![Whole-class mode: five students answer the same question, and two are picked as sharing a wrong idea](docs/class.png)
