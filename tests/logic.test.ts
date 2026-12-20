@@ -14,6 +14,7 @@ import { crowd, dayAround, studentOfTheDay } from "../src/lib/today";
 import { overallEmail, sessionEmail } from "../src/lib/report-email";
 import type { Result } from "../src/lib/practice";
 import { askJordan } from "../src/lib/jordan";
+import { isPolite } from "../src/lib/polite";
 import { deal, SUBJECTS } from "../src/lib/warm-up";
 import { outcomeOf } from "../src/lib/later";
 import weekLater from "../data/week-later.json";
@@ -147,6 +148,11 @@ test("every ready-made student with a mistake has a question for a week later", 
     assert.notEqual(next.prompt, q.prompt, q.id);
     assert.notEqual(next.right, next.wrong, q.id);
   }
+});
+
+test("rude words stay off the big screen, and normal feedback gets through", () => {
+  for (const t of ["Nice start, you idiot. Look at line 2?", "Good sh1t on line 1!", "f.u.c.k line 2", "Great! See www.x.com", "This is dumb"]) assert.equal(isPolite(t), false, t);
+  for (const t of ["Nice start! What class of number is on line 2?", "Great work. Can you assess line 3 again?", "Is 1/2 + 1/3 more than 2/5? Check line 1!", "What did Dickens mean in line 2?", "What does the Titanic passage say?", "Good try. Look at x = 4 - 5 again.", "Is a 5 in the tens place 50 or 5?"]) assert.equal(isPolite(t), true, t);
 });
 
 test("warm-up cards always include the right answer, and nobody comes back early", () => {

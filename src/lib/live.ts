@@ -6,6 +6,7 @@ import { getCourse, isAP, unitName } from "./courses";
 import { getDb } from "./db";
 import type { LiveState } from "./live-types";
 
+import { isPolite } from "./polite";
 import { Problem } from "./practice";
 import { quickCoach } from "./quick-coach";
 import { liveAnswer, livePlayer, liveRoom } from "./schema";
@@ -111,8 +112,8 @@ export async function liveState(code: string, player?: string): Promise<LiveStat
     result: q && room.shown && !room.done ? {
       wrongLine: q.wrongLine, correction: q.correction, misconception: q.misconception, explanation: q.explanation,
       picks: [...q.lines.keys(), null].map((line) => ({ line, count: answers.filter((a) => a.line === line).length })),
-      // Only feedback that meets most of the goals goes on the big screen, which also keeps out jokes.
-      words: [...new Set(answers.filter((a) => count4(a.met) >= 3).sort((a, b) => count4(b.met) - count4(a.met)).map((a) => a.feedback!))].slice(0, 3),
+      // Only feedback that meets most of the goals goes on the big screen, which also keeps out jokes. Rude words never do.
+      words: [...new Set(answers.filter((a) => count4(a.met) >= 3 && isPolite(a.feedback!)).sort((a, b) => count4(b.met) - count4(a.met)).map((a) => a.feedback!))].slice(0, 3),
     } : null,
     summary: room.done ? {
       rows: played.map((s, i) => { const here = answers.filter((a) => a.step === i); return { name: s.studentName, prompt: s.prompt, right: here.filter((a) => a.line === s.wrongLine).length, total: here.length }; }),

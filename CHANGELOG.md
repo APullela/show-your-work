@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Safer live round.** Feedback with rude words or links never goes on the big screen. A slow connection can no longer undo "Sent!" on a phone for a moment.
 - **60-second warm-up.** Read a wrong line and pick the idea behind it. Play against the clock or take your time. No account needed.
 - **Friendlier login.** Three students peek over the form, and cover their eyes while you type your password.
 - **Why it matters.** The front page and How it works share a study of 181 teachers and 9,556 students, with a link.

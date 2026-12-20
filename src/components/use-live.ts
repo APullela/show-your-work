@@ -13,7 +13,7 @@ export function useLive(code: string, first: LiveState | null, player?: string) 
       if (document.hidden) return;
       const next = await fetch(`/api/live/${code}${player ? `?player=${player}` : ""}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) as LiveState | null;
       // An old reply must not move the round backwards.
-      if (here && next) setState((s) => (s && (next.step < s.step || (next.step === s.step && s.shown && !next.shown)) ? s : next));
+      if (here && next) setState((s) => (s && !next.done && (next.step < s.step || (next.step === s.step && ((s.shown && !next.shown) || (s.me?.answer && !next.me?.answer)))) ? s : next));
     };
     const timer = setInterval(look, 2000);
     document.addEventListener("visibilitychange", look);
