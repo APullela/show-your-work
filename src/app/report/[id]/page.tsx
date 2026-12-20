@@ -82,13 +82,13 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           <h2 className="pb-2 text-2xl font-bold">Each student</h2>
           {results.map(({ attempt: a, question: q }) => (
             <details key={a.id} className="group pb-3">
-              <summary className="flex min-h-16 list-none items-center gap-3 rounded-xl border-2 border-ink px-4 py-3 hover:bg-mark [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-16 list-none items-center gap-3 rounded-xl border-2 border-ink px-4 py-3 print:min-h-0 print:py-1 hover:bg-mark [&::-webkit-details-marker]:hidden">
                 <Tick ok={Boolean(a.lineCorrect && a.misconceptionCorrect)} label={a.lineCorrect && a.misconceptionCorrect ? "Solved" : "Worth another look"} />
                 <span className="min-w-0 grow"><b>{q.studentName}</b><span className="block text-base text-soft">{q.misconception ?? "No mistake"}</span></span>
                 <b>{scoreOf(a)}</b>
                 <span className="no-print text-soft transition-transform group-open:rotate-180" aria-hidden>▾</span>
               </summary>
-              <div className="grid gap-8 pt-3 pb-10 lg:grid-cols-2">
+              <div className="grid gap-8 pt-3 pb-10 lg:grid-cols-2 print:grid-cols-2 print:gap-5 print:pb-5 print:[zoom:0.7]">
                 <WorkSheet {...q} personality={q.personality as Personality} isCode={q.courseId.includes("computer-science")} result={q} />
                 <div className="space-y-5">
                   <p>{q.explanation}</p>
@@ -96,7 +96,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
                   {a.firstTry && <p><b>Your first try ({a.firstTry.score} of 4):</b> {a.firstTry.feedback}</p>}
                   <p><b>{a.firstTry ? `Your improved feedback (${a.feedbackScore} of 4)` : "Your feedback"}:</b> {a.feedback}</p>
                   {a.coaching && <CoachingCard coaching={a.coaching} clean={q.wrongLine === null} />}
-                  {q.source === "seed" && <SendStudent id={q.id} name={q.studentName} />}
+                  {q.source === "seed" && <div className="no-print"><SendStudent id={q.id} name={q.studentName} /></div>}
                   {a.studentReply && <ChatLog name={q.studentName} messages={[{ from: "student", ...a.studentReply }, ...a.chat]} />}
                   {a.later && a.coaching && a.later.outcome === outcomeOf(a.coaching, a.chat) && <p className={`rounded-xl px-4 py-3 ${a.later.outcome === "stuck" ? "bg-goodwash" : "bg-mark"}`}><b>One week later:</b> {whyOf(a.later.outcome, q.studentName)} <span className="text-soft">New question: {a.later.prompt}</span></p>}
                 </div>

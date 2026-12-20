@@ -29,7 +29,7 @@ export function CoachingCard({ coaching, clean, before }: { coaching: Coaching; 
         </p>
       )}
       <div className="flex items-center gap-3 pb-4">
-        <LiquidHeart met={met} />
+        <span className="print:hidden"><LiquidHeart met={met} /></span>
         <p className="text-lg font-bold">{met === 4 ? "This would really help a student" : met >= 2 ? "Nice work. Here's how to build on it" : "That's a start. Here's what to add next"}</p>
       </div>
       <ul className="space-y-3">

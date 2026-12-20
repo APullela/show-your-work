@@ -176,11 +176,14 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .glow, .glow::before { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .ticker, .bob, .wave { animation: none !important; } }
 
+@page { margin: 12mm; }
 @media print {
   .no-print { display: none !important; }
   .under-nav { border-top: 0; }
   .sheet { box-shadow: none; border: 1px solid #999; }
   article, tr, li { break-inside: avoid; }
+  /* Paper can't wait for an animation to finish, so everything is in its final place. */
+  *, ::before, ::after { animation: none !important; transition: none !important; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 

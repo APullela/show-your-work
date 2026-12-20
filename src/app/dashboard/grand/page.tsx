@@ -48,7 +48,7 @@ export default async function GrandReport() {
         <div className="wrap space-y-14 py-12">
           <ShareReport start={mine} />
           <section>
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5"><h2 className="text-2xl font-bold">Who&apos;s in this report</h2>{all.length > 0 && <PrintButton />}</div>
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-5"><h2 className="text-2xl font-bold">Who&apos;s in this report</h2>{all.length > 0 && <span className="no-print"><PrintButton /></span>}</div>
             <ul className="space-y-3">
               {people.map((p) => (
                 <li key={p.id} className="flex min-h-16 items-center gap-4 rounded-2xl border-2 border-ink px-4 py-3">
