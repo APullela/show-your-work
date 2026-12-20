@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Practice tabs fit on tablets.** They no longer stick out past the edge on screens about 768 pixels wide.
 - **Backgrounds follow the page.** The big screen in a live round changes color when the first student appears. Before, it kept the old one.
 - **Examples in My lesson.** Three ready questions fill in the whole form with one tap.
 - **The class answers back.** In a whole class, each student reacts to your message on their own card. Someone you left out asks if it was for them too, and someone who was right wonders why they got it.

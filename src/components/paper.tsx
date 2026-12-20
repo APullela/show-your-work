@@ -136,7 +136,8 @@ function add(canvas: HTMLCanvasElement) {
   const watcher = new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; wake(); });
   const sizer = new ResizeObserver(() => { if (still) { s.drawn = false; wake(); } });
   // A page can change its color while it's open, like a live round moving from the lobby to a question.
-  const painter = new MutationObserver(() => { s.goal = color(); if (still) { s.drawn = false; wake(); } });
+  // The short wait is for browsers that still report the old color right after a change.
+  const painter = new MutationObserver(() => setTimeout(() => { s.goal = color(); if (still) { s.drawn = false; wake(); } }, 50));
   painter.observe(page, { attributes: true, attributeFilter: ["class", "style"] });
   watcher.observe(canvas);
   sizer.observe(canvas);
