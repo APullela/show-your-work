@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Class worksheet.** Print work from students you've helped as a "find the mistake" sheet for a real class, with an answer key on its own page.
 - **How it works.** A page that plays the check every AI question goes through, with one that passes and one that gets thrown out, plus how scoring and the next student are decided.
 - **Then and now.** The score report compares a teacher's first students with the latest ones.
 - **My lesson.** Paste a question from a real lesson and AI writes a student who gets it wrong. Ask again for a student with a different idea. These stay private and never enter the shared question bank.

@@ -70,7 +70,7 @@ export default async function Dashboard() {
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
           {change && <ThenAndNow growth={change} />}
           <section><h2 className="pb-5 text-2xl font-bold">{strong.length ? "Work on these" : "Score by unit"}</h2><Bars rows={weak} showCourse /></section>
-          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} /><p className="no-print pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link> <Link href="/notebook" className="link ml-2">Open my notebook</Link></p></section>
+          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} /><p className="no-print pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link> <Link href="/notebook" className="link ml-2">Open my notebook</Link> <Link href="/worksheet" className="link ml-2">Make a worksheet</Link></p></section>
           {strong.length > 0 && <section><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}
           {sessions.length > 1 && (
             <section className="min-w-0"><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>

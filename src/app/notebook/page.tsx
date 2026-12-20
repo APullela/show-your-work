@@ -27,7 +27,7 @@ export default async function Notebook() {
             <h1 className="text-4xl font-bold sm:text-5xl">My notebook</h1>
             <p className="max-w-2xl pt-4 text-lg">{pages.length ? "Every misconception you've met, with what's right and what you said. Print it and keep it for your real class." : "Every misconception you meet gets a page in here. Help your first student to start it."}</p>
           </div>
-          {pages.length > 0 && <div className="no-print"><PrintButton /></div>}
+          {pages.length > 0 && <div className="no-print flex flex-wrap items-center gap-3"><Link href="/worksheet" className="btn btn-quiet">Make a class worksheet</Link><PrintButton /></div>}
         </div>
         {pages.length ? <FlipBook pages={pages} /> : <Link href="/setup" className="btn">Start practicing</Link>}
         <ol className="hidden space-y-5 print:block">

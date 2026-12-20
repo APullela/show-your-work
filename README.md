@@ -25,6 +25,7 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 - **You're the teacher.** Students make believable mistakes and you work out why. Some make no mistake at all.
 - **The answer key is checked.** AI writes each question with its key, then a second check solves it without seeing the key. If they don't agree, it's thrown out. [See how it works](https://wrong-on-purpose.vercel.app/how-it-works).
 - **Bring your own lesson.** Paste a question you're about to teach, and a made-up student gets it wrong before your class does.
+- **Take it to your real class.** Print the students you've helped as a "find the mistake" worksheet with an answer key.
 - **Talk out loud.** Say your feedback into the microphone, and the student answers out loud.
 - **Teach a whole class.** Find which of five students share one wrong idea.
 - **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://wrong-on-purpose.vercel.app/today).
@@ -78,6 +79,8 @@ The 214 starter questions were written with AI ahead of time and cover all 42 co
 **Talking out loud:** the microphone and the student's voice both come from the browser, so they cost nothing. The browser turns speech into text (Chrome uses Google's service for this), and only the text reaches this app. Firefox doesn't have speech to text, so the button is hidden there.
 
 **My notebook:** every misconception a teacher has met gets a page, with the student's line, what's right and the feedback that worked best. It prints as a plain list.
+
+**Class worksheet:** a teacher picks students they've already helped and prints their work as a "find the mistake" sheet for a real class. The answer key prints on its own page.
 
 **Grand score report:** a teacher can share a code so another account can add their scores to one combined report. It shows names and scores, never what anyone wrote. Either side can end it.
 
