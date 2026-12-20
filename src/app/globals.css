@@ -200,10 +200,6 @@ main { overflow-x: clip; }
 .bob { animation: bob 4.5s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-5px); } }
 
-/* A strip of student thoughts that slides by. Pauses when pointed at. */
-.ticker { display: flex; width: max-content; animation: ticker 150s linear infinite; }
-.ticker:hover { animation-play-state: paused; }
-@keyframes ticker { to { transform: translateX(-50%); } }
 
 .sparks { position: fixed; z-index: 100; width: 0; height: 0; pointer-events: none; }
 .sparks > i { position: absolute; left: -3.5px; top: -11px; width: 7px; height: 22px; border-radius: 9px; box-shadow: 0 0 0 1.5px var(--color-ink); }
@@ -218,7 +214,7 @@ main { overflow-x: clip; }
 @keyframes glow-drift { from { transform: translate(-9%, -5%) rotate(0deg); } to { transform: translate(9%, 6%) rotate(150deg); } }
 @keyframes glow-in { from { opacity: 0; filter: blur(10px); } }
 @media (prefers-reduced-motion: reduce) { .glow, .glow::before { animation: none !important; } }
-@media (prefers-reduced-motion: reduce) { .ticker, .bob, .wave { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .bob, .wave { animation: none !important; } }
 
 @page { margin: 12mm; }
 @media print {
@@ -363,6 +359,36 @@ main { overflow-x: clip; }
   svg polyline { stroke: CanvasText; }
   [aria-current="page"], [aria-pressed="true"], [aria-selected="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
 }
+
+/* Each section of a long page is a torn sheet laid over the one before it. The white band is the inside of the paper. */
+.torn { margin-top: -16px; clip-path: polygon(0.00% 6.9px,1.27% 4.6px,2.40% 1.9px,3.35% 1.0px,4.53% 1.1px,5.74% 1.0px,7.11% 1.0px,8.15% 3.1px,9.59% 1.3px,10.75% 4.2px,12.14% 3.5px,13.27% 1.0px,14.11% 1.0px,15.38% 1.0px,16.51% 3.0px,17.93% 3.5px,19.07% 2.7px,20.02% 1.0px,21.52% 1.0px,22.53% 1.0px,23.79% 1.5px,25.15% 1.0px,26.06% 2.3px,27.39% 2.7px,28.69% 5.2px,30.00% 3.8px,30.91% 1.3px,31.97% 3.0px,33.10% 2.9px,34.66% 4.0px,35.90% 4.5px,37.00% 3.3px,38.14% 3.9px,39.46% 3.6px,40.46% 6.4px,41.45% 7.5px,42.93% 8.8px,44.21% 11.9px,45.18% 10.6px,46.19% 11.6px,47.45% 11.4px,48.59% 8.9px,49.81% 10.7px,51.14% 9.0px,52.17% 11.4px,53.60% 11.1px,54.92% 13.6px,55.84% 15.0px,57.07% 14.5px,58.56% 15.0px,59.36% 12.8px,60.58% 11.1px,61.95% 11.0px,62.85% 9.4px,64.22% 8.9px,65.70% 9.3px,66.67% 10.6px,67.95% 11.3px,69.25% 8.5px,70.43% 10.3px,71.37% 12.2px,72.42% 11.5px,73.59% 12.4px,74.85% 9.6px,76.11% 7.4px,77.13% 4.6px,78.37% 2.3px,79.52% 1.5px,81.01% 3.9px,82.02% 1.6px,83.27% 1.0px,84.70% 1.0px,85.70% 4.2px,86.70% 4.1px,88.02% 1.5px,89.45% 1.0px,90.24% 1.0px,91.68% 3.9px,92.88% 1.6px,94.06% 1.0px,95.42% 4.1px,96.31% 5.3px,97.45% 4.5px,98.83% 6.2px,100.00% 8.0px, 100% 100%, 0 100%); }
+.torn::before { content: ""; position: absolute; inset: 0 0 auto; height: 30px; background: #fff; clip-path: polygon(0 0, 100% 0, 100.00% 15.6px,98.83% 13.9px,97.45% 12.0px,96.31% 14.9px,95.42% 11.2px,94.06% 10.5px,92.88% 9.5px,91.68% 11.2px,90.24% 7.8px,89.45% 10.6px,88.02% 7.2px,86.70% 11.1px,85.70% 10.5px,84.70% 8.9px,83.27% 7.2px,82.02% 8.1px,81.01% 10.1px,79.52% 7.5px,78.37% 11.5px,77.13% 13.9px,76.11% 14.6px,74.85% 19.3px,73.59% 20.0px,72.42% 19.8px,71.37% 22.0px,70.43% 15.3px,69.25% 14.1px,67.95% 19.1px,66.67% 17.3px,65.70% 17.6px,64.22% 18.8px,62.85% 18.6px,61.95% 16.7px,60.58% 20.1px,59.36% 22.3px,58.56% 20.8px,57.07% 20.1px,55.84% 20.9px,54.92% 22.2px,53.60% 20.8px,52.17% 18.4px,51.14% 16.0px,49.81% 20.5px,48.59% 18.0px,47.45% 18.1px,46.19% 20.6px,45.18% 16.5px,44.21% 19.3px,42.93% 17.5px,41.45% 16.4px,40.46% 16.0px,39.46% 11.9px,38.14% 9.3px,37.00% 12.3px,35.90% 12.7px,34.66% 11.4px,33.10% 12.1px,31.97% 12.5px,30.91% 9.5px,30.00% 9.8px,28.69% 11.1px,27.39% 8.9px,26.06% 8.4px,25.15% 7.8px,23.79% 11.3px,22.53% 10.9px,21.52% 10.7px,20.02% 8.2px,19.07% 12.5px,17.93% 12.0px,16.51% 9.3px,15.38% 7.4px,14.11% 6.1px,13.27% 6.1px,12.14% 10.3px,10.75% 11.8px,9.59% 7.5px,8.15% 11.8px,7.11% 10.1px,5.74% 10.0px,4.53% 10.4px,3.35% 11.0px,2.40% 11.0px,1.27% 10.8px,0.00% 13.5px); }
+.torn.bg-ink::before { background: #d9dae8; }
+
+/* Cut-out letters in the front page title */
+.pop-letter { display: inline-block; transition: transform 0.28s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.pop-letter > span { display: inline-block; transform-origin: 50% 88%; animation: letter-up 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+@keyframes letter-up { from { transform: perspective(500px) rotateX(-95deg); } }
+.pop-edge { color: #fff; text-shadow: -3px 0 #fff, 3px 0 #fff, 0 -3px #fff, 0 3px #fff, -2px -2px #fff, 2px -2px #fff, -2px 2px #fff, 2px 2px #fff, -7px 7px 0 rgb(28 29 59 / 0.2), -6px 4px 0 rgb(28 29 59 / 0.2); }
+
+/* The pile of wrong ideas */
+.scrap { width: 14.5rem; padding: 0.8rem 1rem; border: 2px solid var(--color-ink); border-radius: 6px; font-weight: 700; line-height: 1.25; text-align: left; cursor: grab; box-shadow: -3px 4px 0 rgb(28 29 59 / 0.22); background: repeating-linear-gradient(transparent 0 21px, rgb(28 29 59 / 0.09) 21px 22.5px), var(--paper); }
+.scrap:hover { filter: brightness(1.05); }
+.scrap-ball { border-radius: 50%; cursor: grab; }
+.crumple { animation: crumple 0.42s var(--ease-out); }
+@keyframes crumple { from { transform: scale(2.5, 1.2) rotate(-50deg); opacity: 0.4; } 55% { transform: scale(0.8) rotate(14deg); opacity: 1; } }
+.rise-soft { animation: rise-soft 0.3s var(--ease-out); }
+@keyframes rise-soft { from { transform: translateY(10px); opacity: 0; } }
+@media (max-width: 639px) { .scrap { width: 10.5rem; padding: 0.6rem 0.75rem; font-size: 0.95rem; } }
+
+/* A message on its way to a student */
+.plane-mail { position: fixed; top: 0; left: 0; z-index: 90; pointer-events: none; width: 62px; height: 39px; }
+
+/* The pieces of the landscape hop when they're clicked */
+.scenery-piece { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .pop-letter > span, .crumple, .rise-soft { animation: none; } }
+@media (forced-colors: active) { .pop-edge { visibility: hidden; } }
+@media print { .torn { clip-path: none; margin-top: 0; } .torn::before { display: none; } }
 
 /* Nothing moves in a section nobody can see. */
 .dots[data-away] *, .dots[data-away] ::before, .dots[data-away] ::after { animation-play-state: paused !important; }

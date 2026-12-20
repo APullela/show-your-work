@@ -186,7 +186,7 @@ function add(canvas: HTMLCanvasElement, look: Look | undefined, plain: boolean) 
   let near = false;
   const ask = () => { if (near && !frame) frame = requestAnimationFrame(draw); };
 
-  const watcher = new IntersectionObserver(([e]) => { near = e.isIntersecting; page.toggleAttribute("data-away", !near); ask(); }, { rootMargin: "400px" });
+  const watcher = new IntersectionObserver((seen) => { near = seen.at(-1)!.isIntersecting; page.toggleAttribute("data-away", !near); ask(); }, { rootMargin: "400px" });
   const sizer = new ResizeObserver(ask);
   // A page can change its color while it's open, like a live round moving from the lobby to a question.
   // The short wait is for browsers that still report the old color right after a change.

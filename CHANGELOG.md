@@ -2,6 +2,11 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Torn paper sections.** Long pages look like torn sheets laid over each other.
+- **A pile of wrong ideas.** On the front page, real misconceptions fall into a pile. Throw them around, or tap one to crumple it and read what's right. It replaces the sliding strip of text.
+- **Cut-out title.** The front page title stands up letter by letter and hops away from the pencil.
+- **Paper plane mail.** Feedback folds into a paper plane and flies to the student, or to everyone you picked in a class.
+- **No more flash in the menu.** A clicked tab used to turn white for a moment before it turned yellow.
 - **A pop-up book world.** A paper landscape stands up along the bottom of the pages, with a school, flasks, temples, globes or instruments to match the subject. The hills shift with the mouse and a paper plane flies by. It replaces the stickers on the front page.
 - **Faster menu clicks.** Backgrounds are drawn once and then stay still, pages that don't change load ahead of time, and animations you can't see are paused.
 - **New backgrounds.** Every page sits on stacked sheets of colored school paper, with graph lines, dots and stripes printed on them, real cut edges and small cut-out shapes in the margins. They come in three layouts, so pages don't all look the same.

@@ -1,4 +1,5 @@
 "use client";
+import { flyPlane } from "@/lib/fly-plane";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -151,6 +152,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
 
   async function submit() {
     if (!question) return;
+    flyPlane(panel.current?.querySelector("button[type=submit], form .btn"), document.querySelector("article.sheet header svg"));
     setBusy(true);
     setError("");
     try {

@@ -14,6 +14,9 @@ import { PopOut } from "@/components/pop-out";
 import { MoreWays } from "@/components/more-ways";
 import { ThreeReplies } from "@/components/three-replies";
 import { PaperRing } from "@/components/paper-ring";
+import { PopTitle } from "@/components/pop-title";
+import { WrongPile } from "@/components/wrong-pile";
+import { pile } from "@/lib/pile";
 import { getTeacher } from "@/lib/auth";
 import { courses, getCourse } from "@/lib/courses";
 import { CATEGORY_COLOR } from "@/lib/looks";
@@ -46,13 +49,6 @@ const PICTURES = [
   </div>,
 ];
 
-// Only math and science: some history misconceptions are too serious for a lively banner.
-const THOUGHTS = seeds
-  .filter((s) => s.misconception && s.misconception.length < 62 && ["Sciences", "Math and Computer Science"].includes(getCourse(s.courseId)!.category))
-  .filter((_, i) => i % 5 === 0)
-  .map((s) => s.misconception!)
-  .slice(0, 12);
-
 export default async function Home() {
   const teacher = await getTeacher();
   const known = (await cookies()).has("has_account");
@@ -65,7 +61,7 @@ export default async function Home() {
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
             <h1 className="text-[clamp(2.4rem,5.4vw,4rem)] font-extrabold" aria-label="This student is wrong on purpose.">
-              {["This student", "is wrong", "on purpose."].map((t, i) => <span key={t} className="mask" aria-hidden><span style={{ animationDelay: `${i * 0.09}s` }}>{i === 2 ? <span className="marker">{t}</span> : t}</span></span>)}
+              <PopTitle lines={["This student", "is wrong", "on purpose."]} marked={2} />
             </h1>
             <p className="max-w-[46ch] pt-5 text-xl">
               Practice spotting what students misunderstand, and what to say about it, before you&apos;re in front of a class.
@@ -76,7 +72,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-[#c0aaff]"><Paper look="arcs" />
+      <section className="torn dots bg-[#c0aaff]"><Paper look="arcs" />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">Your words change what happens next</h2>
           <p className="pt-3 text-lg">Jordan forgot the derivative of the inside. Pick a reply, or type your own.</p>
@@ -84,7 +80,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-clip border-t-2 border-ink bg-[#8ec5ff]"><Paper look="hills" />
+      <section className="torn dots bg-[#8ec5ff]"><Paper look="hills" />
         <div className="wrap py-16 lg:py-20">
           <PopOut>
             <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
@@ -93,7 +89,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-mark"><Paper look="waves" /><div className="wrap py-16 lg:py-20">
+      <section className="torn dots bg-mark"><Paper look="waves" /><div className="wrap py-16 lg:py-20">
         <h2 className="text-4xl font-bold">One round takes a few minutes</h2>
         <ol className="stack pt-9">
           {ROUND.map((step, i) => (
@@ -110,7 +106,7 @@ export default async function Home() {
         <p className="pt-12"><Link href="/sample-report" className="btn btn-quiet">See a sample score report</Link></p>
       </div></section>
 
-      <section className="dots border-t-2 border-ink bg-[#ff9fb8]"><Paper look="hills" />
+      <section className="torn dots bg-[#ff9fb8]"><Paper look="hills" />
         <div className="wrap grid items-center gap-x-14 gap-y-10 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Then take on a whole class</h2>
@@ -121,14 +117,14 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-mark"><Paper look="arcs" />
+      <section className="torn dots bg-mark"><Paper look="arcs" />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">More ways to practice</h2>
           <MoreWays />
         </div>
       </section>
 
-      <section className="dots overflow-clip bg-ink py-16 text-white lg:py-20"><Paper scene="night" />
+      <section className="torn dots bg-ink py-16 text-white lg:py-20"><Paper scene="night" />
         <div className="wrap pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
           <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
@@ -136,7 +132,7 @@ export default async function Home() {
         <PaperRing papers={papers} />
       </section>
 
-      <section className="dots bg-mark"><Paper look="hills" />
+      <section className="torn dots bg-mark"><Paper look="hills" />
         <div className="wrap grid items-center gap-x-14 gap-y-8 py-14 md:grid-cols-[auto_1fr] lg:py-16">
           <dl className="flex gap-9 md:flex-col md:gap-3">
             <div><dt className="text-lg">Teachers</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={181} /></dd></div>
@@ -150,7 +146,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-clip border-t-2 border-ink bg-[#7fdfae]"><Paper look="arcs" />
+      <section className="torn dots bg-[#7fdfae]"><Paper look="arcs" />
         <div className="wrap py-16 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-9">
             <div className="md:max-w-2xl">
@@ -163,7 +159,15 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots border-t-2 border-ink bg-desk"><Paper scene="math" />
+      <section className="torn dots bg-[#ff9fb8]"><Paper look="arcs" />
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="text-4xl font-bold">Clear up some wrong ideas</h2>
+          <p className="pt-3 text-lg">Real ones that students have. Grab them, throw them, and crumple them up.</p>
+          <WrongPile items={pile} />
+        </div>
+      </section>
+
+      <section className="torn dots bg-desk"><Paper scene="math" />
         <div className="wrap grid items-center gap-x-14 gap-y-12 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>
@@ -178,11 +182,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="overflow-hidden border-y-2 border-ink bg-white py-3" aria-hidden>
-        <div className="ticker">
-          {[...THOUGHTS, ...THOUGHTS].map((t, i) => <span key={i} className="flex items-center gap-3 pr-9 text-lg font-bold whitespace-nowrap"><span className="grid size-7 place-items-center rounded-full bg-pen text-white"><svg viewBox="0 0 24 24" width="14" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>{t}</span>)}
-        </div>
-      </div>
       </main>
       <footer className="wrap py-8 text-base text-soft">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">

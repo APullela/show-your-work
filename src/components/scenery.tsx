@@ -47,7 +47,8 @@ export function Scenery({ scene }: { scene: Scene }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = box.current!;
-    const watcher = new IntersectionObserver(([e]) => {
+    const watcher = new IntersectionObserver((seen) => {
+      const e = seen.at(-1)!;
       if (e.isIntersecting) el.dataset.up = "";
       el.toggleAttribute("data-away", !e.isIntersecting);
     }, { rootMargin: "0px 0px -40px" });
@@ -102,7 +103,10 @@ function Standing({ name, x, hill, size, order }: { name: PieceName; x: number; 
   const { w, h, cut, art } = PIECES[name];
   return (
     <div className={`scenery-spot ${order % 2 ? "max-sm:hidden" : ""}`} style={{ left: `${x}%`, bottom: `${foot(hill, x, (w * size) / 16).toFixed(2)}em` }}>
-      <svg className="scenery-piece" viewBox={`-12 -10 ${w + 18} ${h + 10}`} style={{ width: `${((w + 18) * size) / 16}em`, animationDelay: `${0.15 + ((order * 5) % 11) * 0.06}s` }}>
+      <svg
+        className="scenery-piece"
+        onClick={(e) => { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) e.currentTarget.animate([{ transform: "none" }, { transform: "scale(1.12, 0.8)", offset: 0.18 }, { transform: "translateY(-2.6em) scale(0.94, 1.08) rotate(5deg)", offset: 0.48 }, { transform: "scale(1.08, 0.9)", offset: 0.8 }, { transform: "none" }], { duration: 620, easing: "ease-out" }); }}
+        viewBox={`-12 -10 ${w + 18} ${h + 10}`} style={{ width: `${((w + 18) * size) / 16}em`, animationDelay: `${0.15 + ((order * 5) % 11) * 0.06}s` }}>
         <path d={cut} fill="#1c1d3b" opacity=".2" transform="translate(-7 5)" />
         <path d={cut} fill="#fff" stroke="#fff" strokeWidth="7" strokeLinejoin="round" />
         {art}

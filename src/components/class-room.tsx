@@ -1,4 +1,5 @@
 "use client";
+import { flyPlane } from "@/lib/fly-plane";
 import { clearDraft, readDraft, saveDraft } from "@/lib/draft";
 import { glide } from "@/lib/glide";
 import { mathText } from "@/lib/math-text";
@@ -75,6 +76,8 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
   }
 
   async function submit() {
+    const send = panel.current?.querySelector("button[type=submit], form .btn");
+    for (const i of picked) flyPlane(send, document.querySelector(`[data-student="${i}"] svg`));
     setBusy(true);
     setError("");
     try {
@@ -110,7 +113,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                 className={`flex w-full flex-col gap-3 rounded-2xl border-2 border-ink p-5 text-left transition-[background-color,box-shadow,transform] duration-200 disabled:cursor-default ${(result ? inGroup(i) : on) ? "bg-mark shadow-[0_0_0_4px_var(--color-desk)]" : "bg-white"} ${step === "sort" ? "hover:-translate-y-0.5 hover:shadow-lg" : ""}`}
               >
                 <span className="flex w-full items-center gap-3">
-                  <span className="rounded-full border-2 border-white"><Avatar name={nameOf(i)} size={44} mood={reaction?.mood ?? (result ? (issue === null ? "happy" : "confused") : "neutral")} /></span>
+                  <span data-student={i} className="rounded-full border-2 border-white"><Avatar name={nameOf(i)} size={44} mood={reaction?.mood ?? (result ? (issue === null ? "happy" : "confused") : "neutral")} /></span>
                   <b className="grow text-lg">{nameOf(i)}</b>
                   <span className={`grid size-8 place-items-center rounded-full border-2 border-ink ${on ? "bg-ink text-white" : "bg-white"} ${result ? "hidden" : ""}`} aria-hidden>
                     {on && <svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l5 5L19 7" /></svg>}

@@ -66,7 +66,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
       <div className="wrap">
         <div className="pointer-events-auto flex h-16 items-center justify-between gap-1 rounded-full border-2 border-ink bg-white px-1.5 shadow-[-3px_4px_0_var(--color-ink)]">
         <nav ref={row} className="relative flex grow items-center sm:gap-1" aria-label="Main">
-          {mark && <span aria-hidden className="absolute inset-y-0 left-0 rounded-full bg-desk transition-[transform,width] duration-300 ease-out motion-reduce:transition-none" style={{ width: mark.width, transform: `translateX(${mark.x}px)` }} />}
+          {mark && <span aria-hidden className="absolute inset-y-0 left-0 z-1 rounded-full bg-desk transition-[transform,width] duration-300 ease-out motion-reduce:transition-none" style={{ width: mark.width, transform: `translateX(${mark.x}px)` }} />}
           {tabs.map((t) => (
             <Link
               key={t.href}
@@ -77,10 +77,13 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
               onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) setClicked(t.href); }}
               aria-current={t.active ? "page" : undefined}
               data-current={t.href === current || undefined}
-              className={`relative flex h-12 items-center rounded-full font-bold whitespace-nowrap transition-colors ${t.href === current ? (mark ? "" : "bg-desk") : "hover:bg-mark"} ${"home" in t ? "mr-auto px-2 max-[350px]:px-0.5 font-display text-lg sm:pr-5 sm:pl-3" : "px-2.5 max-[350px]:px-1.5 max-[350px]:text-base sm:px-5"} ${"widest" in t ? "max-[900px]:hidden" : "wide" in t ? "max-[600px]:hidden" : !teacher && t.href === "/sample-report" ? "max-[400px]:hidden" : ""}`}
+              className={`relative flex h-12 items-center rounded-full font-bold whitespace-nowrap before:absolute before:inset-0 before:rounded-full ${t.href === current && !mark ? "before:bg-desk" : "before:transition-colors hover:before:bg-mark"} ${"home" in t ? "mr-auto px-2 max-[350px]:px-0.5 font-display text-lg sm:pr-5 sm:pl-3" : "px-2.5 max-[350px]:px-1.5 max-[350px]:text-base sm:px-5"} ${"widest" in t ? "max-[900px]:hidden" : "wide" in t ? "max-[600px]:hidden" : !teacher && t.href === "/sample-report" ? "max-[400px]:hidden" : ""}`}
             >
-              {"home" in t && <Logo3D width={38} className="sm:mr-2.5" />}
-              <span className={"home" in t ? "max-[760px]:sr-only" : ""}>{t.label}</span>
+              {/* The sliding pill goes between a tab's own hover color and its words. If it were under both, the hover color would fade to white for a moment. */}
+              <span className="relative z-2 flex items-center">
+                {"home" in t && <Logo3D width={38} className="sm:mr-2.5" />}
+                <span className={"home" in t ? "max-[760px]:sr-only" : ""}>{t.label}</span>
+              </span>
             </Link>
           ))}
         </nav>

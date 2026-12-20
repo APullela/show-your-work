@@ -1,4 +1,5 @@
 "use client";
+import { flyPlane } from "@/lib/fly-plane";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { post } from "@/lib/client";
@@ -36,6 +37,7 @@ export function Chat({ attemptId, name, messages, onChange, outLoud = false }: {
     const text = draft.trim();
     if (text.length < 2 || busy) return;
     const before = messages;
+    flyPlane(document.getElementById("chat"), document.querySelector("article.sheet header svg"));
     setBusy(true);
     setError("");
     setDraft("");

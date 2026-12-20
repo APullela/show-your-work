@@ -36,7 +36,7 @@ export default async function HowItWorks() {
           <p className="max-w-2xl pt-9">The starter questions that come with the app get a quick check too, right before they&apos;re first shown. Teachers can report anything that still looks wrong, and a question reported by three teachers with accounts is hidden for everyone.</p>
         </div>
       </section>
-      <section className="dots border-t-2 border-ink bg-mark"><Paper /><div className="wrap py-16 lg:py-20">
+      <section className="torn dots bg-mark"><Paper /><div className="wrap py-16 lg:py-20">
         <h2 className="text-4xl font-bold">70 of 100 points come from the answer key</h2>
         <ul className="grid gap-5 pt-9 md:grid-cols-[35fr_35fr_30fr]">
           {POINTS.map((p) => (
@@ -52,7 +52,7 @@ export default async function HowItWorks() {
         <h3 className="pt-10 text-2xl font-bold">One week later</h3>
         <p className="max-w-2xl pt-2 text-lg">When you skip ahead a week, those same goals decide what happens. If you guided the student, the idea sticks. If you handed over the answer or they never found the mistake, it comes back. It&apos;s a made-up week, so it never changes your score.</p>
       </div></section>
-      <section className="dots border-y-2 border-ink bg-[#8ec5ff]"><Paper />
+      <section className="torn dots bg-[#8ec5ff]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">How it picks your next student</h2>
           <ol className="grid gap-6 pt-9 md:grid-cols-3">
@@ -60,7 +60,7 @@ export default async function HowItWorks() {
           </ol>
         </div>
       </section>
-      <div className="dots bg-mark"><Paper scene="school" /><div className="wrap max-w-5xl space-y-5 py-16 lg:py-20">
+      <div className="torn dots bg-mark"><Paper scene="school" /><div className="wrap max-w-5xl space-y-5 py-16 lg:py-20">
       <section className="panel sm:p-12">
         <h2 className="text-4xl font-bold">Why practice with wrong answers?</h2>
         <p className="pt-4 text-lg">In 2013, Philip Sadler and his colleagues tested 181 middle school science teachers and 9,556 of their students. The teachers gave the right answer to each question, and also guessed which wrong answer students would pick most. Where one wrong answer was popular, students gained much more if their teacher could name it.</p>
