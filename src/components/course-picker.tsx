@@ -22,7 +22,7 @@ export function CoursePicker({ courses, today }: { courses: Course[]; today: Rea
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const { shown, controls, none } = useSubjectFilter(courses);
+  const { shown, search, pills, none } = useSubjectFilter(courses);
 
   async function start() {
     setBusy(true);
@@ -42,8 +42,8 @@ export function CoursePicker({ courses, today }: { courses: Course[]; today: Rea
         <motion.div key="course" exit={{ opacity: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
           <ModeSwitch mode="one" />
           {today}
-          <h1 className="text-5xl font-bold">What do you teach?</h1>
-          {controls}
+          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5"><h1 className="text-5xl font-bold">What do you teach?</h1>{search}</div>
+          {pills}
           <ul className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {shown.map((c) => (
                 <motion.li key={c.id} layout="position" transition={{ duration: 0.25 }}>

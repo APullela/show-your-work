@@ -8,11 +8,11 @@ import { useSubjectFilter } from "./subject-filter";
 type Card = { id: string; name: string; category: string; total: number; done: number; next: { id: string; prompt: string; names: string[]; best?: number } };
 
 export function ClassCards({ cards }: { cards: Card[] }) {
-  const { shown, controls, none } = useSubjectFilter(cards);
+  const { shown, search, pills, none } = useSubjectFilter(cards);
   return (
     <section>
-      <h2 className="pt-12 text-3xl font-bold">Pick a class</h2>
-      {controls}
+      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 pt-12"><h2 className="text-3xl font-bold">Pick a class</h2>{search}</div>
+      {pills}
       <ul className="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map(({ id, name, category, total, done, next }) => (
           <motion.li key={id} layout="position" transition={{ duration: 0.25 }}>

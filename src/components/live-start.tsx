@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { post } from "@/lib/client";
 import { BusyButton } from "./busy-button";
+import { CodeSlots } from "./code-slots";
 
 /** Start a round on the big screen, or join one with its code. */
 export function LiveStart({ canHost, courses }: { canHost: boolean; courses: { id: string; name: string }[] }) {
@@ -52,9 +53,9 @@ export function LiveStart({ canHost, courses }: { canHost: boolean; courses: { i
         <form className="space-y-5 pt-5" onSubmit={(e) => { e.preventDefault(); router.push(`/live/${code}`); }}>
           <label className="block">
             <span className="block pb-1 font-bold">4-character code</span>
-            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4))} autoComplete="off" autoCapitalize="characters" spellCheck={false} className="field text-center font-mono text-3xl font-bold tracking-[0.35em]" />
+            <CodeSlots length={4} clean={(t) => t.toUpperCase().replace(/[^A-Z0-9]/g, "")} value={code} onChange={setCode} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
           </label>
-          <button className="btn btn-quiet w-full" disabled={code.length !== 4}>Join</button>
+          <button className="btn w-full" disabled={code.length !== 4}>Join</button>
         </form>
       </section>
     </div>

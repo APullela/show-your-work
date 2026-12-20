@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { CodeSlots } from "./code-slots";
 import { BusyButton } from "./busy-button";
 
 type Reply = { error: { message?: string; code?: string; status: number } | null };
@@ -13,10 +14,11 @@ const attempt = (request: Promise<Reply>) => request.catch((): Reply => ({ error
 const Problem = ({ text }: { text: string }) => (text ? <p role="alert" className="rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{text}</p> : null);
 
 function CodeField() {
+  const [code, setCode] = useState("");
   return (
     <label className="block">
       <span className="block pb-1 font-bold">6-digit code</span>
-      <input name="code" required autoFocus inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} title="The 6 digits from the email" className="field text-center font-mono text-3xl font-bold tracking-[0.35em]" />
+      <CodeSlots length={6} clean={(t) => t.replace(/\D/g, "")} value={code} onChange={setCode} name="code" required autoFocus inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" title="The 6 digits from the email" />
     </label>
   );
 }
