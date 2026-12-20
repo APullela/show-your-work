@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { glide } from "@/lib/glide";
 import { NEEDS_ACCOUNT } from "@/lib/access";
 import { post, PostError } from "@/lib/client";
 import { MAX_RETRIES, type AnswerResult, type ChatMessage, type Coaching, type PublicQuestion, type QuestionNote, type Retry, type StudentReply } from "@/lib/types";
@@ -96,7 +97,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
     // On small screens the panel sits below the paper, so bring it into view.
     requestAnimationFrame(() => {
       panel.current?.focus({ preventScroll: true });
-      if (window.innerWidth < 1024) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.innerWidth < 1024) panel.current?.scrollIntoView({ behavior: glide(), block: "start" });
     });
   }
 

@@ -1,4 +1,5 @@
 "use client";
+import { glide } from "@/lib/glide";
 import { mathText } from "@/lib/math-text";
 import { motion } from "motion/react";
 import Link from "next/link";
@@ -43,8 +44,8 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
     setError("");
     requestAnimationFrame(() => {
       panel.current?.focus({ preventScroll: true });
-      if (next === "result") window.scrollTo({ top: 0, behavior: "smooth" });
-      else if (window.innerWidth < 1024) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (next === "result") window.scrollTo({ top: 0, behavior: glide() });
+      else if (window.innerWidth < 1024) panel.current?.scrollIntoView({ behavior: glide(), block: "start" });
     });
   }
 

@@ -2,6 +2,7 @@
 import { Paper } from "./paper";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { glide } from "@/lib/glide";
 import { post } from "@/lib/client";
 import type { LiveState } from "@/lib/live-types";
 import { Avatar } from "./avatar";
@@ -68,7 +69,7 @@ function Turn({ live, player, onSent }: { live: LiveState; player: string; onSen
   const box = useRef<HTMLDivElement>(null);
   const picked = line !== undefined;
   useEffect(() => {
-    if (picked) box.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (picked) box.current?.scrollIntoView({ block: "nearest", behavior: glide() });
   }, [picked]);
   const send = async () => {
     setBusy(true);
