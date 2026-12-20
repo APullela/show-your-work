@@ -3,8 +3,10 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { post } from "@/lib/client";
 import { MAX_CHAT, type ChatMessage, type StudentReply } from "@/lib/types";
+import { speak } from "@/lib/voice";
 import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
+import { MicButton } from "./mic-button";
 
 /** The conversation after the teacher's first feedback. */
 export function ChatLog({ name, messages }: { name: string; messages: ChatMessage[] }) {
@@ -22,7 +24,8 @@ export function ChatLog({ name, messages }: { name: string; messages: ChatMessag
   );
 }
 
-export function Chat({ attemptId, name, messages, onChange }: { attemptId: string; name: string; messages: ChatMessage[]; onChange: (messages: ChatMessage[]) => void }) {
+export function Chat({ attemptId, name, messages, onChange, outLoud = false }: { attemptId: string; name: string; messages: ChatMessage[]; onChange: (messages: ChatMessage[]) => void; /** The teacher talked, so the student talks back */ outLoud?: boolean }) {
+  const [talking, setTalking] = useState(outLoud);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -40,6 +43,7 @@ export function Chat({ attemptId, name, messages, onChange }: { attemptId: strin
     try {
       const reply = await post<StudentReply>(`/api/attempts/${attemptId}/chat`, { message: text });
       onChange([...before, { from: "teacher", text }, { from: "student", ...reply }]);
+      if (talking) speak(name, [reply.text]);
     } catch (e) {
       onChange(before);
       setDraft(text);
@@ -60,8 +64,9 @@ export function Chat({ attemptId, name, messages, onChange }: { attemptId: strin
       {left > 0 || busy ? (
         <form className="pt-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
           <label htmlFor="chat" className="block pb-2 font-bold">{understood ? `Keep talking to ${name}, if you like` : `${name} is still stuck. Keep talking?`}</label>
-          <div className="flex gap-2">
-            <input id="chat" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={600} autoComplete="off" placeholder={`Write to ${name}`} className="field min-w-0" />
+          <div className="flex flex-wrap gap-2">
+            <input id="chat" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={600} autoComplete="off" placeholder={`Write to ${name}`} className="field w-auto! min-w-0 flex-1 basis-32" />
+            <MicButton small value={draft} disabled={busy} onChange={(text) => { setDraft(text); setTalking(true); }} />
             <BusyButton quiet busy={busy} disabled={busy || draft.trim().length < 2}>Send</BusyButton>
           </div>
         </form>

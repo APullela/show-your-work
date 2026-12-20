@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { NEEDS_ACCOUNT } from "@/lib/access";
 import { post, PostError } from "@/lib/client";
 import { MAX_RETRIES, type AnswerResult, type ChatMessage, type Coaching, type PublicQuestion, type QuestionNote, type Retry, type StudentReply } from "@/lib/types";
+import { speak } from "@/lib/voice";
 import { Avatar } from "./avatar";
 import { Chat } from "./chat";
 import { CopyResult } from "./copy-result";
@@ -13,6 +14,7 @@ import { Confetti } from "./confetti";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
 import { CrowdFor } from "./crowd-chart";
+import { MicButton } from "./mic-button";
 import { FlagButton } from "./flag-button";
 import { TryAgain } from "./try-again";
 import { SheetSkeleton, WorkSheet } from "./work-sheet";
@@ -49,6 +51,8 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
   const [needsAccount, setNeedsAccount] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const started = useRef(false);
+  /** They said their feedback out loud, so the student answers out loud too */
+  const [spoken, setSpoken] = useState(false);
 
   const load = useCallback(async () => {
     setError("");
@@ -60,6 +64,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
       setMisconception("");
       setOwnWords(false);
       setFeedback("");
+      setSpoken(false);
       setResult(null);
       setCoaching(null);
       setRetry(null);
@@ -104,6 +109,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
   async function hearBack(attemptId: string) {
     const reply = await post<StudentReply>(`/api/attempts/${attemptId}/reply`);
     setChat([{ from: "student", ...reply }]);
+    if (spoken && question?.canRead) speak(question.studentName, [reply.text]);
   }
 
   async function improved(next: Retry, text: string) {
@@ -266,6 +272,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                   </p>
                   <label htmlFor="feedback"><h1 className="pt-2 text-3xl font-bold">What would you say to {name}?</h1></label>
                   <textarea id="feedback" autoFocus value={feedback} onChange={(e) => setFeedback(e.target.value)} disabled={busy} rows={5} maxLength={1500} placeholder="Help them find it without giving it away" className="field mt-5 resize-y text-lg" />
+                  <div className="flex flex-wrap pt-3"><MicButton value={feedback} disabled={busy} onChange={(text) => { setFeedback(text); setSpoken(true); }} /></div>
                   {!feedback && (
                     <div className="flex flex-wrap items-center gap-2 pt-3" role="group" aria-label="Ways to begin">
                       {STARTERS.map((s) => (
@@ -313,7 +320,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                         )}
                       </div>
                       {chat.length > 0 ? (
-                        <Chat attemptId={question.attemptId} name={name} messages={chat} onChange={setChat} />
+                        <Chat attemptId={question.attemptId} name={name} messages={chat} onChange={setChat} outLoud={question.canRead && spoken} />
                       ) : coaching && !coachError && (
                         <div className="flex items-start gap-3">
                           <Avatar name={name} size={44} />
