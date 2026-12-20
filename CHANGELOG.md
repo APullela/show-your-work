@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Guests see their button.** "Try it as a guest" has its own card beside the login form. Before, it was below the bottom of a laptop screen.
 - **A daily student for everyone.** Today's student now comes from grades 3 to 9, so a teacher of any subject can help. A student who comes back a month later counts as new again.
 - **The student's reply up front.** After you send feedback, the reply, the chat and "Skip ahead one week" sit right under the student's paper. Before, they were at the bottom of a long column.
 - **Code boxes.** Codes for live rounds and emails have one box per character. The course search moved beside the heading, so more courses show right away.

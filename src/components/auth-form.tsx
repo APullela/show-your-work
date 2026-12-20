@@ -49,6 +49,7 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
   }
 
   return (
+    <div className="flex w-full flex-wrap items-center justify-center gap-7">
     <div className="pop-card w-full max-w-md bg-white sm:p-9">
       <h1 className="text-3xl font-bold">{saving ? "Get your score report" : signup ? "Create your free account" : "Welcome back"}</h1>
       <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "Save your scores and get a report after every session. Only you and the person who runs this site can see it, unless you share it." : "Log in to pick up where you left off."}</p>
@@ -88,12 +89,14 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
         {signup ? "Already have an account? " : "New here? "}
         <button className="link" onClick={() => { setMode(signup ? "login" : "signup"); setError(""); }}>{signup ? "Log in" : "Create an account"}</button>
       </p>
+    </div>
       {!saving && (
-        <div className="mt-6 border-t-2 border-line pt-6">
-          <BusyButton busy={busy === "guest"} disabled={busy !== null} className="glow w-full" onClick={() => finish("guest", authClient.signIn.anonymous())}>
+        <div className="pop-card w-full max-w-md bg-[#8ec5ff] sm:p-9 lg:max-w-xs">
+          <h2 className="text-2xl font-bold">Just looking?</h2>
+          <p className="pt-2 pb-5">Help a student right now. We can&apos;t make or save a score report without a free account, though.</p>
+          <BusyButton busy={busy === "guest"} disabled={busy !== null} className="w-full" onClick={() => finish("guest", authClient.signIn.anonymous())}>
             Try it as a guest
           </BusyButton>
-          <p className="pt-3 text-center text-base text-soft">Guests can practice, but we can&apos;t create or save a score report without a free account.</p>
         </div>
       )}
     </div>

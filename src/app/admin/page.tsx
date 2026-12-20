@@ -15,7 +15,7 @@ export default async function Admin() {
   const active = accounts.filter((a) => a.lastActive && a.lastActive > weekAgo).length;
   return (
     <>
-      <main className="grow">
+      <main className="flex grow flex-col">
         <div className="under-nav dots bg-desk"><Paper />
           <div className="wrap py-10 sm:py-14">
             <h1 className="text-4xl font-bold sm:text-5xl">All accounts</h1>
@@ -27,7 +27,7 @@ export default async function Admin() {
             </dl>
           </div>
         </div>
-        <div className="wrap py-10"><AdminAccounts accounts={accounts} /></div>
+        <div className="dots grow bg-mark"><Paper /><div className="wrap py-10"><AdminAccounts accounts={accounts} /></div></div>
       </main>
     </>
   );
