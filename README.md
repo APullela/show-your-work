@@ -57,7 +57,7 @@ The 214 starter questions were written with AI ahead of time and cover all 42 co
 
 **Improving feedback:** after the coaching, a teacher can rewrite their feedback up to two times. A better version replaces the old one, the student answers it, and the report shows both.
 
-**Whole class:** five students answer the same question. The teacher finds the ones who share a wrong idea, names it and writes one message for all of them. Sorting the students is worth 35 points and is checked against a saved key, with the same 35 for the misconception and 30 for the message. There are 36 handwritten classes, and AI can write new ones for any course. A second AI check sorts the students without seeing the key, and the class is saved only if both agree.
+**Whole class:** five students answer the same question. The teacher finds the ones who share a wrong idea, names it and writes one message for all of them. Sorting the students is worth 35 points and is checked against a saved key, with the same 35 for the misconception and 30 for the message. There are 62 handwritten classes covering all 42 courses, and AI can write new ones for any course. A second AI check sorts the students without seeing the key, and the class is saved only if both agree.
 
 **Grand score report:** a teacher can share a code so another account can add their scores to one combined report. It shows names and scores, never what anyone wrote. Either side can end it.
 

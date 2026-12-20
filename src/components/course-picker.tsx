@@ -1,41 +1,27 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { post } from "@/lib/client";
 import { CATEGORY_COLOR, COURSE_SIGN } from "@/lib/looks";
 import { BusyButton } from "./busy-button";
 import { Tilt } from "./effects";
 import { ModeSwitch } from "./mode-switch";
+import { useSubjectFilter } from "./subject-filter";
 
 type Course = {
   id: string; name: string; category: string; unitLabel: string;
   units: { number: number; title: string; summary: string }[];
 };
 
-const SHORT: Record<string, string> = {
-  "AP Capstone": "Capstone",
-  "AP Career Kickstart": "Career",
-  "History and Social Sciences": "History",
-  "Math and Computer Science": "Math and CS",
-  "World Languages and Cultures": "Languages",
-};
-
 export function CoursePicker({ courses, today }: { courses: Course[]; today: React.ReactNode }) {
   const router = useRouter();
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
   const [course, setCourse] = useState<Course | null>(null);
   const [unit, setUnit] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const shown = useMemo(() => {
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    return courses.filter(
-      (c) => (category === "All" || c.category === category) && words.every((w) => `${c.name} ${c.category}`.toLowerCase().includes(w)),
-    );
-  }, [courses, query, category]);
+  const { shown, controls, none } = useSubjectFilter(courses);
 
   async function start() {
     setBusy(true);
@@ -56,15 +42,7 @@ export function CoursePicker({ courses, today }: { courses: Course[]; today: Rea
           <ModeSwitch mode="one" />
           {today}
           <h1 className="text-5xl font-bold">What do you teach?</h1>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search all 42 AP courses" aria-label="Search courses" className="field mt-6 max-w-sm text-lg transition-[max-width] duration-300 ease-out focus:max-w-2xl" />
-          <div className="flex flex-wrap gap-2 pt-5" role="group" aria-label="Filter by subject">
-            {["All", ...new Set(courses.map((c) => c.category))].map((name) => (
-              <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className="relative min-h-11 rounded-full border-2 border-ink bg-white px-4 font-bold">
-                {category === name && <motion.span layoutId="subject" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-                <span className={`relative transition-colors ${category === name ? "text-white" : ""}`}>{SHORT[name] ?? name}</span>
-              </button>
-            ))}
-          </div>
+          {controls}
           <ul className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {shown.map((c) => (
                 <motion.li key={c.id} layout="position" transition={{ duration: 0.25 }}>
@@ -77,7 +55,7 @@ export function CoursePicker({ courses, today }: { courses: Course[]; today: Rea
                 </motion.li>
             ))}
           </ul>
-          {shown.length === 0 && <p className="pt-6 text-soft">No course matches “{query}”. Try a subject, like “history”.</p>}
+          {none}
         </motion.div>
       ) : (
         <motion.div key="unit" className="mx-auto max-w-3xl rounded-3xl border-2 border-ink bg-white px-4 pt-4 shadow-[6px_6px_0_var(--color-ink)] sm:px-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>

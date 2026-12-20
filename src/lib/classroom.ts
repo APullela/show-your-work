@@ -9,7 +9,7 @@ import { generateClass, verifyClass } from "./ai/class-prompts";
 import { aiEnabled } from "./ai/client";
 import { grade } from "./ai/prompts";
 import type { ClassDraft } from "./class-key";
-import { getCourse, getMisconceptions, unitName, type Course } from "./courses";
+import { courses, getCourse, getMisconceptions, unitName, type Course } from "./courses";
 import { getDb } from "./db";
 import { courseHistory, goalsMet, isGuest, mostNeeded, Problem, tryToCreate } from "./practice";
 import { classAttempt, classSet } from "./schema";
@@ -43,11 +43,12 @@ export async function listClasses(userId: string) {
   for (const r of tried) best.set(r.setId, Math.max(best.get(r.setId) ?? 0, classScoreOf(r)));
   const written = (await isGuest(userId)) ? [] : (await (await getDb()).select().from(classSet).where(or(eq(classSet.madeFor, userId), inArray(classSet.id, [...best.keys(), ""])))).map(asSet);
   const byCourse = Map.groupBy([...starters, ...written], (s) => s.courseId);
-  return [...byCourse].map(([courseId, all]) => {
+  return courses.filter((c) => byCourse.has(c.id)).map((course) => {
+    const all = byCourse.get(course.id)!;
     const left = all.filter((s) => !best.has(s.id));
     // With none left, the one that went worst is the one to do again.
     const next = left[0] ?? all.toSorted((a, b) => best.get(a.id)! - best.get(b.id)!)[0];
-    return { course: getCourse(courseId)!, total: all.length, done: all.length - left.length, next: { id: next.id, prompt: next.prompt, names: next.students.map((x) => x.name), best: best.get(next.id) } };
+    return { course, total: all.length, done: all.length - left.length, next: { id: next.id, prompt: next.prompt, names: next.students.map((x) => x.name), best: best.get(next.id) } };
   });
 }
 

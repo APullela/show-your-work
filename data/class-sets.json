@@ -2287,5 +2287,1669 @@
     "issue": "group"
    }
   ]
+ },
+ {
+  "id": "bc-harmonic",
+  "courseId": "ap-calculus-bc",
+  "unitNumber": 10,
+  "prompt": "Does the series Σ 1/n, from n = 1 to ∞, converge or diverge?",
+  "wrongLine": 1,
+  "misconception": "Thinks a series converges whenever its terms go to 0",
+  "options": [
+   "Thinks a series converges whenever its terms go to 0",
+   "Thinks every series with positive terms diverges",
+   "Confuses the sum of a series with its first term",
+   "Thinks the ratio test settles every series",
+   "Thinks a series needs alternating signs to converge"
+  ],
+  "explanation": "Ines, Callum and Rhea all go from terms that shrink to 0 to a sum that settles. Dax has a different problem. He treats 1/n as a geometric series.",
+  "correction": "Terms going to 0 is needed but not enough. Σ 1/n is the harmonic series, and it diverges.",
+  "students": [
+   {
+    "name": "Ines",
+    "lines": [
+     "The terms are 1, 1/2, 1/3, 1/4 and so on.",
+     "They get closer and closer to 0, so the sum has to settle.",
+     "It converges."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Dax",
+    "lines": [
+     "1 to 1/2 is times 1/2.",
+     "So it is geometric with r = 1/2.",
+     "It converges to 2."
+    ],
+    "issue": "Treats 1/n as a geometric series"
+   },
+   {
+    "name": "Callum",
+    "lines": [
+     "lim 1/n = 0.",
+     "It passes the nth term test, so it converges.",
+     "Answer: converges."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Bettina",
+    "lines": [
+     "This is a p-series with p = 1.",
+     "A p-series needs p > 1 to converge.",
+     "It diverges."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Rhea",
+    "lines": [
+     "I looked at what happens far out.",
+     "After a while you are adding almost nothing, so the total stops growing.",
+     "Converges."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "micro-rent",
+  "courseId": "ap-microeconomics",
+  "unitNumber": 3,
+  "prompt": "A pizza shop pays $200 a day in rent whether it opens or not. Opening on Monday would bring in $300 and add $150 of other costs. Should it open?",
+  "wrongLine": 1,
+  "misconception": "Counts a fixed cost when deciding whether to open",
+  "options": [
+   "Counts a fixed cost when deciding whether to open",
+   "Confuses marginal cost with average cost",
+   "Thinks a shop should open only if it makes an economic profit in the long run",
+   "Treats wages as a fixed cost",
+   "Subtracts revenue from cost instead of cost from revenue"
+  ],
+  "explanation": "Pavel and Mariam both charge the rent to Monday, though it is owed either way. Tate gets the right answer for the wrong reason. He never looks at the cost of opening.",
+  "correction": "The rent is paid either way. Opening adds $300 and costs $150, so the shop is $150 better off open.",
+  "students": [
+   {
+    "name": "Pavel",
+    "lines": [
+     "Money in is $300.",
+     "Costs are $200 rent plus $150, so $350.",
+     "It loses $50. Stay closed."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Tate",
+    "lines": [
+     "$300 is more than $0.",
+     "Any sales are better than no sales, whatever they cost.",
+     "Open."
+    ],
+    "issue": "Ignores the cost of opening"
+   },
+   {
+    "name": "Linnea",
+    "lines": [
+     "The rent is $200 open or closed, so I leave it out.",
+     "Opening adds $300 and costs $150 more.",
+     "They should open. They end up $150 better off."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Mariam",
+    "lines": [
+     "I compared the sales to all the bills.",
+     "You have to earn back the rent first, and $300 - $200 leaves only $100.",
+     "$100 does not cover the $150, so no."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Cyrus",
+    "lines": [
+     "Closed: they lose $200.",
+     "Open: 300 - 200 - 150 = they lose $50.",
+     "Losing $50 beats losing $200, so open."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "euro-luther",
+  "courseId": "ap-european-history",
+  "unitNumber": 2,
+  "prompt": "What was Martin Luther trying to do when he wrote the Ninety-five Theses in 1517?",
+  "wrongLine": 1,
+  "misconception": "Thinks Luther set out to start a new church",
+  "options": [
+   "Thinks Luther set out to start a new church",
+   "Thinks the theses were about the Bible being in Latin",
+   "Confuses Luther with John Calvin",
+   "Thinks the Reformation began as a peasant revolt",
+   "Thinks Luther supported the sale of indulgences"
+  ],
+  "explanation": "Greer, Anselm and Yusuf read the later split back into 1517. Dulce mixes Luther up with Henry VIII.",
+  "correction": "In 1517 Luther wanted a debate about indulgences inside the Catholic Church. The break came over the next few years.",
+  "students": [
+   {
+    "name": "Greer",
+    "lines": [
+     "Luther was a monk in Wittenberg.",
+     "He was done with Catholicism and wrote the theses to launch the Lutheran Church.",
+     "People joined it right away."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Marguerite",
+    "lines": [
+     "He was angry about the sale of indulgences.",
+     "He wanted scholars to debate it and the Church to fix it.",
+     "He was still a Catholic monk in 1517."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Anselm",
+    "lines": [
+     "Indulgences were being sold to pay for St. Peter’s.",
+     "So Luther decided to leave and set up his own religion with 95 rules.",
+     "That is why they are called theses."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Dulce",
+    "lines": [
+     "The pope would not let him end his marriage.",
+     "So he wrote the theses to break with Rome and remarry.",
+     "England followed him."
+    ],
+    "issue": "Confuses Luther with Henry VIII"
+   },
+   {
+    "name": "Yusuf",
+    "lines": [
+     "The theses were a list of complaints.",
+     "Their goal was to split Christians into Catholics and Protestants.",
+     "It worked, since Europe did split."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "csp-packets",
+  "courseId": "ap-computer-science-principles",
+  "unitNumber": 4,
+  "prompt": "You are downloading a photo and one router along the way stops working. What happens to the photo?",
+  "wrongLine": 1,
+  "misconception": "Thinks all the data has to follow one fixed path",
+  "options": [
+   "Thinks all the data has to follow one fixed path",
+   "Thinks the web and the Internet are the same thing",
+   "Thinks a file is sent as one single piece",
+   "Confuses bandwidth with speed of light",
+   "Thinks routers keep a copy of every file"
+  ],
+  "explanation": "Bodhi and Katya both think the path is set once and can’t change. Franklin knows packets can go around. His mistake is about the order they arrive in.",
+  "correction": "Packets can be routed another way, and any that got lost are sent again. The photo still arrives.",
+  "students": [
+   {
+    "name": "Bodhi",
+    "lines": [
+     "The photo goes from router to router.",
+     "That router was on its route, so the rest of the photo has nowhere to go.",
+     "The download fails."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Estelle",
+    "lines": [
+     "The photo is split into packets.",
+     "Other routers can pass the packets a different way.",
+     "It still arrives, maybe a bit later."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Franklin",
+    "lines": [
+     "The packets go around the broken router.",
+     "Some now arrive out of order, so the photo comes out scrambled.",
+     "You would have to download it again."
+    ],
+    "issue": "Thinks packets have to arrive in order"
+   },
+   {
+    "name": "Katya",
+    "lines": [
+     "Your computer makes a connection to the server.",
+     "The line between them is cut now, like a phone cord.",
+     "You have to wait until that router is fixed."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Wendell",
+    "lines": [
+     "The Internet has more than one path between most places.",
+     "If a packet is lost, it gets sent again along another one.",
+     "So the photo is fine."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "compgov-russia",
+  "courseId": "ap-comparative-government-and-politics",
+  "unitNumber": 1,
+  "prompt": "Russia holds regular presidential elections. Is that enough to call it a democracy?",
+  "wrongLine": 1,
+  "misconception": "Thinks holding elections is enough to make a country a democracy",
+  "options": [
+   "Thinks holding elections is enough to make a country a democracy",
+   "Thinks a country with a constitution can’t be authoritarian",
+   "Confuses a state with a nation",
+   "Thinks every federal country is a democracy",
+   "Thinks authoritarian countries never hold elections"
+  ],
+  "explanation": "Soren, Nadira and Clem all stop at the fact that people vote. Beatrix doubts Russia for a different reason. She thinks a democracy can’t have a president.",
+  "correction": "No. Elections also have to be free and fair, with real competition, a free press and courts that can limit those in power.",
+  "students": [
+   {
+    "name": "Soren",
+    "lines": [
+     "Russians vote for a president.",
+     "If the people vote, the people are in charge.",
+     "So yes, it is a democracy."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Nadira",
+    "lines": [
+     "A democracy is rule by the people.",
+     "Voting is what separates a democracy from a dictatorship, and Russia has voting.",
+     "It counts as one."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Beatrix",
+    "lines": [
+     "Russia has a strong president.",
+     "Real democracies have a prime minister and no president.",
+     "So it is not a democracy."
+    ],
+    "issue": "Thinks only parliamentary systems are democratic"
+   },
+   {
+    "name": "Marlowe",
+    "lines": [
+     "It depends on what the elections are like.",
+     "Serious rivals have been kept off the ballot and the state controls most of the news.",
+     "So elections alone are not enough."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Clem",
+    "lines": [
+     "They have had elections since the 1990s.",
+     "That many elections in a row makes it a working democracy.",
+     "Yes."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "physics2-bulbs",
+  "courseId": "ap-physics-2-algebra-based",
+  "unitNumber": 11,
+  "prompt": "Two identical bulbs are in series with a battery. Which one is brighter?",
+  "wrongLine": 1,
+  "misconception": "Thinks current gets used up as it goes around a circuit",
+  "options": [
+   "Thinks current gets used up as it goes around a circuit",
+   "Thinks current flows only when a switch is open",
+   "Confuses a series circuit with a parallel one",
+   "Thinks a battery gives the same current to any circuit",
+   "Thinks a bulb with more resistance is always dimmer"
+  ],
+  "explanation": "Asher and Thandi both have less current reaching the second bulb. Ilse has the right answer, but she gives each bulb the full battery voltage.",
+  "correction": "The current is the same at every point in a series circuit, so identical bulbs are equally bright.",
+  "students": [
+   {
+    "name": "Asher",
+    "lines": [
+     "Current leaves the battery and reaches bulb 1 first.",
+     "Bulb 1 uses some of it, so bulb 2 gets what is left.",
+     "Bulb 1 is brighter."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ilse",
+    "lines": [
+     "They are the same kind of bulb.",
+     "Each one gets all of the battery’s voltage.",
+     "So they are equally bright, and as bright as one bulb alone."
+    ],
+    "issue": "Thinks each bulb in series gets the full battery voltage"
+   },
+   {
+    "name": "Ramón",
+    "lines": [
+     "There is only one path.",
+     "The current is the same everywhere on it.",
+     "Same bulbs, same current, so the same brightness."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Thandi",
+    "lines": [
+     "I followed the electrons around.",
+     "Every bulb they pass through takes some away.",
+     "So the one farther along is dimmer."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Wyatt",
+    "lines": [
+     "P = I²R.",
+     "I is the same for both and so is R.",
+     "Equal brightness."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "em-flux",
+  "courseId": "ap-physics-c-electricity-and-magnetism",
+  "unitNumber": 8,
+  "prompt": "A closed surface has no net charge inside it. Is the electric field zero everywhere on that surface?",
+  "wrongLine": 1,
+  "misconception": "Thinks zero net flux means the field is zero",
+  "options": [
+   "Thinks zero net flux means the field is zero",
+   "Thinks Gauss’s law works only for spheres",
+   "Confuses electric field with electric potential",
+   "Thinks flux depends on the size of the surface around a charge",
+   "Thinks field lines can start in empty space"
+  ],
+  "explanation": "Ottilie, Rajan and Brigid all go from zero flux to zero field. Emmett’s mistake is different. He lets a charge outside add to the total flux.",
+  "correction": "Only the total flux is zero. A charge outside can make a field on the surface, with as much going in as coming out.",
+  "students": [
+   {
+    "name": "Ottilie",
+    "lines": [
+     "Gauss’s law: ∮E·dA = Q/ε₀, and Q = 0.",
+     "The integral of E is 0, so E is 0.",
+     "Yes, zero everywhere."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Emmett",
+    "lines": [
+     "There could be a charge outside.",
+     "Its field passes through the surface, so the net flux is not 0.",
+     "So the field is not zero either."
+    ],
+    "issue": "Thinks charge outside the surface adds to the net flux"
+   },
+   {
+    "name": "Rajan",
+    "lines": [
+     "Flux is how much field goes through.",
+     "Zero flux means no field goes through anywhere.",
+     "E = 0 on the surface."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Delphine",
+    "lines": [
+     "The net flux is 0.",
+     "But a charge outside sends field in one side and out the other.",
+     "So E does not have to be 0."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Brigid",
+    "lines": [
+     "Nothing inside means no source.",
+     "With Q = 0, Gauss’s law gives E·A = 0, so E must be 0.",
+     "Yes."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "mech-rolling",
+  "courseId": "ap-physics-c-mechanics",
+  "unitNumber": 6,
+  "prompt": "A solid ball and a hollow ball have the same mass and radius. They roll from rest down the same ramp without slipping. Which gets to the bottom first?",
+  "wrongLine": 1,
+  "misconception": "Leaves out the energy that goes into spinning",
+  "options": [
+   "Leaves out the energy that goes into spinning",
+   "Thinks the heavier ball always rolls faster",
+   "Thinks static friction takes away energy when a ball rolls without slipping",
+   "Uses the length of the ramp instead of its height",
+   "Confuses angular speed with angular acceleration"
+  ],
+  "explanation": "Mateus and Pilar treat the balls as if they only slide. Keziah does think about spinning but has the two balls the wrong way around.",
+  "correction": "mgh = ½mv² + ½Iω². The solid ball has the smaller I, so more of its energy goes into moving and it wins.",
+  "students": [
+   {
+    "name": "Mateus",
+    "lines": [
+     "Both start with mgh.",
+     "mgh = ½mv², so v = √(2gh) for both.",
+     "It’s a tie."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Keziah",
+    "lines": [
+     "The energy splits between moving and spinning.",
+     "The hollow ball is empty, so it has less rotational inertia.",
+     "The hollow one wins."
+    ],
+    "issue": "Thinks the hollow ball has the smaller rotational inertia"
+   },
+   {
+    "name": "Alistair",
+    "lines": [
+     "Both turn mgh into moving and spinning.",
+     "The hollow ball has its mass farther out, so it takes more energy to spin.",
+     "The solid ball gets there first."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Pilar",
+    "lines": [
+     "Mass cancels, so mass doesn’t matter.",
+     "They both speed up at g sin θ, like any object on a ramp.",
+     "They arrive together."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Dmitri",
+    "lines": [
+     "a = g sin θ / (1 + I/mr²).",
+     "I is 2/5 mr² for solid and 2/3 mr² for hollow.",
+     "The solid ball has the bigger a, so it wins."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "arthist-marble",
+  "courseId": "ap-art-history",
+  "unitNumber": 2,
+  "prompt": "Why are most ancient Greek marble statues white today?",
+  "wrongLine": 1,
+  "misconception": "Thinks Greek statues were meant to be plain white",
+  "options": [
+   "Thinks Greek statues were meant to be plain white",
+   "Thinks all Greek statues were first made of bronze",
+   "Confuses Greek statues with Renaissance ones",
+   "Thinks marble is the only stone the Greeks carved",
+   "Thinks the statues were buried with their owners"
+  ],
+  "explanation": "Florian and Isadora both take the white we see now as the artist’s choice. Barnaby knows they changed over time, but thinks the stone itself was bleached.",
+  "correction": "Many were painted in bright colors. The paint wore away over the centuries, and traces of it can still be found.",
+  "students": [
+   {
+    "name": "Florian",
+    "lines": [
+     "Marble is a white stone.",
+     "The Greeks left it bare because pure white was their idea of beauty.",
+     "They still look the way they were made."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Barnaby",
+    "lines": [
+     "They have been outside for over 2,000 years.",
+     "The marble started out dark and the sun bleached it.",
+     "So they used to look different."
+    ],
+    "issue": "Thinks sunlight bleached dark marble"
+   },
+   {
+    "name": "Saskia",
+    "lines": [
+     "They were painted.",
+     "Hair, eyes and clothes had color, and most of it wore off.",
+     "Scientists have found bits of the paint."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Isadora",
+    "lines": [
+     "Greek art is about balance and calm.",
+     "Color would have spoiled that, so they kept the statues white on purpose.",
+     "That’s what makes it classical."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Lachlan",
+    "lines": [
+     "The white is what’s left.",
+     "The paint came off in the weather, in the ground and from cleaning.",
+     "They would have been colorful when new."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "music-relative",
+  "courseId": "ap-music-theory",
+  "unitNumber": 2,
+  "prompt": "What is the relative minor of C major?",
+  "wrongLine": 1,
+  "misconception": "Mixes up relative minor and parallel minor",
+  "options": [
+   "Mixes up relative minor and parallel minor",
+   "Thinks minor keys can’t share a key signature with major keys",
+   "Confuses sharps with flats in a key signature",
+   "Thinks a minor key always has fewer notes",
+   "Uses the fifth note of the scale as the relative minor"
+  ],
+  "explanation": "Jorah, Maeve and Tobiah all keep C as the home note. That is the parallel minor. Elowen knows the home note moves but counts in the wrong direction.",
+  "correction": "The relative minor shares the key signature. It starts on the 6th note of the major scale, so it is A minor.",
+  "students": [
+   {
+    "name": "Jorah",
+    "lines": [
+     "C major starts on C.",
+     "To make it minor you lower the 3rd, 6th and 7th, so it’s C minor.",
+     "Answer: C minor."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Elowen",
+    "lines": [
+     "The relative minor is a third away.",
+     "A third up from C is E.",
+     "Answer: E minor."
+    ],
+    "issue": "Counts up a third instead of down"
+   },
+   {
+    "name": "Maeve",
+    "lines": [
+     "Relative means related.",
+     "The closest relative is the one with the same tonic, so C minor.",
+     "It has three flats."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Casimir",
+    "lines": [
+     "C major has no sharps or flats.",
+     "The minor key with none is A minor.",
+     "Answer: A minor."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Tobiah",
+    "lines": [
+     "Major and minor come in pairs.",
+     "C major is paired with C minor because they share a home note.",
+     "So C minor."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "lit-speaker",
+  "courseId": "ap-english-literature-and-composition",
+  "unitNumber": 2,
+  "prompt": "Who is the speaker in Emily Dickinson’s “Because I could not stop for Death”?",
+  "wrongLine": 1,
+  "misconception": "Thinks the speaker of a poem is the poet",
+  "options": [
+   "Thinks the speaker of a poem is the poet",
+   "Thinks a poem can’t tell a story",
+   "Reads personification as a real person",
+   "Thinks the speaker must be named in the poem",
+   "Confuses the tone of a poem with its theme"
+  ],
+  "explanation": "Rosalind and Harvey both answer with Dickinson herself. Cleo does look for a voice inside the poem, but picks the wrong one.",
+  "correction": "The speaker is a voice Dickinson made up: a woman looking back on her own death from centuries later.",
+  "students": [
+   {
+    "name": "Rosalind",
+    "lines": [
+     "The poem says “I” and “me.”",
+     "Dickinson wrote it, so the “I” is Dickinson.",
+     "She is telling us about her day."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Cleo",
+    "lines": [
+     "Death stops the carriage and drives it.",
+     "He is in charge, so he is the one talking.",
+     "The speaker is Death."
+    ],
+    "issue": "Thinks Death is the speaker"
+   },
+   {
+    "name": "Harvey",
+    "lines": [
+     "I looked up her life.",
+     "She hardly left her house, so she is describing her own ride.",
+     "The speaker is Emily Dickinson."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Winona",
+    "lines": [
+     "It is someone who has already died.",
+     "She says it has been centuries since that day.",
+     "So it is a voice the poet made up."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Bastian",
+    "lines": [
+     "A woman riding in a carriage with Death.",
+     "She remembers it from long after, so it can’t be Dickinson’s real life.",
+     "The speaker is a character."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "aas-resistance",
+  "courseId": "ap-african-american-studies",
+  "unitNumber": 2,
+  "prompt": "How did enslaved people in the United States resist slavery?",
+  "wrongLine": 1,
+  "misconception": "Thinks resistance only means armed revolt",
+  "options": [
+   "Thinks resistance only means armed revolt",
+   "Thinks slavery existed only in the Deep South",
+   "Thinks the Emancipation Proclamation ended every form of resistance",
+   "Thinks enslaved people had no culture of their own",
+   "Confuses abolitionists with Union soldiers"
+  ],
+  "explanation": "Corbin, Amina and Leopold count only open rebellion. Jocasta looks past revolts, but takes the name of the Underground Railroad literally.",
+  "correction": "Resistance was also daily: working slowly, breaking tools, learning to read in secret, keeping faith and family ties, and escaping.",
+  "students": [
+   {
+    "name": "Corbin",
+    "lines": [
+     "Nat Turner led a revolt in 1831.",
+     "There were only a few revolts, so most people did not resist.",
+     "Resistance was rare."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Jocasta",
+    "lines": [
+     "Many people escaped to the North.",
+     "They rode the Underground Railroad, a hidden train with tunnels.",
+     "Harriet Tubman was a conductor on it."
+    ],
+    "issue": "Thinks the Underground Railroad was a real train"
+   },
+   {
+    "name": "Amina",
+    "lines": [
+     "I looked for battles and uprisings.",
+     "Without weapons they had no way to fight back, so they had to accept it.",
+     "Only Nat Turner and a few others resisted."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ignatius",
+    "lines": [
+     "In many ways, and often quietly.",
+     "They slowed down work, broke tools and learned to read in secret.",
+     "Some ran away and some led revolts."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Leopold",
+    "lines": [
+     "The Stono Rebellion in 1739 was one.",
+     "That kind of fighting is what resistance is, so songs and stories don’t count.",
+     "So there were only a handful of cases."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "french-aller",
+  "courseId": "ap-french-language-and-culture",
+  "unitNumber": 1,
+  "prompt": "Put the verb in the passé composé: Hier, Marie ___ au cinéma. (aller)",
+  "wrongLine": 1,
+  "misconception": "Uses avoir with a verb that takes être",
+  "options": [
+   "Uses avoir with a verb that takes être",
+   "Uses the imparfait for a finished action",
+   "Conjugates aller in the future",
+   "Uses the infinitive after the helping verb",
+   "Puts the past participle before the helping verb"
+  ],
+  "explanation": "Noor, Gideon and Petal all reach for avoir. Anaïs picks être, so her helping verb is right. She leaves out the agreement with Marie.",
+  "correction": "Hier, Marie est allée au cinéma.",
+  "students": [
+   {
+    "name": "Gideon",
+    "lines": [
+     "Passé composé is avoir plus the participle.",
+     "Marie a allé au cinéma.",
+     "The participle of aller is allé."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Anaïs",
+    "lines": [
+     "Aller goes with être.",
+     "Marie est allé au cinéma.",
+     "That’s the passé composé."
+    ],
+    "issue": "Forgets to make the participle agree with Marie"
+   },
+   {
+    "name": "Petal",
+    "lines": [
+     "“She has gone,” so I need “has.”",
+     "Elle a allée au cinéma.",
+     "I added an e because Marie is a girl."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Théo",
+    "lines": [
+     "Aller is one of the être verbs.",
+     "Marie est allée au cinéma.",
+     "The extra e is for Marie."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Noor",
+    "lines": [
+     "J’ai mangé, tu as fini, elle a allé.",
+     "Marie a allé au cinéma hier.",
+     "It follows the same pattern."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "latin-order",
+  "courseId": "ap-latin",
+  "unitNumber": 1,
+  "prompt": "Translate: Puellam puer videt.",
+  "wrongLine": 1,
+  "misconception": "Reads Latin in English word order",
+  "options": [
+   "Reads Latin in English word order",
+   "Thinks the verb has to come first in Latin",
+   "Confuses the dative with the ablative",
+   "Translates a present verb as a past one",
+   "Thinks every noun ending in -er is feminine"
+  ],
+  "explanation": "Darcy and Evander make the first noun the subject. Philippa sees that puer is the subject, so her order is right. She reads puellam as a plural.",
+  "correction": "The boy sees the girl. The -m on puellam marks it as the object.",
+  "students": [
+   {
+    "name": "Darcy",
+    "lines": [
+     "Puellam is girl, puer is boy, videt is sees.",
+     "Girl comes first, so she does the seeing.",
+     "“The girl sees the boy.”"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Philippa",
+    "lines": [
+     "Puer is the subject.",
+     "Puellam has an extra ending, so it means girls.",
+     "“The boy sees the girls.”"
+    ],
+    "issue": "Reads the accusative singular as a plural"
+   },
+   {
+    "name": "Octavia",
+    "lines": [
+     "Puer is nominative.",
+     "Puellam ends in -am, so it is the object.",
+     "“The boy sees the girl.”"
+    ],
+    "issue": null
+   },
+   {
+    "name": "Evander",
+    "lines": [
+     "I went left to right.",
+     "Puellam puer videt is girl, boy, sees.",
+     "So the girl is looking at the boy."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Cassius",
+    "lines": [
+     "Videt is singular, “sees.”",
+     "Look for the nominative, which is puer.",
+     "The boy sees the girl."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "cyber-hash",
+  "courseId": "ap-cybersecurity",
+  "unitNumber": 5,
+  "prompt": "A website stores only hashes of its users’ passwords. Can the staff look up a password for someone who forgot it?",
+  "wrongLine": 1,
+  "misconception": "Thinks a hash can be turned back into the password",
+  "options": [
+   "Thinks a hash can be turned back into the password",
+   "Thinks a longer password is always stored as a longer hash",
+   "Confuses two-factor login with hashing",
+   "Thinks HTTPS protects passwords saved on a server",
+   "Thinks a hash makes a weak password strong"
+  ],
+  "explanation": "Rocco, Simran and Juniper all treat hashing as a lock that staff can open. Alder knows it can’t be reversed, but then thinks a login can’t be checked.",
+  "correction": "No. Hashing only goes one way. The site hashes what someone types and compares the two, so a forgotten password has to be reset.",
+  "students": [
+   {
+    "name": "Rocco",
+    "lines": [
+     "The hash is the password in scrambled form.",
+     "Staff can run it through the decryption key to get it back.",
+     "So yes."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Simran",
+    "lines": [
+     "Hashing is a kind of encryption.",
+     "Whoever hashed it can unhash it.",
+     "The staff can, but hackers can’t."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Alder",
+    "lines": [
+     "A hash can’t be turned back.",
+     "So the site has no way to tell if you typed the right password.",
+     "It has to trust you."
+    ],
+    "issue": "Thinks a login can’t be checked against a hash"
+   },
+   {
+    "name": "Mirabel",
+    "lines": [
+     "No.",
+     "Hashing is one way, so nobody can read the password, not even staff.",
+     "They would send a reset link."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Juniper",
+    "lines": [
+     "They have the hash saved in the database.",
+     "They just undo the steps in reverse order.",
+     "Then they can email the password."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "biz-cash",
+  "courseId": "ap-business-personal-finance",
+  "unitNumber": 4,
+  "prompt": "A shop sells $5,000 of furniture in March. The customer will pay in May. How much cash did the sale bring in during March?",
+  "wrongLine": 1,
+  "misconception": "Thinks a sale is the same as cash coming in",
+  "options": [
+   "Thinks a sale is the same as cash coming in",
+   "Confuses gross profit with net profit",
+   "Counts a loan as revenue",
+   "Thinks assets and expenses are the same",
+   "Records a cost as a negative sale"
+  ],
+  "explanation": "Stellan, Oriana and Hattie all count the sale as cash. Boris has the cash right but thinks there was no revenue either.",
+  "correction": "$0. March shows $5,000 of revenue and $5,000 the customer still owes. The cash comes in May.",
+  "students": [
+   {
+    "name": "Stellan",
+    "lines": [
+     "They sold $5,000 of furniture.",
+     "Sales are money in, so cash went up $5,000.",
+     "$5,000."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Boris",
+    "lines": [
+     "No money changed hands in March.",
+     "So March has no cash and no revenue from this.",
+     "Both show up in May."
+    ],
+    "issue": "Thinks a sale isn’t revenue until it is paid"
+   },
+   {
+    "name": "Oriana",
+    "lines": [
+     "The sale happened in March.",
+     "It goes in the March books, so the shop has that $5,000 to spend in March.",
+     "Cash is up $5,000."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Valentin",
+    "lines": [
+     "The customer pays in May.",
+     "In March it is money owed to the shop, not cash.",
+     "$0."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Hattie",
+    "lines": [
+     "Revenue is $5,000.",
+     "Revenue and cash are the same number.",
+     "So $5,000 in cash."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "seminar-bias",
+  "courseId": "ap-seminar",
+  "unitNumber": 2,
+  "prompt": "You find an article about school start times written by a sleep doctor who wants later starts. Can you use it?",
+  "wrongLine": 1,
+  "misconception": "Thinks a source with a point of view is useless",
+  "options": [
+   "Thinks a source with a point of view is useless",
+   "Thinks one source is enough to prove a claim",
+   "Confuses a summary with an argument",
+   "Thinks newer sources are always better",
+   "Thinks quoting a source means agreeing with it"
+  ],
+  "explanation": "Cormac and Lavinia throw the article out because the author has a view. Benedikt goes too far the other way and trusts it without checking.",
+  "correction": "Yes. Say what the author’s view is, check the evidence, and set it beside sources that disagree.",
+  "students": [
+   {
+    "name": "Cormac",
+    "lines": [
+     "The doctor wants later start times.",
+     "That’s biased, so nothing in it can be trusted.",
+     "I’d find a different source."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Benedikt",
+    "lines": [
+     "The author is a sleep doctor.",
+     "Doctors are experts, so everything in it is true.",
+     "I’d use it without looking further."
+    ],
+    "issue": "Thinks an expert’s claims don’t need checking"
+   },
+   {
+    "name": "Solveig",
+    "lines": [
+     "Yes, with care.",
+     "I’d say who wrote it and look at the studies it uses.",
+     "Then I’d compare it with someone who disagrees."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Lavinia",
+    "lines": [
+     "Good sources are neutral.",
+     "This one takes a side, so it can’t count as evidence.",
+     "No."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Emeka",
+    "lines": [
+     "Wanting something doesn’t make it wrong.",
+     "I’d check if the evidence holds up and if it leaves anything out.",
+     "So yes."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "research-sample",
+  "courseId": "ap-research",
+  "unitNumber": 2,
+  "prompt": "You want to know how students at your school feel about homework, so you survey 20 friends from your honors class. How could you make the result stronger?",
+  "wrongLine": 1,
+  "misconception": "Thinks a bigger sample fixes a biased one",
+  "options": [
+   "Thinks a bigger sample fixes a biased one",
+   "Thinks a survey can only have yes or no questions",
+   "Confuses a hypothesis with a conclusion",
+   "Thinks a small sample can never be random",
+   "Thinks a result must match the hypothesis to count"
+  ],
+  "explanation": "Torsten, Zainab and Perry want more people but keep asking the same kind. Mirela wants to change the answers instead of the sample.",
+  "correction": "Choose students at random from the whole school, not just from one class. Then a larger sample helps.",
+  "students": [
+   {
+    "name": "Torsten",
+    "lines": [
+     "20 is a small number.",
+     "I’d ask 200 honors students, and then it would be accurate.",
+     "More people means better data."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Mirela",
+    "lines": [
+     "Some answers will be very different.",
+     "I’d delete the ones that don’t fit the rest.",
+     "Then the result is clearer."
+    ],
+    "issue": "Thinks unusual answers should be thrown out"
+   },
+   {
+    "name": "Zainab",
+    "lines": [
+     "The problem is the sample size.",
+     "If my friends each share it with their friends, it will be big enough to trust.",
+     "I’d get about 100."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Hendrik",
+    "lines": [
+     "Honors students may not feel the way others do.",
+     "I’d pick names at random from the whole school list.",
+     "Then it speaks for everyone."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Perry",
+    "lines": [
+     "I’d run the survey again.",
+     "With two more honors classes there are enough people to speak for the school.",
+     "Then it’s solid."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "german-verb",
+  "courseId": "ap-german-language-and-culture",
+  "unitNumber": 5,
+  "prompt": "Start the sentence with “Heute”: Ich gehe ins Kino.",
+  "wrongLine": 1,
+  "misconception": "Keeps the subject before the verb after an opening word",
+  "options": [
+   "Keeps the subject before the verb after an opening word",
+   "Puts the verb at the end of every sentence",
+   "Uses the dative after ins",
+   "Forgets to capitalize a noun",
+   "Uses the past tense with heute"
+  ],
+  "explanation": "Annika and Rufus keep English word order after Heute. Delaney does move the verb, but all the way to the end.",
+  "correction": "Heute gehe ich ins Kino. The verb stays in second place.",
+  "students": [
+   {
+    "name": "Annika",
+    "lines": [
+     "Heute means today.",
+     "Heute ich gehe ins Kino.",
+     "I just put it at the front."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Delaney",
+    "lines": [
+     "German verbs go last.",
+     "Heute ich ins Kino gehe.",
+     "That’s German word order."
+    ],
+    "issue": "Moves the verb to the end of a main clause"
+   },
+   {
+    "name": "Matthias",
+    "lines": [
+     "The verb has to be second.",
+     "Heute gehe ich ins Kino.",
+     "Ich moves behind it."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Rufus",
+    "lines": [
+     "“Today I am going to the movies.”",
+     "Heute, ich gehe ins Kino.",
+     "I added a comma like in English."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Lieselotte",
+    "lines": [
+     "Heute takes first place.",
+     "So gehe comes next and then ich: Heute gehe ich ins Kino.",
+     "Done."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "italian-piacere",
+  "courseId": "ap-italian-language-and-culture",
+  "unitNumber": 1,
+  "prompt": "Translate into Italian: “I like books.”",
+  "wrongLine": 1,
+  "misconception": "Makes piacere agree with the person instead of the thing liked",
+  "options": [
+   "Makes piacere agree with the person instead of the thing liked",
+   "Uses the wrong article with a plural noun",
+   "Puts the adjective before the noun",
+   "Uses the subjunctive after mi",
+   "Confuses conoscere with sapere"
+  ],
+  "explanation": "Fiona, Ashwin and Giles all make “I” the subject. Renata gets the pattern right and only forgets that books are plural.",
+  "correction": "Mi piacciono i libri. The books are the subject: they are pleasing to me.",
+  "students": [
+   {
+    "name": "Fiona",
+    "lines": [
+     "I like is first person.",
+     "Io piaccio i libri.",
+     "-o is the ending for io."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Renata",
+    "lines": [
+     "“Books are pleasing to me.”",
+     "Mi piace i libri.",
+     "I start with mi."
+    ],
+    "issue": "Uses the singular verb with a plural subject"
+   },
+   {
+    "name": "Ashwin",
+    "lines": [
+     "The verb is piacere.",
+     "I am the one who likes, so it’s piaccio: piaccio i libri.",
+     "You can leave out io."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ludovica",
+    "lines": [
+     "The books do the pleasing.",
+     "Mi piacciono i libri.",
+     "Plural, because of i libri."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Giles",
+    "lines": [
+     "Mi goes with I.",
+     "Mi piaccio i libri.",
+     "Piaccio matches mi."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "chinese-have",
+  "courseId": "ap-chinese-language-and-culture",
+  "unitNumber": 1,
+  "prompt": "Translate into Chinese: “I don’t have an older brother.”",
+  "wrongLine": 1,
+  "misconception": "Uses 不 to make 有 negative",
+  "options": [
+   "Uses 不 to make 有 negative",
+   "Leaves out the measure word after a number",
+   "Puts the time word at the end",
+   "Uses 是 before an adjective",
+   "Confuses 二 with 两"
+  ],
+  "explanation": "Marisela, Declan and Anneliese all put 不 before 有. Kwame picks the right word, 没, but puts it after the verb.",
+  "correction": "我没有哥哥。 有 always takes 没.",
+  "students": [
+   {
+    "name": "Marisela",
+    "lines": [
+     "不 means not and 有 means have.",
+     "我不有哥哥。",
+     "不 goes before the verb."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Kwame",
+    "lines": [
+     "有 goes with 没.",
+     "我有没哥哥。",
+     "没 says I have none."
+    ],
+    "issue": "Puts 没 after the verb"
+   },
+   {
+    "name": "Declan",
+    "lines": [
+     "我不是, 我不去, 我不吃.",
+     "So it’s 我不有哥哥。",
+     "It’s the same for every verb."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Svetlana",
+    "lines": [
+     "有 is special.",
+     "我没有哥哥。",
+     "You can’t use 不 with it."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Anneliese",
+    "lines": [
+     "I have an older brother is 我有哥哥.",
+     "To make it negative I add 不: 我不有哥哥。",
+     "That’s it."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "japanese-past",
+  "courseId": "ap-japanese-language-and-culture",
+  "unitNumber": 5,
+  "prompt": "Translate into polite Japanese: “The party was fun.” (fun = 楽しい)",
+  "wrongLine": 1,
+  "misconception": "Makes an い-adjective past by changing です to でした",
+  "options": [
+   "Makes an い-adjective past by changing です to でした",
+   "Uses を to mark the topic",
+   "Puts the adjective before は",
+   "Uses a verb ending that is too casual",
+   "Confuses きのう with あした"
+  ],
+  "explanation": "Saffron and Torin leave 楽しい alone and change です. Maribel does change the adjective, but uses the rule for な-adjectives.",
+  "correction": "パーティーは楽しかったです。 The adjective carries the past tense.",
+  "students": [
+   {
+    "name": "Saffron",
+    "lines": [
+     "“Is fun” is 楽しいです.",
+     "パーティーは楽しいでした。",
+     "でした is the past of です."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Maribel",
+    "lines": [
+     "楽しい is the adjective.",
+     "パーティーは楽しいだったです。",
+     "だった makes it past."
+    ],
+    "issue": "Treats 楽しい as a な-adjective"
+   },
+   {
+    "name": "Isamu",
+    "lines": [
+     "い-adjectives change their own ending.",
+     "パーティーは楽しかったです。",
+     "い turns into かった."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Torin",
+    "lines": [
+     "学生です becomes 学生でした.",
+     "So 楽しいです becomes 楽しいでした。",
+     "パーティーは goes at the front."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Clementine",
+    "lines": [
+     "楽しい becomes 楽しかった.",
+     "I add です to be polite: パーティーは楽しかったです。",
+     "です stays the same."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "spanlit-magic",
+  "courseId": "ap-spanish-literature-and-culture",
+  "unitNumber": 7,
+  "prompt": "An old man with wings lands in a yard in García Márquez’s “Un señor muy viejo con unas alas enormes.” Why is this magical realism?",
+  "wrongLine": 1,
+  "misconception": "Thinks magical realism means a made-up fantasy world",
+  "options": [
+   "Thinks magical realism means a made-up fantasy world",
+   "Confuses magical realism with Romanticism",
+   "Thinks a story with a child in it is a fable",
+   "Thinks magical realism has to be set in the past",
+   "Confuses the narrator with the author"
+  ],
+  "explanation": "Quentin, Araceli and Dove all put the story in a world of fantasy. Hamish tries to explain the wings away, so nothing strange is left.",
+  "correction": "The strange thing happens in a plain, everyday town, and people treat it as part of daily life.",
+  "students": [
+   {
+    "name": "Quentin",
+    "lines": [
+     "The man has enormous wings.",
+     "It is set in a fantasy land where magic is normal, like a fairy tale.",
+     "That’s magical realism."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Hamish",
+    "lines": [
+     "Pelayo’s baby is sick and Pelayo is tired.",
+     "He dreams the man with wings.",
+     "Magical realism is about dreams."
+    ],
+    "issue": "Thinks the magical part is only a dream"
+   },
+   {
+    "name": "Araceli",
+    "lines": [
+     "Magical means not real.",
+     "The author builds another world with its own rules, so anything can happen.",
+     "The wings show it isn’t our world."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ximena",
+    "lines": [
+     "The town is ordinary, with crabs, mud and a chicken coop.",
+     "The winged man shows up there and the neighbors soon get bored of him.",
+     "The strange is told as if it were normal."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Dove",
+    "lines": [
+     "It’s like a story about wizards.",
+     "An angel can only be in a fantasy place, so the setting is imaginary.",
+     "So it counts."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "art2d-series",
+  "courseId": "ap-2-d-art-and-design",
+  "unitNumber": 1,
+  "prompt": "What makes a set of artworks a sustained investigation?",
+  "wrongLine": 1,
+  "misconception": "Thinks a set of good pieces on one subject is an investigation",
+  "options": [
+   "Thinks a set of good pieces on one subject is an investigation",
+   "Thinks process photos can’t be part of a portfolio",
+   "Thinks only digital work counts as 2-D design",
+   "Thinks a written statement can replace the artwork",
+   "Confuses contrast with emphasis"
+  ],
+  "explanation": "Anders and Coralie both stop at “the same subject.” Joaquin does see that the pieces must be connected, but thinks the connection has to be the material.",
+  "correction": "It starts with a question. Each piece tries something, and what the artist learns shapes the next piece.",
+  "students": [
+   {
+    "name": "Anders",
+    "lines": [
+     "You need a theme, like the ocean.",
+     "Pick your best ocean pictures and that’s your investigation.",
+     "They go together because of the theme."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Joaquin",
+    "lines": [
+     "The pieces should be linked.",
+     "They all have to be made with the same material, like ink.",
+     "If one is a collage it doesn’t fit."
+    ],
+    "issue": "Thinks every piece has to use the same material"
+   },
+   {
+    "name": "Thisbe",
+    "lines": [
+     "There is a question behind it.",
+     "You try things, look at what happened and change the next piece because of it.",
+     "The viewer can see the idea grow."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Coralie",
+    "lines": [
+     "It means you worked for a long time.",
+     "Fifteen strong portraits are enough, since they are all portraits.",
+     "Quality matters most."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Montgomery",
+    "lines": [
+     "Practice, experiment and revise.",
+     "Each work answers part of one question and leads to the next.",
+     "Having one subject isn’t enough."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "art3d-space",
+  "courseId": "ap-3-d-art-and-design",
+  "unitNumber": 2,
+  "prompt": "A sculptor carves a large hole through the middle of a stone figure. What does the hole do for the work?",
+  "wrongLine": 1,
+  "misconception": "Thinks empty space isn’t part of a sculpture",
+  "options": [
+   "Thinks empty space isn’t part of a sculpture",
+   "Thinks a sculpture has only one correct side to look from",
+   "Confuses texture with form",
+   "Thinks sculpture has to look like something real",
+   "Thinks symmetry is needed for balance"
+  ],
+  "explanation": "Blaise, Nerys and Fitz all treat the hole as nothing, or as something missing. Sunniva sees that it matters, but only as a way to save weight.",
+  "correction": "The hole is negative space. It is a shape of its own, it lets in light, and it links the front to the back.",
+  "students": [
+   {
+    "name": "Blaise",
+    "lines": [
+     "Sculpture is made of material.",
+     "A hole has no material, so it isn’t doing anything.",
+     "I’d only look at the stone."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Sunniva",
+    "lines": [
+     "Stone is very heavy.",
+     "The hole is there only so it’s easier to lift.",
+     "It’s practical."
+    ],
+    "issue": "Thinks holes are only there to make a sculpture lighter"
+   },
+   {
+    "name": "Ptolemy",
+    "lines": [
+     "It’s negative space.",
+     "It has its own shape and you can see through to the other side.",
+     "It changes as you walk around."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Nerys",
+    "lines": [
+     "The figure is missing its middle.",
+     "The hole is a gap where the artist stopped, so it takes away from the piece.",
+     "It looks unfinished."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Fitz",
+    "lines": [
+     "I counted the forms: head, shoulders, legs.",
+     "The hole doesn’t count as a form because there is nothing there.",
+     "So it adds nothing."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "drawing-sphere",
+  "courseId": "ap-drawing",
+  "unitNumber": 2,
+  "prompt": "Light hits a ball on a white table from the upper left. Where on the ball do you draw the darkest shading?",
+  "wrongLine": 1,
+  "misconception": "Thinks the ball is darkest right at its far edge",
+  "options": [
+   "Thinks the ball is darkest right at its far edge",
+   "Thinks the highlight belongs in the center of the ball",
+   "Confuses line weight with value",
+   "Thinks colored pencil can’t show value",
+   "Thinks a drawing needs an outline to show form"
+  ],
+  "explanation": "Cosima and Ingram both darken steadily all the way to the edge. Lorcan shades the side that faces the light.",
+  "correction": "The darkest band sits a little in from the far edge. Light bouncing off the table makes the edge itself a bit lighter.",
+  "students": [
+   {
+    "name": "Cosima",
+    "lines": [
+     "The light is at the upper left.",
+     "It gets darker and darker until the lower right edge, which is the darkest.",
+     "I press hardest on the outline."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Lorcan",
+    "lines": [
+     "The light comes from the upper left.",
+     "So the dark side goes on the upper left, where the light is.",
+     "The lower right stays white."
+    ],
+    "issue": "Shades the side that faces the light"
+   },
+   {
+    "name": "Beatriz",
+    "lines": [
+     "The shadow side is the lower right.",
+     "The darkest part is a curved band just inside the edge.",
+     "The rim is lighter because the table bounces light up."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Ingram",
+    "lines": [
+     "The farthest point from the light gets the least light.",
+     "That’s the rim at the lower right, so it’s black there.",
+     "Then I blend back to the highlight."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Soledad",
+    "lines": [
+     "Highlight, middle tone, dark band, then a softer edge.",
+     "So the darkest part isn’t at the very edge.",
+     "I leave a thin lighter strip there."
+    ],
+    "issue": null
+   }
+  ]
  }
 ]

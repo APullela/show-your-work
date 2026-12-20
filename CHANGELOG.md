@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A class for every course.** 26 more handwritten classes, 62 in total, so all 42 courses have one. The page can be searched and filtered by subject.
 - **A writing pencil** while a student's work loads.
 - **New badges on the exit ticket,** slapped on as stickers when a session earns one.
 - **Copy my result** for today's student, to compare with colleagues without spoiling it.
