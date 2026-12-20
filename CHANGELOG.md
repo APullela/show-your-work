@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Three replies.** On the front page, visitors pick one of three things to say to Jordan and see what each one does.
 - **Mistakes to expect.** A look-up page at `/mistakes` with what students often get wrong in all 271 units, with search. AI questions now use these lists in every course, not just 4.
 - **Try one, no account.** A front page button that goes straight to today's student.
 - **Streaks, stars and report dates** now change day at midnight Eastern, not 7 PM.

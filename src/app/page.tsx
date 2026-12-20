@@ -9,6 +9,7 @@ import { FlipBook } from "@/components/flip-book";
 import { HeroSlider } from "@/components/hero-slider";
 import { PopOut } from "@/components/pop-out";
 import { MoreWays } from "@/components/more-ways";
+import { ThreeReplies } from "@/components/three-replies";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
@@ -102,6 +103,14 @@ export default async function Home() {
             <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
             <p className="pt-3 text-lg">Scroll to pop the paper apart, then pick a layer.</p>
           </PopOut>
+        </div>
+      </section>
+
+      <section className="dots border-t-2 border-ink bg-[#c0aaff]">
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="text-4xl font-bold">Your words change what happens next</h2>
+          <p className="pt-3 text-lg">Jordan forgot the derivative of the inside. Try three ways to say so.</p>
+          <ThreeReplies />
         </div>
       </section>
 

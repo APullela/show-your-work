@@ -1,7 +1,7 @@
 import { LiquidHeart } from "./effects";
 import type { Coaching, RubricKey } from "@/lib/types";
 
-const LABELS: Record<RubricKey, [mistake: string, clean: string]> = {
+export const LABELS: Record<RubricKey, [mistake: string, clean: string]> = {
   withholdsAnswer: ["Lets them do the thinking", "Doesn't invent a mistake"],
   pointsToStep: ["Points to the right step", "Names something specific"],
   asksQuestion: ["Asks a guiding question", "Asks a question that goes further"],
