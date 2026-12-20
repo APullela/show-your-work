@@ -8,6 +8,7 @@ import { post, PostError } from "@/lib/client";
 import { MAX_RETRIES, type AnswerResult, type ChatMessage, type Coaching, type PublicQuestion, type QuestionNote, type Retry, type StudentReply } from "@/lib/types";
 import { Avatar } from "./avatar";
 import { Chat } from "./chat";
+import { CopyResult } from "./copy-result";
 import { Confetti } from "./confetti";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
@@ -21,6 +22,9 @@ const NOTES: Record<QuestionNote, string> = {
   again: "You've met this student before",
   today: "Today's student",
 };
+
+/** Ways to begin, offered while the box is empty. None of them says where the mistake is. */
+const STARTERS = ["I like how you ", "Walk me through how you ", "What would happen if "];
 
 type Step = "line" | "name" | "feedback" | "result";
 
@@ -261,6 +265,18 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                   </p>
                   <label htmlFor="feedback"><h1 className="pt-2 text-3xl font-bold">What would you say to {name}?</h1></label>
                   <textarea id="feedback" autoFocus value={feedback} onChange={(e) => setFeedback(e.target.value)} disabled={busy} rows={5} maxLength={1500} placeholder="Help them find it without giving it away" className="field mt-5 resize-y text-lg" />
+                  {!feedback && (
+                    <div className="flex flex-wrap items-center gap-2 pt-3" role="group" aria-label="Ways to begin">
+                      {STARTERS.map((s) => (
+                        <button key={s} type="button" className="min-h-11 rounded-full border-2 border-ink bg-white px-4 text-base font-bold hover:bg-mark" onClick={() => {
+                          setFeedback(s);
+                          const box = document.querySelector<HTMLTextAreaElement>("#feedback")!;
+                          box.focus();
+                          requestAnimationFrame(() => box.setSelectionRange(s.length, s.length));
+                        }}>{s.trim()}…</button>
+                      ))}
+                    </div>
+                  )}
                   {error && <p role="alert" className="mt-3 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
                   <BusyButton busy={busy} disabled={feedback.trim().length < 5} className="mt-4 w-full text-lg">Send to {name}</BusyButton>
                 </form>
@@ -307,6 +323,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                     </>
                   )}
                   {!result.aiEnabled && <p className="rounded-xl bg-wash px-4 py-3 text-soft">Feedback coaching and student replies need AI, which isn&apos;t set up here yet. Your diagnosis still counts.</p>}
+                  {question.note === "today" && (!result.aiEnabled || coaching || coachError) && <CopyResult name={name} lineCorrect={result.lineCorrect} misconceptionCorrect={result.misconceptionCorrect} goals={coaching ? Object.values(coaching.rubric).filter((r) => r.met).length : undefined} />}
                   <button className="btn w-full text-lg" onClick={next}>{question.position >= question.total ? (isGuest ? "Finish" : "See my report") : "Next student"}</button>
                   <FlagButton key={question.attemptId} attemptId={question.attemptId} />
                 </div>

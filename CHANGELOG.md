@@ -2,6 +2,10 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A writing pencil** while a student's work loads.
+- **New badges on the exit ticket,** slapped on as stickers when a session earns one.
+- **Copy my result** for today's student, to compare with colleagues without spoiling it.
+- **Ways to begin** under the feedback box, for when it's hard to start.
 - **Attendance chart.** The score report puts up a star for every day with practice.
 - **My notebook.** A book with turning pages that keeps every misconception a teacher has met, what's right and what they wrote back. It prints as a plain list.
 - **Today's student.** One new student every day, the same for everyone, at the top of the practice page.
