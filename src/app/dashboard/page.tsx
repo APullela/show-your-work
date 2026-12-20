@@ -42,7 +42,7 @@ export default async function Dashboard() {
   const weak = units.slice(0, 4);
   const strong = units.slice(4).reverse().slice(0, 4);
   const weakest = results.find((r) => `${r.question.courseId}/${r.question.unitNumber}` === units[0].key)!.question;
-  const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
 
   return (
     <>

@@ -45,7 +45,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
             <div>
               <h1 className="text-xl font-bold">{course.name}: session report</h1>
               <p className="pt-2 font-display text-8xl leading-none font-extrabold"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p>
-              <p className="pt-2">{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long" })}</p>
+              <p className="pt-2">{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" })}</p>
             </div>
             <ExitTicket
               earned={newBadges(all, id)}

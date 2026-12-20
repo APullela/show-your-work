@@ -5,7 +5,7 @@ export const DAY = 86_400_000;
 /** Days start at midnight Eastern standard time, so the student never changes in the middle of an evening in the US. */
 export const DAY_ZONE = "Etc/GMT+5";
 const START = 5 * 3_600_000;
-const dayOf = (date: Date) => Math.floor((date.getTime() - START) / DAY);
+export const dayOf = (date: Date) => Math.floor((date.getTime() - START) / DAY);
 
 /** Everyone gets the same student on the same day (Eastern time). It goes through them all before any comes back. */
 export function studentOfTheDay<T extends { id: string }>(all: T[], now = new Date()): T {

@@ -1,12 +1,13 @@
-const DAY = 86_400_000;
+import { dayOf } from "@/lib/today";
+
 const WEEKS = 12;
 const COLORS = ["#ffd23f", "#ff9fb8", "#7fdfae", "#8ec5ff", "#ffab73", "#c0aaff"];
 const NAMES = ["S", "M", "T", "W", "T", "F", "S"];
 
-/** A wall chart like the ones in classrooms: a star for every day with practice. Days are in UTC, like the streak. */
+/** A wall chart like the ones in classrooms: a star for every day with practice. Days are in Eastern time, like the streak. */
 export function Attendance({ dates, now = new Date() }: { dates: Date[]; now?: Date }) {
-  const today = Math.floor(now.getTime() / DAY);
-  const days = new Set(dates.map((d) => Math.floor(d.getTime() / DAY)));
+  const today = dayOf(now);
+  const days = new Set(dates.map(dayOf));
   // Day 0 was a Thursday, so this finds the Sunday that starts the first week on the chart.
   const first = today - ((today + 4) % 7) - (WEEKS - 1) * 7;
   const stars = [...days].filter((d) => d >= first && d <= today).length;

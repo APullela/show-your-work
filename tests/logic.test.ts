@@ -52,6 +52,8 @@ test("streaks count days in a row", () => {
   assert.equal(streak([ago(0), ago(1), ago(2), ago(4)], now), 3);
   assert.equal(streak([ago(1)], now), 1);
   assert.equal(streak([ago(3)], now), 0);
+  // 8 PM in New York still counts as the same day as that morning.
+  assert.equal(streak([new Date("2026-12-20T01:00:00Z"), new Date("2026-12-19T14:00:00Z")], new Date("2026-12-20T01:30:00Z")), 1);
 });
 
 test("every course has starter questions in units that exist", () => {

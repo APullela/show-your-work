@@ -1,5 +1,6 @@
 import { getCourse, unitName } from "./courses";
 import type { Result } from "./practice";
+import { dayOf } from "./today";
 import { average, percent, scoreOf } from "./score";
 
 export type Bar = { key: string; label: string; detail: string; value: number; count: number };
@@ -81,11 +82,10 @@ export function trend(results: Result[]) {
   }));
 }
 
-/** Days in a row with at least one answer, ending today or yesterday (UTC). */
+/** Days in a row with at least one answer, ending today or yesterday (Eastern time, like the daily student). */
 export function streak(dates: Date[], now = new Date()) {
-  const day = (d: Date) => Math.floor(d.getTime() / 86_400_000);
-  const days = new Set(dates.map(day));
-  let cursor = day(now);
+  const days = new Set(dates.map(dayOf));
+  let cursor = dayOf(now);
   if (!days.has(cursor)) cursor -= 1;
   let length = 0;
   while (days.has(cursor - length)) length += 1;
