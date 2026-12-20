@@ -110,7 +110,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="wrap py-16 lg:py-20">
+      <section className="dots border-t-2 border-ink bg-mark"><Paper /><div className="wrap py-16 lg:py-20">
         <h2 className="text-4xl font-bold">One round takes a few minutes</h2>
         <ol className="stack pt-9">
           {ROUND.map((step, i) => (
@@ -125,9 +125,9 @@ export default async function Home() {
           ))}
         </ol>
         <p className="pt-12"><Link href="/sample-report" className="btn btn-quiet">See a sample score report</Link></p>
-      </section>
+      </div></section>
 
-      <section className="dots bg-[#ff9fb8]"><Paper />
+      <section className="dots border-t-2 border-ink bg-[#ff9fb8]"><Paper />
         <div className="wrap grid items-center gap-x-14 gap-y-10 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Then take on a whole class</h2>
@@ -138,7 +138,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="border-t-2 border-ink">
+      <section className="dots border-t-2 border-ink bg-mark"><Paper />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">More ways to practice</h2>
           <MoreWays />
@@ -153,7 +153,7 @@ export default async function Home() {
         <PaperRing papers={papers} />
       </section>
 
-      <section className="dots border-b-2 border-ink bg-mark"><Paper />
+      <section className="dots bg-mark"><Paper />
         <div className="wrap grid items-center gap-x-14 gap-y-8 py-14 md:grid-cols-[auto_1fr] lg:py-16">
           <dl className="flex gap-9 md:flex-col md:gap-3">
             <div><dt className="text-lg">Teachers</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={181} /></dd></div>

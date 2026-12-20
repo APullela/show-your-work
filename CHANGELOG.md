@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **No more plain white sections.** The whole front page sits on cut paper, with the same dividing line between every part.
 - **Cards on every report page.** The session report, Credits and the end of How it works match the new score report. A printed session report keeps each student's name with their work.
 - **Score reports on cards.** Each part of the score report and the grand score report sits on its own white card, on the cut paper. Printed reports are a page shorter, and the score chart no longer runs off the paper.
 - **AI-written classes succeed more often.** Choices that would also be right are taken off the list, and the app waits its turn when the free AI is busy instead of giving up.
