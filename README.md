@@ -14,9 +14,21 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 
 ![The practice screen: a student's handwritten calculus work next to a list of possible misconceptions](docs/practice.png)
 
+![How each AI question is checked: AI writes the work and the key, a second check works without the key, and the question is saved only if they agree](docs/check.png)
+
 ![Whole-class mode: five students answer the same question, and two are picked as sharing a wrong idea](docs/class.png)
 
-![The course picker showing all 42 AP courses](docs/courses.png)
+![The notebook, open to a misconception with the right idea and the feedback that worked](docs/notebook.png)
+
+## What makes it different
+
+- **You're the teacher.** Students make believable mistakes and you work out why. Some make no mistake at all.
+- **The answer key is checked.** AI writes each question with its key, then a second check solves it without seeing the key. If they don't agree, it's thrown out. [See how it works](https://wrong-on-purpose.vercel.app/how-it-works).
+- **Bring your own lesson.** Paste a question you're about to teach, and a made-up student gets it wrong before your class does.
+- **Talk out loud.** Say your feedback into the microphone, and the student answers out loud.
+- **Teach a whole class.** Find which of five students share one wrong idea.
+- **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://wrong-on-purpose.vercel.app/today).
+- **See yourself improve.** The score report compares your first students with your latest ones.
 
 ## The problem
 
@@ -45,7 +57,7 @@ After five students you get a printable report. The Score report page tracks you
 | Misconception | 35 | Answer key (AI only checks whether your own wording means the same thing) |
 | Feedback | 30 | AI, against four fixed yes/no criteria: lets the student do the thinking, points to the right step, asks a guiding question, encouraging tone |
 
-**How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. Just before a question is first shown, a fast model rechecks its answer key. This takes about a third of a second and never more than two. If it disagrees, a second model gives its opinion, and the question is dropped only if both say the key is wrong. The result is saved, so each question is rechecked once.
+**How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. The starter questions get a check too: just before one is first shown, a fast model rechecks its answer key. This takes about a third of a second and never more than two. If it disagrees, a second model gives its opinion, and the question is dropped only if both say the key is wrong. The result is saved, so each one is rechecked only once.
 
 The 214 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 4 for every other course. After those, AI writes new ones.
 
@@ -58,6 +70,14 @@ The 214 starter questions were written with AI ahead of time and cover all 42 co
 **Improving feedback:** after the coaching, a teacher can rewrite their feedback up to two times. A better version replaces the old one, the student answers it, and the report shows both.
 
 **Whole class:** five students answer the same question. The teacher finds the ones who share a wrong idea, names it and writes one message for all of them. Sorting the students is worth 35 points and is checked against a saved key, with the same 35 for the misconception and 30 for the message. There are 62 handwritten classes covering all 42 courses, and AI can write new ones for any course. A second AI check sorts the students without seeing the key, and the class is saved only if both agree.
+
+**My lesson:** a teacher pastes a question from their own lesson and picks the course and unit. AI answers it as a student with one real misconception, and it goes through the same second check. "Send another student" brings one with a different idea. These questions are only ever shown to the teacher who wrote them, and they're deleted with the account.
+
+**Today's student:** everyone gets the same starter student each day, starting at midnight Eastern. After answering, a teacher sees which lines other teachers picked. It shows counts, never names, and only once three have answered.
+
+**Talking out loud:** the microphone and the student's voice both come from the browser, so they cost nothing. The browser turns speech into text (Chrome uses Google's service for this), and only the text reaches this app. Firefox doesn't have speech to text, so the button is hidden there.
+
+**My notebook:** every misconception a teacher has met gets a page, with the student's line, what's right and the feedback that worked best. It prints as a plain list.
 
 **Grand score report:** a teacher can share a code so another account can add their scores to one combined report. It shows names and scores, never what anyone wrote. Either side can end it.
 
