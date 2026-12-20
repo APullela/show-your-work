@@ -124,6 +124,13 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 
 /* A peeled sticker near the edge must not make the page scroll sideways. */
 main { overflow-x: clip; }
+/* Cards rise into place as they scroll into view. The browser does it, with no script. Older browsers just show them. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .rise-in { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+  }
+}
+@keyframes rise-in { from { opacity: 0.2; translate: 0 56px; scale: 0.94; } }
 .grow-line { animation: grow-line 0.8s 0.2s var(--ease-out) both; }
 @keyframes grow-line { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .grow-line { animation: none; } }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AccountPrompt } from "@/components/account-prompt";
 import { Avatar } from "@/components/avatar";
 import { MagneticLink } from "@/components/effects";
+import { ClassTeaser } from "@/components/class-teaser";
 import { Doodles } from "@/components/doodles";
 import { Logo3D } from "@/components/logo-3d";
 import { FlipBook } from "@/components/flip-book";
@@ -48,14 +49,6 @@ const THOUGHTS = seeds
   .filter((_, i) => i % 5 === 0)
   .map((s) => s.misconception!)
   .slice(0, 12);
-
-const CLASS: [name: string, line: string, shared: boolean][] = [
-  ["Maya", "4(3x² + 1)³", true],
-  ["Priya", "24x(3x² + 1)³", false],
-  ["Leo", "4(3x² + 1)³", true],
-  ["Zoe", "4(3x² + 1)³", true],
-  ["Dev", "24x(3x² + 1)³", false],
-];
 
 /** Sample notebook pages, with the kind of feedback that gets a student unstuck. */
 const WROTE: [name: string, feedback: string][] = [
@@ -127,7 +120,7 @@ export default async function Home() {
         <ol className="grid gap-10 pt-10 md:grid-cols-3">
           {ROUND.map((step, i) => (
             <li key={step.title}>
-              <div className="pop-card flex h-60 items-center" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
+              <div className="rise-in pop-card flex h-60 items-center" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
               <h3 className="pt-6 text-2xl font-bold">{step.title}</h3>
               <p className="pt-2 text-soft">{step.text}</p>
             </li>
@@ -139,18 +132,10 @@ export default async function Home() {
         <div className="wrap grid items-center gap-x-14 gap-y-10 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Then take on a whole class</h2>
-            <p className="pt-4 text-lg">Five students answer the same question. Some of them share one wrong idea. Find them, and help them all with one message.</p>
+            <p className="pt-4 text-lg">Five students answer the same question, and some of them share one wrong idea. Find them, and help them all with one message.</p>
             <Link href={teacher ? "/class" : "/login"} className="btn btn-quiet mt-6">See the classes</Link>
           </div>
-          <ul className="grid grid-cols-6 gap-3" aria-hidden>
-            {CLASS.map(([name, line, shared], i) => (
-              <li key={name} className={`col-span-2 rounded-2xl border-2 border-ink p-3 sm:p-4 ${i === 3 ? "col-start-2" : ""} ${shared ? "bg-mark shadow-[0_0_0_4px_var(--color-desk)]" : "bg-white"}`}>
-                <Avatar name={name} size={40} mood={shared ? "confused" : "happy"} />
-                <b className="block pt-1">{name}</b>
-                <span className="hand-neat block leading-snug">{line}</span>
-              </li>
-            ))}
-          </ul>
+          <ClassTeaser />
         </div>
       </section>
 

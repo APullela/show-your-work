@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A tiny class game on the front page.** Tap the three students who share one wrong idea. Cards also rise into place as you scroll.
 - **Better AI-written students.** Every line has to fit the mistake, and the second check now judges what each student in a class believes.
 - **Live round.** Put a student on the big screen. Everyone joins with a QR code, finds the mistake on their phone and sees the results together. No accounts needed to join.
 - **One week later on the front page.** After you answer Jordan, skip ahead a week to see if it stuck.

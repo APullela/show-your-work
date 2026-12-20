@@ -6,6 +6,7 @@ import { post } from "@/lib/client";
 import type { LiveState } from "@/lib/live-types";
 import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
+import { Confetti } from "./confetti";
 import { LABELS } from "./coaching-card";
 import { useLive } from "./use-live";
 import { WorkSheet } from "./work-sheet";
@@ -87,7 +88,8 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
     const onlyOne = hardest && (!next || hardest.right / hardest.total < next.right / next.total);
     return (
       <main className="under-nav dots grow bg-[#7fdfae]">
-        <div className="wrap max-w-5xl py-10 sm:py-14">
+        <div className="wrap relative max-w-5xl py-10 sm:py-14">
+          {right > 0 && <Confetti />}
           <h1 className="text-4xl font-bold sm:text-5xl">{all ? `This room found ${share(right, all)}% of them` : "That's the end of the round"}</h1>
           {hardest && (hardest.right === hardest.total ? <p className="pt-4 text-xl">Nobody missed a single one.</p> : onlyOne && <p className="pt-4 text-xl"><b>{hardest.name}</b> fooled the most people.</p>)}
           <div className="grid items-start gap-7 pt-9 lg:grid-cols-[1.5fr_1fr]">

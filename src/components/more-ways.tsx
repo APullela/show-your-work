@@ -83,7 +83,7 @@ export function MoreWays() {
   return (
     <ul className="grid gap-5 pt-10 md:grid-cols-5">
       {CARDS.map((c) => (
-        <li key={c.title} className={c.wide ? "md:col-span-3" : "md:col-span-2"}>
+        <li key={c.title} className={`rise-in ${c.wide ? "md:col-span-3" : "md:col-span-2"}`}>
           <Link href={c.href} className="group flex h-full flex-col gap-6 rounded-3xl border-2 border-ink lift p-6 sm:p-7" style={{ background: c.color }}>
             <span className="flex min-h-40 items-center justify-center" aria-hidden>{c.picture}</span>
             <span><b className="block font-display text-2xl">{c.title}</b><span className="block pt-1 text-lg leading-snug">{c.text}</span></span>
