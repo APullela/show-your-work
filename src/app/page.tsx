@@ -135,8 +135,8 @@ export default async function Home() {
         <h2 className="text-4xl font-bold">One round takes a few minutes</h2>
         <ol className="grid gap-10 pt-10 md:grid-cols-3">
           {ROUND.map((step, i) => (
-            <li key={step.title}>
-              <div className="rise-in pop-card flex h-60 items-center" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
+            <li key={step.title} className="rise-in">
+              <div className="pop-card flex h-60 items-center" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i] }} aria-hidden>{PICTURES[i]}</div>
               <h3 className="pt-6 text-2xl font-bold">{step.title}</h3>
               <p className="pt-2 text-soft">{step.text}</p>
             </li>
