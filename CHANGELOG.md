@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A new README.** It covers every feature in plain words, and the moving picture at the top is a real recording of the app.
 - **The question comes first.** The front page opens with the problem the app solves: where do new teachers practice saying something better than "wrong"?
 - **Guess first.** The paper on the front page no longer gives its answer away. Dragging circles the line, and a button shows what went wrong.
 - **Torn paper sections.** Long pages look like torn sheets laid over each other.
