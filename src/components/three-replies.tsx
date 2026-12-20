@@ -45,6 +45,12 @@ function JordanLater({ stuck }: { stuck: boolean }) {
   );
 }
 
+const NEXT = [
+  ["What Jordan writes back", "Unstuck, or still confused?", "#ffd23f"],
+  ["How your message did", "Four goals for good feedback.", "#ff9fb6"],
+  ["One week later", "Does the idea stick, or does the mistake come back?", "#c0aaff"],
+];
+
 /** Three ways to answer the same student, or the visitor's own words, and what each one does. No AI, so it's instant. */
 export function ThreeReplies() {
   const still = useReducedMotion();
@@ -119,7 +125,17 @@ export function ThreeReplies() {
               {picked === OWN && <p className="pt-3 text-base text-soft">This one uses simple rules. When you practice, AI reads and coaches your feedback.</p>}
             </motion.div>
           ) : !reply && (
-            <motion.p key="start" exit={{ opacity: 0 }} transition={{ duration: 0.1 }} className="my-auto text-center text-lg text-soft">Pick a reply to see what Jordan does with it.</motion.p>
+            <motion.div key="start" exit={{ opacity: 0 }} transition={{ duration: 0.1 }} className="my-auto pt-6">
+              <p className="pb-4 text-lg font-bold">Pick a reply and you&apos;ll see:</p>
+              <ol className="space-y-3">
+                {NEXT.map(([title, text, color]) => (
+                  <li key={title} className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-ink/35 px-4 py-3">
+                    <span className="size-4 shrink-0 rounded-full" style={{ background: color }} />
+                    <span className="leading-snug"><b className="block text-lg">{title}</b><span className="text-soft">{text}</span></span>
+                  </li>
+                ))}
+              </ol>
+            </motion.div>
           )}
         </AnimatePresence>
       </div>

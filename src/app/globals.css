@@ -141,7 +141,9 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .tiles > div { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 8.5rem; padding: 1rem 1.25rem; border-radius: var(--radius-2xl); background: #ffab73; box-shadow: var(--shadow-md); }
   /* Cards that lift off the page when you point at them */
   .lift { transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out); }
-  .lift:hover { transform: translate(3px, -3px); box-shadow: -6px 6px 0 var(--color-ink); }
+  .raised { box-shadow: -4px 4px 0 var(--color-ink); }
+  /* Only with a real pointer. On a phone, a tapped card would stay lifted. */
+  @media (hover: hover) { .lift:hover { transform: translate(3px, -3px); box-shadow: -6px 6px 0 var(--color-ink); } }
   .lift:active { transform: none; box-shadow: none; }
   .tiles > div:nth-child(2) { background: #8ec5ff; }
   .tiles > div:nth-child(3) { background: #7fdfae; }

@@ -187,7 +187,10 @@ export default async function Home() {
       </div>
       </main>
       <footer className="wrap py-8 text-base text-soft">
-        Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project. <Link href="/how-it-works" className="link ml-2">How it works</Link> <Link href="/credits" className="link ml-2">Credits</Link>
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <p className="max-w-2xl">Students and their work are fictional. AP® is a trademark of the College Board, which isn&apos;t affiliated with this project.</p>
+          <p className="flex gap-3"><Link href="/how-it-works" className="link">How it works</Link><Link href="/credits" className="link">Credits</Link></p>
+        </div>
       </footer>
     </>
   );

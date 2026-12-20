@@ -94,7 +94,7 @@ export function MoreWays() {
     <ul className="grid gap-5 pt-10 md:grid-cols-5">
       {CARDS.map((c) => (
         <li key={c.title} className={`rise-in ${c.full ? "md:col-span-5" : c.wide ? "md:col-span-3" : "md:col-span-2"}`}>
-          <Link href={c.href} className={`group flex h-full flex-col gap-6 rounded-3xl border-2 border-ink lift p-6 sm:p-7 ${c.full ? "md:flex-row-reverse md:items-center md:justify-between md:gap-10" : ""}`} style={{ background: c.color }}>
+          <Link href={c.href} className={`group flex h-full flex-col gap-6 rounded-3xl border-2 border-ink lift raised p-6 sm:p-7 ${c.full ? "md:flex-row-reverse md:items-center md:justify-between md:gap-10" : ""}`} style={{ background: c.color }}>
             <span className={`flex items-center justify-center ${c.full ? "md:w-80 md:shrink-0 lg:w-96" : "min-h-40"}`} aria-hidden>{c.picture}</span>
             <span><b className="block font-display text-2xl">{c.title}</b><span className="block pt-1 text-lg leading-snug">{c.text}</span></span>
           </Link>

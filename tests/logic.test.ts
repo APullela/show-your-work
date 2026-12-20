@@ -366,6 +366,7 @@ test("short math stays on one line", () => {
   assert.equal(shown("The answer is 30x(3x² + 1)⁴."), "The answer is 30x(3x²_+_1)⁴.");
   assert.equal(shown("So 2 × 3 is 6"), "So 2_×_3 is 6");
   assert.equal(shown("Solve 3(x - 2) + 4 = 10"), "Solve 3(x_-_2) + 4 = 10");
+  assert.equal(shown("what does 3x² + 1 do"), "what does 3x²_+_1 do");
   assert.equal(shown("Cells (like skin) divide"), "Cells (like skin) divide");
 });
 
