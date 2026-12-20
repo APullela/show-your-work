@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HoldButton } from "./effects";
 import { Logo3D } from "./logo-3d";
+import { clearDraft } from "@/lib/draft";
 import { authClient } from "@/lib/auth-client";
 
 /** On every page, and it stays at the top while scrolling. `null` means nobody is signed in. */
@@ -22,6 +23,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
   }
   const [mark, setMark] = useState<{ x: number; width: number } | null>(null);
   const leave = async () => {
+    clearDraft();
     await authClient.signOut();
     window.location.assign("/");
   };

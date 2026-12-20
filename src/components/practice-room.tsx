@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { clearDraft, readDraft, saveDraft } from "@/lib/draft";
 import { glide } from "@/lib/glide";
 import { NEEDS_ACCOUNT } from "@/lib/access";
 import { post, PostError } from "@/lib/client";
@@ -64,11 +65,12 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
     try {
       const { question: next } = await post<{ question: PublicQuestion | null }>(`/api/practice/${practiceId}/next`);
       if (!next) return router.replace(`/report/${practiceId}`);
-      setStep("line");
-      setLine(null);
-      setMisconception("");
+      const draft = readDraft<{ line: number | null; misconception: string; feedback: string }>(next.attemptId);
+      setStep(draft ? "feedback" : "line");
+      setLine(draft?.line ?? null);
+      setMisconception(draft?.misconception ?? "");
       setOwnWords(false);
-      setFeedback("");
+      setFeedback(draft?.feedback ?? "");
       setSpoken(false);
       setResult(null);
       setCoaching(null);
@@ -90,6 +92,10 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
     started.current = true;
     void (async () => load())();
   }, [load]);
+
+  useEffect(() => {
+    if (question && step === "feedback" && feedback) saveDraft(question.attemptId, { line, misconception, feedback });
+  }, [question, step, line, misconception, feedback]);
 
   function go(next: Step) {
     setStep(next);
@@ -153,6 +159,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
         misconception: line === null ? null : misconception,
         feedback,
       });
+      clearDraft();
       setResult(answer);
       go("result");
       if (answer.aiEnabled) void coach(question.attemptId);

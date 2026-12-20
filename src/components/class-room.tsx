@@ -1,9 +1,10 @@
 "use client";
+import { clearDraft, readDraft, saveDraft } from "@/lib/draft";
 import { glide } from "@/lib/glide";
 import { mathText } from "@/lib/math-text";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { post } from "@/lib/client";
 import { reactionOf } from "@/lib/class-react";
 import { listNames } from "@/lib/names";
@@ -39,6 +40,21 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
   // Once the answer is in, the students who belong together move next to each other.
   const order = question.students.map((_, i) => i).sort((a, b) => (result ? Number(inGroup(b)) - Number(inGroup(a)) : 0) || a - b);
 
+  useEffect(() => {
+    void (async () => {
+      const draft = readDraft<{ picked: number[]; misconception: string; feedback: string }>(question.id);
+      if (!draft) return;
+      setPicked(draft.picked);
+      setMisconception(draft.misconception);
+      setFeedback(draft.feedback);
+      setStep("feedback");
+    })();
+  }, [question.id]);
+
+  useEffect(() => {
+    if (step === "feedback" && feedback) saveDraft(question.id, { picked, misconception, feedback });
+  }, [question.id, step, picked, misconception, feedback]);
+
   function go(next: Step) {
     setStep(next);
     setError("");
@@ -63,6 +79,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
     setError("");
     try {
       const answer = await post<ClassResult>("/api/class", { setId: question.id, picked, misconception, feedback });
+      clearDraft();
       setResult(answer);
       go("result");
       if (answer.aiEnabled) void coach(answer.attemptId);
