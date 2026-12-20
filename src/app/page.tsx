@@ -110,8 +110,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-ink py-16 text-white lg:py-20">
-        <div className="wrap pb-8 text-center">
+      <section className="relative overflow-hidden bg-ink py-16 text-white lg:py-20">
+        <div className="rays opacity-25" aria-hidden />
+        <div className="wrap relative pb-8 text-center">
           <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
           <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
         </div>

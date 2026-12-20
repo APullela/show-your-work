@@ -2,7 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
-- **Light beams, shine and sparks.** Beams sway over the front page, a shine crosses cards you point at, and buttons throw a few sparks when pressed. All of it is off for people who turn off motion.
+- **Light beams, shine and sparks.** The dark section on the front page gets a spotlight too. Beams sway over the front page, a shine crosses cards you point at, and buttons throw a few sparks when pressed. All of it is off for people who turn off motion.
 - **One light, at the top right.** Every colored page has a soft glow there, and every shadow falls away from it. Corners now come in matching sizes.
 - **Live results fit a projector.** What the room would say sits under the student's paper, in bigger text, so the next button stays in view.
 - **Warm-up results make sense on their own.** Each missed line shows the question it answers, and confetti is saved for a good score.
