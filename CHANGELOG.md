@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Backgrounds follow the page.** The big screen in a live round changes color when the first student appears. Before, it kept the old one.
 - **Examples in My lesson.** Three ready questions fill in the whole form with one tap.
 - **The class answers back.** In a whole class, each student reacts to your message on their own card. Someone you left out asks if it was for them too, and someone who was right wonders why they got it.
 - **Guests see their button.** "Try it as a guest" has its own card beside the login form. Before, it was below the bottom of a laptop screen.

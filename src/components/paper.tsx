@@ -47,7 +47,7 @@ void main() {
   color = vec4(mix(paper, vec3(0.11, 0.114, 0.23), shade), 1.0);
 }`;
 
-type Sheet = { canvas: HTMLCanvasElement; pen: CanvasRenderingContext2D; box: HTMLElement; base: number[]; seed: number; seen: boolean; drawn: boolean; lift: number; x: number; y: number };
+type Sheet = { canvas: HTMLCanvasElement; pen: CanvasRenderingContext2D; box: HTMLElement; base: number[]; goal: number[]; seed: number; seen: boolean; drawn: boolean; lift: number; x: number; y: number };
 
 let gl: WebGL2RenderingContext | null | undefined;
 let at: Record<string, WebGLUniformLocation | null> = {};
@@ -90,6 +90,7 @@ function draw(s: Sheet) {
   const inside = mouse && !still && mouse.y > r.top && mouse.y < r.bottom;
   s.lift += ((inside ? 0.85 : 0) - s.lift) * 0.12;
   if (inside) { s.x += (mouse!.x - r.left - s.x) * 0.2; s.y += (mouse!.y - r.top - s.y) * 0.2; }
+  s.base = s.base.map((n, i) => (still || !s.drawn ? s.goal[i] : n + (s.goal[i] - n) * 0.16));
   gl.uniform2f(at.size, width, height);
   gl.uniform2f(at.mouse, s.x, s.y);
   gl.uniform3f(at.base, s.base[0], s.base[1], s.base[2]);
@@ -127,16 +128,22 @@ function add(canvas: HTMLCanvasElement) {
     window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("visibilitychange", wake);
   }
-  const [r, g, b] = getComputedStyle(box.parentElement!).backgroundColor.match(/[\d.]+/g)!.map(Number);
-  const s: Sheet = { canvas, pen, box, base: [r / 255, g / 255, b / 255], seed: (r * 7 + g * 3 + b * 5) % 23, seen: false, drawn: false, lift: 0, x: 0, y: 0 };
+  const page = box.parentElement!;
+  const color = () => getComputedStyle(page).backgroundColor.match(/[\d.]+/g)!.slice(0, 3).map((n) => Number(n) / 255);
+  const [r, g, b] = color().map((n) => n * 255);
+  const s: Sheet = { canvas, pen, box, base: color(), goal: color(), seed: (r * 7 + g * 3 + b * 5) % 23, seen: false, drawn: false, lift: 0, x: 0, y: 0 };
   sheets.add(s);
   const watcher = new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; wake(); });
   const sizer = new ResizeObserver(() => { if (still) { s.drawn = false; wake(); } });
+  // A page can change its color while it's open, like a live round moving from the lobby to a question.
+  const painter = new MutationObserver(() => { s.goal = color(); if (still) { s.drawn = false; wake(); } });
+  painter.observe(page, { attributes: true, attributeFilter: ["class", "style"] });
   watcher.observe(canvas);
   sizer.observe(canvas);
   return () => {
     watcher.disconnect();
     sizer.disconnect();
+    painter.disconnect();
     sheets.delete(s);
     if (sheets.size) return;
     cancelAnimationFrame(frame);
