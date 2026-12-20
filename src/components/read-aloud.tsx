@@ -21,7 +21,7 @@ export function useReadAloud(name: string, lines: string[]) {
 
   const label = reading === null ? `Hear ${name}` : "Stop reading";
   const button = available && (
-    <button type="button" onClick={toggle} aria-label={label} title={label} className="ml-auto grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-white transition-colors hover:bg-mark">
+    <button type="button" onClick={toggle} aria-label={label} title={label} className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-white transition-colors hover:bg-mark">
       <svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         {reading === null ? <><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></> : <rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" />}
       </svg>

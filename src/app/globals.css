@@ -123,6 +123,9 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .skeleton { border-radius: 6px; background: #e6e7f0; animation: breathe 1.4s ease-in-out infinite; }
 }
 
+/* The "Aa" button on a student's paper swaps the handwriting for clear print, everywhere. Outside the layer, or the fonts' own classes win. */
+html[data-print] { --font-quick: var(--font-body); --font-neat: var(--font-body); }
+
 /* A peeled sticker near the edge must not make the page scroll sideways. */
 main { overflow-x: clip; }
 /* Cards rise into place as they scroll into view. The browser does it, with no script. Older browsers just show them. */

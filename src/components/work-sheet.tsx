@@ -1,6 +1,7 @@
 "use client";
 import type { AnswerResult, Mood, Personality } from "@/lib/types";
 import { Scribble } from "./scribble";
+import { PrintWriting } from "./print-writing";
 import { useReadAloud } from "./read-aloud";
 import { Avatar } from "./avatar";
 
@@ -34,7 +35,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
           <p className="max-sm:grow"><b>{studentName}</b> <span className="text-soft">· {personality}</span></p>
           <p className="max-sm:order-last max-sm:basis-full whitespace-pre-line text-lg leading-snug font-bold">{prompt}</p>
         </div>
-        {canRead && button}
+        {canRead && <div className="ml-auto flex shrink-0 gap-2">{!isCode && <PrintWriting />}{button}</div>}
       </header>
       <ol className={`${handFor(personality, isCode)} text-[1.3rem] leading-snug`}>
         {lines.map((line, i) => {

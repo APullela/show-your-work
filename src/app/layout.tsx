@@ -34,8 +34,10 @@ async function whoIsHere() {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const teacher = await whoIsHere();
   return (
-    <html lang="en" className={`${body.variable} ${title.variable} ${code.variable} ${quick.variable} ${neat.variable} antialiased`}>
+    <html lang="en" className={`${body.variable} ${title.variable} ${code.variable} ${quick.variable} ${neat.variable} antialiased`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col font-sans">
+        {/* Before anything shows, so the handwriting doesn't flash first for teachers who chose print. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.print)document.documentElement.dataset.print=""}catch{}` }} />
         <PencilCursor />
         <Motion>
           {/* Here and not in each page, so it stays put while pages change under it. */}
