@@ -25,6 +25,7 @@ const NOTES: Record<QuestionNote, string> = {
   again: "You've met this student before",
   today: "Today's student",
   mine: "Your question",
+  sent: "Sent by a colleague",
 };
 
 /** Ways to begin, offered while the box is empty. None of them says where the mistake is. */

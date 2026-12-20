@@ -93,10 +93,25 @@ export async function crowdFor(userId: string, attemptId: string) {
 export async function startToday(userId: string) {
   const today = await getToday(userId);
   if (today.practiceId) return today.practiceId;
-  const q = seeds.find((s) => s.id === today.questionId)!;
+  return openOne(userId, seeds.find((s) => s.id === today.questionId)!, "today");
+}
+
+/** A session with one chosen student. */
+async function openOne(userId: string, q: { id: string; courseId: string; unitNumber: number; misconception: string | null }, mode: "today" | "mine" | "sent") {
   const id = randomUUID();
-  await (await getDb()).insert(practice).values({ id, userId, courseId: q.courseId, unitNumber: null, total: 1, mode: "today", focus: [{ unitNumber: q.unitNumber, misconception: q.misconception ?? "", questionId: q.id }] });
+  await (await getDb()).insert(practice).values({ id, userId, courseId: q.courseId, unitNumber: null, total: 1, mode, focus: [{ unitNumber: q.unitNumber, misconception: q.misconception ?? "", questionId: q.id }] });
   return id;
+}
+
+/** A student a colleague sent by link. Only starter students, since those work without an account. */
+export const getSent = (questionId: string) => seeds.find((s) => s.id === questionId);
+
+/** Opens it. Coming back to the link carries on with the same session. */
+export async function startSent(userId: string, questionId: string) {
+  const q = getSent(questionId);
+  if (!q) throw new Problem("We couldn't find that student.", 404);
+  const runs = await (await getDb()).select().from(practice).where(and(eq(practice.userId, userId), eq(practice.mode, "sent")));
+  return runs.find((r) => r.focus?.[0]?.questionId === questionId && !r.finishedAt)?.id ?? openOne(userId, q, "sent");
 }
 
 /** What this teacher missed, in one course or all of them. Questions they reported don't count. */
@@ -358,9 +373,7 @@ export async function startLesson(userId: string, courseId: string, unitNumber: 
 async function meetAgain(userId: string, questionId: string) {
   const db = await getDb();
   const [q] = await db.select().from(question).where(and(eq(question.id, questionId), eq(question.madeFor, userId)));
-  const id = randomUUID();
-  await db.insert(practice).values({ id, userId, courseId: q.courseId, unitNumber: null, total: 1, mode: "mine", focus: [{ unitNumber: q.unitNumber, misconception: q.misconception ?? "", questionId: q.id }] });
-  return id;
+  return openOne(userId, q, "mine");
 }
 
 /** Every student written for this teacher's own questions, newest first. */
@@ -408,7 +421,7 @@ async function chooseForMode(userId: string, run: Run, course: Course, position:
     const again = all.find((q) => q.id === f.questionId) ?? all.find(same);
     return again && { question: again, note: "again" };
   }
-  if (run.mode === "today" || run.mode === "mine") {
+  if (run.mode === "today" || run.mode === "mine" || run.mode === "sent") {
     const q = all.find((x) => x.id === run.focus?.[0]?.questionId);
     return q && { question: q, note: run.mode };
   }

@@ -30,6 +30,7 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 - **Talk out loud.** Say your feedback into the microphone, and the student answers out loud.
 - **Teach a whole class.** Find which of five students share one wrong idea.
 - **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://wrong-on-purpose.vercel.app/today).
+- **Practice with colleagues.** Send any starter student to another teacher with a link. They can help them without an account.
 - **See yourself improve.** The score report compares your first students with your latest ones.
 
 ## The problem

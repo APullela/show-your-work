@@ -26,7 +26,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
   };
   const tabs = [
     { href: "/", label: "Wrong on Purpose", active: path === "/", home: true },
-    { href: "/setup", label: "Practice", active: /^\/(setup|today|practice|my-lesson|mistakes|class|weak-spots)/.test(path) },
+    { href: "/setup", label: "Practice", active: /^\/(setup|today|practice|my-lesson|mistakes|student|class|weak-spots)/.test(path) },
     { href: "/dashboard", label: "Score report", active: /^\/(dashboard|report|notebook|worksheet)/.test(path) },
     { href: "/credits", label: "Credits", active: path === "/credits", wide: true },
   ];

@@ -9,6 +9,7 @@ import { CountUp } from "@/components/effects";
 import { ExitTicket } from "@/components/exit-ticket";
 import { PrintButton } from "@/components/print-button";
 import { Bars, Missed } from "@/components/report-bits";
+import { SendStudent } from "@/components/send-student";
 import { WorkSheet } from "@/components/work-sheet";
 import { requireTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
@@ -90,6 +91,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
                   {a.firstTry && <p><b>Your first try ({a.firstTry.score} of 4):</b> {a.firstTry.feedback}</p>}
                   <p><b>{a.firstTry ? `Your improved feedback (${a.feedbackScore} of 4)` : "Your feedback"}:</b> {a.feedback}</p>
                   {a.coaching && <CoachingCard coaching={a.coaching} clean={q.wrongLine === null} />}
+                  {q.source === "seed" && <SendStudent id={q.id} name={q.studentName} />}
                   {a.studentReply && <ChatLog name={q.studentName} messages={[{ from: "student", ...a.studentReply }, ...a.chat]} />}
                 </div>
               </div>
