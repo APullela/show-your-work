@@ -8,7 +8,6 @@ import { Logo3D } from "@/components/logo-3d";
 import { FlipBook } from "@/components/flip-book";
 import { HeroSlider } from "@/components/hero-slider";
 import { PopOut } from "@/components/pop-out";
-import { StampField } from "@/components/stamp-field";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
@@ -80,7 +79,7 @@ export default async function Home() {
     <>
       {(!teacher || teacher.isGuest) && <AccountPrompt isGuest={Boolean(teacher)} known={known} />}
       <main>
-      <StampField className="under-nav dots relative overflow-hidden bg-desk">
+      <section className="under-nav dots relative overflow-hidden bg-desk">
         <Doodles />
         <div className="wrap relative grid items-center gap-x-14 gap-y-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:pt-10 lg:pb-20">
           <div>
@@ -94,7 +93,7 @@ export default async function Home() {
           </div>
           <HeroSlider />
         </div>
-      </StampField>
+      </section>
 
       <section className="dots overflow-hidden border-t-2 border-ink bg-[#8ec5ff]">
         <div className="wrap py-16 lg:py-20">

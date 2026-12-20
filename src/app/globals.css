@@ -212,12 +212,6 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 }
 @media (prefers-reduced-motion: reduce) { .sticker, .sticker:hover, li:hover > .sticker { --peel: 0%; transition: none; } }
 
-/* Stickers stamped on the front page. They slap on, stay a moment, then peel away. */
-.stamped { position: absolute; pointer-events: none; animation: stamp-on 0.28s var(--ease-out) both, stamp-off 0.7s ease-in 3.2s forwards; }
-@keyframes stamp-on { from { scale: 1.9; opacity: 0; } }
-@keyframes stamp-off { to { translate: 40px 160px; rotate: 60deg; opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .stamped { animation: none; } }
-
 /* Exit ticket: slides out of a slot a line at a time, like a little printer. */
 .ticket-slot { position: relative; z-index: 1; height: 16px; border-radius: 999px; background: var(--color-ink); box-shadow: 0 3px 0 rgb(28 29 59 / 0.25); }
 .ticket-window { overflow: hidden; margin: -8px 14px 0; padding: 0 8px 14px; }

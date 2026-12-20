@@ -2,6 +2,9 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Stamps removed** from the top of the front page. A new daily student now comes at midnight Eastern instead of 7 PM.
+- **What everyone picked.** After today's student, a chart shows which lines other teachers chose. It shows counts only, and only once 3 have answered.
+- **A page for today's student** at `/today`, with the past week. A copied result links to it, and it opens without an account.
 - **The notebook on the front page.** Visitors can turn three sample pages before they sign up.
 - **Hear the student.** A speaker button reads the work aloud in the browser's own voice and follows along line by line.
 - **Classes in the notebook.** Ideas met in a whole class get a page too, with everyone who shared them.
@@ -14,7 +17,6 @@ Each change is one commit, so any of them can be undone without touching the res
 - **My notebook.** A book with turning pages that keeps every misconception a teacher has met, what's right and what they wrote back. It prints as a plain list.
 - **Today's student.** One new student every day, the same for everyone, at the top of the practice page.
 - **Exit ticket.** A session report prints its results out of a slot.
-- **Stamps.** Click an empty spot at the top of the front page to stick a grading sticker there.
 - **Sticker badges.** Earned badges can be peeled off and dragged, and they stick themselves back.
 - **Whole classes written by AI,** for any of the 42 courses, aimed at weak units. Each one is saved only if a second check sorts the students the same way. They come with a free account.
 - **16 more handwritten classes,** 36 in total, so every course with classes has 2 or 3. The page now has one card per course.

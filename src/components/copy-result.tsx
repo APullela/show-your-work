@@ -10,7 +10,7 @@ export function CopyResult({ name, lineCorrect, misconceptionCorrect, goals }: {
     `${lineCorrect ? "✅" : "🟨"} Found the line`,
     `${misconceptionCorrect ? "✅" : "🟨"} Named the idea`,
     ...(goals === undefined ? [] : [`${"💛".repeat(goals)}${"🤍".repeat(4 - goals)} Feedback`]),
-    "https://wrong-on-purpose.vercel.app",
+    "https://wrong-on-purpose.vercel.app/today",
   ].join("\n");
   return (
     <div className="rounded-2xl border-2 border-ink bg-[#ff9fb8] p-4 text-center">

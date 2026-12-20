@@ -10,7 +10,7 @@ import { streak, newBadges } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
 import { notebook } from "../src/lib/notebook";
-import { studentOfTheDay } from "../src/lib/today";
+import { crowd, dayAround, studentOfTheDay } from "../src/lib/today";
 import classSets from "../data/class-sets.json";
 import { classKey, sameKey } from "../src/lib/class-key";
 import seeds from "../data/seed-questions.json";
@@ -179,11 +179,20 @@ test("an AI class needs a complete answer key, and a checker who agrees with it"
   assert.ok(!sameKey(key, { ...found, students: found.students.slice(1) }));
 });
 
+test("what everyone picked stays hidden until enough teachers have answered", () => {
+  assert.deepEqual(crowd([1, 1], 3, 1, 1), { total: 2, picks: [] });
+  const { total, picks } = crowd([1, 1, 2, null], 3, 1, 2);
+  assert.equal(total, 4);
+  assert.deepEqual(picks.map((p) => [p.line, p.count, p.right, p.yours]), [[0, 0, false, false], [1, 2, true, false], [2, 1, false, true], [null, 1, false, false]]);
+});
+
 test("today's student changes every day and doesn't repeat until everyone has had a turn", () => {
   const all = Array.from({ length: 30 }, (_, i) => ({ id: `q${i}` }));
   const day = (n: number) => studentOfTheDay(all, new Date(1_800_000_000_000 + n * 86_400_000)).id;
   assert.equal(new Set(Array.from({ length: 30 }, (_, n) => day(n))).size, 30);
   assert.equal(day(0), day(30));
+  // The day turns at midnight Eastern, which is 5 AM UTC.
+  assert.deepEqual(dayAround(new Date("2026-12-20T01:00:00Z")).map((d) => d.toISOString()), ["2026-12-19T05:00:00.000Z", "2026-12-20T05:00:00.000Z"]);
   assert.equal(studentOfTheDay([...all].reverse(), new Date(1_800_000_000_000)).id, day(0));
 });
 

@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, asc, count, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, isNotNull, isNull, lt, sql } from "drizzle-orm";
 import { level, missRate, pick, type Past } from "./adaptive";
 import { aiEnabled, AiUnavailable } from "./ai/client";
 import { chat, generate, gradeWithReply, keyLooksRight, reply, sameMeaning, verify, type Case } from "./ai/prompts";
@@ -10,7 +10,7 @@ import { getDb } from "./db";
 import { attempt, practice, question, questionFlag, user } from "./schema";
 import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Focus, type Personality, type PracticeMode, type PublicQuestion, type QuestionNote, type Retry } from "./types";
 import { mayUse, NEEDS_ACCOUNT } from "./access";
-import { studentOfTheDay } from "./today";
+import { crowd, DAY, DAY_ZONE, dayAround, studentOfTheDay } from "./today";
 import { mistakes, shuffle } from "./weak-spots";
 import seeds from "../../data/seed-questions.json";
 
@@ -55,12 +55,38 @@ export async function startPractice(userId: string, courseId: string, unitNumber
   return id;
 }
 
-/** Today's student, and how this teacher did with them if they've met. */
-export async function getToday(userId: string) {
+const todayRuns = async (userId?: string) => (userId ? (await getDb()).select().from(practice).where(and(eq(practice.userId, userId), eq(practice.mode, "today"))) : []);
+
+/** Today's student, and whether this teacher has met them. Works for visitors too. */
+export async function getToday(userId?: string) {
   const { id, courseId, studentName, prompt } = studentOfTheDay(seeds);
-  const runs = await (await getDb()).select().from(practice).where(and(eq(practice.userId, userId), eq(practice.mode, "today")));
-  const run = runs.find((r) => r.focus?.[0]?.questionId === id);
-  return { questionId: id, courseId, course: getCourse(courseId)!.name, studentName, prompt, practiceId: run?.id, done: Boolean(run?.finishedAt) };
+  const run = (await todayRuns(userId)).find((r) => r.focus?.[0]?.questionId === id);
+  const [met] = run?.finishedAt ? await (await getDb()).select({ id: attempt.id }).from(attempt).where(eq(attempt.practiceId, run.id)) : [];
+  return { questionId: id, courseId, course: getCourse(courseId)!.name, studentName, prompt, practiceId: run?.id, done: Boolean(run?.finishedAt), attemptId: met?.id };
+}
+
+/** The last seven daily students, today last. */
+export async function getWeek(userId?: string) {
+  const met = new Set((await todayRuns(userId)).filter((r) => r.finishedAt).map((r) => r.focus?.[0]?.questionId));
+  return Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(Date.now() - (6 - i) * DAY);
+    const q = studentOfTheDay(seeds, date);
+    return { day: i === 6 ? "Today" : date.toLocaleDateString("en-US", { weekday: "short", timeZone: DAY_ZONE }), name: q.studentName, met: met.has(q.id), isToday: i === 6 };
+  });
+}
+
+/** How every teacher answered the same daily student. Only for someone who has answered already, and only as counts. */
+export async function crowdFor(userId: string, attemptId: string) {
+  const { attempt: mine, question: q } = await getAttempt(userId, attemptId);
+  const run = await getPractice(userId, mine.practiceId);
+  if (!mine.submittedAt || run?.mode !== "today") throw new Problem("Answer today's student first.", 409);
+  const [from, to] = dayAround(run.createdAt);
+  const rows = await (await getDb())
+    .select({ line: attempt.lineGuess })
+    .from(attempt)
+    .innerJoin(practice, eq(attempt.practiceId, practice.id))
+    .where(and(eq(practice.mode, "today"), eq(attempt.questionId, q.id), isNotNull(attempt.submittedAt), gte(practice.createdAt, from), lt(practice.createdAt, to)));
+  return crowd(rows.map((r) => r.line), q.lines.length, q.wrongLine, mine.lineGuess);
 }
 
 /** Opens today's student. Coming back the same day opens the same session. */

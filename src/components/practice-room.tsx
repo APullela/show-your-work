@@ -12,6 +12,7 @@ import { CopyResult } from "./copy-result";
 import { Confetti } from "./confetti";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
+import { CrowdFor } from "./crowd-chart";
 import { FlagButton } from "./flag-button";
 import { TryAgain } from "./try-again";
 import { SheetSkeleton, WorkSheet } from "./work-sheet";
@@ -323,6 +324,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
                     </>
                   )}
                   {!result.aiEnabled && <p className="rounded-xl bg-wash px-4 py-3 text-soft">Feedback coaching and student replies need AI, which isn&apos;t set up here yet. Your diagnosis still counts.</p>}
+                  {question.note === "today" && <CrowdFor attemptId={question.attemptId} />}
                   {question.note === "today" && (!result.aiEnabled || coaching || coachError) && <CopyResult name={name} lineCorrect={result.lineCorrect} misconceptionCorrect={result.misconceptionCorrect} goals={coaching ? Object.values(coaching.rubric).filter((r) => r.met).length : undefined} />}
                   <button className="btn w-full text-lg" onClick={next}>{question.position >= question.total ? (isGuest ? "Finish" : "See my report") : "Next student"}</button>
                   <FlagButton key={question.attemptId} attemptId={question.attemptId} />
