@@ -99,7 +99,7 @@ export default async function Home() {
         <h2 className="text-4xl font-bold">One round takes a few minutes</h2>
         <ol className="stack pt-9">
           {ROUND.map((step, i) => (
-            <li key={step.title} className="pop-card grid items-center gap-x-14 gap-y-6 sm:p-10 md:grid-cols-2" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i], "--i": i } as React.CSSProperties}>
+            <li key={step.title} className="panel grid items-center gap-x-14 gap-y-6 sm:p-10 md:grid-cols-2" style={{ background: ["#8ec5ff", "#ffab73", "#7fdfae"][i], "--i": i } as React.CSSProperties}>
               <div>
                 <p className="grid size-11 place-items-center rounded-full bg-ink font-display text-xl font-bold text-white" aria-hidden>{i + 1}</p>
                 <h3 className="pt-4 text-3xl font-bold sm:text-4xl">{step.title}</h3>

@@ -138,7 +138,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .pop-card { border: 2px solid var(--color-ink); border-radius: var(--radius-3xl); padding: 1.5rem; box-shadow: -6px 6px 0 var(--color-ink); }
 
   .tiles { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.5rem; }
-  .tiles > div { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 8.5rem; padding: 1rem 1.25rem; border: 2px solid var(--color-ink); border-radius: var(--radius-2xl); background: #ffab73; box-shadow: -4px 4px 0 var(--color-ink); }
+  .tiles > div { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 8.5rem; padding: 1rem 1.25rem; border-radius: var(--radius-2xl); background: #ffab73; box-shadow: var(--shadow-md); }
   /* Cards that lift off the page when you point at them */
   .lift { transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out); }
   .lift:hover { transform: translate(3px, -3px); box-shadow: -6px 6px 0 var(--color-ink); }
