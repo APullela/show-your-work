@@ -5,11 +5,12 @@ import { AgainButton } from "@/components/again-button";
 import { Attendance } from "@/components/attendance";
 import { Badges } from "@/components/badges";
 import { Bars, Missed, Stat } from "@/components/report-bits";
+import { ThenAndNow } from "@/components/then-and-now";
 import { TrendChart } from "@/components/trend-chart";
 import { requireTeacher } from "@/lib/auth";
 import { classResults } from "@/lib/classroom";
 import { getMistakes, getResults } from "@/lib/practice";
-import { badges, byUnit, missedMisconceptions, streak, summary, trend } from "@/lib/report";
+import { badges, byUnit, growth, missedMisconceptions, streak, summary, trend } from "@/lib/report";
 import { classScoreOf } from "@/lib/score";
 
 export const metadata: Metadata = { title: "Score report" };
@@ -36,6 +37,7 @@ export default async function Dashboard() {
   const total = summary(results);
   const units = byUnit(results);
   const sessions = trend(results);
+  const change = growth(results);
   const days = streak(results.map((r) => r.attempt.submittedAt!));
   const weak = units.slice(0, 4);
   const strong = units.slice(4).reverse().slice(0, 4);
@@ -66,6 +68,7 @@ export default async function Dashboard() {
           </div>
         </div>
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
+          {change && <ThenAndNow growth={change} />}
           <section><h2 className="pb-5 text-2xl font-bold">{strong.length ? "Work on these" : "Score by unit"}</h2><Bars rows={weak} showCourse /></section>
           <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} /><p className="no-print pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link> <Link href="/notebook" className="link ml-2">Open my notebook</Link></p></section>
           {strong.length > 0 && <section><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}

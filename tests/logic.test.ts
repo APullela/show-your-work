@@ -6,7 +6,7 @@ import { courses, getCourse, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
 import { quickCoach, quickReply } from "../src/lib/quick-coach";
 import { recheck } from "../src/lib/recheck";
-import { streak, newBadges } from "../src/lib/report";
+import { streak, newBadges, growth } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
 import { notebook } from "../src/lib/notebook";
@@ -177,6 +177,13 @@ test("an AI class needs a complete answer key, and a checker who agrees with it"
   assert.ok(!sameKey(key, { ...found, students: found.students.map((s) => (s.name === "B" ? { ...s, correct: false } : s)) }));
   assert.ok(!sameKey(key, { ...found, sharedBelief: "Thinks Y" }));
   assert.ok(!sameKey(key, { ...found, students: found.students.slice(1) }));
+});
+
+test("then and now compares the first students with the latest, without overlap", () => {
+  const row = (ok: boolean, difficulty: number) => ({ attempt: { lineCorrect: ok, misconceptionCorrect: false, feedbackScore: null }, question: { courseId: "c", unitNumber: 1, difficulty } }) as unknown as Parameters<typeof growth>[0][number];
+  assert.equal(growth(Array(5).fill(row(true, 1))), null);
+  const g = growth([row(false, 1), row(false, 1), row(false, 1), row(true, 1), row(true, 2), row(true, 2), row(true, 2)])!;
+  assert.deepEqual([g.size, g.harder, g.rows.length, g.rows[0].then, g.rows[0].now, g.rows[1].now], [3, true, 2, 0, 100, 0]);
 });
 
 test("what everyone picked stays hidden until enough teachers have answered", () => {

@@ -50,6 +50,26 @@ export function summary(results: Scored[]) {
   };
 }
 
+export type Growth = { size: number; harder: boolean; rows: { label: string; doing: string; then: number; now: number }[] };
+
+/** The first students a teacher met against the latest ones. The two groups never overlap, and under 3 each there's nothing to compare yet. */
+export function growth(results: Result[]): Growth | null {
+  const size = Math.min(10, Math.floor(results.length / 2));
+  if (size < 3) return null;
+  const [first, latest] = [results.slice(0, size), results.slice(-size)];
+  const [a, b] = [summary(first), summary(latest)];
+  const hard = (rows: Result[]) => rows.reduce((sum, r) => sum + r.question.difficulty, 0);
+  return {
+    size,
+    harder: hard(latest) > hard(first),
+    rows: [
+      { label: "Found the line", doing: "finding the line", then: a.line, now: b.line },
+      { label: "Named the idea", doing: "naming the misconception", then: a.misconception, now: b.misconception },
+      ...(a.feedback !== null && b.feedback !== null ? [{ label: "Met the feedback goals", doing: "meeting the feedback goals", then: a.feedback, now: b.feedback }] : []),
+    ],
+  };
+}
+
 /** One point per session, oldest first. */
 export function trend(results: Result[]) {
   return [...group(results, (r) => r.practice.id)].map(([id, rows]) => ({

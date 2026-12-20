@@ -122,6 +122,12 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .skeleton { border-radius: 6px; background: #e6e7f0; animation: breathe 1.4s ease-in-out infinite; }
 }
 
+/* A peeled sticker near the edge must not make the page scroll sideways. */
+main { overflow-x: clip; }
+.grow-line { animation: grow-line 0.8s 0.2s var(--ease-out) both; }
+@keyframes grow-line { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .grow-line { animation: none; } }
+@media print { .grow-line { animation: none; } }
 .sound-bar { transform-origin: center; animation: sound 0.8s ease-in-out infinite; }
 @keyframes sound { 50% { transform: scaleY(0.3); } }
 @media (prefers-reduced-motion: reduce) { .sound-bar { animation: none; } }
