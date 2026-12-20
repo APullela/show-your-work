@@ -60,7 +60,7 @@ After five students you get a printable report. The Score report page tracks you
 
 **How new questions are checked:** each question is written together with its answer key. A second AI call then solves it *without seeing the key*. The question is saved only if both agree on the line and the misconception. The starter questions get a check too: just before one is first shown, a fast model rechecks its answer key. This takes about a third of a second and never more than two. If it disagrees, a second model gives its opinion, and the question is dropped only if both say the key is wrong. The result is saved, so each one is rechecked only once.
 
-The 214 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 4 for every other course. After those, AI writes new ones.
+The 254 starter questions were written with AI ahead of time and cover all 42 courses: 14 to 18 each for AP Calculus AB, Biology, US History and Computer Science A, and 5 for every other course, enough for a full round. After those, AI writes new ones.
 
 **Weak spots:** every missed misconception is kept on a list until the teacher solves a problem with that same idea. "Fix my mistakes" mixes them into one session, using a new problem where it can and the original one if not. "New questions made for you" has AI write three students aimed at the teacher's lowest units.
 

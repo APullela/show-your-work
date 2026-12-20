@@ -5587,5 +5587,1045 @@
   ],
   "explanation": "This is a sound reading. Pepe never appears on stage, and his absence adds to the sense of confinement and of male power.",
   "correction": null
+ },
+ {
+  "id": "seed-ap-research-5",
+  "courseId": "ap-research",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Aurelia",
+  "personality": "anxious",
+  "prompt": "Choose how to share your survey results at a poster session.",
+  "lines": [
+   "My survey asked 60 students how long they sleep.",
+   "I found that phones in the bedroom went with less sleep.",
+   "I think the poster should have every number, so nobody can say I left something out.",
+   "I hope people ask questions."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks more data on a poster makes it more convincing",
+  "options": [
+   "Confuses a summary with a citation",
+   "Thinks a poster needs no conclusion",
+   "Thinks an audience already knows the topic",
+   "Thinks more data on a poster makes it more convincing",
+   "Thinks results must match the hypothesis"
+  ],
+  "explanation": "A poster has to make one point quickly. Raw numbers belong in the paper, and the poster shows the few that support the finding.",
+  "correction": "The poster should show the main finding and the few numbers that back it up."
+ },
+ {
+  "id": "seed-ap-seminar-5",
+  "courseId": "ap-seminar",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Percy",
+  "personality": "overconfident",
+  "prompt": "Your team has to present its solution in eight minutes. What is your plan?",
+  "lines": [
+   "Our topic is cutting food waste in the cafeteria.",
+   "We will each read our own report out loud.",
+   "Everyone did a good report, so together they make one argument.",
+   "Then we take questions."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks separate reports add up to a team argument",
+  "options": [
+   "Confuses a topic with a research question",
+   "Thinks a solution has no drawbacks",
+   "Thinks citing sources out loud isn't needed",
+   "Thinks separate reports add up to a team argument",
+   "Thinks the longest report is the strongest"
+  ],
+  "explanation": "A team argument has to connect the reports. The team picks one solution and uses each person's findings to support it.",
+  "correction": "We pick one solution and use the best evidence from each report to support it."
+ },
+ {
+  "id": "seed-ap-business-personal-finance-5",
+  "courseId": "ap-business-personal-finance",
+  "unitNumber": 1,
+  "difficulty": 1,
+  "studentName": "Winnie",
+  "personality": "chatty",
+  "prompt": "A friend wants to open a smoothie stand because nobody in town sells smoothies. Is it a good idea?",
+  "lines": [
+   "So there are no smoothie shops in our town at all.",
+   "No competition means lots of people will buy from my friend.",
+   "They should still check the price of fruit.",
+   "I would totally go there."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks no competition proves there is demand",
+  "options": [
+   "Confuses a target market with a whole town",
+   "Confuses fixed costs with variable costs",
+   "Thinks a new business must be a corporation",
+   "Thinks no competition proves there is demand",
+   "Thinks the lowest price always wins"
+  ],
+  "explanation": "Nobody selling smoothies could mean nobody wants to buy them. Demand has to be checked, for example by asking people or running a small test.",
+  "correction": "No competition might mean no demand, so my friend should ask people or test it first."
+ },
+ {
+  "id": "seed-ap-cybersecurity-5",
+  "courseId": "ap-cybersecurity",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Dax",
+  "personality": "rushed",
+  "prompt": "A stranger carrying boxes asks you to hold the door to the server room. What should you do?",
+  "lines": [
+   "Server room is locked with a badge.",
+   "They have their hands full and a work shirt on.",
+   "If they look like staff they are allowed in, so I hold it.",
+   "Takes two seconds."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks looking like staff proves someone is allowed in",
+  "options": [
+   "Confuses a camera with a lock",
+   "Thinks a badge never needs to be turned off",
+   "Thinks locked doors make passwords unnecessary",
+   "Thinks looking like staff proves someone is allowed in",
+   "Thinks only hackers online are a threat"
+  ],
+  "explanation": "This is tailgating. A shirt and a box are easy to fake, so everyone has to use their own badge or be checked.",
+  "correction": "I ask them to use their own badge or call someone to check."
+ },
+ {
+  "id": "seed-ap-2-d-art-and-design-5",
+  "courseId": "ap-2-d-art-and-design",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Lazlo",
+  "personality": "careful",
+  "prompt": "Explain how you used contrast in your black and white photo.",
+  "lines": [
+   "My photo shows a white egg on a black table.",
+   "The egg stands out because it is much lighter than the table.",
+   "I would need color for any more contrast, since contrast means different colors.",
+   "The shadow under the egg adds depth."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks contrast only comes from color",
+  "options": [
+   "Confuses a pattern with texture",
+   "Confuses balance with unity",
+   "Thinks contrast only comes from color",
+   "Thinks empty space is unfinished",
+   "Thinks the subject must be centered"
+  ],
+  "explanation": "Contrast is any strong difference. Value, size, shape and texture can all make it without color.",
+  "correction": "I could add more contrast with texture, size or shape, not only color."
+ },
+ {
+  "id": "seed-ap-3-d-art-and-design-5",
+  "courseId": "ap-3-d-art-and-design",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Ottoline",
+  "personality": "chatty",
+  "prompt": "You changed from clay to cardboard halfway through. How do you write about that?",
+  "lines": [
+   "I started my shelters in clay and they kept cracking.",
+   "Cardboard let me fold walls and make them bigger.",
+   "I will leave the clay ones out, because a portfolio should only show what worked.",
+   "The folds ended up being my favorite part."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks failed tests should be hidden from a portfolio",
+  "options": [
+   "Confuses a process photo with a finished work",
+   "Thinks a sculpture can't be made of paper",
+   "Thinks every piece needs the same size",
+   "Thinks failed tests should be hidden from a portfolio",
+   "Thinks only the materials matter in a portfolio"
+  ],
+  "explanation": "The cracked clay led to the cardboard idea. Showing tests and changes is how an artist shows an investigation.",
+  "correction": "I will show the cracked clay too, because it explains why I moved to cardboard."
+ },
+ {
+  "id": "seed-ap-3-d-art-and-design-6",
+  "courseId": "ap-3-d-art-and-design",
+  "unitNumber": 2,
+  "difficulty": 1,
+  "studentName": "Barnaby",
+  "personality": "rushed",
+  "prompt": "Explain how your stacked wood sculpture stays balanced.",
+  "lines": [
+   "The tall side is on the left.",
+   "The right side has one heavy block to even it out.",
+   "It balances because both sides have the same shape.",
+   "It has not fallen over."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks balance only comes from matching sides",
+  "options": [
+   "Confuses mass with texture",
+   "Thinks a base isn't part of a sculpture",
+   "Thinks balance is only about color",
+   "Thinks balance only comes from matching sides",
+   "Thinks tall sculptures can't be stable"
+  ],
+  "explanation": "The two sides are different, so this isn't symmetry. A small heavy block balances a tall light side, which is asymmetrical balance.",
+  "correction": "It balances because the heavy block evens out the taller, lighter side."
+ },
+ {
+  "id": "seed-ap-art-history-5",
+  "courseId": "ap-art-history",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Jemima",
+  "personality": "careful",
+  "prompt": "Why do many African masks look different on a museum wall than in their original setting?",
+  "lines": [
+   "The mask was worn by a dancer, with a costume and music.",
+   "It was part of a ceremony with a meaning for the community.",
+   "The wall shows it best, because a mask is made mainly to be looked at up close.",
+   "So the label should explain how it was used."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a mask is complete as an object to look at",
+  "options": [
+   "Confuses a mask with a portrait bust",
+   "Thinks African art has no known purposes",
+   "Thinks a mask is complete as an object to look at",
+   "Thinks all African cultures share one style",
+   "Thinks masks were made for museums"
+  ],
+  "explanation": "A mask like this was made to be performed. Without the dancer, costume, music and occasion, much of its meaning is missing.",
+  "correction": "The wall shows only part of it, because the mask was made to be danced."
+ },
+ {
+  "id": "seed-ap-drawing-5",
+  "courseId": "ap-drawing",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Isolde",
+  "personality": "anxious",
+  "prompt": "Explain how you drew a road going into the distance.",
+  "lines": [
+   "The two sides of the road meet at a point on the horizon.",
+   "The trees get smaller as they get farther away.",
+   "I made every tree just as dark, because I think changing the darkness would look like a mistake.",
+   "I hope it looks deep enough."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks distance is shown only by size",
+  "options": [
+   "Confuses a vanishing point with a light source",
+   "Thinks distance is shown only by size",
+   "Thinks every line must be drawn with a ruler",
+   "Thinks shading is only for round objects",
+   "Thinks the horizon must be in the middle"
+  ],
+  "explanation": "Far things also look lighter and less sharp. Keeping every tree equally dark flattens the space.",
+  "correction": "I make the far trees lighter and softer, because distance fades contrast."
+ },
+ {
+  "id": "seed-ap-music-theory-5",
+  "courseId": "ap-music-theory",
+  "unitNumber": 4,
+  "difficulty": 1,
+  "studentName": "Cosmo",
+  "personality": "overconfident",
+  "prompt": "Name the cadence: the phrase ends V to I in C major.",
+  "lines": [
+   "V is G major and I is C major.",
+   "The phrase ends on the home chord, so it sounds finished.",
+   "Ending with V and I makes it a half cadence.",
+   "Easy."
+  ],
+  "wrongLine": 2,
+  "misconception": "Confuses a half cadence with an authentic cadence",
+  "options": [
+   "Confuses V with IV",
+   "Confuses a half cadence with an authentic cadence",
+   "Thinks a cadence is a kind of scale",
+   "Thinks a half cadence is half as long",
+   "Thinks every cadence ends on I"
+  ],
+  "explanation": "V to I is an authentic cadence. A half cadence ends on V and sounds like it wants to keep going.",
+  "correction": "Ending V to I makes it an authentic cadence."
+ },
+ {
+  "id": "seed-ap-english-language-and-composition-5",
+  "courseId": "ap-english-language-and-composition",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Beatrix",
+  "personality": "careful",
+  "prompt": "Is this reasoning sound? \"Test scores rose the year we added later buses, so the buses raised the scores.\"",
+  "lines": [
+   "The claim is that later buses raised test scores.",
+   "The evidence is that both happened in the same year.",
+   "Since one came right after the other, the buses must be the cause.",
+   "I would add the scores as a chart."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks one event coming after another proves it was the cause",
+  "options": [
+   "Confuses a claim with a thesis",
+   "Confuses tone with purpose",
+   "Thinks an argument needs emotional language",
+   "Thinks numbers can't be used in an argument",
+   "Thinks one event coming after another proves it was the cause"
+  ],
+  "explanation": "Coming first isn't enough to show a cause. New teachers, a new test or different students could explain the rise too.",
+  "correction": "The timing alone doesn't show a cause, so I'd look for other reasons the scores rose."
+ },
+ {
+  "id": "seed-ap-english-literature-and-composition-5",
+  "courseId": "ap-english-literature-and-composition",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Phineas",
+  "personality": "overconfident",
+  "prompt": "In Shakespeare's Macbeth, how does Macbeth change over the play?",
+  "lines": [
+   "At the start he is a loyal soldier.",
+   "He hesitates before he kills Duncan and sees a dagger in the air.",
+   "He feels no doubt at any point, because villains are evil from the start.",
+   "By the end he says life means nothing."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a villain can't change or feel doubt",
+  "options": [
+   "Confuses a soliloquy with a dialogue",
+   "Confuses the setting with the plot",
+   "Thinks a tragedy has to end with a wedding",
+   "Thinks a villain can't change or feel doubt",
+   "Thinks the witches kill Duncan"
+  ],
+  "explanation": "Macbeth doubts himself often, especially before the murder. His slide from doubt to cruelty is what the play is about.",
+  "correction": "He is full of doubt at first, and he gets more cruel with each killing."
+ },
+ {
+  "id": "seed-ap-african-american-studies-5",
+  "courseId": "ap-african-american-studies",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Lavender",
+  "personality": "careful",
+  "prompt": "What changed for African Americans during Reconstruction?",
+  "lines": [
+   "The 13th Amendment ended slavery in 1865.",
+   "The 14th and 15th Amendments promised citizenship and voting rights for men.",
+   "No African Americans held office until the 1960s.",
+   "Many of these gains were later taken away."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks African Americans held no office before the civil rights movement",
+  "options": [
+   "Confuses the 13th and 15th Amendments",
+   "Thinks African Americans held no office before the civil rights movement",
+   "Thinks Jim Crow laws ended in 1877",
+   "Thinks Reconstruction happened before the Civil War",
+   "Thinks the Freedmen's Bureau was a bank"
+  ],
+  "explanation": "During Reconstruction, African American men served in state governments and in Congress. Hiram Revels joined the Senate in 1870.",
+  "correction": "African American men won seats in state governments and in Congress."
+ },
+ {
+  "id": "seed-ap-comparative-government-and-politics-5",
+  "courseId": "ap-comparative-government-and-politics",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Rosamund",
+  "personality": "anxious",
+  "prompt": "Is a protest in Iran proof that Iran has strong civil liberties?",
+  "lines": [
+   "Iran has seen large protests more than once.",
+   "I think people took real risks to join them.",
+   "If people can protest at all, then their right to protest must be protected.",
+   "I hope that is enough evidence."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks people protesting means the right to protest is protected",
+  "options": [
+   "Confuses a theocracy with a monarchy",
+   "Confuses civil liberties with civil rights",
+   "Thinks authoritarian states never allow elections",
+   "Thinks people protesting means the right to protest is protected",
+   "Thinks protests always remove a government"
+  ],
+  "explanation": "People can protest without being protected. In Iran, protesters have been arrested and punished, which shows weak civil liberties.",
+  "correction": "People protested even though the state doesn't protect that right, and many were arrested."
+ },
+ {
+  "id": "seed-ap-european-history-5",
+  "courseId": "ap-european-history",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Alaric",
+  "personality": "careful",
+  "prompt": "How did Louis XIV strengthen his control over France?",
+  "lines": [
+   "He moved the court to Versailles.",
+   "Nobles spent time there trying to win his favor.",
+   "He gave the nobles more power over the army so they would stay loyal.",
+   "He used officials called intendants to run the provinces."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks absolute monarchs shared power to keep nobles loyal",
+  "options": [
+   "Confuses Louis XIV with Louis XVI",
+   "Confuses absolutism with a constitutional monarchy",
+   "Thinks Parliament controlled the French king",
+   "Thinks Versailles was a fort",
+   "Thinks absolute monarchs shared power to keep nobles loyal"
+  ],
+  "explanation": "He did the reverse. He kept nobles busy with court life and took real power, such as control of the army, for the crown.",
+  "correction": "He kept nobles busy at court and kept control of the army for himself."
+ },
+ {
+  "id": "seed-ap-human-geography-5",
+  "courseId": "ap-human-geography",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Tamsin",
+  "personality": "chatty",
+  "prompt": "Use the von Thünen model: what would you find in the ring right next to the city?",
+  "lines": [
+   "Okay so the model is a city with farm rings around it.",
+   "Land close to the city costs the most.",
+   "Grain would be closest, because everyone needs bread.",
+   "Then ranching would be the farthest out."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the most needed crop is grown closest to the city",
+  "options": [
+   "Confuses the von Thünen model with the gravity model",
+   "Thinks land is cheapest near the city",
+   "Thinks ranching needs the least land",
+   "Thinks the model has no transport costs",
+   "Thinks the most needed crop is grown closest to the city"
+  ],
+  "explanation": "The model is about transport and land cost, not need. Milk and vegetables spoil fast, so dairy and gardens sit closest. Grain keeps well and can be farther out.",
+  "correction": "Dairy and vegetables would be closest, because they spoil fast."
+ },
+ {
+  "id": "seed-ap-macroeconomics-5",
+  "courseId": "ap-macroeconomics",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Edmund",
+  "personality": "overconfident",
+  "prompt": "The government raises spending by $10 billion. The marginal propensity to consume is 0.8. What is the largest possible rise in real GDP?",
+  "lines": [
+   "The spending multiplier is 1/(1 − MPC).",
+   "1/(1 − 0.8) = 5.",
+   "GDP still only rises by $10 billion, since that is all the government spent.",
+   "Simple."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks new spending only counts once",
+  "options": [
+   "Confuses real GDP with the price level",
+   "Confuses the MPC with the tax rate",
+   "Thinks government spending lowers GDP",
+   "Thinks new spending only counts once",
+   "Uses the MPC as the multiplier"
+  ],
+  "explanation": "One person's spending becomes another person's income, and part of that is spent again. With a multiplier of 5, GDP can rise by up to $50 billion.",
+  "correction": "GDP can rise by up to 5 × $10 billion = $50 billion."
+ },
+ {
+  "id": "seed-ap-microeconomics-5",
+  "courseId": "ap-microeconomics",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Clover",
+  "personality": "careful",
+  "prompt": "A factory's smoke harms the people living nearby. Is the amount it makes the best one for society?",
+  "lines": [
+   "The factory looks at its own costs and the price.",
+   "The neighbors pay for doctors and cleaning.",
+   "The factory makes too little, because pollution raises costs.",
+   "A tax on each unit could help."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a negative externality makes a firm produce too little",
+  "options": [
+   "Confuses a public good with a common resource",
+   "Confuses private cost with price",
+   "Thinks a negative externality makes a firm produce too little",
+   "Thinks a tax always raises output",
+   "Thinks every market failure is a monopoly"
+  ],
+  "explanation": "The factory ignores the harm to neighbors, so its costs look lower than they really are. It makes more than is best for society.",
+  "correction": "The factory makes too much, because it doesn't pay for the harm."
+ },
+ {
+  "id": "seed-ap-psychology-5",
+  "courseId": "ap-psychology",
+  "unitNumber": 5,
+  "difficulty": 1,
+  "studentName": "Fenton",
+  "personality": "rushed",
+  "prompt": "What is the difference between sadness and major depressive disorder?",
+  "lines": [
+   "Everyone feels sad sometimes.",
+   "Depression is just being sad for a day or so.",
+   "It can change sleep, eating and focus.",
+   "Treatment can help."
+  ],
+  "wrongLine": 1,
+  "misconception": "Thinks depression is the same as ordinary sadness",
+  "options": [
+   "Confuses depression with schizophrenia",
+   "Confuses symptoms with causes",
+   "Thinks depression is the same as ordinary sadness",
+   "Thinks depression only affects adults",
+   "Thinks therapy works only with medicine"
+  ],
+  "explanation": "A diagnosis needs several symptoms that last at least two weeks and get in the way of daily life. One sad day isn't a disorder.",
+  "correction": "Depression lasts at least two weeks and gets in the way of daily life."
+ },
+ {
+  "id": "seed-ap-united-states-government-and-politics-5",
+  "courseId": "ap-united-states-government-and-politics",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Marigold",
+  "personality": "careful",
+  "prompt": "How can a candidate win the presidency while losing the popular vote?",
+  "lines": [
+   "The president is chosen by the Electoral College.",
+   "Each state has a set number of electors.",
+   "All the electors go to whoever gets the most votes nationwide, so this can't happen.",
+   "A candidate needs 270 electoral votes."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks the popular vote decides who gets the electors nationwide",
+  "options": [
+   "Confuses primaries with the general election",
+   "Thinks Congress picks the president every time",
+   "Thinks electors are chosen by the Supreme Court",
+   "Thinks every state has the same number of electors",
+   "Thinks the popular vote decides who gets the electors nationwide"
+  ],
+  "explanation": "A candidate can win several states by a little and lose others by a lot. That happened in 2000 and 2016.",
+  "correction": "Electors are won state by state, so a candidate can win with fewer total votes."
+ },
+ {
+  "id": "seed-ap-world-history-modern-5",
+  "courseId": "ap-world-history-modern",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Thaddeus",
+  "personality": "overconfident",
+  "prompt": "Why did European empires expand so fast in Africa in the late 1800s?",
+  "lines": [
+   "Factories needed raw materials like rubber and cotton.",
+   "Steamships and quinine made it easier to travel inland.",
+   "Africans mostly welcomed it, so there was almost no resistance.",
+   "The Berlin Conference set rules for dividing the land."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks colonized people accepted imperialism without resisting",
+  "options": [
+   "Confuses imperialism with the slave trade",
+   "Thinks Africa was colonized in the 1500s",
+   "Thinks colonized people accepted imperialism without resisting",
+   "Thinks quinine was a weapon",
+   "Thinks the Berlin Conference included African leaders"
+  ],
+  "explanation": "Many people fought back. Ethiopia defeated Italy at Adwa in 1896, and Samori Touré fought the French for years.",
+  "correction": "Many Africans fought back, such as the Ethiopians who beat Italy at Adwa in 1896."
+ },
+ {
+  "id": "seed-ap-calculus-bc-5",
+  "courseId": "ap-calculus-bc",
+  "unitNumber": 8,
+  "difficulty": 2,
+  "studentName": "Gideon",
+  "personality": "careful",
+  "prompt": "Set up the length of the curve y = x² from x = 0 to x = 1.",
+  "lines": [
+   "The arc length formula uses the derivative.",
+   "y' = 2x",
+   "L = ∫₀¹ √(1 + 2x) dx",
+   "That is the set-up."
+  ],
+  "wrongLine": 2,
+  "misconception": "Forgets to square the derivative in the arc length formula",
+  "options": [
+   "Adds π to the arc length formula",
+   "Confuses arc length with area under the curve",
+   "Forgets to square the derivative in the arc length formula",
+   "Leaves out the 1 under the square root",
+   "Uses the function in place of its derivative"
+  ],
+  "explanation": "The formula is ∫√(1 + (y')²) dx. With y' = 2x, the square is 4x².",
+  "correction": "L = ∫₀¹ √(1 + 4x²) dx"
+ },
+ {
+  "id": "seed-ap-calculus-bc-6",
+  "courseId": "ap-calculus-bc",
+  "unitNumber": 7,
+  "difficulty": 2,
+  "studentName": "Winslow",
+  "personality": "overconfident",
+  "prompt": "A population follows dP/dt = 0.2P(1 − P/500). When does it grow fastest?",
+  "lines": [
+   "This is logistic growth.",
+   "The carrying capacity is 500.",
+   "It grows fastest when P = 500, because that is when it is biggest.",
+   "Done."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks logistic growth is fastest at the carrying capacity",
+  "options": [
+   "Confuses the growth constant with the carrying capacity",
+   "Thinks P = 0 gives the fastest growth",
+   "Thinks logistic growth is fastest at the carrying capacity",
+   "Thinks logistic growth never slows down",
+   "Treats logistic growth as linear"
+  ],
+  "explanation": "At P = 500 the rate is 0. Logistic growth is fastest at half the carrying capacity.",
+  "correction": "It grows fastest when P = 250, half the carrying capacity."
+ },
+ {
+  "id": "seed-ap-computer-science-principles-5",
+  "courseId": "ap-computer-science-principles",
+  "unitNumber": 5,
+  "difficulty": 2,
+  "studentName": "Pippa",
+  "personality": "chatty",
+  "prompt": "A face-unlock app works worse for some people than others. Why might that be?",
+  "lines": [
+   "So the app learned from thousands of photos.",
+   "It is worse for people who don't look like most of those photos.",
+   "It can't be bias though, because computers only follow math.",
+   "They should test it on lots of different people."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a computer program can't be biased",
+  "options": [
+   "Confuses a bug with a virus",
+   "Confuses encryption with face recognition",
+   "Thinks a computer program can't be biased",
+   "Thinks more data always removes bias",
+   "Thinks only the hardware affects accuracy"
+  ],
+  "explanation": "Math follows the data it gets. If the photos leave people out, the program carries that bias.",
+  "correction": "It can be biased, because it learned from photos that left some people out."
+ },
+ {
+  "id": "seed-ap-precalculus-5",
+  "courseId": "ap-precalculus",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Quentin",
+  "personality": "careful",
+  "prompt": "Solve sin(x) = 1/2 for x from 0 to 2π.",
+  "lines": [
+   "I know sin(π/6) = 1/2.",
+   "Sine is positive in the first and second quadrants.",
+   "π/6 is the only answer, since a calculator gives one value.",
+   "x = π/6"
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks an inverse trig value is the only solution",
+  "options": [
+   "Confuses sine with cosine",
+   "Thinks an inverse trig value is the only solution",
+   "Thinks sin(x) can be greater than 1",
+   "Thinks sine is positive in all quadrants",
+   "Uses degrees and radians together"
+  ],
+  "explanation": "A calculator gives only the first-quadrant angle. The second quadrant has one too: π − π/6.",
+  "correction": "There is a second answer, π − π/6 = 5π/6."
+ },
+ {
+  "id": "seed-ap-statistics-5",
+  "courseId": "ap-statistics",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Hester",
+  "personality": "careful",
+  "prompt": "Predict a height of 80 cm at age 2 and 88 cm at age 3. The line is height = 64 + 8(age). What does it say for age 40?",
+  "lines": [
+   "At age 2 it gives 64 + 16 = 80 cm.",
+   "At age 3 it gives 64 + 24 = 88 cm.",
+   "At age 40 it gives 384 cm, and that is a good prediction because the line fit the data.",
+   "The slope means 8 cm each year."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks a line that fits the data works for any x value",
+  "options": [
+   "Confuses slope with the y-intercept",
+   "Reverses the explanatory and response variables",
+   "Thinks a line that fits the data works for any x value",
+   "Thinks a residual is the same as the slope",
+   "Thinks correlation must be 1 to predict"
+  ],
+  "explanation": "This is extrapolation. The line was made from ages 2 and 3, so it says nothing reliable about age 40.",
+  "correction": "At age 40 it gives 384 cm, which makes no sense because 40 is far outside the data."
+ },
+ {
+  "id": "seed-ap-chemistry-5",
+  "courseId": "ap-chemistry",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Lysander",
+  "personality": "rushed",
+  "prompt": "Balance: H₂ + O₂ → H₂O",
+  "lines": [
+   "2 O on the left, 1 on the right.",
+   "Change the product to H₂O₂ so the oxygens match.",
+   "H₂ + O₂ → H₂O₂",
+   "Balanced."
+  ],
+  "wrongLine": 1,
+  "misconception": "Balances an equation by changing a formula",
+  "options": [
+   "Balances an equation by changing a formula",
+   "Counts molecules in place of atoms",
+   "Thinks atoms are destroyed in a reaction",
+   "Thinks coefficients multiply only the first atom",
+   "Thinks the total number of molecules must stay the same"
+  ],
+  "explanation": "Changing the formula makes a different substance, hydrogen peroxide. Only the coefficients can change.",
+  "correction": "Put a 2 in front of H₂O and a 2 in front of H₂: 2H₂ + O₂ → 2H₂O."
+ },
+ {
+  "id": "seed-ap-environmental-science-5",
+  "courseId": "ap-environmental-science",
+  "unitNumber": 6,
+  "difficulty": 2,
+  "studentName": "Calliope",
+  "personality": "careful",
+  "prompt": "Is nuclear power a renewable source of energy?",
+  "lines": [
+   "A nuclear plant splits uranium atoms to make heat.",
+   "The heat makes steam, and the steam turns a turbine.",
+   "It gives off very little carbon dioxide while running, so it counts as renewable.",
+   "The waste has to be stored for a very long time."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks low-carbon energy is always renewable",
+  "options": [
+   "Confuses energy with power",
+   "Confuses fission with fusion",
+   "Thinks all renewable energy has no effect on land",
+   "Thinks low-carbon energy is always renewable",
+   "Thinks nuclear plants burn uranium"
+  ],
+  "explanation": "Renewable means it is replaced as fast as we use it. Uranium is mined and limited, so nuclear is low in carbon but not renewable.",
+  "correction": "It gives off little carbon dioxide, but uranium is limited, so it isn't renewable."
+ },
+ {
+  "id": "seed-ap-physics-1-algebra-based-5",
+  "courseId": "ap-physics-1-algebra-based",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Sterling",
+  "personality": "overconfident",
+  "prompt": "Two carts of equal mass collide and stick together. One was moving at 4 m/s and the other was at rest. How fast do they go after?",
+  "lines": [
+   "Momentum before is m(4).",
+   "Afterward both move together with mass 2m.",
+   "Kinetic energy stays the same in every collision, so ½m(16) = ½(2m)v² and v = 2.8 m/s.",
+   "They go 2.8 m/s."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks kinetic energy is conserved in every collision",
+  "options": [
+   "Confuses mass with weight",
+   "Thinks kinetic energy is conserved in every collision",
+   "Thinks momentum is lost when objects stick",
+   "Thinks objects at rest have momentum",
+   "Thinks the moving cart stops completely"
+  ],
+  "explanation": "Carts that stick lose kinetic energy to heat and sound. Momentum is what stays the same: 4m = 2mv.",
+  "correction": "Momentum stays the same, so 4m = 2mv and v = 2 m/s."
+ },
+ {
+  "id": "seed-ap-physics-2-algebra-based-5",
+  "courseId": "ap-physics-2-algebra-based",
+  "unitNumber": 15,
+  "difficulty": 2,
+  "studentName": "Octavius",
+  "personality": "careful",
+  "prompt": "Red light doesn't free electrons from a metal. What happens if the red light is made brighter?",
+  "lines": [
+   "Light comes in photons, and each has energy hf.",
+   "Red photons have less energy than this metal needs.",
+   "Brighter light gives each photon more energy, so electrons come out.",
+   "Blue light could work, since its frequency is higher."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks brighter light has more energy in each photon",
+  "options": [
+   "Confuses photons with electrons",
+   "Thinks all colors have the same frequency",
+   "Thinks brighter light has more energy in each photon",
+   "Thinks electrons need time to warm up",
+   "Thinks light is only a wave"
+  ],
+  "explanation": "Brighter light has more photons, but each one still has the same energy. None of them can free an electron.",
+  "correction": "Brighter light has more photons, but each still has too little energy, so nothing comes out."
+ },
+ {
+  "id": "seed-ap-physics-c-electricity-and-magnetism-5",
+  "courseId": "ap-physics-c-electricity-and-magnetism",
+  "unitNumber": 11,
+  "difficulty": 2,
+  "studentName": "Evander",
+  "personality": "anxious",
+  "prompt": "A capacitor C charges through a resistor R from a battery. What is the current right after the switch closes?",
+  "lines": [
+   "The capacitor starts with no charge, I think.",
+   "With no charge, the voltage across it is 0.",
+   "A capacitor blocks current, so the current starts at 0.",
+   "Then it would change over time."
+  ],
+  "wrongLine": 2,
+  "misconception": "Thinks an uncharged capacitor blocks current at first",
+  "options": [
+   "Thinks a resistor stores charge",
+   "Thinks an uncharged capacitor blocks current at first",
+   "Thinks current depends only on the capacitor",
+   "Thinks the capacitor voltage jumps right away",
+   "Thinks the time constant is R/C"
+  ],
+  "explanation": "With 0 V on the capacitor, the whole battery voltage is across the resistor. The current starts at its largest value and then drops.",
+  "correction": "All the voltage is across R, so the current starts at V/R."
+ },
+ {
+  "id": "seed-ap-physics-c-mechanics-5",
+  "courseId": "ap-physics-c-mechanics",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Leonie",
+  "personality": "careful",
+  "prompt": "A 2 kg ball hits a wall at 5 m/s and bounces straight back at 5 m/s. Find the size of the change in its momentum.",
+  "lines": [
+   "Take toward the wall as positive.",
+   "Momentum before is 2(5) = 10 kg·m/s.",
+   "Momentum after is also 10, since the speed is the same, so the change is 0.",
+   "The wall gave no impulse."
+  ],
+  "wrongLine": 2,
+  "misconception": "Ignores direction when finding a change in momentum",
+  "options": [
+   "Confuses impulse with force",
+   "Forgets to multiply by mass",
+   "Ignores direction when finding a change in momentum",
+   "Thinks the wall gains no momentum because it is heavy",
+   "Uses kinetic energy in place of momentum"
+  ],
+  "explanation": "Momentum has a direction. After the bounce it is −10, so the change is −20, with a size of 20 kg·m/s.",
+  "correction": "Momentum after is −10, so the change has a size of 20 kg·m/s."
+ },
+ {
+  "id": "seed-ap-chinese-language-and-culture-5",
+  "courseId": "ap-chinese-language-and-culture",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Margot",
+  "personality": "careful",
+  "prompt": "你的朋友在做什么?(What is your friend doing?)",
+  "lines": [
+   "我的朋友叫小明。",
+   "他喜欢看书。",
+   "他看书在图书馆。",
+   "他每天都去。"
+  ],
+  "wrongLine": 2,
+  "misconception": "Puts the place after the verb as in English",
+  "options": [
+   "Leaves out the measure word",
+   "Puts the place after the verb as in English",
+   "Puts 吗 at the start of a question",
+   "Uses 不 in place of 没 for a past action",
+   "Uses 是 before an adjective"
+  ],
+  "explanation": "In Chinese the place comes before the verb: 在 + place + verb.",
+  "correction": "他在图书馆看书。"
+ },
+ {
+  "id": "seed-ap-french-language-and-culture-5",
+  "courseId": "ap-french-language-and-culture",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Florent",
+  "personality": "careful",
+  "prompt": "Parlez de la technologie à la maison. (Talk about technology at home.)",
+  "lines": [
+   "Nous avons deux ordinateurs à la maison.",
+   "Mon frère joue beaucoup sur sa tablette.",
+   "Moi, je n'ai pas une tablette.",
+   "Je préfère lire des livres."
+  ],
+  "wrongLine": 2,
+  "misconception": "Keeps un or une after a negative verb",
+  "options": [
+   "Keeps un or une after a negative verb",
+   "Puts ne after the verb",
+   "Puts the adjective in the wrong place",
+   "Uses the feminine form with a masculine noun",
+   "Uses être in place of avoir"
+  ],
+  "explanation": "After a negative, un, une and des become de: je n'ai pas de tablette.",
+  "correction": "Moi, je n'ai pas de tablette."
+ },
+ {
+  "id": "seed-ap-german-language-and-culture-5",
+  "courseId": "ap-german-language-and-culture",
+  "unitNumber": 2,
+  "difficulty": 2,
+  "studentName": "Friedrich",
+  "personality": "careful",
+  "prompt": "Was möchtest du in den Ferien machen? (What would you like to do on vacation?)",
+  "lines": [
+   "In den Ferien habe ich viel Zeit.",
+   "Ich möchte meine Großeltern besuchen.",
+   "Ich will auch lernen Gitarre.",
+   "Meine Oma spielt sehr gut Klavier."
+  ],
+  "wrongLine": 2,
+  "misconception": "Puts the infinitive right after a modal verb",
+  "options": [
+   "Forgets to conjugate the modal verb",
+   "Puts the infinitive right after a modal verb",
+   "Uses the dative after besuchen",
+   "Uses the past tense after möchten",
+   "Uses zu with a modal verb"
+  ],
+  "explanation": "With a modal verb such as will, the infinitive goes to the end of the sentence.",
+  "correction": "Ich will auch Gitarre lernen."
+ },
+ {
+  "id": "seed-ap-italian-language-and-culture-5",
+  "courseId": "ap-italian-language-and-culture",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Giacomo",
+  "personality": "rushed",
+  "prompt": "Come usi il telefono? (How do you use your phone?)",
+  "lines": [
+   "Uso il telefono ogni giorno.",
+   "Scrivo messaggi ai miei amici.",
+   "Ieri ho mandato due messaggio a Sara.",
+   "Lei risponde sempre subito."
+  ],
+  "wrongLine": 2,
+  "misconception": "Leaves a noun singular after a number above one",
+  "options": [
+   "Leaves a noun singular after a number above one",
+   "Puts the number after the noun",
+   "Uses essere with mandare",
+   "Uses the present tense with ieri",
+   "Uses the wrong article with telefono"
+  ],
+  "explanation": "After due the noun is plural, so messaggio becomes messaggi.",
+  "correction": "Ieri ho mandato due messaggi a Sara."
+ },
+ {
+  "id": "seed-ap-japanese-language-and-culture-5",
+  "courseId": "ap-japanese-language-and-culture",
+  "unitNumber": 3,
+  "difficulty": 2,
+  "studentName": "Hazel",
+  "personality": "careful",
+  "prompt": "趣味は何ですか。(What are your hobbies?)",
+  "lines": [
+   "私の趣味は音楽です。",
+   "毎日ピアノを弾きます。",
+   "音楽を好きです。",
+   "友だちとコンサートに行きます。"
+  ],
+  "wrongLine": 2,
+  "misconception": "Uses を with 好き as if it were the verb to like",
+  "options": [
+   "Puts the verb at the start",
+   "Uses the past tense for a habit",
+   "Uses います for things",
+   "Uses に in place of で for a place",
+   "Uses を with 好き as if it were the verb to like"
+  ],
+  "explanation": "好き isn't a verb. The thing that is liked takes が: 音楽が好きです.",
+  "correction": "音楽が好きです。"
+ },
+ {
+  "id": "seed-ap-latin-5",
+  "courseId": "ap-latin",
+  "unitNumber": 1,
+  "difficulty": 2,
+  "studentName": "Lucretia",
+  "personality": "careful",
+  "prompt": "Translate: Pueri in silvam currunt.",
+  "lines": [
+   "Pueri is plural, so it is \"the boys.\"",
+   "Currunt means \"they run.\"",
+   "In silvam is \"in the forest,\" so they are already inside it.",
+   "The boys run in the forest."
+  ],
+  "wrongLine": 2,
+  "misconception": "Translates in with the accusative as a place, not as motion",
+  "options": [
+   "Confuses the ablative with the dative",
+   "Reads the genitive singular as a plural",
+   "Thinks the verb must come first",
+   "Translates in with the accusative as a place, not as motion",
+   "Translates the present tense as a future"
+  ],
+  "explanation": "In with the accusative shows motion into a place. \"In the forest\" would be in silva, with the ablative.",
+  "correction": "In silvam is \"into the forest,\" because silvam is accusative."
+ },
+ {
+  "id": "seed-ap-spanish-language-and-culture-5",
+  "courseId": "ap-spanish-language-and-culture",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Esperanza",
+  "personality": "careful",
+  "prompt": "¿Cómo usas la tecnología en la escuela? (How do you use technology at school?)",
+  "lines": [
+   "Uso una computadora en casi todas las clases.",
+   "Busco información para mis proyectos.",
+   "Ayer fui en la biblioteca y escribí un ensayo.",
+   "La tecnología me ayuda a aprender."
+  ],
+  "wrongLine": 2,
+  "misconception": "Uses en in place of a after ir",
+  "options": [
+   "Uses en in place of a after ir",
+   "Uses gustar like the English verb to like",
+   "Uses ser in place of estar for a place",
+   "Uses the present tense with ayer",
+   "Uses the wrong gender for tecnología"
+  ],
+  "explanation": "Ir takes a to show where someone goes: fui a la biblioteca. En is for being in a place: estoy en la biblioteca.",
+  "correction": "Ayer fui a la biblioteca y escribí un ensayo."
+ },
+ {
+  "id": "seed-ap-spanish-literature-and-culture-5",
+  "courseId": "ap-spanish-literature-and-culture",
+  "unitNumber": 4,
+  "difficulty": 2,
+  "studentName": "Amadeo",
+  "personality": "careful",
+  "prompt": "¿Qué rasgos del Romanticismo hay en la \"Rima LIII\" de Bécquer (\"Volverán las oscuras golondrinas\")?",
+  "lines": [
+   "El poema habla de un amor perdido.",
+   "La naturaleza refleja los sentimientos del poeta.",
+   "La voz poética es objetiva y no muestra emoción.",
+   "Volverán otras golondrinas, pero ese amor no."
+  ],
+  "wrongLine": 2,
+  "misconception": "Cree que la voz romántica es objetiva",
+  "options": [
+   "Confunde al poeta con un personaje histórico",
+   "Confunde el Romanticismo con el Naturalismo",
+   "Cree que la voz romántica es objetiva",
+   "Cree que las golondrinas son un símbolo religioso",
+   "Cree que toda la poesía tiene rima perfecta"
+  ],
+  "explanation": "La voz es muy personal y llena de emoción. Esa subjetividad es un rasgo central del Romanticismo.",
+  "correction": "La voz poética es personal y muestra mucha emoción."
  }
 ]

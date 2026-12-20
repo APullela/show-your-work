@@ -55,7 +55,8 @@ test("streaks count days in a row", () => {
 });
 
 test("every course has starter questions in units that exist", () => {
-  for (const c of courses) assert.ok(seeds.some((q) => q.courseId === c.id), c.id);
+  // A round is 5 students, and guests only get the starters.
+  for (const c of courses) assert.ok(seeds.filter((q) => q.courseId === c.id).length >= 5, c.id);
   for (const q of seeds) assert.ok(getUnit(getCourse(q.courseId)!, q.unitNumber), q.id);
   assert.equal(new Set(seeds.map((q) => q.id)).size, seeds.length);
 });
