@@ -5,12 +5,13 @@ import { Avatar } from "@/components/avatar";
 import { MagneticLink } from "@/components/effects";
 import { Doodles } from "@/components/doodles";
 import { Logo3D } from "@/components/logo-3d";
+import { FlipBook } from "@/components/flip-book";
 import { HeroSlider } from "@/components/hero-slider";
 import { PopOut } from "@/components/pop-out";
 import { StampField } from "@/components/stamp-field";
 import { PaperRing } from "@/components/paper-ring";
 import { getTeacher } from "@/lib/auth";
-import { getCourse } from "@/lib/courses";
+import { getCourse, unitName } from "@/lib/courses";
 import { CATEGORY_COLOR } from "@/lib/looks";
 import seeds from "../../data/seed-questions.json";
 
@@ -54,6 +55,22 @@ const CLASS: [name: string, line: string, shared: boolean][] = [
   ["Zoe", "4(3x² + 1)³", true],
   ["Dev", "24x(3x² + 1)³", false],
 ];
+
+/** Sample notebook pages, with the kind of feedback that gets a student unstuck. */
+const WROTE: [name: string, feedback: string][] = [
+  ["Kai", "You know exactly what the antibiotic does. Look at line 2 again. Could a few of the bacteria have been different before it arrived?"],
+  ["Andre", "You picked the right method. Try it on paper: which letters do you get from 0, 2? Count them."],
+  ["Max", "Your carbon path is clear. In line 3, where does a rabbit’s body heat go? Can a plant use it again?"],
+];
+const SAMPLE = WROTE.map(([name, feedback]) => {
+  const q = seeds.find((s) => s.studentName === name)!;
+  const course = getCourse(q.courseId)!;
+  return {
+    id: name, at: new Date(0), courseId: q.courseId, unitNumber: q.unitNumber, misconception: q.misconception!, students: [name], prompt: q.prompt,
+    line: q.lines[q.wrongLine!].trim(), lineNumber: q.wrongLine! + 1, correction: q.correction, explanation: q.explanation, feedback, goals: 4, times: 1,
+    course: course.name, context: `${course.name} · ${unitName(course, q.unitNumber)}`, isCode: q.courseId.includes("computer-science"),
+  };
+});
 
 export default async function Home() {
   const teacher = await getTeacher();
@@ -128,7 +145,17 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots bg-desk">
+      <section className="dots overflow-hidden border-t-2 border-ink bg-[#7fdfae]">
+        <div className="wrap py-16 lg:py-20">
+          <div className="pb-9 md:max-w-2xl">
+            <h2 className="text-4xl font-bold">Every mistake you meet goes in your notebook</h2>
+            <p className="pt-3 text-lg">Each page keeps the student&apos;s line, what&apos;s right and what you wrote back. Print it and take it to your real class.</p>
+          </div>
+          <FlipBook pages={SAMPLE} sample />
+        </div>
+      </section>
+
+      <section className="dots border-t-2 border-ink bg-desk">
         <div className="wrap grid items-center gap-x-14 gap-y-12 py-16 md:grid-cols-2 lg:py-20">
           <div>
             <h2 className="text-4xl font-bold">Your diagnosis is checked against an answer key. AI only coaches the feedback.</h2>

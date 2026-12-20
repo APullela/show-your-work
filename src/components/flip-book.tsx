@@ -36,7 +36,7 @@ function Right({ page, number, total }: { page: Page; number: number; total: num
 }
 
 /** A notebook whose pages really turn. The leaf carries this spread's right page and the next one's left page. */
-export function FlipBook({ pages }: { pages: Page[] }) {
+export function FlipBook({ pages, sample = false }: { pages: Page[]; sample?: boolean }) {
   const still = useReducedMotion();
   const [course, setCourse] = useState("");
   const [at, setAt] = useState(0);
@@ -50,6 +50,8 @@ export function FlipBook({ pages }: { pages: Page[] }) {
     else setTo(next);
   };
   const onKey = useEffectEvent((e: KeyboardEvent) => {
+    // On the front page the arrow keys belong to the page itself.
+    if (sample) return;
     if ((e.target as Element).closest?.("select, input, textarea")) return;
     if (e.key === "ArrowRight") turn(at + 1);
     if (e.key === "ArrowLeft") turn(at - 1);
@@ -64,7 +66,7 @@ export function FlipBook({ pages }: { pages: Page[] }) {
 
   return (
     <div className="no-print">
-      {courses.length > 1 && (
+      {!sample && courses.length > 1 && (
         <select aria-label="Course" value={course} onChange={(e) => { setCourse(e.target.value); setAt(0); setTo(null); }} className="field mb-6 max-w-sm">
           <option value="">All courses</option>
           {courses.map((c) => <option key={c}>{c}</option>)}

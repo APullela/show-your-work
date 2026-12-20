@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **The notebook on the front page.** Visitors can turn three sample pages before they sign up.
 - **Hear the student.** A speaker button reads the work aloud in the browser's own voice and follows along line by line.
 - **Classes in the notebook.** Ideas met in a whole class get a page too, with everyone who shared them.
 - **A class for every course.** 26 more handwritten classes, 62 in total, so all 42 courses have one. The page can be searched and filtered by subject.
