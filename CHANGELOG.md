@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **60-second warm-up.** Read a wrong line and pick the idea behind it. Play against the clock or take your time. No account needed.
 - **Friendlier login.** Three students peek over the form, and cover their eyes while you type your password.
 - **Why it matters.** The front page and How it works share a study of 181 teachers and 9,556 students, with a link.
 - **Small fixes.** The exit ticket counts ideas that stuck, the weak spots page skips units you already have at 100, and clearer labels on Mistakes to expect.

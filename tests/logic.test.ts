@@ -14,6 +14,7 @@ import { crowd, dayAround, studentOfTheDay } from "../src/lib/today";
 import { overallEmail, sessionEmail } from "../src/lib/report-email";
 import type { Result } from "../src/lib/practice";
 import { askJordan } from "../src/lib/jordan";
+import { deal, SUBJECTS } from "../src/lib/warm-up";
 import { outcomeOf } from "../src/lib/later";
 import weekLater from "../data/week-later.json";
 import classSets from "../data/class-sets.json";
@@ -145,6 +146,16 @@ test("every ready-made student with a mistake has a question for a week later", 
     assert.ok(next?.lines.length, q.id);
     assert.notEqual(next.prompt, q.prompt, q.id);
     assert.notEqual(next.right, next.wrong, q.id);
+  }
+});
+
+test("warm-up cards always include the right answer, and nobody comes back early", () => {
+  for (const subject of ["all", ...SUBJECTS]) {
+    const cards = deal(subject, 40);
+    assert.ok(cards.length >= 10, subject);
+    assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
+    assert.equal(new Set(cards.slice(0, 8).map((c) => c.id.replace(/-later$/, ""))).size, 8, subject);
+    for (const c of cards) assert.ok(c.options.includes(c.answer) && new Set(c.options).size === 3, c.id);
   }
 });
 

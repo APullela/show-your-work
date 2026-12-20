@@ -28,6 +28,7 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 
 - **You're the teacher.** Students make believable mistakes and you work out why. Some make no mistake at all.
 - **Live round.** One big screen, and everyone answers on their phone. Good for a staff meeting or teacher training.
+- **Warm up in 60 seconds.** [Read a wrong line and pick the idea behind it](https://show-your-work-app.vercel.app/warm-up), as many as you can. No account needed.
 - **See if it stuck.** Skip ahead one week and the student tries a new question on the same idea. If you only gave them the answer, the mistake comes back.
 - **The answer key is checked.** AI writes each question with its key, then a second check solves it without seeing the key. If they don't agree, it's thrown out. [See how it works](https://show-your-work-app.vercel.app/how-it-works).
 - **Bring your own lesson.** Paste a question you're about to teach, and a made-up student gets it wrong before your class does.
