@@ -28,6 +28,8 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
   const [error, setError] = useState("");
   const [best, setBest] = useState({ score: 0, beaten: false });
   const ends = useRef(0);
+  const choices = useRef<HTMLUListElement>(null);
+  const typing = useRef(false);
   const right = answers.filter(Boolean).length;
 
   const finish = useCallback(() => {
@@ -76,6 +78,11 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
     return () => clearTimeout(timer);
   }, [picked, timed, phase, next, cards, at]);
 
+  // The old choices go away with each card, so a teacher on a keyboard starts at the first new one.
+  useEffect(() => {
+    if (phase === "play" && typing.current) choices.current?.querySelector("button")?.focus();
+  }, [at, phase]);
+
   if (phase === "start") {
     return (
       <>
@@ -89,8 +96,8 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
               {subjects.map((s) => <option key={s}>{s}</option>)}
             </select>
           </label>
-          <BusyButton busy={busy === "timed"} disabled={busy !== null} onClick={() => start(true)} className="w-full text-lg">Start the clock</BusyButton>
-          <BusyButton quiet busy={busy === "calm"} disabled={busy !== null} onClick={() => start(false)} className="mt-4 w-full">{CALM} students, no clock</BusyButton>
+          <BusyButton busy={busy === "timed"} disabled={busy !== null} onClick={(e) => { typing.current = e.detail === 0; start(true); }} className="w-full text-lg">Start the clock</BusyButton>
+          <BusyButton quiet busy={busy === "calm"} disabled={busy !== null} onClick={(e) => { typing.current = e.detail === 0; start(false); }} className="mt-4 w-full">{CALM} students, no clock</BusyButton>
           {error && <p role="alert" className="pt-4 font-bold text-pen">{error}</p>}
         </div>
       </>
@@ -144,18 +151,18 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
         </motion.div>
       </AnimatePresence>
       <h2 className="pt-7 pb-3 text-xl font-bold">What does {card.name} think?</h2>
-      <ul className="space-y-3">
+      <ul ref={choices} className="space-y-3">
         {card.options.map((o) => {
           const show = picked !== null && (o === card.answer || o === picked);
           return (
             <li key={card.id + o}>
-              <button disabled={picked !== null} onClick={() => { setPicked(o); setAnswers([...answers, o === card.answer]); }} className={`lift flex min-h-14 w-full items-center justify-between gap-4 rounded-2xl border-2 border-ink px-5 py-3 text-left text-lg leading-snug ${show ? (o === card.answer ? "bg-[#7fdfae] font-bold" : "bg-penwash") : "bg-white"}`}>{o}{show && <Tick ok={o === card.answer} />}</button>
+              <button disabled={picked !== null} onClick={(e) => { typing.current = e.detail === 0; setPicked(o); setAnswers([...answers, o === card.answer]); }} className={`lift flex min-h-14 w-full items-center justify-between gap-4 rounded-2xl border-2 border-ink px-5 py-3 text-left text-lg leading-snug ${show ? (o === card.answer ? "bg-[#7fdfae] font-bold" : "bg-penwash") : "bg-white"}`}>{o}{show && <Tick ok={o === card.answer} />}</button>
             </li>
           );
         })}
       </ul>
       <p className="sr-only" aria-live="polite">{picked && (picked === card.answer ? "Right." : `Not quite. ${card.answer}.`)}</p>
-      {!timed && picked && <button className="btn mt-6" autoFocus onClick={next}>{at + 1 === cards.length ? "See how I did" : "Next student"}</button>}
+      {!timed && picked && <button className="btn mt-6" autoFocus onClick={(e) => { typing.current = e.detail === 0; next(); }}>{at + 1 === cards.length ? "See how I did" : "Next student"}</button>}
     </div>
   );
 }
