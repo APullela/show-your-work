@@ -252,3 +252,9 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
 .star { animation: star-on 0.35s var(--ease-out) both; }
 @keyframes star-on { from { scale: 0; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .star { animation: none; } }
+
+/* A badge getting slapped onto the exit ticket once it has printed. */
+.slap { animation: slap 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) both; }
+@keyframes slap { from { transform: scale(2.4) rotate(18deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .slap { animation: none; } }
+@media print { .slap { animation: none; } }

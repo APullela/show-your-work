@@ -13,7 +13,7 @@ import { WorkSheet } from "@/components/work-sheet";
 import { requireTeacher } from "@/lib/auth";
 import { getCourse, unitName } from "@/lib/courses";
 import { getPractice, getResults } from "@/lib/practice";
-import { byUnit, missedMisconceptions, summary } from "@/lib/report";
+import { byUnit, missedMisconceptions, newBadges, summary } from "@/lib/report";
 import { scoreOf } from "@/lib/score";
 import type { Personality } from "@/lib/types";
 
@@ -24,7 +24,8 @@ export default async function Report({ params }: { params: Promise<{ id: string 
   const { id } = await params;
   const run = await getPractice(teacher.id, id);
   if (!run) notFound();
-  const results = await getResults(teacher.id, id);
+  const all = await getResults(teacher.id);
+  const results = all.filter((r) => r.attempt.practiceId === id);
   if (!results.length) redirect(`/practice/${id}`);
   if (teacher.isGuest) return <AccountNeeded reportId={id} helped={results.length} />;
 
@@ -47,6 +48,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
               <p className="pt-2">{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long" })}</p>
             </div>
             <ExitTicket
+              earned={newBadges(all, id)}
               rows={results.map(({ attempt: a, question: q }) => ({ name: q.studentName, score: scoreOf(a), solved: Boolean(a.lineCorrect && a.misconceptionCorrect) }))}
               stats={[["Found the line", `${total.line}%`], ["Named the misconception", `${total.misconception}%`], ...(total.feedback === null ? [] : [["Feedback quality", `${total.feedback}%`] as [string, string]])]}
             />

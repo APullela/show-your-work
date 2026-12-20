@@ -6,7 +6,7 @@ import { courses, getCourse, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
 import { quickCoach, quickReply } from "../src/lib/quick-coach";
 import { recheck } from "../src/lib/recheck";
-import { streak } from "../src/lib/report";
+import { streak, newBadges } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
 import { notebook } from "../src/lib/notebook";
@@ -192,4 +192,14 @@ test("the notebook has one page per misconception and never shows unanswered stu
     ({ attempt: { id, submittedAt: day === null ? null : new Date(day), feedback: id, feedbackScore: score }, question: { courseId: "c", unitNumber: 1, misconception, wrongLine: misconception ? 1 : null, lines: ["a", "b"], prompt, studentName: "Sam", correction: "c", explanation: "e" } }) as unknown as Parameters<typeof notebook>[0][number];
   const pages = notebook([row("old", "Thinks X", 1, 4), row("new", "Thinks X", 5, 2), row("y", "Thinks Y", 3, 1), row("clean", null, 4, 4), row("waiting", "Thinks Z", null, 0)]);
   assert.deepEqual(pages.map((p) => [p.misconception, p.times, p.feedback, p.lineNumber]), [["Thinks X", 2, "old", 2], ["Thinks Y", 1, "y", 2]]);
+});
+
+test("a session shows only the badges it earned", () => {
+  const row = (practiceId: string, time: number, wrongLine: number | null) =>
+    ({ attempt: { practiceId, submittedAt: new Date(time), lineCorrect: true, misconceptionCorrect: true, feedbackScore: null }, question: { courseId: "c", unitNumber: 1, wrongLine } }) as unknown as Parameters<typeof newBadges>[0][number];
+  const all = [row("a", 1000, 1), row("b", 2000, 1), row("b", 3000, null), row("c", 4000, null)];
+  assert.deepEqual(newBadges(all, "a").map((b) => b.id), ["first"]);
+  assert.deepEqual(newBadges(all, "b").map((b) => b.id), ["clean"]);
+  assert.deepEqual(newBadges(all, "c"), []);
+  assert.deepEqual(newBadges(all, "none"), []);
 });

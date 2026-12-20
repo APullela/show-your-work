@@ -1,7 +1,7 @@
 import type { Badge } from "@/lib/report";
 import { Sticker } from "./sticker";
 
-const LOOK: Record<Badge["id"], { color: string; icon: string }> = {
+export const LOOK: Record<Badge["id"], { color: string; icon: string }> = {
   first: { color: "#ffd23f", icon: "M12 4l2.400 5 5.500.700-4 3.800 1 5.500-4.900-2.700L7.100 19l1-5.500-4-3.800 5.500-.700z" },
   eye: { color: "#8ec5ff", icon: "M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z" },
   mind: { color: "#c0aaff", icon: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15.500h7v-1.600A6 6 0 0 0 12 3z" },

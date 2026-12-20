@@ -72,6 +72,19 @@ export function streak(dates: Date[], now = new Date()) {
   return length;
 }
 
+/** Badges a session earned: the ones missing just before it and there once it ended. */
+export function newBadges(all: Result[], practiceId: string) {
+  const ends = all.filter((r) => r.attempt.practiceId === practiceId).map((r) => r.attempt.submittedAt!.getTime());
+  if (!ends.length) return [];
+  const [start, end] = [Math.min(...ends), Math.max(...ends)];
+  const at = (test: (time: number) => boolean) => {
+    const rows = all.filter((r) => test(r.attempt.submittedAt!.getTime()));
+    return badges(rows, streak(rows.map((r) => r.attempt.submittedAt!), new Date(end)));
+  };
+  const before = at((t) => t < start);
+  return at((t) => t <= end).filter((b, i) => b.have >= b.need && before[i].have < b.need);
+}
+
 export type Badge = { id: "first" | "eye" | "mind" | "coach" | "clean" | "class" | "streak" | "fixer"; name: string; goal: string; have: number; need: number };
 
 /** Small goals for the dashboard, worked out from the teacher's results. */
