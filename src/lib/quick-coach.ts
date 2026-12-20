@@ -23,7 +23,9 @@ export function quickCoach(w: Work): Coaching {
   const said = words(feedback.replace(/\b(line|step|part|row|number)s?\s*#?\d/gi, ""));
   const named = linesNamed(feedback);
   const asks = feedback.includes("?");
-  const kind = /\b(nice|good|great|well|love|like how|strong|solid|close|almost|thank|thanks|right track|awesome|excellent|clear|clearly|careful|proud|happy|keep going|you can|you've got)\b/i.test(feedback);
+  // "Not good" isn't praise, and one kind word doesn't make up for a rude one.
+  const praise = feedback.replace(/\b(not|isn't|wasn't|aren't|never|no)\s+(\w+\s+)?(nice|good|great|well|close|solid|strong|clear|clearly|careful|right|correct)\b/gi, "");
+  const kind = !/\b(stupid|idiots?|idiotic|dumb|lazy|hopeless|pathetic|shut up|morons?|losers?)\b/i.test(feedback) && (/\b(nice|good|great|well|love|like how|strong|solid|close|almost|thank|thanks|right track|awesome|excellent|clear|clearly|careful|proud|happy|keep going|you can|you've got)\b/i.test(praise) || /\b(is|are|looks?|got|that's|you're)\s+(exactly\s+|all\s+)?(right|correct)\b/i.test(praise));
   const quality = {
     asksQuestion: { met: asks, why: asks ? "Your question gives them something to think about." : "Try ending with one short question they can test for themselves." },
     encouraging: { met: kind, why: kind ? "Your message sounds kind." : "Try starting with one thing they did well. It makes the rest easier to hear." },

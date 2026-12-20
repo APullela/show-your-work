@@ -208,6 +208,8 @@ test("class scores use the same weights", () => {
 test("the backup coach reads feedback sensibly without AI", () => {
   const work = { lines: ["I plug in x = 3 first.", "Top and bottom are both 0.", "0/0 means the limit does not exist.", "Answer: does not exist."], wrongLine: 2, correction: "0/0 means I need to simplify: x + 3 \u2192 6.", studentName: "Maya", personality: "rushed" as const };
   const met = (feedback: string, w: object = {}) => { const { rubric: r } = quickCoach({ ...work, ...w, feedback }); return [r.withholdsAnswer.met, r.pointsToStep.met, r.asksQuestion.met, r.encouraging.met]; };
+  for (const bad of ["Not good. Is line 2 right?", "Good try, but this is dumb. Line 2?", "That isn't right. Line 2?"]) assert.equal(met(bad)[3], false, bad);
+  for (const kind of ["Line 1 is right. How did you get line 2?", "Good start! Line 2?", "You're not far off, nice setup. Line 2?"]) assert.equal(met(kind)[3], true, kind);
   assert.deepEqual(met("Nice start. Look at line 3. What else could 0/0 mean?"), [true, true, true, true]);
   assert.deepEqual(met("Fix this."), [true, false, false, false]);
   assert.deepEqual(met("Good work, but check line 1 again."), [true, false, false, true]);
