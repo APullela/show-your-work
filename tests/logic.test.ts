@@ -21,7 +21,7 @@ import { deal, SUBJECTS } from "../src/lib/warm-up";
 import { outcomeOf } from "../src/lib/later";
 import weekLater from "../data/week-later.json";
 import classSets from "../data/class-sets.json";
-import { classKey, sameKey } from "../src/lib/class-key";
+import { agreed, classKey } from "../src/lib/class-key";
 import seeds from "../data/seed-questions.json";
 
 const past = (unitNumber: number, misconception: string, ok: boolean): Past => ({ unitNumber, misconception, lineCorrect: ok, misconceptionCorrect: ok });
@@ -281,12 +281,20 @@ test("an AI class needs a complete answer key, and a checker who agrees with it"
 
   const found = { students: key.students.map((s) => ({ name: s.name, correct: s.issue === null, belief: s.issue === "group" ? "Thinks X" : s.issue ? "other" : "none" })) };
   const change = (name: string, to: object) => ({ students: found.students.map((s) => (s.name === name ? { ...s, ...to } : s)) });
-  assert.ok(sameKey(key, found));
-  // The other mistake looks like the shared one, a right answer looks wrong, or another idea fits better: not fair to a teacher.
-  assert.ok(!sameKey(key, change("C", { belief: "Thinks X" })));
-  assert.ok(!sameKey(key, change("B", { correct: false })));
-  assert.ok(!sameKey(key, change("A", { belief: "Thinks Y" })));
-  assert.ok(!sameKey(key, { students: found.students.slice(1) }));
+  assert.deepEqual(agreed(key, found), key);
+  // Another choice that fits part of the group comes off the list.
+  assert.deepEqual(agreed(key, change("A", { belief: "Thinks Y" }))!.options, ["Thinks X", "Thinks Z", "Thinks W"]);
+  // The other mistake looks like the shared one, a right answer looks wrong, or nobody in the group fits: not fair to a teacher.
+  assert.ok(!agreed(key, change("C", { belief: "Thinks X" })));
+  assert.ok(!agreed(key, change("B", { correct: false })));
+  assert.ok(!agreed(key, { students: found.students.map((s) => (s.belief === "Thinks X" ? { ...s, belief: "Thinks Y" } : s)) }));
+  assert.ok(!agreed(key, change("A", { belief: "other" })));
+  // Right work may restate the question like someone else did, but the group can't sound the same.
+  const close = ["The deposit adds $1,000 to the bank's reserves.", "The deposit adds a full $1,000 to the bank's reserves."];
+  const echo = (a: number, b: number) => ({ ...written, students: written.students.map((s, i) => (i === a || i === b ? { ...s, lines: [close[i === a ? 0 : 1], `Two ${i}.`] } : s)) });
+  assert.ok(classKey(echo(0, 1), names));
+  assert.equal(classKey(echo(0, 3), names), null);
+  assert.ok(!agreed(key, { students: found.students.slice(1) }));
 });
 
 test("then and now compares the first students with the latest, without overlap", () => {

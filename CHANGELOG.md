@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **AI classes get through more often.** When a second answer choice also fits the group's mistake, it comes off the list, and the class is kept. Good classes are also no longer thrown out because one right student repeats part of the question.
 - **Outlines mean you can click.** Labels and info cards like "Today's student" lost their dark outline, so they don't look like buttons.
 - **Send is always in view.** The Send button sits right under the text box, so it isn't cut off on a short laptop screen.
 - **Larger on a big screen.** On wide monitors and projectors, everything grows to fill the space. Laptops, tablets and phones look the same as before.

@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { classKey, sameKey, type ClassDraft } from "../class-key";
+import { agreed, classKey, type ClassDraft } from "../class-key";
 import { levelOf, type Course, type Unit } from "../courses";
 import { noteCheck } from "../key-checks";
 import { plain } from "../plain";
@@ -36,7 +36,7 @@ export async function generateClass(input: { course: Course; unit: Unit; names: 
           name: z.string(),
           lines: z.array(z.string()).describe("Exactly 3 lines of work"),
           kind: z.enum(["shared", "own", "right"]).describe("shared: has the shared misunderstanding. own: a different mistake. right: fully correct"),
-          wrongLine: z.number().int().nullable().describe("1-based number of the first wrong line, or null if right"),
+          wrongLine: z.number().int().nullable().describe("1-based number of the first wrong line. Always a number for shared and own. Null only for right"),
           ownMistake: z.string().nullable().describe("Only for own: their mistake in under 70 characters, starting with a verb such as Thinks. Otherwise null"),
         }),
       ).describe("Exactly 5 students"),
@@ -52,6 +52,7 @@ Rules:
 - Choose the misconception first. A shared student's wrong line must be the direct result of believing it.
 - Prefer a misconception that says exactly what the students believe over a general one such as "Confuses A with B".
 - Only one option may explain the shared students' wrong line. Read the other options before you write. If another one would also explain that line, list it under alsoFits. More than 2 there means you should pick a different misconception or question.
+- For every shared student and the own student, give the number of their first wrong line.
 - A mistake is never a typo, an arithmetic slip or a dropped symbol.
 - Ask ONE short question, the kind a teacher writes on the board. It has one clear, checkable answer that fits in 3 short lines.
 - Every line answers that question and makes sense as something a real student would hand in. Stay on the topic.
@@ -95,7 +96,7 @@ ${avoid.length ? `These questions are already used. Don't repeat them or combine
   return key;
 }
 
-/** A second, independent look. It judges each student without seeing the answer key, then we compare. */
+/** A second, independent look. It judges each student without seeing the answer key, then we compare. Null if they don't agree. */
 export async function verifyClass(draft: ClassDraft, course: Course, userId: string) {
   const found = await ask({
     kind: "verify",
@@ -106,15 +107,15 @@ export async function verifyClass(draft: ClassDraft, course: Course, userId: str
       students: z.array(
         z.object({
           name: z.string(),
-          reasoning: z.string().describe("Under 20 words: is the work right, and if not, what belief causes the error"),
-          correct: z.boolean().describe("True if every line is right"),
+          reasoning: z.string().describe("Under 15 words: what is wrong, or why it's right"),
+          wrongLine: z.number().int().nullable().describe("1-based number of the first line that is wrong. Null if every line is right"),
           belief: z.string().describe("If wrong: the option that best explains the error, word for word, or 'other' if no option fits. If right: 'none'"),
         }),
       ),
       fair: z.boolean().describe("True if this is one clear question with a definite answer, and every student's lines are on topic and sound like real student work. A wrong belief is expected and is still fair. False only if some work is nonsense, off topic or contradicts itself"),
     }),
     system:
-      `You check student work for a subject expert. Judge each student on their own. Solve the question yourself first, and check the facts and the arithmetic. Work that is simplified but standard for a ${levelOf(course.name)} course is right. For each wrong one, pick the belief that led to it. Two students can have the same belief.`,
+      `You check student work for a subject expert. Judge each student on their own. Solve the question yourself first, and check the facts and the arithmetic. Work that is simplified but standard for a ${levelOf(course.name)} course is right. Usually one or more students are fully right. For each wrong one, give the first wrong line and pick the belief that led to it. Two students can have the same belief. Keep each note under 15 words.`,
     input: `Course: ${course.name}
 Question: ${draft.prompt}
 
@@ -123,8 +124,8 @@ ${draft.students.map((s) => `${s.name}:\n${s.lines.map((l, i) => `${i + 1}. ${l}
 Options:
 ${draft.options.map((o) => `- ${o}`).join("\n")}`,
   });
-  const agrees = found.fair && sameKey(draft, found);
-  await noteCheck(agrees);
-  if (!agrees) console.warn("Class rejected by the second check:", JSON.stringify({ draft, found }));
-  return agrees;
+  const checked = found.fair ? agreed(draft, { students: found.students.map((f) => ({ ...f, correct: f.wrongLine === null })) }) : null;
+  await noteCheck(checked !== null);
+  if (!checked) console.warn("Class rejected by the second check:", JSON.stringify({ draft, found }));
+  return checked;
 }

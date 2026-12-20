@@ -100,8 +100,9 @@ async function createClass(userId: string, course: Course, all: { prompt: string
   // One that no class in this unit has shared yet is always among the five.
   const options = list && fiveOf(list, shuffle(list).find((o) => !used.includes(o)));
   const names = shuffle(NAMES).slice(0, 5);
-  const draft = await generateClass({ course, unit, names, used, options, avoid: all.filter((s) => s.unitNumber === unit.number).slice(-5).map((s) => s.prompt), like: shuffle(starters.filter((s) => s.courseId !== course.id))[0], userId });
-  if (!draft || !(await verifyClass(draft, course, userId))) return undefined;
+  const written = await generateClass({ course, unit, names, used, options, avoid: all.filter((s) => s.unitNumber === unit.number).slice(-5).map((s) => s.prompt), like: shuffle(starters.filter((s) => s.courseId !== course.id))[0], userId });
+  const draft = written && (await verifyClass(written, course, userId));
+  if (!draft) return undefined;
   // Mixed up again, so the order the AI wrote them in gives nothing away.
   const id = randomUUID();
   const students = shuffle(draft.students);

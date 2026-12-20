@@ -17,9 +17,9 @@ function alike(a: string[], b: string[]) {
   return x.intersection(y).size / Math.max(1, Math.min(x.size, y.size));
 }
 
-/** Copied answers give the group away without any reading. Only for prose: correct math is bound to look alike. */
-const copied = (students: { lines: string[] }[]) =>
-  students.some((a, i) => students.slice(i + 1).some((b) => a.lines.some((l) => l.length > 25 && b.lines.some((m) => l.toLowerCase() === m.toLowerCase() || (l.length > 45 && alike([l], [m]) > 0.85)))));
+/** Copied answers give the group away without any reading, so no two students share a line, and the group can't even come close. */
+const copied = (students: { lines: string[]; kind: string }[]) =>
+  students.some((a, i) => students.slice(i + 1).some((b) => a.lines.some((l) => l.length > 25 && b.lines.some((m) => l.toLowerCase() === m.toLowerCase() || (a.kind === "shared" && b.kind === "shared" && l.length > 45 && alike([l], [m]) > 0.85)))));
 
 type Written = Omit<ClassDraft, "wrongLine" | "students"> & {
   students: { name: string; lines: string[]; kind: "shared" | "own" | "right"; wrongLine: number | null; ownMistake: string | null }[];
@@ -54,9 +54,16 @@ export function classKey(written: Written, names: string[]): ClassDraft | null {
 
 type Checked = { students: { name: string; correct: boolean; belief: string }[] };
 
-/** Does a checker who never saw the key sort the students the same way, and name the same idea? */
-export const sameKey = (key: ClassDraft, found: Checked) =>
-  key.students.every((s) => {
-    const seen = found.students.find((f) => f.name === s.name);
-    return seen !== undefined && seen.correct === (s.issue === null) && (!seen.correct && seen.belief.trim() === key.misconception) === (s.issue === "group");
-  });
+/**
+ * Does a checker who never saw the key sort the students the same way, and name the same idea? Null if not.
+ * When it picks another choice for part of the group, that choice fits too, so it comes off the list. Otherwise a teacher could lose points for a good answer.
+ */
+export function agreed(key: ClassDraft, found: Checked): ClassDraft | null {
+  const seen = key.students.map((s) => ({ issue: s.issue, ...found.students.find((f) => f.name === s.name) }));
+  if (seen.some((s) => s.correct !== (s.issue === null))) return null;
+  const ideas = (group: boolean) => seen.filter((s) => !s.correct && (s.issue === "group") === group).map((s) => s.belief!.trim());
+  const [shared, own] = [ideas(true), ideas(false)];
+  if (!shared.includes(key.misconception) || own.some((o) => shared.includes(o))) return null;
+  const options = key.options.filter((o) => o === key.misconception || !shared.includes(o));
+  return options.length >= 3 && shared.every((o) => key.options.includes(o)) ? { ...key, options } : null;
+}
