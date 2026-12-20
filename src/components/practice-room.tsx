@@ -24,6 +24,7 @@ const NOTES: Record<QuestionNote, string> = {
   bank: "From the question bank",
   again: "You've met this student before",
   today: "Today's student",
+  mine: "Your question",
 };
 
 /** Ways to begin, offered while the box is empty. None of them says where the mistake is. */

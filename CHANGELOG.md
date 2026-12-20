@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **My lesson.** Paste a question from a real lesson and AI writes a student who gets it wrong. Ask again for a student with a different idea. These stay private and never enter the shared question bank.
 - **Talk to the student.** A microphone button turns speech into feedback, and a student you talk to answers out loud. The words can be changed before sending.
 - **Stamps removed** from the top of the front page. A new daily student now comes at midnight Eastern instead of 7 PM.
 - **What everyone picked.** After today's student, a chart shows which lines other teachers chose. It shows counts only, and only once 3 have answered.

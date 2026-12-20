@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, asc, count, desc, eq, gte, isNotNull, isNull, lt, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, isNotNull, isNull, lt, ne, sql } from "drizzle-orm";
 import { level, missRate, pick, type Past } from "./adaptive";
 import { aiEnabled, AiUnavailable } from "./ai/client";
 import { chat, generate, gradeWithReply, keyLooksRight, reply, sameMeaning, verify, type Case } from "./ai/prompts";
@@ -282,7 +282,7 @@ export async function nextQuestion(userId: string, practiceId: string): Promise<
   }
   const guest = await isGuest(userId);
   const all = await inCourse(userId, run.courseId);
-  const bank = all.filter((q) => run.unitNumber === null || q.unitNumber === run.unitNumber);
+  const bank = all.filter((q) => q.source !== "mine" && (run.unitNumber === null || q.unitNumber === run.unitNumber));
   const seen = new Set(order);
   // Starter questions come before AI-written ones.
   const unseen = bank.filter((q) => !seen.has(q.id));
@@ -322,8 +322,47 @@ const inCourse = async (userId: string, courseId: string) => {
   const hidden = await hiddenQuestions(userId, courseId);
   const guest = await isGuest(userId);
   const rows = await (await getDb()).select().from(question).where(eq(question.courseId, courseId));
-  return rows.filter((q) => !hidden.has(q.id) && q.checked !== "bad" && mayUse(q, guest));
+  // A question from a teacher's own lesson stays with that teacher.
+  return rows.filter((q) => (q.source !== "mine" || q.madeFor === userId) && !hidden.has(q.id) && q.checked !== "bad" && mayUse(q, guest));
 };
+
+/** Writes a student who answers the teacher's own question, then opens a one-student session with them. */
+export async function startLesson(userId: string, courseId: string, unitNumber: number, text: string) {
+  const course = getCourse(courseId);
+  const unit = course && getUnit(course, unitNumber);
+  if (!unit) throw new Problem("That course or unit doesn't exist.", 404);
+  if (await isGuest(userId)) throw new Problem("Using your own questions comes with a free account.", 403, NEEDS_ACCOUNT);
+  if (!aiEnabled()) throw new Problem("This needs AI, which isn't set up here yet.", 503);
+  const before = (await getLessons(userId)).filter((q) => normal(q.prompt) === normal(text));
+  let busy = true;
+  const made = await tryToCreate(3, 45_000, async () => {
+    const personality = oneOf(PERSONALITIES);
+    const difficulty = 1 + (before.length % 3);
+    const draft = await generate({ course, unit, difficulty, personality, userId, own: { question: text, avoid: before.flatMap((q) => q.misconception ?? []) } });
+    busy = false;
+    if (!draft || !(await verify(draft, course, userId))) return undefined;
+    const [saved] = await (await getDb())
+      .insert(question)
+      .values({ ...draft, id: randomUUID(), courseId, unitNumber, difficulty, personality, source: "mine", checked: "ok", madeFor: userId })
+      .returning();
+    return saved;
+  });
+  if (!made) throw new Problem(busy ? "The AI is busy right now. Your question is still here, so try again in a minute." : "We couldn't make a student for that one. Questions with one clear answer work best.", busy ? 503 : 422);
+  return meetAgain(userId, made.id);
+}
+
+/** Opens a session with a student from the teacher's own lesson. */
+async function meetAgain(userId: string, questionId: string) {
+  const db = await getDb();
+  const [q] = await db.select().from(question).where(and(eq(question.id, questionId), eq(question.madeFor, userId)));
+  const id = randomUUID();
+  await db.insert(practice).values({ id, userId, courseId: q.courseId, unitNumber: null, total: 1, mode: "mine", focus: [{ unitNumber: q.unitNumber, misconception: q.misconception ?? "", questionId: q.id }] });
+  return id;
+}
+
+/** Every student written for this teacher's own questions, newest first. */
+export const getLessons = async (userId: string) =>
+  (await getDb()).select().from(question).where(and(eq(question.madeFor, userId), eq(question.source, "mine"))).orderBy(desc(question.createdAt));
 
 /** A few tries at a new question, within a time limit. Undefined if the AI is busy. */
 export async function tryToCreate<T>(tries: number, ms: number, create: () => Promise<T | undefined>) {
@@ -366,9 +405,9 @@ async function chooseForMode(userId: string, run: Run, course: Course, position:
     const again = all.find((q) => q.id === f.questionId) ?? all.find(same);
     return again && { question: again, note: "again" };
   }
-  if (run.mode === "today") {
+  if (run.mode === "today" || run.mode === "mine") {
     const q = all.find((x) => x.id === run.focus?.[0]?.questionId);
-    return q && { question: q, note: "today" };
+    return q && { question: q, note: run.mode };
   }
   const mine = unseen.filter((q) => q.madeFor === userId);
   if (mine.length) return { question: pick(mine, past) as QuestionRow, note: "new" };
@@ -401,7 +440,7 @@ export async function topUpBank(userId: string, practiceId: string) {
   if (!run || run.finishedAt) return;
   if (run.mode) return prepareForMode(userId, run, getCourse(run.courseId)!);
   const { past, order } = await courseHistory(userId, run.courseId);
-  const bank = await (await getDb()).select({ id: question.id }).from(question).where(scopeOf(run.courseId, run.unitNumber));
+  const bank = await (await getDb()).select({ id: question.id }).from(question).where(and(scopeOf(run.courseId, run.unitNumber), ne(question.source, "mine")));
   if (bank.filter((q) => !order.includes(q.id)).length >= 3) return;
   try {
     await createQuestion(userId, getCourse(run.courseId)!, run.unitNumber, past);

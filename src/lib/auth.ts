@@ -4,7 +4,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { anonymous, emailOTP } from "better-auth/plugins";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { after } from "next/server";
@@ -39,8 +39,11 @@ function createAuth(db: Db) {
       },
     },
     user: {
-      // Answers, reports and sessions go with the account (on delete cascade). AI usage rows have no link, so clear them here.
-      deleteUser: { enabled: true, afterDelete: async (user) => { await db.delete(schema.aiCall).where(eq(schema.aiCall.userId, user.id)); } },
+      // Answers, reports and sessions go with the account (on delete cascade). AI usage and questions from their own lessons have no link, so clear them here.
+      deleteUser: { enabled: true, afterDelete: async (user) => { 
+        await db.delete(schema.aiCall).where(eq(schema.aiCall.userId, user.id));
+        await db.delete(schema.question).where(and(eq(schema.question.madeFor, user.id), eq(schema.question.source, "mine")));
+      } },
     },
     // Emails go out after the response, so its timing doesn't reveal who has an account.
     advanced: { backgroundTasks: { handler: (task) => after(() => task) } },
