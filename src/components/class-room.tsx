@@ -1,4 +1,5 @@
 "use client";
+import { mathText } from "@/lib/math-text";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -98,7 +99,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                   </span>
                 </span>
                 <span className={`${question.isCode ? "hand-code text-[0.86rem]" : "hand-neat text-[1.4rem]"} block w-full leading-snug wrap-anywhere`}>
-                  {question.students[i].lines.map((line, n) => <span key={n} className="block border-b-2 border-rule py-1.5">{line}</span>)}
+                  {question.students[i].lines.map((line, n) => <span key={n} className="block border-b-2 border-rule py-1.5">{mathText(line)}</span>)}
                 </span>
                 {result && (
                   <span className={`block w-full rounded-lg px-3 py-2 text-base font-bold ${issue === null ? "bg-goodwash" : issue === "group" ? "bg-desk" : "bg-wash"}`}>

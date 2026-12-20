@@ -1,4 +1,5 @@
 "use client";
+import { mathText } from "@/lib/math-text";
 import { useState } from "react";
 import { Avatar } from "./avatar";
 import { PrintButton } from "./print-button";
@@ -54,7 +55,7 @@ export function WorksheetMaker({ students }: { students: Student[] }) {
             <section key={s.id} className="break-inside-avoid pt-6">
               <p className="text-lg font-bold"><span className="mr-2">{n + 1}.</span>{s.name} was asked: <span className="whitespace-pre-line">{s.prompt}</span></p>
               <ol className={`mt-3 rounded-lg border-2 border-ink/40 px-4 ${s.isCode ? "hand-code" : "hand-neat text-xl"}`}>
-                {s.lines.map((l, i) => <li key={i} className="flex gap-3 border-b border-ink/20 py-2 last:border-0"><span className="w-5 shrink-0 font-sans text-base text-soft">{i + 1}</span><span className="whitespace-pre-wrap">{l}</span></li>)}
+                {s.lines.map((l, i) => <li key={i} className="flex gap-3 border-b border-ink/20 py-2 last:border-0"><span className="w-5 shrink-0 font-sans text-base text-soft">{i + 1}</span><span className="whitespace-pre-wrap">{mathText(l)}</span></li>)}
               </ol>
               <div className="pt-4">Which line goes wrong, if any? <span className="inline-block w-20 border-b-2 border-ink/40" /></div>
               <div className="pt-3">What is {s.name} thinking? What would you ask them?{blank}{blank}</div>

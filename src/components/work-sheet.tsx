@@ -1,4 +1,5 @@
 "use client";
+import { mathText } from "@/lib/math-text";
 import type { AnswerResult, Mood, Personality } from "@/lib/types";
 import { Scribble } from "./scribble";
 import { PrintWriting } from "./print-writing";
@@ -46,7 +47,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
               <span className="absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft" aria-hidden>{i + 1}</span>
               {reading === i && <span className="absolute inset-x-0 inset-y-1 rounded bg-goodwash" />}
               {selected === i && <span className="highlight absolute inset-x-0 inset-y-1 rounded bg-desk/70" />}
-              <span className={`relative ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`}>{line}</span>
+              <span className={`relative ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`}>{mathText(line)}</span>
               {fine && <span className="tick-in relative ml-auto grid size-7 shrink-0 place-items-center rounded-full bg-good text-white" aria-hidden><svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l5 5L19 7" /></svg></span>}
             </>
           );

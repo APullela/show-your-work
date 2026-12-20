@@ -51,7 +51,7 @@ export function MistakeFinder({ courses, first, record, signedIn }: { courses: C
       </div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-9">
         <h2 className="text-2xl font-bold" aria-live="polite">{words.length ? (found.length ? `${found.length} ${found.length === 1 ? "unit" : "units"} with “${typed.trim()}”` : `Nothing matches “${typed.trim()}”. Try one shorter word.`) : course.name}</h2>
-        {found.length > 0 && <PrintButton className="link no-print py-1" />}
+        {found.length > 0 && <span className="no-print"><PrintButton /></span>}
       </div>
       {error && <p role="alert" className="mt-4 rounded-lg bg-penwash px-4 py-3 font-bold text-pen">{error}</p>}
       <ul className="gap-5 pt-5 md:columns-2">
