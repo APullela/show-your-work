@@ -168,3 +168,20 @@ alter table practice add column if not exists focus jsonb;
 alter table question add column if not exists made_for text references "user"(id) on delete set null;
 alter table attempt add column if not exists note text;
 create index if not exists question_made_for on question (made_for);
+
+-- Whole classes written by AI. Saved once a second check agrees with the answer key.
+create table if not exists class_set (
+  id text primary key,
+  course_id text not null,
+  unit_number integer not null,
+  prompt text not null,
+  wrong_line integer not null,
+  misconception text not null,
+  options jsonb not null,
+  explanation text not null,
+  correction text not null,
+  students jsonb not null,
+  made_for text references "user"(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+create index if not exists class_set_course on class_set (course_id);

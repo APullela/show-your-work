@@ -8,6 +8,7 @@ import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
 import { CoachingCard, Tick } from "./coaching-card";
 import { Confetti } from "./confetti";
+import { AnotherClass } from "./new-class";
 import { TryAgain } from "./try-again";
 
 type Step = "sort" | "name" | "feedback" | "result";
@@ -70,7 +71,7 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
   const solved = result?.sorted === 5 && result.misconceptionCorrect;
   return (
     <>
-      <p className="font-bold">{question.context}</p>
+      <p className="font-bold">{question.context}{question.byAi && <span className="ml-3 inline-block rounded-full border-2 border-ink bg-white px-3 text-base">Written by AI</span>}</p>
       <h1 className="max-w-3xl pt-2 pb-7 text-3xl font-bold sm:text-4xl">{question.prompt}</h1>
       <div className={`grid items-start gap-5 sm:grid-cols-2 ${result ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] lg:grid-rows-[auto_auto_1fr]" : "lg:grid-cols-3"}`}>
         {order.map((i) => {
@@ -167,7 +168,8 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                       : <div className="space-y-3" role="status" aria-label="Reading your message">{[90, 75, 82, 60].map((w) => <div key={w} className="flex items-center gap-3"><div className="skeleton size-7 rounded-full" /><div className="skeleton h-4" style={{ width: `${w}%` }} /></div>)}</div>}
                   </div>
                 )}
-                <Link href="/class" className="btn w-full text-lg">Choose another class</Link>
+                <AnotherClass courseId={question.courseId} courseName={question.courseName} />
+                <p className="text-center"><Link href="/class" className="link">Choose another course</Link></p>
                 {isGuest && <p className="text-center text-base text-soft">This is only saved if you <Link href="/login?save=1" className="link">create a free account</Link></p>}
               </div>
             )}

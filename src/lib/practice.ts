@@ -27,7 +27,7 @@ export const FRESH_PER_SESSION = 3;
 type QuestionRow = typeof question.$inferSelect;
 
 /** Looked up here, not passed in, so no page or route can forget the guest limit. */
-async function isGuest(userId: string) {
+export async function isGuest(userId: string) {
   const [row] = await (await getDb()).select({ guest: user.isAnonymous }).from(user).where(eq(user.id, userId));
   return !row || Boolean(row.guest);
 }
@@ -80,7 +80,7 @@ async function getAttempt(userId: string, id: string) {
   return row;
 }
 
-async function courseHistory(userId: string, courseId: string) {
+export async function courseHistory(userId: string, courseId: string) {
   const rows = await (await getDb())
     .select({
       questionId: question.id,
@@ -150,7 +150,7 @@ async function hiddenQuestions(userId: string, courseId: string) {
 
 const oneOf = <T>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)];
 
-function mostNeeded<T>(items: T[], need: (item: T) => number) {
+export function mostNeeded<T>(items: T[], need: (item: T) => number) {
   const weights = items.map((i) => 0.05 + need(i) ** 2);
   let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
   return items.find((_, i) => (roll -= weights[i]) <= 0) ?? items[items.length - 1];
@@ -279,7 +279,7 @@ const inCourse = async (userId: string, courseId: string) => {
 };
 
 /** A few tries at a new question, within a time limit. Undefined if the AI is busy. */
-async function tryToCreate(tries: number, ms: number, create: () => Promise<QuestionRow | undefined>) {
+export async function tryToCreate<T>(tries: number, ms: number, create: () => Promise<T | undefined>) {
   const deadline = Date.now() + ms;
   try {
     for (let i = 0; i < tries && Date.now() < deadline; i++) {

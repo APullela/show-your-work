@@ -1,5 +1,5 @@
 import { bigint, bigserial, boolean, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
-import type { ChatMessage, Coaching, StudentReply, FirstTry, Focus, PracticeMode, QuestionNote } from "./types";
+import type { ChatMessage, Coaching, StudentReply, FirstTry, Focus, PracticeMode, QuestionNote, ClassStudent } from "./types";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true });
 const created = () => ts("created_at").notNull().defaultNow();
@@ -145,6 +145,22 @@ export const classAttempt = pgTable("class_attempt", {
   feedbackScore: integer("feedback_score"),
   coaching: jsonb("coaching").$type<Coaching>(),
   retries: integer("retries").notNull().default(0),
+  createdAt: created(),
+});
+
+/** Classes written by AI. The handwritten ones are in data/class-sets.json. */
+export const classSet = pgTable("class_set", {
+  id: text("id").primaryKey(),
+  courseId: text("course_id").notNull(),
+  unitNumber: integer("unit_number").notNull(),
+  prompt: text("prompt").notNull(),
+  wrongLine: integer("wrong_line").notNull(),
+  misconception: text("misconception").notNull(),
+  options: jsonb("options").$type<string[]>().notNull(),
+  explanation: text("explanation").notNull(),
+  correction: text("correction").notNull(),
+  students: jsonb("students").$type<ClassStudent[]>().notNull(),
+  madeFor: text("made_for"),
   createdAt: created(),
 });
 

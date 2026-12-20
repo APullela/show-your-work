@@ -8,7 +8,7 @@ import { AiUnavailable, ask } from "./client";
 import type { Quick } from "./groq";
 
 /** How every student writes, in their work and in their replies. */
-const STUDENT_STYLE = `Writing style:
+export const STUDENT_STYLE = `Writing style:
 - Write like a real teenager typing to a teacher. Short, plain sentences and everyday words. Starting with "and" or "but" is fine.
 - Never use em dashes or en dashes. Use a period, a comma or a new sentence.
 - Say things directly in active voice. No "it's not X, it's Y" sentences, no rhetorical questions, no hype, no filler and no fake cheerfulness.

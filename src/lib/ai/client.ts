@@ -5,7 +5,7 @@ import { and, count, eq, gte } from "drizzle-orm";
 import type { z } from "zod";
 import { getDb } from "../db";
 import { aiCall } from "../schema";
-import { askGroq, type Quick } from "./groq";
+import { askGroq, type Patient, type Quick } from "./groq";
 
 /** Claude is used if its key is set, otherwise Groq, which has a free plan. */
 export const aiEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY || process.env.GROQ_API_KEY);
@@ -28,6 +28,7 @@ export async function ask<T extends z.ZodType>(options: {
   input: string;
   effort?: "low" | "medium";
   quick?: Quick;
+  patient?: Patient;
 }): Promise<z.infer<T>> {
   if (!aiEnabled()) throw new AiUnavailable("No API key is set.");
   const db = await getDb();

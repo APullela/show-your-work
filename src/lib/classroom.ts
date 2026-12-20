@@ -1,32 +1,63 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, or } from "drizzle-orm";
 import sets from "../../data/class-sets.json";
+import seeds from "../../data/seed-questions.json";
+import { NEEDS_ACCOUNT } from "./access";
+import { missRate } from "./adaptive";
+import { generateClass, verifyClass } from "./ai/class-prompts";
 import { aiEnabled } from "./ai/client";
 import { grade } from "./ai/prompts";
-import { getCourse, unitName } from "./courses";
+import type { ClassDraft } from "./class-key";
+import { getCourse, getMisconceptions, unitName, type Course } from "./courses";
 import { getDb } from "./db";
-import { goalsMet, Problem } from "./practice";
-import { classAttempt } from "./schema";
+import { courseHistory, goalsMet, isGuest, mostNeeded, Problem, tryToCreate } from "./practice";
+import { classAttempt, classSet } from "./schema";
+import { classScoreOf } from "./score";
 import { MAX_RETRIES, type ClassResult, type PublicClass, type Retry } from "./types";
+import { shuffle } from "./weak-spots";
 
-const find = (id: string) => sets.find((s) => s.id === id);
-type ClassSet = (typeof sets)[number];
+const NAMES = [...new Set(seeds.map((q) => q.studentName))];
+
+export type ClassSet = { id: string; courseId: string; unitNumber: number; byAi: boolean; madeFor: string | null } & ClassDraft;
+const starters: ClassSet[] = sets.map((s) => ({ ...s, byAi: false, madeFor: null }));
+const asSet = (row: typeof classSet.$inferSelect): ClassSet => ({ ...row, byAi: true });
+
+/** The handwritten classes, and the ones AI wrote, which come with a free account. */
+async function find(id: string, userId: string): Promise<ClassSet | undefined> {
+  const starter = starters.find((s) => s.id === id);
+  if (starter) return starter;
+  const [row] = await (await getDb()).select().from(classSet).where(eq(classSet.id, id));
+  return row && !(await isGuest(userId)) ? asSet(row) : undefined;
+}
+
 const contextOf = (s: ClassSet) => {
   const course = getCourse(s.courseId)!;
   return `${course.name} · ${unitName(course, s.unitNumber)}`;
 };
 
-/** The list page. Nothing here hints at the answers. */
-export const listClasses = () =>
-  sets.map((s) => ({ id: s.id, course: getCourse(s.courseId)!, context: contextOf(s), prompt: s.prompt, names: s.students.map((x) => x.name) }));
+/** One card per course: its classes, how many are done, and which one is next. Nothing here hints at the answers. */
+export async function listClasses(userId: string) {
+  const best = new Map<string, number>();
+  const tried = await (await getDb()).select().from(classAttempt).where(eq(classAttempt.userId, userId));
+  for (const r of tried) best.set(r.setId, Math.max(best.get(r.setId) ?? 0, classScoreOf(r)));
+  const written = (await isGuest(userId)) ? [] : (await (await getDb()).select().from(classSet).where(or(eq(classSet.madeFor, userId), inArray(classSet.id, [...best.keys(), ""])))).map(asSet);
+  const byCourse = Map.groupBy([...starters, ...written], (s) => s.courseId);
+  return [...byCourse].map(([courseId, all]) => {
+    const left = all.filter((s) => !best.has(s.id));
+    // With none left, the one that went worst is the one to do again.
+    const next = left[0] ?? all.toSorted((a, b) => best.get(a.id)! - best.get(b.id)!)[0];
+    return { course: getCourse(courseId)!, total: all.length, done: all.length - left.length, next: { id: next.id, prompt: next.prompt, names: next.students.map((x) => x.name), best: best.get(next.id) } };
+  });
+}
 
-export const courseOfClass = (id: string) => getCourse(find(id)?.courseId ?? "");
-
-export function getClass(id: string): PublicClass | undefined {
-  const s = find(id);
+export async function getClass(userId: string, id: string): Promise<PublicClass | undefined> {
+  const s = await find(id, userId);
   return s && {
     id: s.id,
+    courseId: s.courseId,
+    courseName: getCourse(s.courseId)!.name,
+    byAi: s.byAi,
     context: contextOf(s),
     prompt: s.prompt,
     students: s.students.map(({ name, lines }) => ({ name, lines })),
@@ -35,8 +66,62 @@ export function getClass(id: string): PublicClass | undefined {
   };
 }
 
+/** AI classes in this course that this teacher hasn't done. Anything written for them comes first. */
+async function unseen(userId: string, courseId: string) {
+  const db = await getDb();
+  const done = new Set((await db.select({ id: classAttempt.setId }).from(classAttempt).where(eq(classAttempt.userId, userId))).map((r) => r.id));
+  const written = await db.select().from(classSet).where(eq(classSet.courseId, courseId));
+  return {
+    starters: starters.filter((s) => s.courseId === courseId && !done.has(s.id)),
+    written: written.filter((s) => !done.has(s.id)).sort((a, b) => Number(b.madeFor === userId) - Number(a.madeFor === userId)),
+    all: [...starters.filter((s) => s.courseId === courseId), ...written],
+  };
+}
+
+/** AI writes a class aimed at this teacher's weak units. Saved only if the second check agrees. */
+async function createClass(userId: string, course: Course, all: { prompt: string; unitNumber: number; misconception: string }[]) {
+  const { past } = await courseHistory(userId, course.id);
+  const unit = mostNeeded(course.units, (u) => missRate(past.filter((p) => p.unitNumber === u.number)));
+  const options = getMisconceptions(course.id, unit.number);
+  const used = all.filter((s) => s.unitNumber === unit.number).map((s) => s.misconception);
+  const names = shuffle(NAMES).slice(0, 5);
+  const draft = await generateClass({ course, unit, names, used, options, avoid: all.filter((s) => s.unitNumber === unit.number).slice(-5).map((s) => s.prompt), like: shuffle(starters.filter((s) => s.courseId !== course.id))[0], userId });
+  if (!draft || !(await verifyClass(draft, course, userId))) return undefined;
+  // Mixed up again, so the order the AI wrote them in gives nothing away.
+  const id = randomUUID();
+  const students = shuffle(draft.students);
+  // The marked line belongs to the first student the AI put in the group, so they stay first in it.
+  const marked = students.indexOf(draft.students.find((x) => x.issue === "group")!);
+  const first = students.findIndex((x) => x.issue === "group");
+  [students[first], students[marked]] = [students[marked], students[first]];
+  await (await getDb()).insert(classSet).values({ ...draft, students, id, courseId: course.id, unitNumber: unit.number, madeFor: userId });
+  return id;
+}
+
+/** The next class in a course. `fresh` skips the handwritten ones. */
+export async function newClass(userId: string, courseId: string, fresh: boolean) {
+  const course = getCourse(courseId);
+  if (!course) throw new Problem("That course doesn't exist.", 404);
+  const left = await unseen(userId, courseId);
+  if (!fresh && left.starters.length) return left.starters[0].id;
+  if (await isGuest(userId)) throw new Problem(`AI can write more ${course.name} classes for you with a free account.`, 403, NEEDS_ACCOUNT);
+  if (left.written.length) return left.written[0].id;
+  const id = aiEnabled() ? await tryToCreate(4, 45_000, () => createClass(userId, course, left.all)) : undefined;
+  if (!id) throw new Problem("The AI couldn't write a class just now. Its free plan has a limit, so try again later or pick a class that's ready.", 503);
+  return id;
+}
+
+/** Runs after an answer is sent: if that was the last class in the course, the next one is written ahead of time. */
+export async function prepareClass(userId: string, setId: string) {
+  if (!aiEnabled() || (await isGuest(userId))) return;
+  const course = getCourse((await find(setId, userId))?.courseId ?? "");
+  if (!course) return;
+  const left = await unseen(userId, course.id);
+  if (!left.starters.length && !left.written.length) await tryToCreate(1, 1, () => createClass(userId, course, left.all));
+}
+
 export async function submitClass(userId: string, answer: { setId: string; picked: number[]; misconception: string; feedback: string }): Promise<ClassResult> {
-  const s = find(answer.setId);
+  const s = await find(answer.setId, userId);
   if (!s) throw new Problem("We couldn't find that class.", 404);
   const picked = [...new Set(answer.picked)].sort();
   if (picked.length < 2 || picked.some((i) => i >= s.students.length)) throw new Problem("Pick at least two students.");
@@ -59,7 +144,7 @@ const names = new Intl.ListFormat("en", { type: "conjunction" });
 
 async function getClassAttempt(userId: string, attemptId: string) {
   const [row] = await (await getDb()).select().from(classAttempt).where(and(eq(classAttempt.id, attemptId), eq(classAttempt.userId, userId)));
-  const s = row && find(row.setId);
+  const s = row && (await find(row.setId, userId));
   if (!s) throw new Problem("We couldn't find that answer.", 404);
   return { row, s };
 }
@@ -113,8 +198,11 @@ export async function retryClass(userId: string, attemptId: string, feedback: st
 /** Newest first, with the details the score report needs. */
 export async function classResults(userId: string) {
   const rows = await (await getDb()).select().from(classAttempt).where(eq(classAttempt.userId, userId)).orderBy(desc(classAttempt.createdAt));
+  const ids = rows.map((r) => r.setId);
+  const written = ids.length ? (await (await getDb()).select().from(classSet).where(inArray(classSet.id, ids))).map(asSet) : [];
+  const all = new Map([...starters, ...written].map((s) => [s.id, s]));
   return rows.flatMap((row) => {
-    const s = find(row.setId);
+    const s = all.get(row.setId);
     return s ? [{ ...row, prompt: s.prompt, context: contextOf(s) }] : [];
   });
 }

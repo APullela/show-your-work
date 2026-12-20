@@ -10,6 +10,7 @@ import { streak } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
 import classSets from "../data/class-sets.json";
+import { classKey, sameKey } from "../src/lib/class-key";
 import seeds from "../data/seed-questions.json";
 
 const past = (unitNumber: number, misconception: string, ok: boolean): Past => ({ unitNumber, misconception, lineCorrect: ok, misconceptionCorrect: ok });
@@ -152,4 +153,26 @@ test("only a confirmed email on the list is an admin", () => {
   assert.equal(isAdmin({ ...who, isGuest: true }, "boss@example.com"), false);
   assert.equal(isAdmin({ ...who, email: "boss@example.co" }, "boss@example.com"), false);
   for (const list of [undefined, "", " , "]) assert.equal(isAdmin({ ...who, email: "" }, list), false);
+});
+
+test("an AI class needs a complete answer key, and a checker who agrees with it", () => {
+  const names = ["A", "B", "C", "D", "E"];
+  const kinds = ["shared", "right", "own", "shared", "right"] as const;
+  const written = {
+    prompt: "Why?", misconception: "Thinks X", options: ["Thinks X", "Thinks Y", "Thinks Z", "Thinks W"], explanation: "A and D share it.", correction: "Y",
+    students: kinds.map((kind, i) => ({ name: names[i], lines: ["One.", `Two ${i}.`, "Three."], kind, wrongLine: kind === "right" ? null : 2, ownMistake: kind === "own" ? "Thinks Q" : null })),
+  };
+  const key = classKey(written, names)!;
+  assert.equal(key.wrongLine, 1);
+  assert.deepEqual(key.students.map((s) => s.issue), ["group", null, "Thinks Q", "group", null]);
+  assert.equal(classKey({ ...written, misconception: "Thinks V" }, names), null);
+  assert.equal(classKey({ ...written, students: written.students.map((s) => ({ ...s, kind: "shared" as const })) }, names), null);
+
+  const found = { students: key.students.map((s) => ({ name: s.name, correct: s.issue === null })), sharedBy: ["A", "D"], sharedBelief: "Thinks X" };
+  assert.ok(sameKey(key, found));
+  // The other mistake looks like the shared one, a right answer looks wrong, or another idea fits better: not fair to a teacher.
+  assert.ok(!sameKey(key, { ...found, sharedBy: ["A", "C", "D"] }));
+  assert.ok(!sameKey(key, { ...found, students: found.students.map((s) => (s.name === "B" ? { ...s, correct: false } : s)) }));
+  assert.ok(!sameKey(key, { ...found, sharedBelief: "Thinks Y" }));
+  assert.ok(!sameKey(key, { ...found, students: found.students.slice(1) }));
 });

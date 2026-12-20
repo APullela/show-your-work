@@ -51,8 +51,13 @@ export type AnswerResult = {
 };
 
 /** Whole-class mode: what the browser gets before submitting. */
+/** `issue`: "group" shares the misunderstanding, null is right, and anything else is their own mistake. */
+export type ClassStudent = { name: string; lines: string[]; issue: string | null };
 export type PublicClass = {
   id: string;
+  courseId: string;
+  courseName: string;
+  byAi: boolean;
   context: string;
   prompt: string;
   students: { name: string; lines: string[] }[];

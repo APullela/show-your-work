@@ -1263,5 +1263,1029 @@
     "issue": "group"
    }
   ]
+ },
+ {
+  "id": "calc-critical",
+  "courseId": "ap-calculus-ab",
+  "unitNumber": 5,
+  "prompt": "You know that f'(2) = 0. Does f have a maximum or minimum at x = 2?",
+  "wrongLine": 1,
+  "misconception": "Thinks f'(c) = 0 always means a maximum or minimum",
+  "options": [
+   "Thinks f'(c) = 0 always means a maximum or minimum",
+   "Confuses the value of f with the value of its derivative",
+   "Thinks a maximum can only happen at an endpoint",
+   "Uses the second derivative to find where f is increasing",
+   "Thinks a critical point only exists where the derivative is undefined"
+  ],
+  "explanation": "Hugo, Skye and Nate all treat a zero derivative as proof of an extreme. Anya has a different problem. She reads f'(2) = 0 as f(2) = 0.",
+  "correction": "f'(2) = 0 makes x = 2 a candidate. f' also has to change sign there.",
+  "students": [
+   {
+    "name": "Hugo",
+    "lines": [
+     "The slope is 0 at x = 2.",
+     "A flat spot is always a top or a bottom.",
+     "So yes, it has one of them."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Anya",
+    "lines": [
+     "At x = 2 the function equals 0.",
+     "So the graph touches the x-axis there.",
+     "That's a zero, so it isn't a max or min."
+    ],
+    "issue": "Reads f'(2) = 0 as f(2) = 0"
+   },
+   {
+    "name": "Reese",
+    "lines": [
+     "Not enough information.",
+     "(x - 2)³ has slope 0 at x = 2 and keeps going up.",
+     "I'd check if f' changes sign first."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Skye",
+    "lines": [
+     "x = 2 is a critical point.",
+     "Critical points are where the max and min are, so there is one at 2.",
+     "I can't tell which kind yet."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Nate",
+    "lines": [
+     "f' is 0 so the graph stops climbing.",
+     "It has to turn around there, so it's a max or a min.",
+     "Yes."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "bio-osmosis",
+  "courseId": "ap-biology",
+  "unitNumber": 2,
+  "prompt": "A red blood cell is dropped into pure water. What happens to it?",
+  "wrongLine": 1,
+  "misconception": "Thinks water moves toward the side with less solute",
+  "options": [
+   "Thinks water moves toward the side with less solute",
+   "Thinks solutes cross the membrane as easily as water",
+   "Thinks animal cells have a cell wall",
+   "Thinks osmosis needs energy from the cell",
+   "Thinks water stops moving as soon as the cell is in it"
+  ],
+  "explanation": "Cora and Miles both send water out of the cell, toward the side with less solute. Dina gets the direction right but gives the cell a wall it doesn't have.",
+  "correction": "Water moves into the cell, where there is more solute, so it swells and may burst.",
+  "students": [
+   {
+    "name": "Cora",
+    "lines": [
+     "Pure water has no solute in it.",
+     "Water leaves the cell to get to the side with less solute.",
+     "The cell shrivels up."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Idris",
+    "lines": [
+     "There's more solute inside the cell than outside.",
+     "So water moves in by osmosis.",
+     "The cell swells and can burst."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Dina",
+    "lines": [
+     "Water goes into the cell because there's more solute inside.",
+     "The cell wall pushes back when it gets full.",
+     "So it gets firm but it won't burst."
+    ],
+    "issue": "Thinks animal cells have a cell wall"
+   },
+   {
+    "name": "Miles",
+    "lines": [
+     "The cell is saltier than the water around it.",
+     "Water goes from the salty side to the pure side, so it goes out.",
+     "The cell gets smaller."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Juno",
+    "lines": [
+     "The outside is hypotonic.",
+     "Water flows in and the cell gets bigger.",
+     "It has no wall, so it can pop."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "apush-declaration",
+  "courseId": "ap-united-states-history",
+  "unitNumber": 3,
+  "prompt": "What did the Declaration of Independence do in 1776?",
+  "wrongLine": 1,
+  "misconception": "Thinks the Declaration set up the new country's government",
+  "options": [
+   "Thinks the Declaration set up the new country's government",
+   "Thinks the Declaration ended the war with Britain",
+   "Thinks the Declaration ended slavery in the colonies",
+   "Thinks every colonist supported independence by 1776",
+   "Confuses the Declaration with the Articles of Confederation's weaknesses"
+  ],
+  "explanation": "Tobias, Gwen and Rafi all describe a plan of government, which came later with the Articles of Confederation and the Constitution. Elsa thinks it ended the war, which went on until 1783.",
+  "correction": "It announced that the colonies were leaving Britain and explained why. It didn't set up a government.",
+  "students": [
+   {
+    "name": "Tobias",
+    "lines": [
+     "Congress approved it in July 1776.",
+     "It created Congress, the president and the courts.",
+     "After that the U.S. had a government."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Gwen",
+    "lines": [
+     "Jefferson wrote most of it.",
+     "It laid out how the new government would be run.",
+     "The states then followed those rules."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Elsa",
+    "lines": [
+     "It said the colonies were free.",
+     "Once Britain got it, the war was over.",
+     "So 1776 is when the U.S. won."
+    ],
+    "issue": "Thinks the Declaration ended the war with Britain"
+   },
+   {
+    "name": "Micah",
+    "lines": [
+     "It told the world the colonies were separating from Britain.",
+     "It listed complaints against the king and used ideas about natural rights.",
+     "The war still had to be won."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Rafi",
+    "lines": [
+     "It was the first big document of the country.",
+     "It gave each branch its powers.",
+     "That's why it's still the law today."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "csa-division",
+  "courseId": "ap-computer-science-a",
+  "unitNumber": 1,
+  "prompt": "What does this print, and why? int a = 7; int b = 2; double avg = a / b; System.out.println(avg);",
+  "wrongLine": 1,
+  "misconception": "Thinks storing the result in a double makes int division keep the decimal",
+  "options": [
+   "Thinks storing the result in a double makes int division keep the decimal",
+   "Thinks int division rounds to the nearest whole number",
+   "Thinks an int can't be stored in a double",
+   "Mixes up the / and % operators",
+   "Thinks a double prints without a decimal point when it's whole"
+  ],
+  "explanation": "Yuki, Colin and Pia all expect 3.5 because avg is a double. The division happens first, with two ints. Wes knows it's int division but rounds it up.",
+  "correction": "a / b is int division, so it gives 3. Storing that in a double makes it 3.0.",
+  "students": [
+   {
+    "name": "Yuki",
+    "lines": [
+     "avg is a double.",
+     "So a / b gives 3.5",
+     "prints 3.5"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Colin",
+    "lines": [
+     "7 divided by 2 is 3.5",
+     "A double can hold 3.5, so nothing gets cut off",
+     "prints 3.5"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Wes",
+    "lines": [
+     "a and b are both ints so it's int division.",
+     "3.5 rounds up to 4",
+     "prints 4.0"
+    ],
+    "issue": "Thinks int division rounds to the nearest whole number"
+   },
+   {
+    "name": "Noor",
+    "lines": [
+     "a and b are both ints.",
+     "a / b drops the decimal and gives 3",
+     "avg is a double so it prints 3.0"
+    ],
+    "issue": null
+   },
+   {
+    "name": "Pia",
+    "lines": [
+     "The type on the left decides the kind of division.",
+     "double on the left means real division, so 3.5",
+     "prints 3.5"
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "stats-cause",
+  "courseId": "ap-statistics",
+  "unitNumber": 5,
+  "prompt": "Towns with more ice cream sales have more drownings (r = 0.8). What can you conclude?",
+  "wrongLine": 1,
+  "misconception": "Thinks a strong correlation shows that one variable causes the other",
+  "options": [
+   "Thinks a strong correlation shows that one variable causes the other",
+   "Thinks r is the percent of points on the line",
+   "Thinks r is the slope of the regression line",
+   "Thinks a correlation below 1 means there is no relationship",
+   "Thinks correlation changes when the variables swap places"
+  ],
+  "explanation": "Lars, Imani and Toby all turn a strong correlation into a cause. Vika reads r = 0.8 as a percent of points on the line.",
+  "correction": "The two go up together. Something else, like hot weather, may explain both.",
+  "students": [
+   {
+    "name": "Lars",
+    "lines": [
+     "0.8 is a strong correlation.",
+     "So eating ice cream leads to more drownings.",
+     "Towns should sell less of it."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Imani",
+    "lines": [
+     "The r value is close to 1.",
+     "That's strong enough to prove one makes the other happen.",
+     "Ice cream sales raise drownings."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Vika",
+    "lines": [
+     "r is 0.8.",
+     "That means 80% of the towns are exactly on the line.",
+     "The other 20% don't follow the pattern."
+    ],
+    "issue": "Reads r = 0.8 as 80% of the points"
+   },
+   {
+    "name": "Toby",
+    "lines": [
+     "They go up together.",
+     "With r that high it can't be chance, so ice cream must be the cause.",
+     "Maybe people swim right after eating."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Esme",
+    "lines": [
+     "There's a strong positive relationship.",
+     "That doesn't show a cause.",
+     "Hot weather could raise both."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "chem-boiling",
+  "courseId": "ap-chemistry",
+  "unitNumber": 3,
+  "prompt": "Water boils. What is inside the bubbles, and what was broken to make them?",
+  "wrongLine": 1,
+  "misconception": "Thinks boiling breaks the bonds inside water molecules",
+  "options": [
+   "Thinks boiling breaks the bonds inside water molecules",
+   "Thinks the bubbles in boiling water are air",
+   "Thinks molecules get bigger when they are heated",
+   "Thinks the temperature keeps rising while water boils",
+   "Confuses hydrogen bonds with ionic bonds"
+  ],
+  "explanation": "Jada and Otto both split water into hydrogen and oxygen. Boiling only pulls whole molecules apart from each other. Beckett thinks the bubbles are air.",
+  "correction": "The bubbles are water vapor. Boiling breaks the attractions between molecules, and the molecules stay whole.",
+  "students": [
+   {
+    "name": "Jada",
+    "lines": [
+     "Boiling adds a lot of energy.",
+     "The O-H bonds break and you get hydrogen and oxygen gas.",
+     "That's what's in the bubbles."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Magnus",
+    "lines": [
+     "The bubbles are water vapor.",
+     "The hydrogen bonds between molecules were overcome.",
+     "Each molecule is still H₂O."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Beckett",
+    "lines": [
+     "There's air trapped in water.",
+     "Heat pushes the air out, so the bubbles are air.",
+     "Nothing really gets broken."
+    ],
+    "issue": "Thinks the bubbles in boiling water are air"
+   },
+   {
+    "name": "Otto",
+    "lines": [
+     "Water is H₂O.",
+     "The heat splits it, so the H and the O come apart.",
+     "The bubbles are the two gases."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Liv",
+    "lines": [
+     "It's H₂O as a gas.",
+     "Only the forces between the molecules are broken.",
+     "The covalent bonds are still there."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "psych-memory",
+  "courseId": "ap-psychology",
+  "unitNumber": 2,
+  "prompt": "Dana clearly remembers where she was on a famous day. Does a vivid memory like that have to be accurate?",
+  "wrongLine": 1,
+  "misconception": "Thinks memory works like a recording that plays back",
+  "options": [
+   "Thinks memory works like a recording that plays back",
+   "Thinks only people with amnesia have false memories",
+   "Thinks short-term memory stores events for years",
+   "Confuses recall with recognition",
+   "Thinks emotion stops a memory from forming"
+  ],
+  "explanation": "Ingrid, Caleb and Zuri all treat memory as a saved copy. People rebuild a memory each time, so it can change. Jonas thinks only people with a memory disorder get things wrong.",
+  "correction": "No. Memories are rebuilt each time, so even a vivid one can have mistakes.",
+  "students": [
+   {
+    "name": "Ingrid",
+    "lines": [
+     "She can picture every detail.",
+     "The brain saved it like a video, so it plays back the same.",
+     "It has to be accurate."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Jonas",
+    "lines": [
+     "Dana doesn't have a memory problem.",
+     "Wrong memories only happen to people with amnesia.",
+     "So hers is fine."
+    ],
+    "issue": "Thinks only people with amnesia have false memories"
+   },
+   {
+    "name": "Caleb",
+    "lines": [
+     "It was an emotional day.",
+     "Strong emotion takes a snapshot, and a snapshot doesn't change.",
+     "So yes."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Mira",
+    "lines": [
+     "It feels accurate because it's so vivid.",
+     "But we rebuild a memory each time we recall it.",
+     "So parts of it can be wrong."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Zuri",
+    "lines": [
+     "I remember my sixth birthday perfectly.",
+     "Once something is stored it stays exactly how it happened.",
+     "So she can trust it."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "macro-nominal",
+  "courseId": "ap-macroeconomics",
+  "unitNumber": 2,
+  "prompt": "Nominal GDP rose 5% last year, and prices also rose 5%. Did the country produce more?",
+  "wrongLine": 1,
+  "misconception": "Treats a rise in nominal GDP as a rise in output",
+  "options": [
+   "Treats a rise in nominal GDP as a rise in output",
+   "Thinks rising prices mean the economy is shrinking",
+   "Counts used goods in this year's GDP",
+   "Thinks GDP measures the money in circulation",
+   "Confuses GDP with the government's budget"
+  ],
+  "explanation": "Garrett and Thea both read growth in nominal GDP as growth in output. Levi goes the other way and takes the rising prices as proof of a shrinking economy.",
+  "correction": "No. Real GDP stayed about the same, because the whole increase came from higher prices.",
+  "students": [
+   {
+    "name": "Garrett",
+    "lines": [
+     "GDP is how much the country makes.",
+     "It went up 5%, so they made 5% more stuff.",
+     "Good year."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Sana",
+    "lines": [
+     "Nominal GDP uses current prices.",
+     "Prices went up 5%, so that explains the whole increase.",
+     "Real output stayed about the same."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Levi",
+    "lines": [
+     "Prices went up 5%.",
+     "Inflation means the economy is getting smaller.",
+     "So they produced a lot less."
+    ],
+    "issue": "Thinks rising prices mean the economy is shrinking"
+   },
+   {
+    "name": "Thea",
+    "lines": [
+     "GDP grew and prices grew.",
+     "When GDP grows there's more output, so they produced more.",
+     "The prices are a separate thing."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Emil",
+    "lines": [
+     "I took out inflation first.",
+     "5% minus 5% is about 0% real growth.",
+     "So no."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "physics-puck",
+  "courseId": "ap-physics-1-algebra-based",
+  "unitNumber": 2,
+  "prompt": "A puck slides across frictionless ice at a constant 4 m/s. What is the net force on it?",
+  "wrongLine": 1,
+  "misconception": "Thinks an object needs a net force to keep moving",
+  "options": [
+   "Thinks an object needs a net force to keep moving",
+   "Thinks a moving object has no forces on it at all",
+   "Multiplies mass by velocity to get force",
+   "Thinks the normal force is always bigger than the weight",
+   "Thinks heavier objects slide at a higher speed"
+  ],
+  "explanation": "Ronan, Keira and Davide all want a force that keeps the puck moving. Suri mixes up acceleration with velocity in F = ma.",
+  "correction": "The net force is zero. The velocity is constant, so the acceleration is zero.",
+  "students": [
+   {
+    "name": "Ronan",
+    "lines": [
+     "The puck is moving forward.",
+     "So there has to be a forward force on it.",
+     "The net force points forward."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Keira",
+    "lines": [
+     "Someone pushed it at the start.",
+     "That push is still acting or else it would stop.",
+     "So the net force is the push."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Adaeze",
+    "lines": [
+     "Constant velocity means a = 0.",
+     "F = ma, so the net force is 0.",
+     "The weight and the normal force cancel."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Suri",
+    "lines": [
+     "F = ma.",
+     "It's going 4, so the force is 4 times the mass.",
+     "I need the mass to finish."
+    ],
+    "issue": "Multiplies mass by velocity to get force"
+   },
+   {
+    "name": "Davide",
+    "lines": [
+     "There's no friction to slow it down.",
+     "It only needs a small steady force to keep going at 4 m/s.",
+     "So the net force is small but not zero."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "apes-energy",
+  "courseId": "ap-environmental-science",
+  "unitNumber": 1,
+  "prompt": "A rabbit eats grass, and a hawk eats the rabbit. What happens to the energy that was in the grass?",
+  "wrongLine": 1,
+  "misconception": "Thinks energy is recycled through a food web the way matter is",
+  "options": [
+   "Thinks energy is recycled through a food web the way matter is",
+   "Thinks all of the energy is passed to the next level",
+   "Thinks top predators have the most energy available",
+   "Thinks plants get their energy from the soil",
+   "Thinks decomposers make new energy"
+  ],
+  "explanation": "Harlan, Noemi and Cal all send energy back around to the plants. Matter cycles, but energy leaves as heat. Freya thinks none of it is lost along the way.",
+  "correction": "Most of it leaves as heat at each step. About 10% reaches the next level, and it isn't recycled.",
+  "students": [
+   {
+    "name": "Harlan",
+    "lines": [
+     "The rabbit gets it, then the hawk.",
+     "When the hawk dies the energy goes back into the soil and the grass uses it again.",
+     "It's a cycle."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Freya",
+    "lines": [
+     "Energy can't be destroyed.",
+     "So the hawk ends up with all the energy the grass had.",
+     "Nothing is lost."
+    ],
+    "issue": "Thinks all of the energy is passed to the next level"
+   },
+   {
+    "name": "Priyanka",
+    "lines": [
+     "The rabbit uses most of it to live, and it leaves as heat.",
+     "Only around 10% gets to the hawk.",
+     "New energy has to come from the sun."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Noemi",
+    "lines": [
+     "Energy moves up the food chain.",
+     "Decomposers return the energy to the plants, like they do with nitrogen.",
+     "Then it starts over."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Cal",
+    "lines": [
+     "Grass to rabbit to hawk.",
+     "Then it goes around again, because energy gets reused in an ecosystem.",
+     "So none of it is gone for good."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "geo-mercator",
+  "courseId": "ap-human-geography",
+  "unitNumber": 1,
+  "prompt": "On a Mercator map, Greenland looks about as big as Africa. What does that tell you?",
+  "wrongLine": 1,
+  "misconception": "Thinks the sizes on a map always match the real sizes",
+  "options": [
+   "Thinks the sizes on a map always match the real sizes",
+   "Thinks the Mercator map also gets directions wrong",
+   "Confuses map scale with map projection",
+   "Thinks a newer map has no distortion",
+   "Thinks distortion is biggest at the equator"
+  ],
+  "explanation": "Hollis and Anouk both take the map at face value. Africa is about 14 times bigger than Greenland. Tucker knows there's distortion but puts it in the wrong place.",
+  "correction": "The projection stretches land near the poles. Africa is really about 14 times bigger.",
+  "students": [
+   {
+    "name": "Hollis",
+    "lines": [
+     "They look the same on the map.",
+     "So Greenland and Africa are about the same size.",
+     "I was surprised too."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Anouk",
+    "lines": [
+     "Maps are made from measurements.",
+     "If it's drawn that big, then it is that big.",
+     "So Greenland is huge."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Selma",
+    "lines": [
+     "Every flat map distorts something.",
+     "Mercator makes places near the poles look too big.",
+     "Africa is a lot bigger in real life."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Tucker",
+    "lines": [
+     "A Mercator map stretches some places.",
+     "It stretches the equator the most, so Africa is drawn too big.",
+     "Greenland is probably right."
+    ],
+    "issue": "Thinks distortion is biggest at the equator"
+   },
+   {
+    "name": "Ling",
+    "lines": [
+     "That's from the projection.",
+     "It keeps directions right but not area.",
+     "I'd use an equal-area map to compare them."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "world-silkroads",
+  "courseId": "ap-world-history-modern",
+  "unitNumber": 2,
+  "prompt": "What moved along the Silk Roads between 1200 and 1450?",
+  "wrongLine": 1,
+  "misconception": "Thinks the Silk Roads carried only trade goods",
+  "options": [
+   "Thinks the Silk Roads carried only trade goods",
+   "Thinks one merchant usually traveled the whole route",
+   "Thinks the Silk Roads were mostly sea routes",
+   "Thinks the Mongols shut down trade across Asia",
+   "Thinks trade only went from China to Europe"
+  ],
+  "explanation": "Reed, Odette and Boone all stop at goods. Religions, technology and disease traveled the same roads. Sadie thinks the Mongols ended the trade, but they protected it.",
+  "correction": "Goods moved, and so did religions, ideas, technology and diseases such as the plague.",
+  "students": [
+   {
+    "name": "Reed",
+    "lines": [
+     "Silk, porcelain and horses.",
+     "It was only for trading things, so nothing else moved on it.",
+     "That's where the name comes from."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Odette",
+    "lines": [
+     "Merchants used it to sell luxury goods.",
+     "Religion and ideas didn't spread that way because traders only cared about money.",
+     "So just products."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Omid",
+    "lines": [
+     "Silk and spices moved along it.",
+     "So did Islam, Buddhism and paper money.",
+     "The plague spread that way too."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Sadie",
+    "lines": [
+     "Silk and other luxury goods, at first.",
+     "Then the Mongols took over and trade stopped.",
+     "So not much after 1200."
+    ],
+    "issue": "Thinks the Mongols shut down trade across Asia"
+   },
+   {
+    "name": "Boone",
+    "lines": [
+     "It was a trade route.",
+     "Goods were all it carried, like silk and glass.",
+     "Culture stayed where it was."
+    ],
+    "issue": "group"
+   }
+  ]
+ },
+ {
+  "id": "gov-speech",
+  "courseId": "ap-united-states-government-and-politics",
+  "unitNumber": 3,
+  "prompt": "A private company fires a worker for a political post online. Did it violate the First Amendment?",
+  "wrongLine": 1,
+  "misconception": "Thinks the First Amendment limits private employers",
+  "options": [
+   "Thinks the First Amendment limits private employers",
+   "Thinks the First Amendment protects every kind of speech from the government",
+   "Thinks online posts don't count as speech",
+   "Confuses the First Amendment with the Fourteenth",
+   "Thinks only citizens have First Amendment rights"
+  ],
+  "explanation": "Delia, Anton and Paige all apply the First Amendment to a company. It limits the government. Lucien gets to no, but only because he thinks posts aren't speech.",
+  "correction": "No. The First Amendment limits the government, and this is a private company.",
+  "students": [
+   {
+    "name": "Delia",
+    "lines": [
+     "People have free speech.",
+     "The company punished speech, so it broke the First Amendment.",
+     "The worker should win in court."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Lucien",
+    "lines": [
+     "The First Amendment covers speech.",
+     "A post online isn't speech, so it's not protected.",
+     "No violation."
+    ],
+    "issue": "Thinks online posts don't count as speech"
+   },
+   {
+    "name": "Anton",
+    "lines": [
+     "A political post is protected speech.",
+     "Nobody is allowed to punish you for it, and that includes your boss.",
+     "So yes."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Paige",
+    "lines": [
+     "The Constitution is the highest law.",
+     "Companies have to follow the First Amendment too.",
+     "They violated it."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Ezra",
+    "lines": [
+     "The First Amendment says what the government can't do.",
+     "A private company isn't the government.",
+     "So no, but another law might protect the worker."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "precalc-hole",
+  "courseId": "ap-precalculus",
+  "unitNumber": 1,
+  "prompt": "Find the vertical asymptotes of f(x) = (x - 2)/(x² - 4).",
+  "wrongLine": 1,
+  "misconception": "Thinks every zero of the denominator gives a vertical asymptote",
+  "options": [
+   "Thinks every zero of the denominator gives a vertical asymptote",
+   "Looks for vertical asymptotes where the numerator is zero",
+   "Confuses vertical asymptotes with horizontal ones",
+   "Forgets that x² = 4 has a negative solution",
+   "Thinks a rational function always has an asymptote at x = 0"
+  ],
+  "explanation": "Viola, Teo and Maren all list x = 2, where the factor cancels and leaves a hole. Quinn compares degrees, which finds the horizontal asymptote.",
+  "correction": "(x - 2) cancels, so x = 2 is a hole. The only vertical asymptote is x = -2.",
+  "students": [
+   {
+    "name": "Viola",
+    "lines": [
+     "x² - 4 = 0",
+     "x = 2 and x = -2, so those are both asymptotes.",
+     "Two vertical asymptotes."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Teo",
+    "lines": [
+     "I factored the bottom to (x - 2)(x + 2).",
+     "The bottom is 0 at 2 and -2, so the graph has an asymptote at each.",
+     "x = 2, x = -2"
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Quinn",
+    "lines": [
+     "The bottom has the bigger degree.",
+     "So the asymptote is 0.",
+     "y = 0"
+    ],
+    "issue": "Confuses vertical asymptotes with horizontal ones"
+   },
+   {
+    "name": "Maren",
+    "lines": [
+     "You can't divide by zero.",
+     "That happens at x = 2 and x = -2, so both are vertical asymptotes.",
+     "Done."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Malik",
+    "lines": [
+     "f(x) = (x - 2)/((x - 2)(x + 2))",
+     "x - 2 cancels, so there's a hole at x = 2.",
+     "The only vertical asymptote is x = -2."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "lang-commentary",
+  "courseId": "ap-english-language-and-composition",
+  "unitNumber": 5,
+  "prompt": "Claim: school should start later. Evidence: after one school did, students slept 34 minutes more. Write the commentary.",
+  "wrongLine": 1,
+  "misconception": "Repeats the evidence where commentary should explain it",
+  "options": [
+   "Repeats the evidence where commentary should explain it",
+   "Adds new evidence where commentary should explain it",
+   "Thinks commentary is the writer's personal feelings",
+   "Thinks evidence speaks for itself and needs no commentary",
+   "Puts the claim at the end of the paragraph only"
+  ],
+  "explanation": "Rowan and Corinne both say the 34 minutes again in new words. Neither says why it matters. Dashiell adds a second study, which is more evidence and still no commentary.",
+  "correction": "Commentary says why the extra sleep matters, such as rested students being able to focus in class.",
+  "students": [
+   {
+    "name": "Rowan",
+    "lines": [
+     "This shows something important.",
+     "Students got over half an hour of extra sleep after the change.",
+     "So they slept longer than before."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Dashiell",
+    "lines": [
+     "There's more proof too.",
+     "Another district saw attendance go up when it started later.",
+     "And a third one is trying it next year."
+    ],
+    "issue": "Adds new evidence where commentary should explain it"
+   },
+   {
+    "name": "Saoirse",
+    "lines": [
+     "Half an hour a night adds up.",
+     "A rested student can pay attention in first period, so the same lesson teaches more.",
+     "That's why the start time is worth changing."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Corinne",
+    "lines": [
+     "In other words, the school changed its start time.",
+     "When it did, sleep went up by 34 minutes.",
+     "That is how much more they slept."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Kenji",
+    "lines": [
+     "Those minutes come at the end of the night.",
+     "Teens fall asleep late, so an early bell cuts off sleep they can't make up.",
+     "A later start fixes the cause and not only the symptom."
+    ],
+    "issue": null
+   }
+  ]
+ },
+ {
+  "id": "spanish-gustar",
+  "courseId": "ap-spanish-language-and-culture",
+  "unitNumber": 1,
+  "prompt": "Di qué música les gusta a tus abuelos. (Say what music your grandparents like.)",
+  "wrongLine": 1,
+  "misconception": "Makes gustar agree with the person and not the thing they like",
+  "options": [
+   "Makes gustar agree with the person and not the thing they like",
+   "Leaves out the pronoun that goes with gustar",
+   "Uses lo or la where gustar needs le or les",
+   "Mixes up ser and estar",
+   "Uses the infinitive in place of a conjugated verb"
+  ],
+  "explanation": "Marisol, Conrad and Greta all make gustar match the grandparents. It has to match la música, which is singular. Ansel uses the right form but leaves out les.",
+  "correction": "A mis abuelos les gusta la música clásica.",
+  "students": [
+   {
+    "name": "Marisol",
+    "lines": [
+     "Tengo dos abuelos.",
+     "Mis abuelos gustan la música clásica.",
+     "La escuchan por la mañana."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Conrad",
+    "lines": [
+     "Mis abuelos viven conmigo.",
+     "A mis abuelos les gustan la salsa.",
+     "Ellos bailan en la cocina."
+    ],
+    "issue": "group"
+   },
+   {
+    "name": "Nico",
+    "lines": [
+     "Mis abuelos son de Puerto Rico.",
+     "A mis abuelos les gusta la salsa.",
+     "Bailan todos los domingos."
+    ],
+    "issue": null
+   },
+   {
+    "name": "Ansel",
+    "lines": [
+     "Mis abuelos tienen muchos discos.",
+     "A mis abuelos gusta el jazz.",
+     "Lo escuchan en la sala."
+    ],
+    "issue": "Leaves out the pronoun that goes with gustar"
+   },
+   {
+    "name": "Greta",
+    "lines": [
+     "Mi abuela canta muy bien.",
+     "Mis abuelos gustan el tango.",
+     "Cantan juntos."
+    ],
+    "issue": "group"
+   }
+  ]
  }
 ]
