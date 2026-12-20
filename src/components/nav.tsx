@@ -29,6 +29,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
     { href: "/", label: NAME, active: path === "/", home: true },
     { href: "/setup", label: "Practice", active: /^\/(setup|today|practice|my-lesson|mistakes|live|warm-up|student|class|weak-spots)/.test(path) },
     { href: teacher ? "/dashboard" : "/sample-report", label: "Score report", active: /^\/(sample-report|dashboard|report|notebook|worksheet)/.test(path) },
+    { href: "/how-it-works", label: "How it works", active: path === "/how-it-works", widest: true },
     { href: "/credits", label: "Credits", active: path === "/credits", wide: true },
   ];
   // A clicked tab lights up right away, before its page has loaded.
@@ -72,7 +73,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
               onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) setClicked(t.href); }}
               aria-current={t.active ? "page" : undefined}
               data-current={t.href === current || undefined}
-              className={`relative flex h-12 items-center rounded-full font-bold whitespace-nowrap transition-colors ${t.href === current ? (mark ? "" : "bg-desk") : "hover:bg-mark"} ${"home" in t ? "mr-auto px-2 font-display text-lg sm:pr-5 sm:pl-3" : "px-2.5 sm:px-5"} ${"wide" in t ? "max-[600px]:hidden" : !teacher && t.href === "/sample-report" ? "max-[400px]:hidden" : ""}`}
+              className={`relative flex h-12 items-center rounded-full font-bold whitespace-nowrap transition-colors ${t.href === current ? (mark ? "" : "bg-desk") : "hover:bg-mark"} ${"home" in t ? "mr-auto px-2 font-display text-lg sm:pr-5 sm:pl-3" : "px-2.5 sm:px-5"} ${"widest" in t ? "max-[900px]:hidden" : "wide" in t ? "max-[600px]:hidden" : !teacher && t.href === "/sample-report" ? "max-[400px]:hidden" : ""}`}
             >
               {"home" in t && <Logo3D width={38} className="sm:mr-2.5" />}
               <span className={"home" in t ? "max-[760px]:sr-only" : ""}>{t.label}</span>
@@ -99,6 +100,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
                   className="absolute right-0 z-30 mt-4 w-60 origin-top-right rounded-xl border-2 border-line bg-white p-2 shadow-xl space-y-2"
                 >
                   <p className="truncate px-3 py-2 text-soft">{teacher.name}</p>
+                  <Link href="/how-it-works" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark min-[901px]:hidden">How it works</Link>
                   <Link href="/credits" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark min-[601px]:hidden">Credits</Link>
                   {teacher.isGuest && (
                     <Link href="/login?save=1" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark">Create a free account</Link>

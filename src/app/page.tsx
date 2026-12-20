@@ -93,15 +93,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-hidden border-t-2 border-ink bg-[#8ec5ff]"><Paper />
-        <div className="wrap py-16 lg:py-20">
-          <PopOut>
-            <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
-            <p className="pt-3 text-lg">Scroll to pop the paper apart, then pick a layer.</p>
-          </PopOut>
-        </div>
-      </section>
-
       <section className="dots border-t-2 border-ink bg-[#c0aaff]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">Your words change what happens next</h2>
@@ -110,25 +101,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="dots overflow-hidden bg-ink py-16 text-white lg:py-20"><Paper />
-        <div className="wrap pb-8 text-center">
-          <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
-          <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
-        </div>
-        <PaperRing papers={papers} />
-      </section>
-
-      <section className="dots border-b-2 border-ink bg-mark"><Paper />
-        <div className="wrap grid items-center gap-x-14 gap-y-8 py-14 md:grid-cols-[auto_1fr] lg:py-16">
-          <dl className="flex gap-9 md:flex-col md:gap-3">
-            <div><dt className="text-lg">Teachers</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={181} /></dd></div>
-            <div><dt className="text-lg">Students</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={9556} /></dd></div>
-          </dl>
-          <div>
-            <h2 className="text-4xl font-bold">Students learn more when teachers know the wrong answers</h2>
-            <p className="pt-4 text-lg">A 2013 study looked at middle school science classes. On questions with a popular wrong answer, students gained much more when their teacher knew that wrong answer, and not only the right one.</p>
-            <a href={STUDY} target="_blank" rel="noreferrer" className="link mt-5 inline-block">Read about the study</a>
-          </div>
+      <section className="dots overflow-hidden border-t-2 border-ink bg-[#8ec5ff]"><Paper />
+        <div className="wrap py-16 lg:py-20">
+          <PopOut>
+            <h2 className="text-4xl font-bold">What&apos;s inside every question</h2>
+            <p className="pt-3 text-lg">Scroll to pop the paper apart, then pick a layer.</p>
+          </PopOut>
         </div>
       </section>
 
@@ -160,6 +138,35 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="border-t-2 border-ink">
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="text-4xl font-bold">More ways to practice</h2>
+          <MoreWays />
+        </div>
+      </section>
+
+      <section className="dots overflow-hidden bg-ink py-16 text-white lg:py-20"><Paper />
+        <div className="wrap pb-8 text-center">
+          <h2 className="text-4xl font-bold">Every mistake has a reason</h2>
+          <p className="pt-3 text-lg">Find it in {courses.length} courses, from grade 3 to AP. Drag to spin.</p>
+        </div>
+        <PaperRing papers={papers} />
+      </section>
+
+      <section className="dots border-b-2 border-ink bg-mark"><Paper />
+        <div className="wrap grid items-center gap-x-14 gap-y-8 py-14 md:grid-cols-[auto_1fr] lg:py-16">
+          <dl className="flex gap-9 md:flex-col md:gap-3">
+            <div><dt className="text-lg">Teachers</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={181} /></dd></div>
+            <div><dt className="text-lg">Students</dt><dd className="font-display text-6xl leading-none font-extrabold sm:text-7xl"><CountIn to={9556} /></dd></div>
+          </dl>
+          <div>
+            <h2 className="text-4xl font-bold">Students learn more when teachers know the wrong answers</h2>
+            <p className="pt-4 text-lg">A 2013 study looked at middle school science classes. On questions with a popular wrong answer, students gained much more when their teacher knew that wrong answer, and not only the right one.</p>
+            <a href={STUDY} target="_blank" rel="noreferrer" className="link mt-5 inline-block">Read about the study</a>
+          </div>
+        </div>
+      </section>
+
       <section className="dots overflow-hidden border-t-2 border-ink bg-[#7fdfae]"><Paper />
         <div className="wrap py-16 lg:py-20">
           <div className="pb-9 md:max-w-2xl">
@@ -167,13 +174,6 @@ export default async function Home() {
             <p className="pt-3 text-lg">Each page keeps the student&apos;s line, what&apos;s right and what you wrote back. Print it and take it to your real class.</p>
           </div>
           <FlipBook pages={SAMPLE} sample />
-        </div>
-      </section>
-
-      <section className="border-t-2 border-ink">
-        <div className="wrap py-16 lg:py-20">
-          <h2 className="text-4xl font-bold">More ways to practice</h2>
-          <MoreWays />
         </div>
       </section>
 
@@ -191,6 +191,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
       <div className="overflow-hidden border-y-2 border-ink bg-white py-3" aria-hidden>
         <div className="ticker">
           {[...THOUGHTS, ...THOUGHTS].map((t, i) => <span key={i} className="flex items-center gap-3 pr-9 text-lg font-bold whitespace-nowrap"><span className="grid size-7 place-items-center rounded-full bg-pen text-white"><svg viewBox="0 0 24 24" width="14" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>{t}</span>)}

@@ -28,5 +28,5 @@ export default async function Dashboard() {
     );
   }
 
-  return <ScoreReport name={teacher.name} results={results} classes={classes} fixed={missed.filter((m) => m.fixed).length} email={emailEnabled() ? { confirmed: teacher.confirmed } : undefined} />;
+  return <ScoreReport name={teacher.name} results={results} classes={classes} fixed={missed.filter((m) => m.fixed).length} toFix={missed.filter((m) => !m.fixed).length} email={emailEnabled() ? { confirmed: teacher.confirmed } : undefined} />;
 }

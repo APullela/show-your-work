@@ -26,7 +26,15 @@ function Typed() {
 }
 
 const CARDS: { href: string; title: string; text: string; color: string; picture: React.ReactNode; wide?: boolean; full?: boolean }[] = [
-  { href: "/my-lesson", title: "Bring your own lesson", text: "Paste a question you're about to teach. A made-up student gets it wrong before your class does.", color: "#8ec5ff", wide: true, picture: <Typed /> },
+  {
+    href: "/live", title: "Play it with a whole room", text: "One big screen, and everyone answers on their phone. No accounts needed to join.", color: "#ffab73", wide: true,
+    picture: (
+      <div className="flex items-end gap-3">
+        <span className="grid h-24 w-36 place-items-center rounded-xl border-2 border-ink bg-white font-mono text-3xl font-bold tracking-widest">K7QX</span>
+        {["Maya", "Owen"].map((n, i) => <span key={n} className={`grid h-19 w-11 place-items-center rounded-lg border-2 border-ink bg-mark transition-transform duration-300 ${i ? "group-hover:-translate-y-3 delay-75" : "group-hover:-translate-y-2"}`}><Avatar name={n} size={32} mood="happy" /></span>)}
+      </div>
+    ),
+  },
   {
     href: "/setup", title: "Say it out loud", text: "Talk to the student, and they talk back.", color: "#ff9fb8",
     picture: (
@@ -44,19 +52,7 @@ const CARDS: { href: string; title: string; text: string; color: string; picture
       </div>
     ),
   },
-  {
-    href: "/worksheet", title: "Take it to your real class", text: "Print the students you've helped as a “find the mistake” worksheet, with an answer key.", color: "#7fdfae", wide: true,
-    picture: (
-      <div className="relative h-36 w-64">
-        {["-rotate-6 left-0", "rotate-3 left-24"].map((place, i) => (
-          <div key={place} className={`absolute top-1 w-36 rounded-md bg-white p-3 shadow-lg transition-transform duration-300 group-hover:-translate-y-2 ${place}`}>
-            <b className="text-sm">{i ? "Answer key" : "Find the mistake"}</b>
-            {[80, 95, 60, 88].map((w, n) => <span key={w} className={`mt-2 block h-1.5 rounded ${i && n === 1 ? "bg-[#2fae7b]" : "bg-ink/30"}`} style={{ width: `${w}%` }} />)}
-          </div>
-        ))}
-      </div>
-    ),
-  },
+  { href: "/my-lesson", title: "Bring your own lesson", text: "Paste a question you're about to teach. A made-up student gets it wrong before your class does.", color: "#8ec5ff", wide: true, picture: <Typed /> },
   {
     href: "/mistakes", title: "Look up the mistakes to expect", text: "Teaching a unit soon? Search what students often get wrong in every unit of 48 courses, from grade 3 to AP.", color: "#c0aaff", wide: true,
     picture: (
@@ -68,11 +64,15 @@ const CARDS: { href: string; title: string; text: string; color: string; picture
     ),
   },
   {
-    href: "/live", title: "Play it with a whole room", text: "One big screen, and everyone answers on their phone. No accounts needed to join.", color: "#ffab73",
+    href: "/worksheet", title: "Take it to your real class", text: "Print the students you've helped as a “find the mistake” worksheet, with an answer key.", color: "#7fdfae",
     picture: (
-      <div className="flex items-end gap-3">
-        <span className="grid h-24 w-36 place-items-center rounded-xl border-2 border-ink bg-white font-mono text-3xl font-bold tracking-widest">K7QX</span>
-        {["Maya", "Owen"].map((n, i) => <span key={n} className={`grid h-19 w-11 place-items-center rounded-lg border-2 border-ink bg-mark transition-transform duration-300 ${i ? "group-hover:-translate-y-3 delay-75" : "group-hover:-translate-y-2"}`}><Avatar name={n} size={32} mood="happy" /></span>)}
+      <div className="relative h-36 w-64">
+        {["-rotate-6 left-0", "rotate-3 left-24"].map((place, i) => (
+          <div key={place} className={`absolute top-1 w-36 rounded-md bg-white p-3 shadow-lg transition-transform duration-300 group-hover:-translate-y-2 ${place}`}>
+            <b className="text-sm">{i ? "Answer key" : "Find the mistake"}</b>
+            {[80, 95, 60, 88].map((w, n) => <span key={w} className={`mt-2 block h-1.5 rounded ${i && n === 1 ? "bg-[#2fae7b]" : "bg-ink/30"}`} style={{ width: `${w}%` }} />)}
+          </div>
+        ))}
       </div>
     ),
   },

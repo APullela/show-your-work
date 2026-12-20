@@ -1,5 +1,6 @@
 import { Paper } from "./paper";
 import Link from "next/link";
+import { FeatureIcon } from "./feature-icon";
 import type { classResults } from "@/lib/classroom";
 import type { Result } from "@/lib/practice";
 import { badges, byUnit, feedbackHabits, growth, minutesOf, missedMisconceptions, streak, summary, timeText, trend, workOn } from "@/lib/report";
@@ -20,6 +21,8 @@ type Props = {
   classes?: ClassRows;
   /** Mistakes the teacher has fixed since */
   fixed?: number;
+  /** Misconceptions still waiting on the weak spots page */
+  toFix?: number;
   /** Set when the site can send email */
   email?: { confirmed: boolean };
   /** For the made-up report anyone can open: where its one button goes */
@@ -30,13 +33,14 @@ const ROW = "flex min-h-14 items-center justify-between gap-4 rounded-xl border-
 const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
 
 /** Everything about one teacher's practice so far. */
-export function ScoreReport({ name, results, classes = [], fixed = 0, email, sample }: Props) {
+export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0, email, sample }: Props) {
   const total = summary(results);
   const units = byUnit(results);
   const sessions = trend(results);
   const change = growth(results);
   const days = streak(results.map((r) => r.attempt.submittedAt!));
   const habits = feedbackHabits(results);
+  const missed = missedMisconceptions(results);
   const { split, first, strong } = workOn(units);
   const weakest = results.find((r) => `${r.question.courseId}/${r.question.unitNumber}` === units[0].key)!.question;
 
@@ -71,10 +75,26 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, email, sam
             </div>
           </div>
         </div>
+        {!sample && (
+          <nav aria-label="Use your results" className="wrap no-print pt-10">
+            <ul className="grid gap-4 md:grid-cols-3">
+              {([
+                ["fix", "/weak-spots", "Fix my mistakes", toFix ? `${toFix} ${toFix === 1 ? "misconception" : "misconceptions"} to try again` : "Nothing to fix right now", "#ff9fb8"],
+                ["book", "/notebook", "Open my notebook", "A page for every misconception you've met", "#8ec5ff"],
+                ["print", "/worksheet", "Make a worksheet", "Print your students' work for your real class", "#7fdfae"],
+              ] as const).map(([icon, href, title, text, color]) => (
+                <li key={href}><Link href={href} className="lift flex h-full items-center gap-4 rounded-2xl border-2 border-ink p-4" style={{ background: color }}>
+                  <span className="grid size-13 shrink-0 place-items-center rounded-full border-2 border-ink bg-white"><FeatureIcon name={icon} size={26} /></span>
+                  <span><b className="block font-display text-xl leading-tight">{title}</b><span className="block pt-0.5 leading-snug">{text}</span></span>
+                </Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
           {change && <ThenAndNow growth={change} />}
           <section><h2 className="pb-5 text-2xl font-bold">{split ? "Work on these" : "Score by unit"}</h2><Bars rows={first} showCourse /></section>
-          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} />{!sample && <p className="no-print flex flex-wrap gap-2.5 pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link><Link href="/notebook" className="link">Open my notebook</Link><Link href="/worksheet" className="link">Make a worksheet</Link></p>}</section>
+          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missed} /></section>
           {strong.length > 0 && <section><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}
           {sessions.length > 1 && (
             <section className="min-w-0 print:col-span-2"><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>

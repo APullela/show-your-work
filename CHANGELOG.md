@@ -3,6 +3,7 @@
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
 - **AI-written classes succeed more often.** Choices that would also be right are taken off the list, and the app waits its turn when the free AI is busy instead of giving up.
+- **Easier to find.** "How it works" is in the menu. Fix my mistakes, the notebook and the worksheet are big cards at the top of the score report. The front page shows the live round and your own lesson much sooner, and each practice tab has an icon.
 - **Cut-paper backgrounds.** Every colored page sits on layers of paper that drift slowly and rise a little under the pencil. Computers that can't draw them keep the plain dots, and people who turn off motion get a still picture.
 - **Stacking steps.** On the front page, the three steps of a round pile up like cards as you scroll.
 - **A bigger finish.** The session report opens with a large score, how many you got right and the students' faces. It prints on white paper, without the big colored block.
