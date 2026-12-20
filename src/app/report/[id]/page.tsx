@@ -75,7 +75,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           <div className="no-print flex flex-wrap items-center gap-3">
             <AgainButton courseId={course.id} unitNumber={focus ?? run.unitNumber}>{focus === null ? "Keep practicing" : "Practice this unit"}</AgainButton>
             {emailEnabled() && <EmailReport practiceId={id} confirmed={teacher.confirmed} />}
-            <PrintButton className="btn btn-quiet" />
+            <PrintButton />
           </div>
           </div>
         </section>

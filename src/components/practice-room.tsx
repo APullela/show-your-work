@@ -209,11 +209,11 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
           <p className="font-bold">{question.context}</p>
           {question.note && <p className="rounded-full border-2 border-ink bg-white px-3 py-0.5 text-base font-bold">{NOTES[question.note]}</p>}
         </div>
-        <div className="flex items-center gap-1.5" role="img" aria-label={`Question ${question.position} of ${question.total}`}>
+        {question.total > 1 && <div className="flex items-center gap-1.5" role="img" aria-label={`Question ${question.position} of ${question.total}`}>
           {Array.from({ length: question.total }, (_, i) => (
             <span key={i} className={`h-2.5 rounded-full transition-all duration-300 ${i + 1 === question.position ? "w-8 bg-ink" : i + 1 < question.position ? "w-2.5 bg-ink" : "w-2.5 bg-white"}`} />
           ))}
-        </div>
+        </div>}
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">

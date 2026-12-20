@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 
 /** Opens every student's details before printing, so the PDF has the full report. */
-export function PrintButton({ className = "link py-3" }: { className?: string }) {
+export function PrintButton({ className = "btn btn-quiet" }: { className?: string }) {
   useEffect(() => {
     const open = () => document.querySelectorAll("details").forEach((d) => (d.open = true));
     window.addEventListener("beforeprint", open);

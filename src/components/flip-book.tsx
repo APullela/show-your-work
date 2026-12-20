@@ -105,10 +105,10 @@ export function FlipBook({ pages, sample = false }: { pages: Page[]; sample?: bo
           </motion.div>
         )}
       </div>
-      <div className="flex items-center justify-center gap-4 pt-7">
+      {list.length > 1 && <div className="flex items-center justify-center gap-4 pt-7">
         <button className="btn btn-quiet" disabled={now === 0} onClick={() => turn(now - 1)}>Back</button>
         <button className="btn" disabled={now === list.length - 1} onClick={() => turn(now + 1)}>Turn the page</button>
-      </div>
+      </div>}
     </div>
   );
 }

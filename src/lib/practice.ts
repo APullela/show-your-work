@@ -11,7 +11,7 @@ import { getDb } from "./db";
 import { attempt, practice, question, questionFlag, user } from "./schema";
 import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Focus, type Later, type Personality, type PracticeMode, type PublicQuestion, type QuestionNote, type Retry } from "./types";
 import { mayUse, NEEDS_ACCOUNT } from "./access";
-import { crowd, DAY, DAY_ZONE, dayAround, studentOfTheDay } from "./today";
+import { crowd, DAY, DAY_ZONE, dayAround, dayOf, studentOfTheDay } from "./today";
 import { outcomeOf } from "./later";
 import { mistakes, shuffle } from "./weak-spots";
 import seeds from "../../data/seed-questions.json";
@@ -62,18 +62,18 @@ const todayRuns = async (userId?: string) => (userId ? (await getDb()).select().
 /** Today's student, and whether this teacher has met them. Works for visitors too. */
 export async function getToday(userId?: string) {
   const { id, courseId, studentName, prompt } = studentOfTheDay(dailySeeds);
-  const run = (await todayRuns(userId)).find((r) => r.focus?.[0]?.questionId === id);
+  const run = (await todayRuns(userId)).find((r) => r.focus?.[0]?.questionId === id && dayOf(r.createdAt) === dayOf(new Date()));
   const [met] = run?.finishedAt ? await (await getDb()).select({ id: attempt.id }).from(attempt).where(eq(attempt.practiceId, run.id)) : [];
   return { questionId: id, courseId, course: getCourse(courseId)!.name, studentName, prompt, practiceId: run?.id, done: Boolean(run?.finishedAt), attemptId: met?.id };
 }
 
 /** The last seven daily students, today last. */
 export async function getWeek(userId?: string) {
-  const met = new Set((await todayRuns(userId)).filter((r) => r.finishedAt).map((r) => r.focus?.[0]?.questionId));
+  const met = new Set((await todayRuns(userId)).filter((r) => r.finishedAt).map((r) => dayOf(r.createdAt)));
   return Array.from({ length: 7 }, (_, i) => {
     const date = new Date(Date.now() - (6 - i) * DAY);
     const q = studentOfTheDay(dailySeeds, date);
-    return { day: i === 6 ? "Today" : date.toLocaleDateString("en-US", { weekday: "short", timeZone: DAY_ZONE }), name: q.studentName, met: met.has(q.id), isToday: i === 6 };
+    return { day: i === 6 ? "Today" : date.toLocaleDateString("en-US", { weekday: "short", timeZone: DAY_ZONE }), name: q.studentName, met: met.has(dayOf(date)), isToday: i === 6 };
   });
 }
 
@@ -107,7 +107,8 @@ async function openOne(userId: string, q: { id: string; courseId: string; unitNu
 
 /** A student a colleague sent by link. Only starter students, since those work without an account. */
 /** Only AP students, so adding other courses never changes whose day it is. */
-const dailySeeds = seeds.filter((s) => isAP(s.courseId));
+/** Grades 3 to 9 only, so a teacher of any subject can help today's student. */
+const dailySeeds = seeds.filter((s) => !isAP(s.courseId));
 
 export const getSent = (questionId: string) => seeds.find((s) => s.id === questionId);
 

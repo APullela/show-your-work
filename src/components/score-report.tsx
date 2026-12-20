@@ -126,7 +126,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
           <section className="panel md:col-span-2">
             <div className="flex flex-wrap items-end justify-between gap-3 pb-4">
               <div><h2 className="text-2xl font-bold">Practice log</h2><p className="pt-1 text-soft">Each student counts for up to 10 minutes.</p></div>
-              <span className="no-print"><PrintButton className="btn btn-quiet" /></span>
+              <span className="no-print"><PrintButton /></span>
             </div>
             <ul className="print:grid print:grid-cols-2 print:gap-x-4">
               {[...sessions].reverse().map((s, i) => (
