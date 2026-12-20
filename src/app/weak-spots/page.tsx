@@ -14,6 +14,12 @@ import { byUnit } from "@/lib/report";
 export const metadata: Metadata = { title: "Weak spots" };
 
 const SHOWN = 4;
+/** Shown before there's anything to fix */
+const EXAMPLE: [idea: string, note: string, isFixed: boolean][] = [
+  ["Adds the tops and the bottoms when adding fractions", "You missed it, so it comes back on a new student", false],
+  ["Thinks atoms get larger when they're heated", "You missed it, so it comes back on a new student", false],
+  ["Gives the topic instead of the theme", "Fixed. You spotted it the second time", true],
+];
 
 export default async function WeakSpots() {
   const teacher = await requireTeacher();
@@ -31,10 +37,20 @@ export default async function WeakSpots() {
           <ModeSwitch mode="weak" />
           <h1 className="text-4xl font-bold sm:text-5xl">Work on your weak spots</h1>
           {!results.length ? (
-            <div className="pop-card mt-8 max-w-xl bg-white">
-              <h2 className="text-2xl font-bold">Nothing here yet</h2>
-              <p className="pt-2 pb-6 text-lg">Help a few students first. Anything you miss will show up here so you can fix it.</p>
-              <Link href="/setup" className="btn">Start practicing</Link>
+            <div className="grid items-start gap-x-14 gap-y-10 pt-8 lg:grid-cols-2">
+              <div className="pop-card bg-white">
+                <h2 className="text-2xl font-bold">Nothing here yet</h2>
+                <p className="pt-2 pb-6 text-lg">Help a few students first. Anything you miss will show up here so you can fix it.</p>
+                <Link href="/setup" className="btn">Start practicing</Link>
+              </div>
+              <div className="panel">
+                <h2 className="pb-2 text-2xl font-bold">How it will look</h2>
+                <ul className="divide-y-2 divide-line">
+                  {EXAMPLE.map(([idea, note, isFixed]) => (
+                    <li key={idea} className="flex items-center gap-4 py-3.5"><Tick ok={isFixed} label={isFixed ? "Fixed" : "To fix"} /><span><b>{idea}</b><span className="block text-base text-soft">{note}</span></span></li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ) : (
             <>

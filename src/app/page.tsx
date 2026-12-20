@@ -154,9 +154,12 @@ export default async function Home() {
 
       <section className="dots overflow-clip border-t-2 border-ink bg-[#7fdfae]"><Paper />
         <div className="wrap py-16 lg:py-20">
-          <div className="pb-9 md:max-w-2xl">
-            <h2 className="text-4xl font-bold">Every mistake you meet goes in your notebook</h2>
-            <p className="pt-3 text-lg">Each page keeps the student&apos;s line, what&apos;s right and what you wrote back. Print it and take it to your real class.</p>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-9">
+            <div className="md:max-w-2xl">
+              <h2 className="text-4xl font-bold">Every mistake you meet goes in your notebook</h2>
+              <p className="pt-3 text-lg">Each page keeps the student&apos;s line, what&apos;s right and what you wrote back. Print it and take it to your real class.</p>
+            </div>
+            {teacher && <Link href="/notebook" className="btn btn-quiet">Open my notebook</Link>}
           </div>
           <FlipBook pages={sampleNotebook} sample />
         </div>

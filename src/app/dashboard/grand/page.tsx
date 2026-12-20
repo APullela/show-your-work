@@ -37,12 +37,12 @@ export default async function GrandReport() {
             <div>
               <Link href="/dashboard" className="link no-print mb-5">Back to my score report</Link>
               <h1 className="text-4xl font-bold">Grand score report</h1>
-              <p className="pt-2 font-display text-8xl leading-none font-extrabold"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p>
+              {all.length ? <p className="pt-2 font-display text-8xl leading-none font-extrabold"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p> : <p className="max-w-sm pt-4 text-lg">There&apos;s no score yet. Help a student, or add a score report from another account.</p>}
             </div>
             <dl className="tiles">
               <Stat label="Score reports" value={String(people.length)} />
               <Stat label="Students helped" value={String(all.length)} />
-              <Stat label="Found the line" value={`${total.line}%`} />
+              <Stat label="Found the line" value={all.length ? `${total.line}%` : "–"} />
             </dl>
           </div>
         </div>
