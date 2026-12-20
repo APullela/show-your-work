@@ -87,7 +87,7 @@ export default function Credits() {
               <h1 className="text-5xl font-bold">Credits</h1>
               <p className="max-w-[50ch] pt-3 text-lg">The people, companies and open-source projects behind {NAME}. Thank you to all of them.</p>
             </div>
-            <a href="/wrong-on-purpose-credits.pdf" download className="btn glow no-print">Download as PDF</a>
+            <a href="/show-your-work-credits.pdf" download className="btn glow no-print">Download as PDF</a>
           </div>
         </div>
         <div className="wrap space-y-12 py-12 print:space-y-7 print:py-7">

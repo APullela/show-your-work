@@ -7,8 +7,8 @@ const page = await browser.newPage();
 await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]); // keeps the logo still
 await page.goto(`${base}/credits`, { waitUntil: "networkidle0" });
 await page.pdf({
-  path: "public/wrong-on-purpose-credits.pdf", format: "Letter", printBackground: true, scale: 0.72,
+  path: "public/show-your-work-credits.pdf", format: "Letter", printBackground: true, scale: 0.72,
   margin: { top: "0.5in", bottom: "0.5in", left: "0.3in", right: "0.3in" },
 });
 await browser.close();
-console.log("Saved public/wrong-on-purpose-credits.pdf");
+console.log("Saved public/show-your-work-credits.pdf");

@@ -1,10 +1,10 @@
-![Wrong on Purpose logo](docs/logo.png)
+![Show Your Work logo](docs/logo.png)
 
-# Wrong on Purpose
+# Show Your Work
 
 **Practice spotting student misconceptions before you're in front of a class.**
 
-**[Try it live](https://wrong-on-purpose.vercel.app)** (choose "Try one, no account" to meet a student right away; score reports need a free account)
+**[Try it live](https://show-your-work-app.vercel.app)** (choose "Try one, no account" to meet a student right away; score reports need a free account)
 
 An AI "student" hands in work with one believable, deliberate mistake. A teacher has to find it, name it, and write back the way they would to a real student. It's a flight simulator for teaching.
 
@@ -23,13 +23,13 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 ## What makes it different
 
 - **You're the teacher.** Students make believable mistakes and you work out why. Some make no mistake at all.
-- **The answer key is checked.** AI writes each question with its key, then a second check solves it without seeing the key. If they don't agree, it's thrown out. [See how it works](https://wrong-on-purpose.vercel.app/how-it-works).
+- **The answer key is checked.** AI writes each question with its key, then a second check solves it without seeing the key. If they don't agree, it's thrown out. [See how it works](https://show-your-work-app.vercel.app/how-it-works).
 - **Bring your own lesson.** Paste a question you're about to teach, and a made-up student gets it wrong before your class does.
 - **Take it to your real class.** Print the students you've helped as a "find the mistake" worksheet with an answer key.
-- **Look up the mistakes to expect.** [Search what students often get wrong](https://wrong-on-purpose.vercel.app/mistakes) in every unit of 48 courses before you teach one.
+- **Look up the mistakes to expect.** [Search what students often get wrong](https://show-your-work-app.vercel.app/mistakes) in every unit of 48 courses before you teach one.
 - **Talk out loud.** Say your feedback into the microphone, and the student answers out loud.
 - **Teach a whole class.** Find which of five students share one wrong idea.
-- **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://wrong-on-purpose.vercel.app/today).
+- **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://show-your-work-app.vercel.app/today).
 - **Practice with colleagues.** Send any starter student to another teacher with a link. They can help them without an account.
 - **See yourself improve.** The score report compares your first students with your latest ones.
 
@@ -93,8 +93,8 @@ The 284 starter questions were written with AI ahead of time and cover all 48 co
 You need [Node.js](https://nodejs.org) 22.9 or newer. No accounts or keys are required to start.
 
 ```bash
-git clone https://github.com/APullela/wrong-on-purpose.git   # or your fork
-cd wrong-on-purpose
+git clone https://github.com/APullela/show-your-work.git   # or your fork
+cd show-your-work
 npm install
 npm run dev
 ```
@@ -154,4 +154,4 @@ Course and unit titles come from College Board's public AP course pages. The sum
 
 ## Credits
 
-The full list of people, AI models, fonts and software is on the app's Credits page (`/credits`) and in [this PDF](public/wrong-on-purpose-credits.pdf). After editing the page, start the app and run `npm run credits:pdf`.
+The full list of people, AI models, fonts and software is on the app's Credits page (`/credits`) and in [this PDF](public/show-your-work-credits.pdf). After editing the page, start the app and run `npm run credits:pdf`.
