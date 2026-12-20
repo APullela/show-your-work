@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **More room in the warm-up.** The practice tabs step aside while you play, so the answers fit on a phone while the clock runs. The end screen now opens at your score.
 - **Send comes to you in a live round.** After you tap a line on a phone, the page scrolls to the Send button.
 - **AI classes get through more often.** When a second answer choice also fits the group's mistake, it comes off the list, and the class is kept. Good classes are also no longer thrown out because one right student repeats part of the question.
 - **Outlines mean you can click.** Labels and info cards like "Today's student" lost their dark outline, so they don't look like buttons.
