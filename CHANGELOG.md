@@ -2,6 +2,10 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Today's student.** One new student every day, the same for everyone, at the top of the practice page.
+- **Exit ticket.** A session report prints its results out of a slot.
+- **Stamps.** Click an empty spot at the top of the front page to stick a grading sticker there.
+- **Sticker badges.** Earned badges can be peeled off and dragged, and they stick themselves back.
 - **Whole classes written by AI,** for any of the 42 courses, aimed at weak units. Each one is saved only if a second check sorts the students the same way. They come with a free account.
 - **16 more handwritten classes,** 36 in total, so every course with classes has 2 or 3. The page now has one card per course.
 - **Floating navbar.** One full-width pill with even spacing. It stays put while pages change, and a tab lights up the moment it's clicked.

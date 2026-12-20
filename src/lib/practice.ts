@@ -10,7 +10,9 @@ import { getDb } from "./db";
 import { attempt, practice, question, questionFlag, user } from "./schema";
 import { MAX_CHAT, MAX_RETRIES, PERSONALITIES, type AnswerResult, type ChatMessage, type Coaching, type Focus, type Personality, type PracticeMode, type PublicQuestion, type QuestionNote, type Retry } from "./types";
 import { mayUse, NEEDS_ACCOUNT } from "./access";
+import { studentOfTheDay } from "./today";
 import { mistakes, shuffle } from "./weak-spots";
+import seeds from "../../data/seed-questions.json";
 
 export class Problem extends Error {
   constructor(
@@ -50,6 +52,24 @@ export async function startPractice(userId: string, courseId: string, unitNumber
     total = focus.length;
   }
   await (await getDb()).insert(practice).values({ id, userId, courseId, unitNumber: mode ? null : unitNumber, total, mode, focus });
+  return id;
+}
+
+/** Today's student, and how this teacher did with them if they've met. */
+export async function getToday(userId: string) {
+  const { id, courseId, studentName, prompt } = studentOfTheDay(seeds);
+  const runs = await (await getDb()).select().from(practice).where(and(eq(practice.userId, userId), eq(practice.mode, "today")));
+  const run = runs.find((r) => r.focus?.[0]?.questionId === id);
+  return { questionId: id, courseId, course: getCourse(courseId)!.name, studentName, prompt, practiceId: run?.id, done: Boolean(run?.finishedAt) };
+}
+
+/** Opens today's student. Coming back the same day opens the same session. */
+export async function startToday(userId: string) {
+  const today = await getToday(userId);
+  if (today.practiceId) return today.practiceId;
+  const q = seeds.find((s) => s.id === today.questionId)!;
+  const id = randomUUID();
+  await (await getDb()).insert(practice).values({ id, userId, courseId: q.courseId, unitNumber: null, total: 1, mode: "today", focus: [{ unitNumber: q.unitNumber, misconception: q.misconception ?? "", questionId: q.id }] });
   return id;
 }
 
@@ -318,6 +338,10 @@ async function chooseForMode(userId: string, run: Run, course: Course, position:
     if (made) return { question: made, note: "new" };
     const again = all.find((q) => q.id === f.questionId) ?? all.find(same);
     return again && { question: again, note: "again" };
+  }
+  if (run.mode === "today") {
+    const q = all.find((x) => x.id === run.focus?.[0]?.questionId);
+    return q && { question: q, note: "today" };
   }
   const mine = unseen.filter((q) => q.madeFor === userId);
   if (mine.length) return { question: pick(mine, past) as QuestionRow, note: "new" };

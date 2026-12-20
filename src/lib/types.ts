@@ -35,8 +35,8 @@ export type PublicQuestion = {
 };
 
 /** Where a question came from in a weak-spots session: written for this teacher, from the bank, or seen before. */
-export type QuestionNote = "new" | "bank" | "again";
-export type PracticeMode = "fix" | "fresh";
+export type QuestionNote = "new" | "bank" | "again" | "today";
+export type PracticeMode = "fix" | "fresh" | "today";
 /** One missed idea to practice again, and the question it was missed on. */
 export type Focus = { unitNumber: number; misconception: string; questionId: string };
 

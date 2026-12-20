@@ -19,6 +19,7 @@ const NOTES: Record<QuestionNote, string> = {
   new: "Written for you",
   bank: "From the question bank",
   again: "You've met this student before",
+  today: "Today's student",
 };
 
 type Step = "line" | "name" | "feedback" | "result";

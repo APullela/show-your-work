@@ -9,6 +9,7 @@ import { recheck } from "../src/lib/recheck";
 import { streak } from "../src/lib/report";
 import { classScoreOf, scoreOf } from "../src/lib/score";
 import { mistakes, shuffle } from "../src/lib/weak-spots";
+import { studentOfTheDay } from "../src/lib/today";
 import classSets from "../data/class-sets.json";
 import { classKey, sameKey } from "../src/lib/class-key";
 import seeds from "../data/seed-questions.json";
@@ -175,4 +176,12 @@ test("an AI class needs a complete answer key, and a checker who agrees with it"
   assert.ok(!sameKey(key, { ...found, students: found.students.map((s) => (s.name === "B" ? { ...s, correct: false } : s)) }));
   assert.ok(!sameKey(key, { ...found, sharedBelief: "Thinks Y" }));
   assert.ok(!sameKey(key, { ...found, students: found.students.slice(1) }));
+});
+
+test("today's student changes every day and doesn't repeat until everyone has had a turn", () => {
+  const all = Array.from({ length: 30 }, (_, i) => ({ id: `q${i}` }));
+  const day = (n: number) => studentOfTheDay(all, new Date(1_800_000_000_000 + n * 86_400_000)).id;
+  assert.equal(new Set(Array.from({ length: 30 }, (_, n) => day(n))).size, 30);
+  assert.equal(day(0), day(30));
+  assert.equal(studentOfTheDay([...all].reverse(), new Date(1_800_000_000_000)).id, day(0));
 });

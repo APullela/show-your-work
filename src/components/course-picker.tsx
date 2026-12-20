@@ -21,7 +21,7 @@ const SHORT: Record<string, string> = {
   "World Languages and Cultures": "Languages",
 };
 
-export function CoursePicker({ courses }: { courses: Course[] }) {
+export function CoursePicker({ courses, today }: { courses: Course[]; today: React.ReactNode }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
@@ -54,6 +54,7 @@ export function CoursePicker({ courses }: { courses: Course[] }) {
       {!course ? (
         <motion.div key="course" exit={{ opacity: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
           <ModeSwitch mode="one" />
+          {today}
           <h1 className="text-5xl font-bold">What do you teach?</h1>
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search all 42 AP courses" aria-label="Search courses" className="field mt-6 max-w-sm text-lg transition-[max-width] duration-300 ease-out focus:max-w-2xl" />
           <div className="flex flex-wrap gap-2 pt-5" role="group" aria-label="Filter by subject">
