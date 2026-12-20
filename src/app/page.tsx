@@ -90,7 +90,7 @@ export default async function Home() {
             <p className="max-w-[46ch] pt-5 text-xl">
               Practice spotting what students misunderstand, and what to say about it, before you&apos;re in front of a class.
             </p>
-            <div className="pt-8"><MagneticLink href={start} className="glow px-9 text-lg">Start practicing</MagneticLink></div>
+            <div className="flex flex-wrap items-center gap-4 pt-8"><MagneticLink href={start} className="glow px-9 text-lg">Start practicing</MagneticLink>{!teacher && <Link href="/today" className="btn btn-quiet text-lg">Try one, no account</Link>}</div>
           </div>
           <HeroSlider />
         </div>

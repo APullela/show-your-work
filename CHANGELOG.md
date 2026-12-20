@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Try one, no account.** A front page button that goes straight to today's student.
 - **Streaks, stars and report dates** now change day at midnight Eastern, not 7 PM.
 - **More ways to practice** on the front page: your own lesson, talking out loud, one student a day and the worksheet.
 - **40 more starter students,** 254 in total. Every course now has at least 5, so a guest can finish a full round anywhere.

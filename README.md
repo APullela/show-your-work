@@ -4,7 +4,7 @@
 
 **Practice spotting student misconceptions before you're in front of a class.**
 
-**[Try it live](https://wrong-on-purpose.vercel.app)** (choose "Try it as a guest" to practice right away; score reports need a free account)
+**[Try it live](https://wrong-on-purpose.vercel.app)** (choose "Try one, no account" to meet a student right away; score reports need a free account)
 
 An AI "student" hands in work with one believable, deliberate mistake. A teacher has to find it, name it, and write back the way they would to a real student. It's a flight simulator for teaching.
 
