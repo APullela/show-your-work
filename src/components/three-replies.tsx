@@ -5,6 +5,7 @@ import { askJordan, type Reaction } from "@/lib/jordan";
 import { Avatar } from "./avatar";
 import { LABELS, Tick } from "./coaching-card";
 import { LiquidHeart } from "./effects";
+import { Calendar } from "./week-later";
 
 const REPLIES: (Reaction & { say: string })[] = [
   { say: "That's wrong. The answer is 30x(3x² + 1)⁴.", answer: "Oh. Okay, I'll write that down.", mood: "neutral", after: "Jordan has the answer, but will make the same mistake on the next one.", met: [false, false, false, false] },
@@ -13,6 +14,35 @@ const REPLIES: (Reaction & { say: string })[] = [
 ];
 
 const OWN = REPLIES.length;
+
+/** A new question a week later. Jordan only gets it if the reply helped. */
+function JordanLater({ stuck }: { stuck: boolean }) {
+  const still = useReducedMotion();
+  const [step, setStep] = useState<"before" | "waiting" | "after">("before");
+  useEffect(() => {
+    if (step !== "waiting") return;
+    const timer = setTimeout(() => setStep("after"), still ? 0 : 1700);
+    return () => clearTimeout(timer);
+  }, [step, still]);
+  const after = step === "after";
+  return (
+    <div className={`mt-5 flex gap-4 rounded-2xl border-2 border-ink p-4 transition-colors ${after ? (stuck ? "bg-[#7fdfae]" : "bg-[#ffab73]") : "bg-[#c0aaff]"}`}>
+      <Calendar running={step === "waiting"} done={after} />
+      {after ? (
+        <div className="min-w-0">
+          <p className="text-lg leading-snug font-bold">{stuck ? "One week later: it stuck" : "One week later: it's back"}</p>
+          <p className="pt-1 leading-snug">New question: find dy/dx if y = (x³ + 2)⁴</p>
+          <p className="hand-neat mt-2 flex flex-wrap items-center gap-x-3 rounded-lg bg-white px-3 py-1.5 text-xl">{stuck ? <>4(x³ + 2)³ · 3x² <Tick ok /></> : <>4(x³ + 2)³ <span className="wipe font-bold text-pen">· 3x² is missing</span></>}</p>
+        </div>
+      ) : (
+        <div className="min-w-0 grow">
+          <p className="text-lg leading-snug font-bold">Will it stick?</p>
+          <button className="btn btn-quiet mt-2 w-full" disabled={step === "waiting"} aria-busy={step === "waiting"} onClick={() => setStep("waiting")}>{step === "waiting" ? "A week goes by…" : "Skip ahead one week"}</button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** Three ways to answer the same student, or the visitor's own words, and what each one does. No AI, so it's instant. */
 export function ThreeReplies() {
@@ -84,6 +114,7 @@ export function ThreeReplies() {
                 {Object.values(LABELS).map(([label], i) => <li key={label} className="flex items-center gap-3"><Tick ok={shown.met[i]} />{label}</li>)}
               </ul>
               {shown.tip && <p className="mt-4 rounded-xl bg-mark px-4 py-3"><b>Try this:</b> {shown.tip}</p>}
+              <JordanLater stuck={shown.mood === "happy"} />
               {picked === OWN && <p className="pt-3 text-base text-soft">This one uses simple rules. When you practice, AI reads and coaches your feedback.</p>}
             </motion.div>
           ) : !reply && (

@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **One week later on the front page.** After you answer Jordan, skip ahead a week to see if it stuck.
 - **One web address.** The old wrong-on-purpose link now forwards to show-your-work-app.vercel.app.
 - **One week later.** After a student replies, skip ahead a week and give them a new question on the same idea. If the teacher guided them, it stuck. If they were handed the answer, the mistake is back.
 - **Type your own reply.** On the front page, visitors can write to Jordan in their own words and see the reaction.

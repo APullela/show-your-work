@@ -6,8 +6,8 @@ import { whyOf } from "@/lib/later";
 import type { Later, Personality } from "@/lib/types";
 import { WorkSheet } from "./work-sheet";
 
-/** A desk calendar. Its pages fly off while the new question is being written. */
-function Calendar({ running, done }: { running: boolean; done: boolean }) {
+/** A desk calendar, with the days of the week to come. Its pages fly off while the new question is being written. */
+export function Calendar({ running, done }: { running: boolean; done: boolean }) {
   const still = useReducedMotion();
   const [day, setDay] = useState(1);
   useEffect(() => {
