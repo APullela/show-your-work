@@ -1,7 +1,7 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Card } from "@/lib/warm-up";
 import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
@@ -12,6 +12,30 @@ const SECONDS = 60;
 const CALM = 10;
 const BEST = "warm_up_best";
 const readBest = () => { try { return Number(localStorage.getItem(BEST)) || 0; } catch { return 0; } };
+
+const never = () => () => {};
+
+/** One finished card, so it's clear what to do before the clock starts. */
+function Example() {
+  return (
+    <figure className="relative mx-auto w-full max-w-md lg:mt-2">
+      <figcaption className="pb-4 text-lg font-bold">Like this one</figcaption>
+      <div className="relative">
+        <span aria-hidden className="absolute inset-0 rotate-6 rounded-lg bg-white/60 shadow-md" />
+        <span aria-hidden className="absolute inset-0 rotate-3 rounded-lg bg-white/80 shadow-md" />
+        <div className="sheet relative">
+          <div className="flex items-start gap-3"><Avatar name="Benji" mood="happy" /><p className="min-w-0"><span className="block text-soft">Benji</span><b className="text-lg leading-snug">Which is greater, 0.35 or 0.8?</b></p></div>
+          <p className="hand-neat mt-4 border-b-2 border-rule pb-2 text-2xl">More digits means more, so 0.35 is greater.</p>
+          <ul className="space-y-2 pt-5">
+            {["Mixes up tens and tenths", "Thinks a longer decimal is always larger", "Thinks every decimal is less than zero"].map((o, i) => (
+              <li key={o} className={`flex items-center justify-between gap-3 rounded-xl px-4 py-2 leading-snug ${i === 1 ? "bg-[#7fdfae] font-bold" : "bg-wash"}`}>{o}{i === 1 && <Tick ok label="Right" />}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </figure>
+  );
+}
 
 /** Name the idea behind a wrong line, again and again. With a 60-second clock, or with no clock and ten students. */
 export function WarmUp({ subjects }: { subjects: string[] }) {
@@ -31,6 +55,7 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
   const choices = useRef<HTMLUListElement>(null);
   const typing = useRef(false);
   const right = answers.filter(Boolean).length;
+  const bestYet = useSyncExternalStore(never, readBest, () => 0);
 
   const finish = useCallback(() => {
     setPhase("end");
@@ -88,7 +113,8 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
       <>
         <h1 className="text-4xl font-bold sm:text-5xl">60-second warm-up</h1>
         <p className="max-w-2xl pt-4 pb-9 text-lg">Read a student&apos;s wrong line. Pick the idea behind it. How many can you get in a minute?</p>
-        <div className="pop-card max-w-xl bg-white sm:p-8">
+        <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1.15fr_1fr]">
+        <div className="pop-card bg-white sm:p-8">
           <label className="block pb-6">
             <span className="block pb-1 font-bold">Subject</span>
             <select value={subject} onChange={(e) => setSubject(e.target.value)} className="field">
@@ -98,7 +124,10 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
           </label>
           <BusyButton busy={busy === "timed"} disabled={busy !== null} onClick={(e) => { typing.current = e.detail === 0; start(true); }} className="w-full text-lg">Start the clock</BusyButton>
           <BusyButton quiet busy={busy === "calm"} disabled={busy !== null} onClick={(e) => { typing.current = e.detail === 0; start(false); }} className="mt-4 w-full">{CALM} students, no clock</BusyButton>
+          {bestYet > 0 && <p className="pt-5 text-center">Your best so far: <b>{bestYet} in a minute</b></p>}
           {error && <p role="alert" className="pt-4 font-bold text-pen">{error}</p>}
+        </div>
+        <Example />
         </div>
       </>
     );
