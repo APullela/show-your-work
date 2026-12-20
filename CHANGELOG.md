@@ -2,6 +2,9 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Type your own reply.** On the front page, visitors can write to Jordan in their own words and see the reaction.
+- **A livelier heart.** It pours in with waves and bubbles. A full one pops, shines, throws off small hearts and keeps beating.
+- **Smoother notebook pages.** The turn stays even on slow laptops, light moves across the paper, and quick clicks no longer get lost.
 - **Email my report.** A button on the score report and every session report sends it to the teacher's own confirmed email, up to 5 times a day.
 - **New name: Show Your Work.** It used to be Wrong on Purpose. The old web address still works.
 - **One place for the name.** The app's name and web address are in `src/lib/site.ts`, so renaming it is quick.

@@ -109,7 +109,7 @@ export default async function Home() {
       <section className="dots border-t-2 border-ink bg-[#c0aaff]">
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">Your words change what happens next</h2>
-          <p className="pt-3 text-lg">Jordan forgot the derivative of the inside. Try three ways to say so.</p>
+          <p className="pt-3 text-lg">Jordan forgot the derivative of the inside. Pick a reply, or type your own.</p>
           <ThreeReplies />
         </div>
       </section>

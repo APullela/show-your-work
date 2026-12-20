@@ -1,7 +1,7 @@
 "use client";
 import { animate, motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const fine = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -84,18 +84,36 @@ export function CountUp({ to }: { to: number }) {
   return <motion.span>{text}</motion.span>;
 }
 
-/** Liquid heart: fills with one quarter for each feedback goal met. */
+const HEART = "M16 28C6 20.5 3 16 3 11a6.5 6.5 0 0 1 13-2.200A6.5 6.5 0 0 1 29 11c0 5-3 9.5-13 17z";
+const WAVE = "M-32 2q4-3 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0v44h-64z";
+
+/** Liquid heart: each goal met pours in a quarter. A full one pops, shines, throws off small hearts and keeps beating. */
 export function LiquidHeart({ met }: { met: number }) {
-  const level = 29 - (met / 4) * 26;
+  const id = useId();
+  const full = met >= 4;
+  // Full goes past the top, so no pale gap is left above the waves.
+  const level = full ? -6 : 27 - (met / 4) * 23;
+  const pour = { duration: 0.5 + met * 0.22, ease: [0.3, 0.1, 0.3, 1] as const };
   return (
-    <svg viewBox="0 0 32 32" width="64" height="64" role="img" aria-label={`${met} of 4 feedback goals met`} className="pulse-once shrink-0">
-      <clipPath id="heart"><path d="M16 28C6 20.500 3 16 3 11a6.500 6.500 0 0 1 13-2.200A6.500 6.500 0 0 1 29 11c0 5-3 9.500-13 17z" /></clipPath>
-      <g clipPath="url(#heart)">
-        <rect width="32" height="32" fill="#fbd3db" />
-        <motion.g initial={{ y: 32 }} animate={{ y: level }} transition={{ type: "spring", stiffness: 40, damping: 9 }}>
-          <path className="wave" d="M-32 2q4-3 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0v40h-64z" fill="#c8193c" />
-        </motion.g>
-      </g>
-    </svg>
+    <span className={`heart ${full ? "heart-full" : ""}`} style={{ "--pour": `${pour.duration}s` } as React.CSSProperties}>
+      {full && <span aria-hidden>{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <svg key={i} viewBox="0 0 32 32" className="heart-bit" style={{ "--turn": `${i * 45 + 22}deg`, "--far": i % 2 ? "46px" : "58px" } as React.CSSProperties}><path d={HEART} fill={["#ff5c7a", "#ffd23f", "#c8193c", "#ff9fb8"][i % 4]} /></svg>)}</span>}
+      <svg viewBox="0 0 32 32" width="76" height="76" role="img" aria-label={`${met} of 4 feedback goals met`} className="heart-body">
+        <clipPath id={id}><path d={HEART} /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          <rect width="32" height="32" fill="#ffe3e9" />
+          {met > 0 && (
+            <motion.g initial={{ y: 32 }} animate={{ y: level }} transition={pour}>
+              <path className="wave wave-back" d={WAVE} transform="translate(0 -1.5)" fill="#ff7d95" />
+              <path className="wave" d={WAVE} fill="#e0294d" />
+              <rect x="0" y="14" width="32" height="34" fill="#c8193c" opacity="0.45" />
+            </motion.g>
+          )}
+          {met > 0 && [[10, 0], [16.5, 0.35], [21.5, 0.15], [13, 0.6]].map(([x, wait]) => <circle key={x} className="heart-bubble" cx={x} cy="28" r={x % 2 ? 0.9 : 1.3} fill="#fff" style={{ animationDelay: `${wait}s` }} />)}
+          {full && <rect className="heart-shine" x="-14" y="-4" width="8" height="40" fill="#fff" opacity="0.65" />}
+        </g>
+        <path d="M7.2 11.500a3.2 3.2 0 0 1 2.6-3.6" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" opacity={met > 2 ? 0.9 : 0} className="heart-glint" />
+        <path d={HEART} fill="none" stroke="#1c1d3b" strokeWidth="1.7" strokeLinejoin="round" />
+      </svg>
+    </span>
   );
 }

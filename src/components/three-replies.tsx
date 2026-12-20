@@ -1,28 +1,47 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
-import type { Mood } from "@/lib/types";
+import { useEffect, useRef, useState } from "react";
+import { askJordan, type Reaction } from "@/lib/jordan";
 import { Avatar } from "./avatar";
 import { LABELS, Tick } from "./coaching-card";
 import { LiquidHeart } from "./effects";
 
-const REPLIES: { say: string; answer: string; mood: Mood; after: string; met: [boolean, boolean, boolean, boolean] }[] = [
+const REPLIES: (Reaction & { say: string })[] = [
   { say: "That's wrong. The answer is 30x(3x² + 1)⁴.", answer: "Oh. Okay, I'll write that down.", mood: "neutral", after: "Jordan has the answer, but will make the same mistake on the next one.", met: [false, false, false, false] },
   { say: "Good try, Jordan! Check your work.", answer: "I did check it. Which part is wrong?", mood: "confused", after: "It's kind, but Jordan doesn't know where to look.", met: [true, false, false, true] },
   { say: "Your power step is great. In line 3, what does 3x² + 1 do when x changes?", answer: "It changes too. So I need its derivative. Times 6x!", mood: "happy", after: "Jordan fixed it, and you never gave the answer away.", met: [true, true, true, true] },
 ];
 
-/** Three ways to answer the same student, and what each one does. Written by hand, so it's instant. */
+const OWN = REPLIES.length;
+
+/** Three ways to answer the same student, or the visitor's own words, and what each one does. No AI, so it's instant. */
 export function ThreeReplies() {
   const still = useReducedMotion();
   const [picked, setPicked] = useState<number | null>(null);
   const [typing, setTyping] = useState(false);
+  const card = useRef<HTMLDivElement>(null);
+  const [draft, setDraft] = useState("");
+  const [own, setOwn] = useState<Reaction | null>(null);
+  /** Counts answers, so sending your own words twice plays the reaction again. */
+  const [round, setRound] = useState(0);
   useEffect(() => {
     if (!typing) return;
     const timer = setTimeout(() => setTyping(false), 700);
     return () => clearTimeout(timer);
-  }, [typing, picked]);
-  const reply = picked === null ? null : REPLIES[picked];
+  }, [typing, round]);
+  const reply = picked === null ? null : picked === OWN ? own : REPLIES[picked];
+  const say = (i: number) => {
+    setPicked(i);
+    setRound(round + 1);
+    setTyping(!still);
+    // On phones the reaction is below the replies, so bring it into view.
+    if (window.innerWidth < 1024) card.current?.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+  };
+  const send = () => {
+    if (!draft.trim()) return;
+    setOwn(askJordan(draft));
+    say(OWN);
+  };
   const shown = reply && !typing ? reply : null;
 
   return (
@@ -36,12 +55,21 @@ export function ThreeReplies() {
         <ul className="space-y-3">
           {REPLIES.map((r, i) => (
             <li key={r.say}>
-              <button aria-pressed={picked === i} onClick={() => { setPicked(i); setTyping(!still); }} className={`lift w-full rounded-2xl border-2 border-ink px-5 py-3.5 text-left text-lg leading-snug ${picked === i ? "bg-ink text-white" : "bg-white"}`}>{r.say}</button>
+              <button aria-pressed={picked === i} onClick={() => say(i)} className={`lift w-full rounded-2xl border-2 border-ink px-5 py-3.5 text-left text-lg leading-snug ${picked === i ? "bg-ink text-white" : "bg-white"}`}>{r.say}</button>
             </li>
           ))}
+          <li>
+            <form onSubmit={(e) => { e.preventDefault(); send(); }} className={`rounded-2xl border-2 border-ink p-3 transition-colors ${picked === OWN ? "bg-ink text-white" : "bg-desk"}`}>
+              <label htmlFor="own-reply" className="block px-2 pb-2 text-lg font-bold">Or type your own</label>
+              <div className="flex items-end gap-2.5">
+                <textarea id="own-reply" rows={2} maxLength={300} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} placeholder="What would you tell Jordan?" className="field min-w-0 grow resize-none text-ink" />
+                <button className="btn shrink-0" disabled={!draft.trim()}>Send</button>
+              </div>
+            </form>
+          </li>
         </ul>
       </div>
-      <div className="pop-card flex min-h-[23rem] flex-col bg-white" aria-live="polite">
+      <div ref={card} className="scroll-mt-28 scroll-mb-6 pop-card flex min-h-[23rem] flex-col bg-white" aria-live="polite">
         <div className="flex items-end gap-4">
           <motion.span key={shown?.mood ?? "waiting"} initial={still ? false : { scale: 0.85 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 16 }}><Avatar name="Jordan" mood={shown?.mood ?? "neutral"} size={92} /></motion.span>
           <p className="mb-2 min-h-13 rounded-2xl rounded-bl-sm border-2 border-ink bg-mark px-4 py-2.5 text-lg leading-snug">
@@ -50,11 +78,13 @@ export function ThreeReplies() {
         </div>
         <AnimatePresence mode="wait" initial={false}>
           {shown ? (
-            <motion.div key={picked} initial={still ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+            <motion.div key={round} initial={still ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <div className="flex items-center gap-3 pt-5 pb-4"><LiquidHeart met={shown.met.filter(Boolean).length} /><p className="text-lg leading-snug font-bold">{shown.after}</p></div>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {Object.values(LABELS).map(([label], i) => <li key={label} className="flex items-center gap-3"><Tick ok={shown.met[i]} />{label}</li>)}
               </ul>
+              {shown.tip && <p className="mt-4 rounded-xl bg-mark px-4 py-3"><b>Try this:</b> {shown.tip}</p>}
+              {picked === OWN && <p className="pt-3 text-base text-soft">This one uses simple rules. When you practice, AI reads and coaches your feedback.</p>}
             </motion.div>
           ) : !reply && (
             <motion.p key="start" exit={{ opacity: 0 }} transition={{ duration: 0.1 }} className="my-auto text-center text-lg text-soft">Pick a reply to see what Jordan does with it.</motion.p>

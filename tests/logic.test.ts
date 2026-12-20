@@ -13,6 +13,7 @@ import { notebook } from "../src/lib/notebook";
 import { crowd, dayAround, studentOfTheDay } from "../src/lib/today";
 import { overallEmail, sessionEmail } from "../src/lib/report-email";
 import type { Result } from "../src/lib/practice";
+import { askJordan } from "../src/lib/jordan";
 import classSets from "../data/class-sets.json";
 import { classKey, sameKey } from "../src/lib/class-key";
 import seeds from "../data/seed-questions.json";
@@ -112,6 +113,17 @@ test("every class set has a fair answer key", () => {
     assert.equal(new Set(s.options).size, 5, s.id);
     assert.ok(s.options.includes(s.misconception), s.id);
   }
+});
+
+test("Jordan on the front page reacts to a visitor's own words", () => {
+  const mood = (t: string) => askJordan(t).mood;
+  assert.equal(mood("Nice work on the power! What happens to the inside when x changes?"), "happy");
+  assert.equal(mood("Great start. Look at line 3 again. What did you do with the inside?"), "happy");
+  assert.equal(mood("Look at line 3 again. What about the inside?"), "happy");
+  assert.equal(mood("You forgot to multiply by 6x"), "neutral");
+  assert.equal(mood("Good job! The answer is 30x(3x² + 1)⁴"), "neutral");
+  for (const t of ["this is wrong", "asdf", "Good try! Check your work.", "Are you sure?"]) assert.equal(mood(t), "confused", t);
+  assert.deepEqual(askJordan("Nice job on the power. What does the inside do when x changes?").met, [true, true, true, true]);
 });
 
 test("report emails escape what people wrote and show the score", () => {

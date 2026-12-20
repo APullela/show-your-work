@@ -187,6 +187,22 @@ main { overflow-x: clip; }
 
 .wave { animation: wave 2.4s linear infinite; }
 @keyframes wave { to { transform: translateX(16px); } }
+.wave-back { animation-duration: 3.4s; animation-direction: reverse; }
+.heart { position: relative; display: inline-block; width: 76px; height: 76px; flex-shrink: 0; }
+.heart > span { position: absolute; inset: 0; }
+.heart-body { position: relative; overflow: visible; }
+.heart-bubble { opacity: 0; animation: bubble 1s var(--ease-out) 2; }
+@keyframes bubble { 20% { opacity: 0.8; } 100% { transform: translateY(-20px); opacity: 0; } }
+.heart-glint { transition: opacity 0.4s var(--pour); }
+/* Everything below waits until the pouring is done. */
+.heart-full .heart-body { animation: heart-pop 0.6s var(--pour) both, heart-beat 1.7s calc(var(--pour) + 1s) ease-in-out infinite; }
+@keyframes heart-pop { 0% { transform: none; } 25% { transform: scale(0.86, 0.94); } 55% { transform: scale(1.28) rotate(-5deg); } 78% { transform: scale(0.96) rotate(2deg); } 100% { transform: none; } }
+@keyframes heart-beat { 0%, 40%, 100% { transform: none; } 12% { transform: scale(1.08); } 22% { transform: scale(1); } 30% { transform: scale(1.05); } }
+.heart-bit { position: absolute; left: 50%; top: 50%; width: 17px; height: 17px; margin: -8px; opacity: 0; animation: heart-bit 0.85s calc(var(--pour) + 0.22s) var(--ease-out); }
+@keyframes heart-bit { 0% { opacity: 1; transform: rotate(var(--turn)) translateY(-10px) rotate(calc(-1 * var(--turn))) scale(0.4); } 65% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--turn)) translateY(calc(-1 * var(--far))) rotate(calc(-1 * var(--turn))) scale(1); } }
+.heart-shine { animation: heart-shine 0.8s calc(var(--pour) + 0.35s) ease-in-out both; }
+@keyframes heart-shine { from { transform: skewX(-18deg) translateX(0); } to { transform: skewX(-18deg) translateX(62px); } }
+@media (prefers-reduced-motion: reduce) { .heart-full .heart-body, .heart-bit, .heart-bubble, .heart-shine { animation: none; } }
 
 /* Account pop-up */
 .prompt::backdrop { background: rgb(28 29 59 / 0.6); }
@@ -195,7 +211,14 @@ main { overflow-x: clip; }
 
 /* Exploded view at the bottom of the landing page */
 .pop-stage { height: 540px; display: grid; place-items: center; perspective: 1500px; }
-.pop-paper { position: relative; width: 390px; height: 290px; margin-top: 190px; transform-style: preserve-3d; }
+.pop-paper { position: relative; width: 390px; height: 290px; margin-top: 190px; transform-style: preserve-3d; will-change: transform; }
+  .book-leaf .book-page { overflow: hidden; }
+  /* Light moves over the paper while it turns. Only opacity changes, which is cheap to draw. */
+  .book-shade, .book-cast { position: absolute; inset: 0; pointer-events: none; opacity: 0; animation: shade 0.85s linear both; }
+  .book-shade { border-radius: 0 14px 14px 0; background: linear-gradient(to right, rgb(28 29 59 / 0.42), rgb(28 29 59 / 0.06) 45%, rgb(28 29 59 / 0.28)); }
+  .book-shade-back { transform: scaleX(-1); }
+  .book-cast { border-radius: 14px; background: linear-gradient(to right, transparent 12%, rgb(28 29 59 / 0.3) 50%, transparent 88%); }
+  @keyframes shade { 45% { opacity: 1; } }
 @media (max-width: 640px) { .pop-stage { height: 540px; zoom: 0.72; } }
 
 /* Cylinder carousel */
@@ -235,7 +258,11 @@ main { overflow-x: clip; }
 @media print { .ticket { animation: none; filter: none; } .ticket-slot { display: none; } }
 
 /* Notebook: two pages side by side, and a leaf that turns over the spine. On phones the pages stack and just swap. */
-.book { position: relative; display: grid; perspective: 2200px; filter: drop-shadow(0 18px 16px rgb(28 29 59 / 0.28)); }
+.book { position: relative; display: grid; perspective: 2200px; border-radius: 14px; box-shadow: 0 18px 28px -4px rgb(28 29 59 / 0.32); }
+.book .marker { animation: none; }
+@keyframes page-in { from { opacity: 0; transform: translateX(18px); } }
+@media (max-width: 899px) { .book-swap { animation: page-in 0.28s var(--ease-out); } }
+@media (prefers-reduced-motion: reduce) { .book-swap { animation: none; } }
 .book-page {
   display: flex; flex-direction: column; padding: 1.6rem 1.5rem; border: 2px solid var(--color-ink);
   background: repeating-linear-gradient(#0000 0 31px, rgb(188 214 242 / 0.4) 31px 32px), #fff;
