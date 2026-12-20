@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Clearer AI-written classes.** Only one answer choice may explain the shared mistake, and every student has to answer the question.
 - **Simpler login page.** The students peeking over the form are gone.
 - **Real numbers for the answer key check.** "How it works" shows how many AI questions the second check has looked at and thrown out on this site, once there are 10.
 - **Better printing.** The red corrections now show up on paper (they were missing), each student's work prints next to the coaching, and buttons and cut-off charts are gone.

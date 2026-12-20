@@ -46,9 +46,10 @@ export async function generateClass(input: { course: Course; unit: Unit; names: 
 
 Rules:
 - 2 or 3 students are "shared". They hold the same wrong belief, but say it in different words, so it takes reading to notice.
-- Exactly 1 student is "own". They answer the same question, but are wrong for a clearly different reason that nobody could mistake for the shared one. It's the kind of mistake real students make on this very question, with the same numbers and facts. It doesn't have to be one of the options, so never force one in.
+- Exactly 1 student is "own". They answer the same question, but are wrong for a clearly different reason that nobody could mistake for the shared one. It's the kind of mistake real students make on this very question, with the same numbers and facts. It doesn't have to be one of the options, so never force one in. Their last line must still answer the question that was asked.
 - Everyone else is "right". Their work has no errors at all.
 - Choose the misconception first. A shared student's wrong line must be the direct result of believing it.
+- Only one option may explain the shared students' wrong line. Read the other options before you write. If another one would explain that line just as well, pick a different misconception or question.
 - A mistake is never a typo, an arithmetic slip or a dropped symbol.
 - Ask ONE short question, the kind a teacher writes on the board. It has one clear, checkable answer that fits in 3 short lines.
 - Every line answers that question and makes sense as something a real student would hand in. Stay on the topic.
