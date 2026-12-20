@@ -1,0 +1,145 @@
+import Link from "next/link";
+import type { classResults } from "@/lib/classroom";
+import type { Result } from "@/lib/practice";
+import { badges, byUnit, feedbackHabits, growth, minutesOf, missedMisconceptions, streak, summary, timeText, trend, workOn } from "@/lib/report";
+import { classScoreOf } from "@/lib/score";
+import { AgainButton } from "./again-button";
+import { Attendance } from "./attendance";
+import { Badges } from "./badges";
+import { EmailReport } from "./email-report";
+import { PrintButton } from "./print-button";
+import { Bars, Missed, Stat } from "./report-bits";
+import { ThenAndNow } from "./then-and-now";
+import { TrendChart } from "./trend-chart";
+
+type ClassRows = Awaited<ReturnType<typeof classResults>>;
+type Props = {
+  name: string;
+  results: Result[];
+  classes?: ClassRows;
+  /** Mistakes the teacher has fixed since */
+  fixed?: number;
+  /** Set when the site can send email */
+  email?: { confirmed: boolean };
+  /** For the made-up report anyone can open: where its one button goes */
+  sample?: string;
+};
+
+const ROW = "flex min-h-14 items-center justify-between gap-4 rounded-xl border-2 border-ink px-4 py-2";
+const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
+
+/** Everything about one teacher's practice so far. */
+export function ScoreReport({ name, results, classes = [], fixed = 0, email, sample }: Props) {
+  const total = summary(results);
+  const units = byUnit(results);
+  const sessions = trend(results);
+  const change = growth(results);
+  const days = streak(results.map((r) => r.attempt.submittedAt!));
+  const habits = feedbackHabits(results);
+  const { split, first, strong } = workOn(units);
+  const weakest = results.find((r) => `${r.question.courseId}/${r.question.unitNumber}` === units[0].key)!.question;
+
+  return (
+    <>
+      <main>
+        <div className="under-nav dots bg-desk">
+          <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-8 py-10 sm:py-14">
+            <div>
+              <h1 className="text-4xl font-bold">{name.split(" ")[0]}&apos;s score report</h1>
+              {sample && <p className="max-w-lg pt-3 text-lg">This is a sample. {name.split(" ")[0]} is made up, but your report works the same way.</p>}
+              <p className="hidden pt-2 text-lg print:block">{name} · {new Date().toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" })}</p>
+              <dl className="tiles">
+                <Stat label="Average score" value={String(total.score)} />
+                <Stat label="Students helped" value={String(results.length)} />
+                <Stat label="Time practiced" value={timeText(minutesOf(results))} />
+                <Stat label="Streak" value={`${days} ${days === 1 ? "day" : "days"}`} />
+              </dl>
+            </div>
+            <div className="no-print flex flex-wrap items-center gap-3">
+              {sample ? <Link href={sample} className="btn text-lg">{sample === "/setup" ? "Practice now" : "Make your own"}</Link> : (
+                <>
+                  {units[0].value < 80 ? (
+                    <AgainButton courseId={weakest.courseId} unitNumber={weakest.unitNumber}>Practice my weakest unit</AgainButton>
+                  ) : (
+                    <Link href="/setup" className="btn">Practice now</Link>
+                  )}
+                  <Link href="/dashboard/grand" className="btn btn-quiet">Grand score report</Link>
+                  {email && <EmailReport confirmed={email.confirmed} />}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="wrap grid gap-x-14 gap-y-14 py-12 md:grid-cols-2">
+          {change && <ThenAndNow growth={change} />}
+          <section><h2 className="pb-5 text-2xl font-bold">{split ? "Work on these" : "Score by unit"}</h2><Bars rows={first} showCourse /></section>
+          <section><h2 className="pb-5 text-2xl font-bold">Misconceptions to review</h2><Missed rows={missedMisconceptions(results)} />{!sample && <p className="no-print flex flex-wrap gap-2.5 pt-4"><Link href="/weak-spots" className="link">Fix my mistakes</Link><Link href="/notebook" className="link">Open my notebook</Link><Link href="/worksheet" className="link">Make a worksheet</Link></p>}</section>
+          {strong.length > 0 && <section><h2 className="pb-5 text-2xl font-bold">Strongest</h2><Bars rows={strong} showCourse /></section>}
+          {sessions.length > 1 && (
+            <section className="min-w-0 print:col-span-2"><h2 className="pb-3 text-2xl font-bold">Score per session</h2><TrendChart points={sessions.slice(-20).map((s) => ({ ...s, label: day(s.date) }))} /></section>
+          )}
+          <section className="min-w-0 print:col-span-2">
+            <h2 className="pb-4 text-2xl font-bold">Attendance</h2>
+            <Attendance dates={[...results.map((r) => r.attempt.submittedAt!), ...classes.map((c) => c.createdAt)]} />
+          </section>
+          {habits && (
+            <section>
+              <h2 className="text-2xl font-bold">How you give feedback</h2>
+              <ul className="space-y-4 pt-4">
+                {habits.rows.map((g) => (
+                  <li key={g.key}>
+                    <span className="flex items-baseline justify-between gap-4"><span>{g.label}</span><b>{g.value}%</b></span>
+                    <div className="mt-1.5 h-3 rounded-r bg-[#e4e9fb]"><div className="h-full rounded-r bg-[#3346d3]" style={{ width: `${Math.max(g.value, 1)}%` }} /></div>
+                  </li>
+                ))}
+              </ul>
+              {habits.tip && <p className="mt-5 rounded-xl bg-mark px-4 py-3"><b>Try this next:</b> {habits.tip}</p>}
+            </section>
+          )}
+          <section className="no-print md:col-span-2">
+            <h2 className="pb-4 text-2xl font-bold">Badges</h2>
+            <Badges list={badges(results, days, classes, fixed)} />
+          </section>
+          {classes.length > 0 && <section className="md:col-span-2"><Classes rows={classes} /></section>}
+          <section className="md:col-span-2">
+            <div className="flex flex-wrap items-end justify-between gap-3 pb-4">
+              <div><h2 className="text-2xl font-bold">Practice log</h2><p className="pt-1 text-soft">Each student counts for up to 10 minutes.</p></div>
+              <span className="no-print"><PrintButton className="btn btn-quiet" /></span>
+            </div>
+            <ul>
+              {[...sessions].reverse().map((s, i) => (
+                <li key={s.id} className={`pb-3 ${i >= 10 ? "hidden print:block" : ""}`}>
+                  {sample ? <div className={ROW}><Session s={s} /></div> : <Link href={`/report/${s.id}`} className={`${ROW} hover:bg-mark`}><Session s={s} /></Link>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </main>
+    </>
+  );
+}
+
+function Session({ s }: { s: ReturnType<typeof trend>[number] }) {
+  return (
+    <>
+      <span><b>{s.course}</b><span className="block text-base text-soft">{day(s.date)} · {s.count} {s.count === 1 ? "student" : "students"} · {timeText(s.minutes)}</span></span><b>{s.score}</b>
+    </>
+  );
+}
+
+export function Classes({ rows }: { rows: ClassRows }) {
+  return (
+    <>
+      <h2 className="pb-3 text-2xl font-bold">Whole classes</h2>
+      <ul>
+        {rows.slice(0, 6).map((r) => (
+          <li key={r.id} className="flex min-h-14 items-center justify-between gap-4 border-b-2 border-line py-3">
+            <span><b>{r.prompt}</b><span className="block text-base text-soft">{r.context} · {r.sorted} of 5 students sorted</span></span>
+            <b>{classScoreOf(r)}</b>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

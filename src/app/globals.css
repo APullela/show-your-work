@@ -22,8 +22,8 @@
 :root { color-scheme: light; }
 html { scroll-padding-top: 5rem; }
 body { background: #fff; color: var(--color-ink); font-size: 17px; line-height: 1.55; }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }
-p, li, dd { text-wrap: pretty; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap-style: balance; }
+p, li, dd { text-wrap-style: pretty; }
 /* A pencil for writing. Over anything clickable it turns into an eraser. */
 html {
   cursor: url(/cursors/pencil.png) 3 3, auto;

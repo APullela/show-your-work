@@ -142,6 +142,7 @@ export default async function Home() {
             </li>
           ))}
         </ol>
+        <p className="pt-9"><Link href="/sample-report" className="btn btn-quiet">See a sample score report</Link></p>
       </section>
 
       <section className="dots bg-[#ff9fb8]">

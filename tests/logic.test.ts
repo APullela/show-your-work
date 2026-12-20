@@ -14,6 +14,7 @@ import { crowd, dayAround, studentOfTheDay } from "../src/lib/today";
 import { overallEmail, sessionEmail } from "../src/lib/report-email";
 import type { Result } from "../src/lib/practice";
 import { askJordan } from "../src/lib/jordan";
+import { sampleResults } from "../src/lib/sample-report";
 import { isPolite } from "../src/lib/polite";
 import { deal, SUBJECTS } from "../src/lib/warm-up";
 import { outcomeOf } from "../src/lib/later";
@@ -167,6 +168,12 @@ test("time practiced is capped for each student", () => {
   assert.equal(of(0.1), 1);
   assert.equal(of(null), 0);
   assert.deepEqual([timeText(5), timeText(60), timeText(80)], ["5 min", "1 h", "1 h 20 min"]);
+});
+
+test("the sample report has a student for every entry and shows progress", () => {
+  const rows = sampleResults(new Date("2026-12-19T20:00:00Z"));
+  for (const r of rows) assert.ok(r.question?.id && r.attempt.submittedAt! <= new Date("2026-12-19T20:00:00Z"));
+  assert.ok(growth(rows)!.rows.every((g) => g.now > g.then));
 });
 
 test("a unit at 100 is never one to work on", () => {

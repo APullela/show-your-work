@@ -4,7 +4,7 @@ export function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt>{label}</dt>
-      <dd className="font-display text-4xl font-bold">{value}</dd>
+      <dd className={`font-display font-bold whitespace-nowrap ${value.length > 7 ? "text-3xl leading-tight" : "text-4xl"}`}>{value}</dd>
     </div>
   );
 }
