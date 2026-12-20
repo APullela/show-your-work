@@ -12,7 +12,7 @@ import type { ClassDraft } from "./class-key";
 import { courses, getCourse, getMisconceptions, unitName, type Course } from "./courses";
 import { getDb } from "./db";
 import { listNames } from "./names";
-import { courseHistory, goalsMet, isGuest, mostNeeded, Problem, tryToCreate } from "./practice";
+import { courseHistory, fiveOf, goalsMet, isGuest, mostNeeded, Problem, tryToCreate } from "./practice";
 import { classAttempt, classSet } from "./schema";
 import { classScoreOf } from "./score";
 import { MAX_RETRIES, type ClassResult, type PublicClass, type Retry } from "./types";
@@ -95,8 +95,10 @@ async function unseen(userId: string, courseId: string) {
 async function createClass(userId: string, course: Course, all: { prompt: string; unitNumber: number; misconception: string }[]) {
   const { past } = await courseHistory(userId, course.id);
   const unit = mostNeeded(course.units, (u) => missRate(past.filter((p) => p.unitNumber === u.number)));
-  const options = getMisconceptions(course.id, unit.number);
   const used = all.filter((s) => s.unitNumber === unit.number).map((s) => s.misconception);
+  const list = getMisconceptions(course.id, unit.number);
+  // One that no class in this unit has shared yet is always among the five.
+  const options = list && fiveOf(list, shuffle(list).find((o) => !used.includes(o)));
   const names = shuffle(NAMES).slice(0, 5);
   const draft = await generateClass({ course, unit, names, used, options, avoid: all.filter((s) => s.unitNumber === unit.number).slice(-5).map((s) => s.prompt), like: shuffle(starters.filter((s) => s.courseId !== course.id))[0], userId });
   if (!draft || !(await verifyClass(draft, course, userId))) return undefined;

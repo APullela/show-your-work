@@ -26,6 +26,7 @@ Most AI tutors give students answers. This flips it: the AI is the student, and 
 - **The answer key is checked.** AI writes each question with its key, then a second check solves it without seeing the key. If they don't agree, it's thrown out. [See how it works](https://wrong-on-purpose.vercel.app/how-it-works).
 - **Bring your own lesson.** Paste a question you're about to teach, and a made-up student gets it wrong before your class does.
 - **Take it to your real class.** Print the students you've helped as a "find the mistake" worksheet with an answer key.
+- **Look up the mistakes to expect.** [Search what students often get wrong](https://wrong-on-purpose.vercel.app/mistakes) in all 271 units before you teach one.
 - **Talk out loud.** Say your feedback into the microphone, and the student answers out loud.
 - **Teach a whole class.** Find which of five students share one wrong idea.
 - **One student a day.** Every teacher gets the same one, then sees [what everyone picked](https://wrong-on-purpose.vercel.app/today).

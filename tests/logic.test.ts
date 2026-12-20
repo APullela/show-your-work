@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { isAdmin, mayUse } from "../src/lib/access";
 import { level, missRate, pick, weightOf, type Candidate, type Past } from "../src/lib/adaptive";
-import { courses, getCourse, getUnit } from "../src/lib/courses";
+import { courses, getCourse, getMisconceptions, getUnit } from "../src/lib/courses";
 import { plain } from "../src/lib/plain";
 import { quickCoach, quickReply } from "../src/lib/quick-coach";
 import { recheck } from "../src/lib/recheck";
@@ -61,6 +61,7 @@ test("every course has starter questions in units that exist", () => {
   for (const c of courses) assert.ok(seeds.filter((q) => q.courseId === c.id).length >= 5, c.id);
   for (const q of seeds) assert.ok(getUnit(getCourse(q.courseId)!, q.unitNumber), q.id);
   assert.equal(new Set(seeds.map((q) => q.id)).size, seeds.length);
+  for (const c of courses) for (const u of c.units) assert.ok(new Set(getMisconceptions(c.id, u.number)).size >= 5, `${c.id} ${u.number}`);
 });
 
 test("every starter question has a usable answer key", () => {

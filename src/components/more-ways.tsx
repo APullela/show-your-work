@@ -25,7 +25,7 @@ function Typed() {
   );
 }
 
-const CARDS: { href: string; title: string; text: string; color: string; picture: React.ReactNode; wide?: boolean }[] = [
+const CARDS: { href: string; title: string; text: string; color: string; picture: React.ReactNode; wide?: boolean; full?: boolean }[] = [
   { href: "/my-lesson", title: "Bring your own lesson", text: "Paste a question you're about to teach. A made-up student gets it wrong before your class does.", color: "#8ec5ff", wide: true, picture: <Typed /> },
   {
     href: "/setup", title: "Say it out loud", text: "Talk to the student, and they talk back.", color: "#ff9fb8",
@@ -57,16 +57,26 @@ const CARDS: { href: string; title: string; text: string; color: string; picture
       </div>
     ),
   },
+  {
+    href: "/mistakes", title: "Look up the mistakes to expect", text: "Teaching a unit soon? Search what students often get wrong in every unit of all 42 courses.", color: "#c0aaff", full: true,
+    picture: (
+      <div className="flex w-full max-w-2xl flex-wrap justify-center gap-2.5">
+        {["Thinks heavy objects always sink", "Confuses weather with climate", "Treats correlation as proof of cause", "Multiplies matrices entry by entry", "Trusts an unreliable narrator's account as fact"].map((m, i) => (
+          <span key={m} className={`rounded-full border-2 border-ink bg-white px-4 py-1.5 font-bold transition-transform duration-300 ${i % 2 ? "group-hover:rotate-2" : "group-hover:-rotate-2"} ${i > 2 ? "max-sm:hidden" : ""}`}>{m}</span>
+        ))}
+      </div>
+    ),
+  },
 ];
 
-/** Four more things to try, each with a small picture of itself. */
+/** Five more things to try, each with a small picture of itself. */
 export function MoreWays() {
   return (
     <ul className="grid gap-5 pt-10 md:grid-cols-5">
       {CARDS.map((c) => (
-        <li key={c.title} className={c.wide ? "md:col-span-3" : "md:col-span-2"}>
+        <li key={c.title} className={c.full ? "md:col-span-5" : c.wide ? "md:col-span-3" : "md:col-span-2"}>
           <Link href={c.href} className="group flex h-full flex-col gap-6 rounded-3xl border-2 border-ink lift p-6 sm:p-7" style={{ background: c.color }}>
-            <span className="flex h-40 items-center justify-center" aria-hidden>{c.picture}</span>
+            <span className={`flex items-center justify-center ${c.full ? "min-h-24" : "h-40"}`} aria-hidden>{c.picture}</span>
             <span><b className="block font-display text-2xl">{c.title}</b><span className="block pt-1 text-lg leading-snug">{c.text}</span></span>
           </Link>
         </li>

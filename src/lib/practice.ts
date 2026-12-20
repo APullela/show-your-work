@@ -206,6 +206,9 @@ export function mostNeeded<T>(items: T[], need: (item: T) => number) {
 const withPlant = (list: string[] | undefined, plant?: { misconception: string; options: string[] }) =>
   plant && !list?.includes(plant.misconception) ? plant.options : list;
 
+/** Five options for one question, always with the planted one among them. */
+export const fiveOf = (list: string[], must?: string) => [...(must ? [must] : []), ...shuffle(list.filter((o) => o !== must))].slice(0, 5);
+
 /** Write a new question aimed at this teacher's weak spots. Saved only if the second check agrees. */
 export async function createQuestion(userId: string | null, course: Course, unitNumber: number | null, past: Past[], plant?: { misconception: string; options: string[] }) {
   if (userId && (await isGuest(userId))) return undefined;
@@ -221,7 +224,7 @@ export async function createQuestion(userId: string | null, course: Course, unit
   const difficulty = Math.min(plant ? 3 : 4, Math.round(level(inUnit)));
   const personality = oneOf(PERSONALITIES);
 
-  const draft = await generate({ course, unit, difficulty, personality, target, options, userId });
+  const draft = await generate({ course, unit, difficulty, personality, target, options: options && fiveOf(options, target), userId });
   if (!draft || (plant && draft.misconception !== plant.misconception) || !(await verify(draft, course, userId))) return undefined;
   const [saved] = await (await getDb())
     .insert(question)

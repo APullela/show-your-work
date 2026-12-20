@@ -57,7 +57,7 @@ Rules:
 - For world language courses, students write in the target language and everything else is in English.
 - For art, music and capstone courses, students write a short analysis or explanation.
 - Write original material. Do not reproduce College Board questions.
-- No student hints that something is wrong.
+- Every student believes their own work is right and reaches an answer. Nobody writes "by mistake", "I forgot" or anything else that hints at an error.
 
 This is an example of the quality to aim for, from another topic. Don't copy its question or sentences:
 ${example(input.like)}

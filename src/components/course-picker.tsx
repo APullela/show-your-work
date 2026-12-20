@@ -1,5 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { post } from "@/lib/client";
@@ -59,7 +60,10 @@ export function CoursePicker({ courses, today }: { courses: Course[]; today: Rea
         </motion.div>
       ) : (
         <motion.div key="unit" className="mx-auto max-w-3xl rounded-3xl border-2 border-ink bg-white px-4 pt-4 shadow-[6px_6px_0_var(--color-ink)] sm:px-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
-          <button className="link py-2" onClick={() => setCourse(null)}>Change course</button>
+          <div className="flex flex-wrap justify-between gap-x-6">
+            <button className="link py-2" onClick={() => setCourse(null)}>Change course</button>
+            <Link href={`/mistakes?course=${course.id}`} className="link py-2">Mistakes to expect</Link>
+          </div>
           <motion.div initial={{ scale: 0.94, y: 14 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="my-4 flex items-center justify-between gap-6 rounded-2xl p-6" style={{ background: CATEGORY_COLOR[course.category] }}>
             <h1 className="text-4xl font-bold">{course.name}</h1>
             <span className="font-display text-6xl leading-none font-extrabold whitespace-nowrap max-sm:hidden" aria-hidden>{COURSE_SIGN[course.id]}</span>
