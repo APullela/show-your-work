@@ -108,7 +108,7 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
     const missed = cards.slice(0, answers.length).filter((_, i) => !answers[i]);
     return (
       <div className="relative">
-        {right > 2 && <Confetti />}
+        {(timed ? right > 2 : right >= cards.length * 0.7) && <Confetti />}
         <h1 className="text-4xl font-bold sm:text-5xl">{right ? `You got ${right}${timed ? " in a minute" : ` of ${cards.length}`}` : "That's a tough start"}</h1>
         <p className="pt-3 text-lg" aria-live="polite">{!timed ? "No rush, no pressure." : best.beaten ? "That's your new best!" : best.score > right ? `Your best is ${best.score}.` : `You saw ${answers.length} ${answers.length === 1 ? "student" : "students"}.`}</p>
         <div className="flex flex-wrap gap-4 pt-7"><button className="btn" onClick={() => setPhase("start")}>Go again</button><Link href="/today" className="btn btn-quiet">Help a student</Link></div>
@@ -118,9 +118,10 @@ export function WarmUp({ subjects }: { subjects: string[] }) {
             <ul className="divide-y-2 divide-line pt-3">
               {missed.map((c) => (
                 <li key={c.id} className="py-4">
-                  <p className="text-soft">{c.course}</p>
+                  <p className="text-soft">{c.name} · {c.course}</p>
+                  <p className="whitespace-pre-line">{c.prompt}</p>
                   <p className={`pt-1 ${c.isCode ? "hand-code text-xl" : "hand-neat text-xl"}`}>{c.line}</p>
-                  <p className="pt-1"><b>{c.answer}</b></p>
+                  <p className="mt-2 w-fit rounded-lg bg-mark px-3 py-1"><b>{c.answer}</b></p>
                 </li>
               ))}
             </ul>
