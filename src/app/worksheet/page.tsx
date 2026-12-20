@@ -24,7 +24,7 @@ export default async function Worksheet() {
           <h1 className="text-4xl font-bold sm:text-5xl">Make a worksheet</h1>
           <p className="max-w-2xl pt-4 text-lg">Print work from students you&apos;ve helped and let your real class find the mistakes. The answer key prints on its own page.</p>
         </div>
-        {students.length ? <WorksheetMaker students={students} /> : <div className="pt-8"><p className="pb-5 text-lg">Help a student first, and they&apos;ll show up here.</p><Link href="/setup" className="btn">Start practicing</Link></div>}
+        {students.length ? <WorksheetMaker students={students} /> : <div className="pop-card mt-8 max-w-xl bg-white"><h2 className="text-2xl font-bold">No students yet</h2><p className="pt-2 pb-5">Help a student first, and they&apos;ll show up here.</p><Link href="/setup" className="btn">Start practicing</Link></div>}
       </div>
     </main>
   );

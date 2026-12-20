@@ -89,6 +89,10 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
     border: 2px solid #8586a4; transition: border-color 0.15s;
   }
   .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 4px var(--color-mark); }
+  select.field {
+    appearance: none; padding-right: 2.75rem; text-overflow: ellipsis;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1d3b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 1.1rem;
+  }
   .field::placeholder { color: #6b6c8c; }
 
   /* A ruled sheet of student work */

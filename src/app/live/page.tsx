@@ -10,7 +10,7 @@ export default async function Live() {
   const teacher = await getTeacher();
   return (
     <main className="under-nav dots grow bg-[#7fdfae]">
-      <div className="wrap max-w-5xl py-10 sm:py-14">
+      <div className="wrap py-10 sm:py-14">
         {teacher && <ModeSwitch mode="live" />}
         <h1 className="text-4xl font-bold sm:text-5xl">Live round</h1>
         <p className="max-w-2xl pt-4 pb-9 text-lg">For a staff meeting, a training day or a room full of friends. One student goes on the big screen, and everyone finds the mistake on their phone.</p>

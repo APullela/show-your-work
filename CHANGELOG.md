@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Tidier pages.** The practice tabs stay put when you switch pages, dropdown arrows have room, and an empty notebook or worksheet tells you what to do first.
 - **Class page fits a laptop.** The question box sits beside the students and stays in view while you scroll.
 - **Sample score report.** Anyone can see what a report looks like after a few weeks, without an account. Riley, the teacher in it, is made up.
 - **Clearer AI-written classes.** Only one answer choice may explain the shared mistake, and every student has to answer the question.
