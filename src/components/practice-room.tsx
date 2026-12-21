@@ -313,7 +313,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
                     <button type="button" className="link ml-1" disabled={busy} onClick={() => { setMisconception(""); go(line === null ? "line" : "name"); }}>Change</button>
                   </p>
                   <label htmlFor="feedback"><h1 className="pt-2 text-3xl font-bold">What would you say to {name}?</h1></label>
-                  <textarea id="feedback" autoFocus value={feedback} onChange={(e) => setFeedback(e.target.value)} disabled={busy} rows={5} maxLength={1500} placeholder="Help them find it without giving it away" className="field mt-5 resize-y text-lg" />
+                  <textarea id="feedback" autoFocus value={feedback} onChange={(e) => setFeedback(e.target.value)} disabled={busy} rows={5} maxLength={1500} placeholder="Help them find it without giving it away" className="field ruled mt-5 resize-y text-lg" />
                   <div className="flex flex-wrap gap-3 pt-3">
                     <MicButton value={feedback} disabled={busy} onChange={(text) => { setFeedback(text); setSpoken(true); }} />
                     <BusyButton busy={busy} disabled={feedback.trim().length < 5} className="grow text-lg">Send to {name}</BusyButton>

@@ -161,6 +161,21 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .skeleton { border-radius: 6px; background: #e6e7f0; animation: breathe 1.4s ease-in-out infinite; }
 }
 
+/* Feedback is written on a sheet of notebook paper: blue rules under the lines, a red margin, and three binder holes that stay put while the text scrolls. */
+.ruled {
+  --rule: 2rem;
+  padding: 0.25rem 1rem 0.5rem 3.1rem; line-height: var(--rule);
+  background-color: #fff;
+  background-image:
+    radial-gradient(circle at 1.05rem 50%, #d3d5e2 0 4.5px, #b9bbcd 5.5px, transparent 6.5px),
+    linear-gradient(90deg, transparent 2.2rem, #f2a3b3 2.2rem calc(2.2rem + 2px), transparent calc(2.2rem + 2px)),
+    repeating-linear-gradient(transparent 0 calc(var(--rule) - 1.5px), #bcd6f2 calc(var(--rule) - 1.5px) var(--rule));
+  background-size: 100% 33.4%, auto, auto;
+  background-repeat: repeat-y, no-repeat, repeat;
+  background-position: 0 0, 0 0, 0 calc(0.25rem - 7px);
+  background-attachment: scroll, local, local;
+}
+
 /* The "Aa" button on a student's paper swaps the handwriting for clear print, everywhere. Outside the layer, or the fonts' own classes win. */
 html[data-print] { --font-quick: var(--font-body); --font-neat: var(--font-body); }
 
