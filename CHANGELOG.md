@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A thank-you note.** The credits page has a handwritten thank-you note on a sticky note by the PDF button.
 - **A filled score chart.** The score per session chart has a soft blue fill under the line, so the trend is easier to read.
 - **A score dial.** The top of the score report has a dial, and its needle swings up to your average score when the page opens.
 - **Drawings for how it picks.** The three cards about choosing your next student each have a small drawing: a missed card coming back around, steps getting taller, and a checked paper.

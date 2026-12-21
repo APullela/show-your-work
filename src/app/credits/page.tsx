@@ -85,12 +85,18 @@ export default function Credits() {
     <>
       <main>
         <div className="under-nav dots bg-desk"><Paper />
-          <div className="wrap flex flex-wrap items-end justify-between gap-x-14 gap-y-6 py-10 sm:py-14 print:py-6">
+          <div className="wrap flex flex-wrap items-end justify-between gap-x-8 gap-y-6 py-10 sm:py-14 print:py-6">
             <div>
               <h1 className="text-5xl font-bold">Credits</h1>
               <p className="max-w-[50ch] pt-3 text-lg">The people, companies and open-source projects behind {NAME}. Thank you to all of them.</p>
             </div>
-            <a href="/show-your-work-credits.pdf" download className="btn glow no-print">Download as PDF</a>
+            <div className="no-print flex items-end gap-6">
+              <p aria-hidden className="hidden rotate-3 rounded-sm bg-[#fff6b8] px-4 pt-3 pb-3 shadow-[-4px_8px_14px_-6px_rgb(28_29_59/0.35)] lg:block">
+                <span className="hand-quick block text-2xl text-pen">Thank you!</span>
+                <svg viewBox="0 0 120 28" width="96" height="22" className="overflow-visible"><path pathLength={1} className="draw-on" d="M4 18c18-10 30 8 48-2s28-12 40-2 20 4 24-6" fill="none" stroke="#d6283b" strokeWidth="3" strokeLinecap="round" /></svg>
+              </p>
+              <a href="/show-your-work-credits.pdf" download className="btn glow">Download as PDF</a>
+            </div>
           </div>
         </div>
         <div className="dots bg-mark print:bg-white print:bg-none"><Paper scene="school" /><div className="wrap space-y-5 py-10 print:space-y-7 print:py-7">
