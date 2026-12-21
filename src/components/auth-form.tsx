@@ -36,7 +36,7 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
 
   if (step !== "form") {
     return (
-      <div className="pop-card w-full max-w-md bg-white sm:p-9">
+      <Clipboard className="sm:p-9">
         {step === "reset" ? <ResetPassword onDone={() => { remember(); leave(); }} onBack={() => setStep("form")} /> : (
           <>
             <h1 className="text-3xl font-bold">Check your email</h1>
@@ -45,13 +45,13 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
             <p className="pt-5 text-center"><button className="link" onClick={leave}>Do this later</button></p>
           </>
         )}
-      </div>
+      </Clipboard>
     );
   }
 
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-7">
-    <div className="pop-card w-full max-w-md bg-white sm:p-9 short:py-6!">
+    <Clipboard className="sm:p-9 short:py-6!">
       <h1 className="text-3xl font-bold">{saving ? "Get your score report" : signup ? "Create your free account" : "Welcome back"}</h1>
       <p className="pt-2 text-soft">{saving && signup ? "It's free, and your practice so far comes with you." : signup ? "Get a score report after every session. Only you and the person who runs this site can see it, unless you share it." : "Log in to pick up where you left off."}</p>
       <form
@@ -89,7 +89,7 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
         {signup ? "Already have an account? " : "New here? "}
         <button className="link" onClick={() => { setMode(signup ? "login" : "signup"); setError(""); }}>{signup ? "Log in" : "Create an account"}</button>
       </p>
-    </div>
+    </Clipboard>
       {!saving && (
         <div className="flex w-full max-w-md flex-col items-center lg:max-w-xs">
         <HomeworkPeek />
@@ -103,6 +103,23 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
         </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** The login form is the sign-in sheet on a clipboard, like the one at a school's front office. */
+function Clipboard({ className = "", children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <div className="clipboard w-full max-w-md">
+      <svg className="clipboard-clip" viewBox="0 0 150 56" aria-hidden>
+        <defs><linearGradient id="clip-metal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#f2f3f8" /><stop offset="0.55" stopColor="#c3c6d4" /><stop offset="1" stopColor="#9a9fb3" /></linearGradient></defs>
+        <path d="M47 23C47 5 103 5 103 23" fill="none" stroke="#1c1d3b" strokeWidth="9" strokeLinecap="round" />
+        <path d="M47 23C47 5 103 5 103 23" fill="none" stroke="#c3c6d4" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M15 22h120a7 7 0 0 1 6.7 9.1l-4.4 14.3a7 7 0 0 1-6.7 4.9H19.4a7 7 0 0 1-6.7-4.9L8.3 31.1A7 7 0 0 1 15 22Z" fill="url(#clip-metal)" stroke="#1c1d3b" strokeWidth="2.5" strokeLinejoin="round" />
+        <rect x="61" y="30" width="28" height="10" rx="5" fill="#1c1d3b" />
+        <path d="M21 28.5h30" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+      </svg>
+      <div className={`clipboard-paper ${className}`}>{children}</div>
     </div>
   );
 }

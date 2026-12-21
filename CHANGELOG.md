@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A sign-in clipboard.** The login and sign-up form is a sheet on a clipboard, like the sign-in sheet at a school's front office.
 - **Easier credits.** The React Bits Pro credit is now grouped by where each touch lives, instead of one long sentence. The credits PDF matches.
 - **File folders.** Each course on the practice page is a file folder with its tab on the left, middle or right, and a worksheet slides up out of it when you point at it.
 - **A bulletin board.** Your badges hang on a classroom bulletin board, with a scalloped border, cut-out letters and a push pin in each one you've earned. The ones still to earn are empty spots.
