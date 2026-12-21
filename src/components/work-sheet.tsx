@@ -72,7 +72,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
       </ol>
       {result && result.wrongLine === null && <p className="wipe pt-4 text-lg font-bold text-right">No mistake here. This work is correct.</p>}
       {stamp && (
-        <span aria-hidden className={`stamp pointer-events-none absolute right-5 bottom-3 z-10 font-display text-xl sm:text-3xl font-bold tracking-wider uppercase ${stamp.good ? "text-pen" : "text-[#3346d3]"}`}>
+        <span aria-hidden className={`stamp pointer-events-none relative z-10 mt-4 ml-auto block w-fit sm:absolute sm:right-5 sm:bottom-3 sm:mt-0 font-display text-xl sm:text-3xl font-bold tracking-wider uppercase ${stamp.good ? "text-pen" : "text-[#3346d3]"}`}>
           <span className="block rounded-xl border-[3px] border-current p-[3px]"><span className="block rounded-lg border-2 border-current px-4 py-1">{stamp.text}</span></span>
         </span>
       )}
