@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **The right paper.** Students hand in work on the paper their subject uses. Math and physics come on graph paper, the other sciences on green engineering paper, and everything else on lined notebook paper. Jordan's calculus on the front page is on graph paper too.
 - **A real clock.** The clock on the school in the scenery at the bottom of the pages shows the real time where you are.
 - **Solid gray buttons.** A button you can't press yet is solid pencil gray now. Before, it was see-through, so clouds and shapes behind it showed through.
 - **A grade book.** The practice log on your score report is a page from a teacher's grade book, with green rules and a red line before the scores. Each score is written in pen: green when it's strong, blue in the middle, red when it's worth another look.

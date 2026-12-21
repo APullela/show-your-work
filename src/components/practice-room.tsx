@@ -401,7 +401,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
                 </div>
               )}
             </div>
-            {coaching && chat.length > 0 && !clean && <WeekLater key={`${question.attemptId}-${outcomeOf(coaching, chat)}`} attemptId={question.attemptId} name={name} personality={question.personality} isCode={question.isCode} />}
+            {coaching && chat.length > 0 && !clean && <WeekLater key={`${question.attemptId}-${outcomeOf(coaching, chat)}`} attemptId={question.attemptId} name={name} personality={question.personality} isCode={question.isCode} paper={question.paper} />}
             <button className="btn w-full text-lg lg:hidden" onClick={next}>{onward}</button>
           </motion.div>
         )}

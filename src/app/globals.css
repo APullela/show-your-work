@@ -346,6 +346,19 @@ main { overflow-x: clip; }
 .crayon[aria-pressed="true"] { translate: 0 -6px; filter: drop-shadow(-3px 5px 0 var(--color-ink)); }
 @media (hover: hover) { .crayon:hover:not([aria-pressed="true"]) { translate: 0 -2px; } }
 @media (prefers-reduced-motion: reduce) { .crayon { transition: none; } }
+/* Students hand in work on the paper their subject uses: graph paper for math and physics, green engineering paper for the other sciences, and lined notebook paper for everything else */
+.sheet[data-paper="graph"] {
+  background-image: linear-gradient(rgb(51 70 211 / 0.1) 1px, transparent 1px), linear-gradient(90deg, rgb(51 70 211 / 0.1) 1px, transparent 1px);
+  background-size: 1.1rem 1.1rem; background-position: -1px -1px;
+}
+.sheet[data-paper="graph"]::before { display: none; }
+.sheet[data-paper="lab"] {
+  background-color: #f1f8ea;
+  background-image: linear-gradient(rgb(19 122 69 / 0.13) 1px, transparent 1px), linear-gradient(90deg, rgb(19 122 69 / 0.13) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem; background-position: -1px -1px;
+}
+.sheet[data-paper="lab"]::before { background: rgb(19 122 69 / 0.4); }
+.sheet[data-paper] > ol > li { border-bottom-color: transparent; }
 /* The practice log is a page from a teacher's grade book: pale green paper, green rules, a red double rule before the scores, and each score written in pen */
 .gradebook { --rule: #a9d3b3; --cols: 6rem minmax(0, 1fr) 7rem 6rem 6rem; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 0.9rem; background: #f7fbf1; }
 @media (max-width: 639px) { .gradebook { --cols: 4.9rem minmax(0, 1fr) 4.4rem; } }

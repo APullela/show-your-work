@@ -13,6 +13,15 @@ export const CATEGORY_COLOR: Record<string, string> = {
   "World Languages and Cultures": "#c0aaff",
 };
 
+/** The paper a student hands in: graph paper for math and physics, green engineering paper for the other sciences, and lined notebook paper (undefined) for the rest. */
+export type PaperKind = "graph" | "lab";
+export function paperFor(courseId: string): PaperKind | undefined {
+  if (courseId.includes("computer-science")) return undefined;
+  if (/math|algebra|calculus|statistics|physics/.test(courseId)) return "graph";
+  if (/science|biology|chemistry/.test(courseId)) return "lab";
+  return undefined;
+}
+
 /** The landscape that goes behind each kind of course. */
 export const sceneFor = (category: string): Scene => ({
   "AP Capstone": "career", "AP Career Kickstart": "career", Arts: "arts", English: "english", "History and Social Sciences": "history",

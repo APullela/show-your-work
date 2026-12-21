@@ -28,7 +28,7 @@ export function Calendar({ running, done }: { running: boolean; done: boolean })
 }
 
 /** Meets the student again with a new question on the same idea. It shows whether the feedback lasted, and never changes the score. */
-export function WeekLater({ attemptId, name, personality, isCode }: { attemptId: string; name: string; personality: Personality; isCode: boolean }) {
+export function WeekLater({ attemptId, name, personality, isCode, paper }: { attemptId: string; name: string; personality: Personality; isCode: boolean; paper?: "graph" | "lab" }) {
   const [busy, setBusy] = useState(false);
   const [later, setLater] = useState<Later | null>(null);
   const [error, setError] = useState("");
@@ -52,7 +52,7 @@ export function WeekLater({ attemptId, name, personality, isCode }: { attemptId:
       )}
       {open ? (
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="pt-4">
-          <WorkSheet studentName={name} personality={personality} prompt={later.prompt} lines={later.lines} isCode={isCode} mood={stuck ? "happy" : "neutral"} result={{ wrongLine: later.wrongLine, correction: later.correction }} />
+          <WorkSheet studentName={name} personality={personality} prompt={later.prompt} lines={later.lines} isCode={isCode} paper={paper} mood={stuck ? "happy" : "neutral"} result={{ wrongLine: later.wrongLine, correction: later.correction }} />
         </motion.div>
       ) : later ? null : (
         <button className="btn btn-quiet mt-4 w-full" disabled={busy} aria-busy={busy} onClick={async () => {

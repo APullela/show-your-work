@@ -15,6 +15,7 @@ import { crowd, DAY, DAY_ZONE, dayAround, dayOf, studentOfTheDay } from "./today
 import { outcomeOf } from "./later";
 import { mistakes, shuffle } from "./weak-spots";
 import seeds from "../../data/seed-questions.json";
+import { paperFor } from "./looks";
 
 export class Problem extends Error {
   constructor(
@@ -267,6 +268,7 @@ function toPublic(row: typeof attempt.$inferSelect, q: QuestionRow, total: numbe
     lines: q.lines,
     options: [...q.options].sort(),
     isCode: q.courseId.includes("computer-science"),
+    paper: paperFor(q.courseId),
     canRead: !q.courseId.includes("computer-science") && course.category !== "World Languages and Cultures",
     note: row.note,
   };

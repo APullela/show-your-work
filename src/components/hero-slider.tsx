@@ -13,7 +13,8 @@ const OPEN = 12;
 
 function Paper({ marked, answer = false }: { marked: boolean; answer?: boolean }) {
   return (
-    <div className={`sheet h-full ${marked ? "" : "shadow-none"}`}>
+    // Jordan does calculus, so the work is on graph paper
+    <div className={`sheet h-full ${marked ? "" : "shadow-none"}`} data-paper="graph">
       <div className="flex items-center gap-3 pb-3">
         <Avatar name="Jordan" size={44} />
         <p className="leading-tight"><b>Jordan</b><br /><span className="text-soft">{mathText("Find dy/dx if y = (3x² + 1)⁵")}</span></p>

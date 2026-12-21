@@ -30,6 +30,8 @@ type Props = {
   keys?: boolean;
   /** A gold star stuck on the corner, for feedback that met every goal */
   star?: boolean;
+  /** Graph paper for math and physics, engineering paper for the other sciences, lined paper for the rest */
+  paper?: "graph" | "lab";
 };
 
 /** Keys pressed while typing in a box belong to the box. */
@@ -39,7 +41,7 @@ const handFor = (personality: Personality, isCode: boolean) =>
   isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
 
 /** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
-export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false, note, keys = false, star = false }: Props) {
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false, note, keys = false, star = false, paper }: Props) {
   const { reading, button } = useReadAloud(studentName, lines);
   const [down, setDown] = useState<number | null>(null);
   useEffect(() => {
@@ -61,7 +63,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
     };
   }, [keys, onSelect, lines.length]);
   return (
-    <article className="sheet" aria-label={`${studentName}'s work`}>
+    <article className="sheet" data-paper={paper} aria-label={`${studentName}'s work`}>
       {star && <GoldStar />}
       <header className="flex items-start gap-3 pb-4 max-sm:flex-wrap max-sm:items-center">
         <Avatar name={studentName} mood={mood} />
