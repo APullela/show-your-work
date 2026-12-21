@@ -375,6 +375,10 @@ main { overflow-x: clip; }
 }
 .clothespin::after { content: ""; position: absolute; top: 0.42rem; left: -0.12rem; right: -0.12rem; height: 0.22rem; border-radius: 1px; background: #9aa0b8; box-shadow: inset 0 0 0 1px #5d6380; }
 @media (prefers-reduced-motion: reduce) { .hang-card { transition: none; } }
+/* Made-up students blink now and then. Only faces 44px and up do it, so a page full of small faces stays still. */
+.blink { transform-box: fill-box; transform-origin: center; animation: blink var(--every, 6s) var(--wait, 0s) infinite; }
+@keyframes blink { 0%, 95%, 100% { scale: 1 1; } 97.5% { scale: 1 0.12; } }
+@media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
 /* The practice log is a page from a teacher's grade book: pale green paper, green rules, a red double rule before the scores, and each score written in pen */
 .gradebook { --rule: #a9d3b3; --cols: 6rem minmax(0, 1fr) 7rem 6rem 6rem; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 0.9rem; background: #f7fbf1; }
 @media (max-width: 639px) { .gradebook { --cols: 4.9rem minmax(0, 1fr) 4.4rem; } }

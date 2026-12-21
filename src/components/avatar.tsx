@@ -46,7 +46,8 @@ export function Avatar({ name, mood = "neutral", size = 56, photo = false }: { n
           <circle cx="21" cy="20" r="7" /><circle cx="32" cy="15" r="8" /><circle cx="43" cy="20" r="7" />
         </g>
       )}
-      <g fill="#1c1d3b"><circle cx="26" cy="32" r="1.9" /><circle cx="38" cy="32" r="1.9" /></g>
+      {/* The bigger faces blink now and then, each on its own beat */}
+      <g fill="#1c1d3b" className={size >= 44 ? "blink" : undefined} style={size >= 44 ? { "--every": `${5 + (hash % 4)}s`, "--wait": `${(hash % 9) * 0.7}s` } as React.CSSProperties : undefined}><circle cx="26" cy="32" r="1.9" /><circle cx="38" cy="32" r="1.9" /></g>
       {mood === "confused" && <path d="M23 26l6 2M41 25l-6 1" stroke="#1c1d3b" strokeWidth="1.8" strokeLinecap="round" />}
       <path d={mouth} fill="none" stroke="#1c1d3b" strokeWidth="2.2" strokeLinecap="round" />
     </svg>

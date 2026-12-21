@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Blinking students.** The made-up students blink now and then, each on their own beat. Only the bigger faces do it, so pages full of small faces stay still. It's off when your device asks for less motion.
 - **A clothesline.** On the One student a day page, the week's students hang from a classroom clothesline with wooden clothespins. Each card tips a little and swings when you point at it.
 - **Exam weights.** When you pick a unit in an AP course, each unit shows its share of the AP exam, like "8-11% of the exam", so you can see which ones count most.
 - **Index cards.** Each unit on the Mistakes to expect page is an index card, with a stripe in the subject's color, a red line under the title and a blue line under each mistake.
