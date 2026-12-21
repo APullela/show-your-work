@@ -79,9 +79,12 @@ export function MistakeFinder({ courses, first, record, signedIn }: { courses: C
                 {mistakes.map((m) => {
                   const r = record[`${c.id} ${m}`];
                   return (
-                    <li key={m} className="py-3 leading-snug">
+                    <li key={m} className="flex gap-3 py-3 leading-snug">
+                      <svg aria-hidden viewBox="0 0 16 16" className="mt-1 size-4 shrink-0 text-pen" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M3.2 3.6c3.4 2.6 6.4 5.6 9.4 9" /><path d="M12.4 3c-3 3-6.2 6.4-9 10" /></svg>
+                      <span>
                       <Marked text={m} words={words} />
                       {r && <span className={`mt-1.5 block w-fit rounded-full px-2.5 text-base font-bold ${r.caught === r.met ? "bg-[#7fdfae]" : "bg-[#ffab73]"}`}>{r.caught === r.met ? (r.met === 1 ? "You caught this" : `You caught this ${r.met} times`) : r.caught ? `Caught ${r.caught} of ${r.met} times` : "Not caught yet"}</span>}
+                      </span>
                     </li>
                   );
                 })}
