@@ -2,6 +2,7 @@ import { Paper } from "@/components/paper";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckDemo } from "@/components/check-demo";
+import { Yearbook } from "@/components/yearbook";
 import { checkTotals } from "@/lib/key-checks";
 import { STUDY } from "@/lib/site";
 import { getTeacher } from "@/lib/auth";
@@ -90,6 +91,13 @@ export default async function HowItWorks() {
           <ol className="grid gap-6 pt-9 md:grid-cols-3">
             {NEXT.map((n, i) => <li key={n.title} className="panel">{NEXT_ART[i]}<h3 className="pt-3 text-2xl font-bold">{n.title}</h3><p className="pt-2">{n.text}</p></li>)}
           </ol>
+        </div>
+      </section>
+      <section className="torn dots bg-[#ff9fb8]"><Paper />
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="text-4xl font-bold">Meet the class</h2>
+          <p className="max-w-2xl pt-3 text-lg">Every made-up student has one of five personalities. It shapes how they write their work and how they take your feedback.</p>
+          <Yearbook />
         </div>
       </section>
       <div className="torn dots bg-mark"><Paper scene="school" /><div className="wrap max-w-5xl space-y-5 py-16 lg:py-20">
