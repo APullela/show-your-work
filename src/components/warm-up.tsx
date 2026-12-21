@@ -170,7 +170,14 @@ export function WarmUp({ subjects, tabs }: { subjects: string[]; /** Out of the 
       <h1 className="sr-only">Warm-up</h1>
       <div className="flex items-center gap-5 pb-4 sm:pb-6">
         <p className="shrink-0 text-lg font-bold">{right} right</p>
-        <div className="h-5 grow overflow-hidden rounded-full border-2 border-ink bg-white" aria-hidden><div className={`h-full origin-left transition-transform ease-linear ${timed ? (left <= 10 ? "bg-pen duration-1000" : "bg-ink duration-1000") : "bg-ink duration-300"}`} style={{ transform: `scaleX(${timed ? left / SECONDS : at / cards.length})` }} /></div>
+        {timed ? (
+          // The clock is a pencil that wears down as the seconds go, and turns red for the last ten.
+          <div className={`pencil-clock h-7 grow ${left <= 10 ? "pencil-late" : ""}`} style={{ "--f": left / SECONDS } as React.CSSProperties} aria-hidden>
+            <span className="pencil-eraser" /><span className="pencil-band" /><span className="pencil-body" /><span className="pencil-tip" />
+          </div>
+        ) : (
+          <div className="h-5 grow overflow-hidden rounded-full border-2 border-ink bg-white" aria-hidden><div className="h-full origin-left bg-ink transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${at / cards.length})` }} /></div>
+        )}
         <p className="w-16 shrink-0 text-right text-lg font-bold tabular-nums">{timed ? `${left} s` : `${at + 1} of ${cards.length}`}</p>
       </div>
       <AnimatePresence mode="popLayout" initial={false}>

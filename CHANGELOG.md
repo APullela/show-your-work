@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A pencil for a clock.** In the 60-second warm-up, the timer is a yellow pencil that gets shorter as the seconds go by. It turns red for the last ten.
 - **A gold star.** When your feedback meets all four goals, a gold foil star gets stuck on the corner of the student's paper. It stays there in your session report.
 - **Notebook paper for feedback.** The box where you write to a student or a class looks like a sheet of notebook paper, with blue lines, a red margin and three binder holes.
 - **Signed and sealed.** A session report ends with your name signed in blue pen and a red foil seal with the app's name around its edge, like a certificate.
