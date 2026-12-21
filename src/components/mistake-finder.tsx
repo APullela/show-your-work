@@ -70,12 +70,13 @@ export function MistakeFinder({ courses, first, record, signedIn }: { courses: C
           const key = `${c.id} ${unit.number}`;
           return (
             <li key={key} className="break-inside-avoid pb-6">
-              <div className="overflow-hidden rounded-3xl bg-white shadow-md print:border print:border-ink print:shadow-none">
-              <div className="px-5 py-4" style={{ background: CATEGORY_COLOR[c.category] }}>
+              {/* An index card, with a stripe in the subject's color */}
+              <div className="index-card print:border print:border-ink print:shadow-none" style={{ "--c": CATEGORY_COLOR[c.category] } as React.CSSProperties}>
+              <div className="index-card-head">
                 {words.length > 0 && <p className="text-base">{c.name}</p>}
                 <h3 className="text-xl leading-snug font-bold"><Marked text={unit.title} words={words} /></h3>
               </div>
-              <ul className="divide-y divide-ink/20 px-5">
+              <ul className="index-card-lines px-5">
                 {mistakes.map((m) => {
                   const r = record[`${c.id} ${m}`];
                   return (

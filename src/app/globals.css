@@ -359,6 +359,10 @@ main { overflow-x: clip; }
 }
 .sheet[data-paper="lab"]::before { background: rgb(19 122 69 / 0.4); }
 .sheet[data-paper] > ol > li { border-bottom-color: transparent; }
+/* Each unit on the mistakes page is an index card: a stripe in the subject's color, a red line under the title and a blue line under each mistake */
+.index-card { overflow: hidden; border-top: 0.6rem solid var(--c); border-radius: 0.65rem; background: #fffefb; box-shadow: -2px 3px 0 rgb(28 29 59 / 0.1), -10px 16px 28px -14px rgb(28 29 59 / 0.32); }
+.index-card-head { padding: 0.9rem 1.25rem 0.65rem; border-bottom: 2px solid #ee8ea2; }
+.index-card-lines > li { border-bottom: 1.5px solid #bad3f1; }
 /* The practice log is a page from a teacher's grade book: pale green paper, green rules, a red double rule before the scores, and each score written in pen */
 .gradebook { --rule: #a9d3b3; --cols: 6rem minmax(0, 1fr) 7rem 6rem 6rem; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 0.9rem; background: #f7fbf1; }
 @media (max-width: 639px) { .gradebook { --cols: 4.9rem minmax(0, 1fr) 4.4rem; } }
