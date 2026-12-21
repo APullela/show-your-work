@@ -8,7 +8,7 @@ import { classScoreOf } from "@/lib/score";
 import { AgainButton } from "./again-button";
 import { Attendance } from "./attendance";
 import { ScoreDial } from "./score-dial";
-import { Badges } from "./badges";
+import { Badges, BoardTitle } from "./badges";
 import { EmailReport } from "./email-report";
 import { PrintButton } from "./print-button";
 import { Bars, Missed, Stat } from "./report-bits";
@@ -120,8 +120,8 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
               {habits.tip && <p className="sticky-tip mt-7"><b>Try this next:</b> {habits.tip}</p>}
             </section>
           )}
-          <section className="panel no-print md:col-span-2">
-            <h2 className="pb-4 text-2xl font-bold">Badges</h2>
+          <section className="panel bulletin no-print md:col-span-2">
+            <BoardTitle text="Badges" />
             <Badges list={badges(results, days, classes, fixed)} />
           </section>
           {classes.length > 0 && <section className="panel md:col-span-2"><Classes rows={classes} /></section>}

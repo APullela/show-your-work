@@ -12,15 +12,33 @@ export const LOOK: Record<Badge["id"], { color: string; icon: string }> = {
   fixer: { color: "#ffd23f", icon: "M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5M9 12.500l2.200 2.200L15.500 10" },
 };
 
-/** Earned badges are stickers that can be peeled off and stuck back. The rest show how far along the teacher is. */
+const LETTERS = ["#ff9fb8", "#ffd23f", "#7fdfae", "#c0aaff", "#ffab73", "#fff"];
+const PINS = ["#e5484d", "#3346d3", "#0b9b6d", "#f5a524"];
+
+/** Cut-paper letters, stapled up a little crooked, like the title on a classroom bulletin board. */
+export function BoardTitle({ text }: { text: string }) {
+  return (
+    <h2 className="board-title">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {[...text].map((ch, i) => (
+          <span key={i} style={{ color: LETTERS[i % LETTERS.length], rotate: `${[-7, 5, -3, 6, -5, 4][i % 6]}deg`, translate: `0 ${[0, -4, 2, -2, 3, -3][i % 6]}px` }}>{ch}</span>
+        ))}
+      </span>
+    </h2>
+  );
+}
+
+/** Badges pinned to a bulletin board. Earned ones are stickers that can be peeled off and stuck back. The rest are empty spots that show how far along the teacher is. */
 export function Badges({ list }: { list: Badge[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-4">
       {list.map((b, i) => {
         const got = b.have >= b.need;
         const icon = <svg viewBox="0 0 24 24" width={got ? 38 : 30} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={LOOK[b.id].icon} /></svg>;
         return (
-          <li key={b.id} className={`flex flex-col items-center rounded-2xl p-4 text-center ${got ? "bg-mark" : "bg-wash"}`}>
+          <li key={b.id} className="board-card flex flex-col items-center px-3 pt-6 pb-4 text-center" data-got={got ? "" : undefined} style={got ? { rotate: `${[-1.6, 1.2, -0.7, 1.5][i % 4]}deg` } : undefined}>
+            {got && <span className="push-pin" style={{ "--pin": PINS[i % PINS.length] } as React.CSSProperties} aria-hidden />}
             {got ? <Sticker color={LOOK[b.id].color} tilt={[-6, 4, -3, 7][i % 4]}>{icon}</Sticker> : <span className="relative grid size-[88px] place-items-center rounded-full border-2 border-dashed border-soft text-soft" aria-hidden>
               {icon}
               {b.have > 0 && (

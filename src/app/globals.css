@@ -279,6 +279,33 @@ main { overflow-x: clip; }
 @keyframes plot-lift { from { opacity: 1; } to { opacity: 0; translate: 7px -12px; } }
 @media (prefers-reduced-motion: reduce) { .plot-pencil { display: none !important; } .plot .plot-line, .plot .plot-dot, .plot .plot-fill, .plot .plot-end { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }
 @media print { .plot-pencil { display: none !important; } .plot .plot-line, .plot .plot-dot, .plot .plot-fill, .plot .plot-end { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }
+/* Badges hang on a classroom bulletin board: blue backing paper, a scalloped border, cut-out letters and push pins */
+.panel.bulletin {
+  --trim: #ff9fb8;
+  position: relative; border-radius: 6px; padding: 2.5rem 1.7rem 2.1rem;
+  background-color: #8ec5ff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.11 0 0 0 0 0.23 0.16 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (min-width: 640px) { .panel.bulletin { padding: 2.7rem 2.5rem 2.5rem; } }
+.panel.bulletin::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(var(--trim) 0 0) top / 100% 10px no-repeat,
+    linear-gradient(var(--trim) 0 0) bottom / 100% 10px no-repeat,
+    linear-gradient(var(--trim) 0 0) left / 10px 100% no-repeat,
+    linear-gradient(var(--trim) 0 0) right / 10px 100% no-repeat,
+    radial-gradient(circle at 50% 0, var(--trim) 9.5px, transparent 10px) 0 10px / 20px 10px repeat-x,
+    radial-gradient(circle at 50% 100%, var(--trim) 9.5px, transparent 10px) 0 calc(100% - 10px) / 20px 10px repeat-x,
+    radial-gradient(circle at 0 50%, var(--trim) 9.5px, transparent 10px) 10px 0 / 10px 20px repeat-y,
+    radial-gradient(circle at 100% 50%, var(--trim) 9.5px, transparent 10px) calc(100% - 10px) 0 / 10px 20px repeat-y;
+}
+.board-title { display: flex; justify-content: center; padding-bottom: 1.6rem; }
+.board-title > span[aria-hidden] { display: inline-flex; gap: 0.06em; font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; line-height: 1; }
+@media (min-width: 640px) { .board-title > span[aria-hidden] { font-size: 3rem; } }
+.board-title > span[aria-hidden] > span { display: inline-block; -webkit-text-stroke: 6px var(--color-ink); paint-order: stroke fill; text-shadow: -3px 3px 0 rgb(28 29 59 / 0.22); }
+.board-card { position: relative; border-radius: 4px; background: #fff; box-shadow: -3px 4px 0 rgb(28 29 59 / 0.18); }
+.board-card:not([data-got]) { background: rgb(255 255 255 / 0.8); box-shadow: none; outline: 2px dashed rgb(28 29 59 / 0.45); outline-offset: -2px; }
+.push-pin { position: absolute; z-index: 1; top: -9px; left: 50%; width: 20px; height: 20px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.85) 0 2.5px, transparent 3.5px), radial-gradient(circle at 40% 36%, color-mix(in srgb, var(--pin) 65%, #fff), var(--pin) 55%, color-mix(in srgb, var(--pin) 70%, #000)); box-shadow: -2px 3px 2px rgb(28 29 59 / 0.35), inset 0 0 0 1.5px rgb(28 29 59 / 0.5); }
 /* The big numbers on a report roll into place like an odometer, one wheel after another */
 .odometer { display: inline-flex; height: 1lh; vertical-align: top; font-variant-numeric: tabular-nums; user-select: none; }
 .odometer > span { display: block; }
