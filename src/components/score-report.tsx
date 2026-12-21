@@ -148,7 +148,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
 function Session({ s }: { s: ReturnType<typeof trend>[number] }) {
   return (
     <>
-      <span><b>{s.course}</b><span className="block text-base text-soft">{day(s.date)} · {s.count} {s.count === 1 ? "student" : "students"} · {timeText(s.minutes)}</span></span><b>{s.score}</b>
+      <span><b>{s.course}</b><span className="block text-base text-soft">{day(s.date)} · {s.count} {s.count === 1 ? "student" : "students"} · {timeText(s.minutes)}</span></span><b className="min-w-14 rounded-full border-2 border-ink px-3 py-0.5 text-center tabular-nums" style={{ background: s.score < 60 ? "#ffd0dc" : s.score < 85 ? "#ffe7a3" : "#c9f2dd" }}>{s.score}</b>
     </>
   );
 }
