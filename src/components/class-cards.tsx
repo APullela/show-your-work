@@ -39,13 +39,13 @@ export function ClassCards({ cards, signedIn }: { cards: Card[]; signedIn: boole
       <ul className="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map(({ id, name, category, total, done, next }) => (
           <motion.li key={id} layout="position" transition={{ duration: 0.25 }}>
-            <Link href={`/class/${next.id}`} prefetch={signedIn ? undefined : false} onClick={(e) => open(e, next.id)} aria-busy={opening === next.id} className="aria-busy:opacity-60 flex h-full flex-col justify-between gap-5 rounded-2xl border-2 border-ink lift raised p-5" style={{ background: CATEGORY_COLOR[category] }}>
+            <Link href={`/class/${next.id}`} prefetch={signedIn ? undefined : false} onClick={(e) => open(e, next.id)} aria-busy={opening === next.id} className="group aria-busy:opacity-60 flex h-full flex-col justify-between gap-5 rounded-2xl border-2 border-ink lift raised p-5" style={{ background: CATEGORY_COLOR[category] }}>
               <span>
                 <span className="flex items-start justify-between gap-3 text-base"><span>{name}</span><b className="shrink-0 rounded-full bg-white px-3">{done ? `${done} of ${total} done` : `${total} ${total === 1 ? "class" : "classes"}`}</b></span>
                 <b className="block pt-2 text-xl leading-snug">{next.prompt}</b>
               </span>
               <span className="flex items-center justify-between gap-3">
-                <span className="flex -space-x-2" aria-hidden>{next.names.map((n) => <span key={n} className="rounded-full border-2 border-white"><Avatar name={n} size={36} /></span>)}</span>
+                <span className="flex" aria-hidden>{next.names.map((n, i) => <span key={n} className="-ml-2 first:ml-0 rounded-full border-2 border-white transition-[margin,translate] duration-300 ease-(--ease-out) group-hover:ml-0.5 group-hover:first:ml-0 group-hover:-translate-y-1 motion-reduce:transition-none" style={{ transitionDelay: `${i * 30}ms` }}><Avatar name={n} size={36} /></span>)}</span>
                 {next.best !== undefined && <b className="text-base">Do it again. Best: {next.best}</b>}
               </span>
             </Link>
