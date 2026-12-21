@@ -100,7 +100,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
               <summary className="flex min-h-16 list-none items-center gap-3 rounded-xl border-2 border-ink px-4 py-3 print:min-h-0 print:py-1 hover:bg-mark [&::-webkit-details-marker]:hidden">
                 <Tick ok={Boolean(a.lineCorrect && a.misconceptionCorrect)} label={a.lineCorrect && a.misconceptionCorrect ? "Solved" : "Worth another look"} />
                 <span className="min-w-0 grow"><b>{q.studentName}</b><span className="block text-base text-soft">{q.misconception ?? "No mistake"}</span></span>
-                <b>{scoreOf(a)}</b>
+                <PenScore score={scoreOf(a)} />
                 <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="no-print shrink-0 transition-transform group-open:rotate-180" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
               </summary>
               <div className="grid gap-8 pt-3 pb-10 lg:grid-cols-2 print:grid-cols-2 print:gap-5 print:pb-5 print:[zoom:0.7]">
@@ -132,4 +132,10 @@ function GradeCircle() {
       <path pathLength={1} d="M150 14C95 2 22 18 12 58C4 96 70 116 128 110C186 104 198 62 180 34C168 16 128 8 96 12" />
     </svg>
   );
+}
+
+/** A score written in pen, like in the grade book: green when it's strong, blue in the middle, red when it's worth another look. */
+function PenScore({ score }: { score: number }) {
+  const ink = score < 60 ? "var(--color-pen)" : score < 85 ? "var(--color-blue)" : "var(--color-good)";
+  return <span className="gradebook-score hand-quick px-1" style={{ color: ink }}>{score}</span>;
 }

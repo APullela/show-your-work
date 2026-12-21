@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Scores in pen.** Each student's score on a session report is written in the same green, blue or red pen as the grade book.
 - **Circled in red.** On a session report, once the big score counts up, a red pen circles it, like the grade at the top of a test.
 - **Blinking students.** The made-up students blink now and then, each on their own beat. Only the bigger faces do it, so pages full of small faces stay still. It's off when your device asks for less motion.
 - **A clothesline.** On the One student a day page, the week's students hang from a classroom clothesline with wooden clothespins. Each card tips a little and swings when you point at it.
