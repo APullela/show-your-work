@@ -88,6 +88,7 @@ export function FlipBook({ pages, sample = false }: { pages: Page[]; sample?: bo
       <div key={swaps} className={`book ${swaps ? "book-swap" : ""}`} aria-live="polite">
         <Left page={list[low]} />
         <Right page={list[high]} number={high + 1} total={list.length} />
+        <span aria-hidden className="book-ribbon no-print" />
         {to !== null && <div key={`shadow-${at}-${to}`} aria-hidden className="book-cast" />}
         {to !== null && (
           <motion.div

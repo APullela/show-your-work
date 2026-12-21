@@ -344,6 +344,11 @@ main { overflow-x: clip; }
 /* Notebook: two pages side by side, and a leaf that turns over the spine. On phones the pages stack and just swap. */
 .book { position: relative; display: grid; perspective: 2200px; border-radius: 14px; box-shadow: -14px 20px 28px -4px rgb(28 29 59 / 0.32); }
 .book .marker { animation: none; }
+/* A cloth bookmark sticking out of the bottom of the right page, clear of the writing. */
+.book-ribbon { display: none; position: absolute; z-index: -1; top: calc(100% - 12px); right: 9%; width: 24px; height: 76px; background: linear-gradient(90deg, #d93a63, #f0587f 45%, #c92f57); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); transform-origin: top; animation: ribbon-sway 5s ease-in-out infinite alternate; }
+@keyframes ribbon-sway { from { rotate: -2deg; } to { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .book-ribbon { animation: none; } }
+@media (min-width: 900px) { .book-ribbon { display: block; } }
 @keyframes page-in { from { opacity: 0; transform: translateX(18px); } }
 @media (max-width: 899px) { .book-swap { animation: page-in 0.28s var(--ease-out); } }
 @media (prefers-reduced-motion: reduce) { .book-swap { animation: none; } }
