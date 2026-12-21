@@ -222,6 +222,14 @@ main { overflow-x: clip; }
   transform-origin: left; animation: fill 12s cubic-bezier(0.1, 0.7, 0.3, 1) both;
 }
 
+/* With a mouse and keyboard, line numbers look like keys, since the number keys pick lines. A picked line's key stays down, filled in. */
+@media (pointer: fine) {
+  .keycap { display: grid; place-items: center; height: 1.5rem; border: 1.5px solid #c3c5d8; border-radius: 7px; background: linear-gradient(#fff 45%, #eef0f7); font-size: 0.8rem; font-weight: 700; line-height: 1; box-shadow: 0 2.5px 0 #c3c5d8; transition: translate 0.07s, box-shadow 0.07s, background-color 0.15s, color 0.15s; }
+  .keycap.letter { width: 1.9rem; height: 1.9rem; font-size: 0.85rem; border: 2px solid var(--color-ink); border-radius: 8px; box-shadow: 0 2.5px 0 var(--color-ink); }
+  .keycap[data-down], button:active > .keycap { translate: 0 2px; box-shadow: 0 0.5px 0 #c3c5d8; }
+  .keycap.letter:is([data-down], button:active > *) { box-shadow: 0 0.5px 0 var(--color-ink); }
+  button[aria-pressed="true"] > .keycap { background: var(--color-ink); border-color: var(--color-ink); color: #fff; box-shadow: 0 2.5px 0 #000; }
+}
 /* The teacher's note in red pen goes down a word at a time, each word starting pale and wet. */
 .ink-word { animation: ink-word 0.4s var(--d) var(--ease-out) both; }
 @keyframes ink-word { from { opacity: 0; color: #f27d96; filter: blur(1px); } }

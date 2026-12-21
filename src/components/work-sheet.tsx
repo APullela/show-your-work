@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import { mathText } from "@/lib/math-text";
 import type { AnswerResult, Mood, Personality } from "@/lib/types";
 import { Scribble } from "./scribble";
@@ -25,14 +26,38 @@ type Props = {
   ink?: boolean;
   /** The teacher's feedback, written on the paper in red pen and signed */
   note?: { text: string; by: string } | null;
+  /** The number keys pick lines, and the line numbers look like keys */
+  keys?: boolean;
 };
+
+/** Keys pressed while typing in a box belong to the box. */
+export const typingIn = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
 const handFor = (personality: Personality, isCode: boolean) =>
   isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
 
 /** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
-export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false, note }: Props) {
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false, note, keys = false }: Props) {
   const { reading, button } = useReadAloud(studentName, lines);
+  const [down, setDown] = useState<number | null>(null);
+  useEffect(() => {
+    if (!keys || !onSelect) return;
+    const press = (e: KeyboardEvent) => {
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || typingIn(e.target)) return;
+      const i = Number(e.key) - 1;
+      if (!Number.isInteger(i) || i < 0 || i >= lines.length) return;
+      e.preventDefault();
+      setDown(i);
+      onSelect(i);
+    };
+    const lift = () => setDown(null);
+    window.addEventListener("keydown", press);
+    window.addEventListener("keyup", lift);
+    return () => {
+      window.removeEventListener("keydown", press);
+      window.removeEventListener("keyup", lift);
+    };
+  }, [keys, onSelect, lines.length]);
   return (
     <article className="sheet" aria-label={`${studentName}'s work`}>
       <header className="flex items-start gap-3 pb-4 max-sm:flex-wrap max-sm:items-center">
@@ -50,7 +75,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
           const wrong = result?.wrongLine === i;
           const text = (
             <>
-              <span className="absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft" aria-hidden>{i + 1}</span>
+              <span className={`absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft ${keys && onSelect && i < 9 ? "keycap" : ""}`} data-down={down === i || undefined} aria-hidden>{i + 1}</span>
               {reading === i && <span className="absolute inset-x-0 inset-y-1 rounded bg-goodwash" />}
               {selected === i && <span className="highlight absolute inset-x-0 inset-y-1 rounded bg-desk/70" />}
               <span className={`relative ${ink ? "ink" : ""} ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`} style={ink ? { "--i": i } as React.CSSProperties : undefined}>{mathText(line)}</span>
@@ -61,7 +86,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
           return (
             <li key={i} className={`${onSelect ? "" : "border-b-2 border-rule"} transition-opacity duration-300 ${onSelect && selected !== null && selected !== i ? "opacity-70 hover:opacity-100 focus-within:opacity-100" : ""}`}>
               {onSelect ? (
-                <button type="button" onClick={() => onSelect(i)} aria-pressed={selected === i} aria-label={`Line ${i + 1}: ${line}${fine ? " (this line is fine)" : ""}`} className={`${box} my-1 rounded-lg border-2 border-ink/55 hover:border-ink hover:bg-mark/60`}>{text}</button>
+                <button type="button" onClick={() => onSelect(i)} aria-pressed={selected === i} aria-keyshortcuts={keys && i < 9 ? String(i + 1) : undefined} aria-label={`Line ${i + 1}: ${line}${fine ? " (this line is fine)" : ""}`} className={`${box} my-1 rounded-lg border-2 border-ink/55 hover:border-ink hover:bg-mark/60`}>{text}</button>
               ) : (
                 <div className={box}>{text}</div>
               )}

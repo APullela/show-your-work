@@ -22,7 +22,7 @@ import { CrowdFor } from "./crowd-chart";
 import { MicButton } from "./mic-button";
 import { FlagButton } from "./flag-button";
 import { TryAgain } from "./try-again";
-import { SheetSkeleton, WorkSheet } from "./work-sheet";
+import { SheetSkeleton, typingIn, WorkSheet } from "./work-sheet";
 
 const NOTES: Record<QuestionNote, string> = {
   new: "Written for you",
@@ -32,6 +32,9 @@ const NOTES: Record<QuestionNote, string> = {
   mine: "Your question",
   sent: "Sent by a colleague",
 };
+
+/** Answer choices are lettered like a quiz, and the letter keys pick them. */
+const LETTERS = "ABCDEFGH";
 
 /** Ways to begin, offered while the box is empty. None of them says where the mistake is. */
 const STARTERS = ["I like how you ", "Walk me through how you ", "What would happen if "];
@@ -97,6 +100,22 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
   useEffect(() => {
     if (question && step === "feedback" && feedback) saveDraft(question.attemptId, { line, misconception, feedback });
   }, [question, step, line, misconception, feedback]);
+
+  // On the misconception step, pressing a choice's letter picks it.
+  useEffect(() => {
+    if (step !== "name" || !question) return;
+    const press = (e: KeyboardEvent) => {
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || typingIn(e.target)) return;
+      const k = LETTERS.indexOf(e.key.toUpperCase());
+      if (e.key.length !== 1 || k < 0 || k >= question.options.length) return;
+      e.preventDefault();
+      setMisconception(question.options[k]);
+      setOwnWords(false);
+      go("feedback");
+    };
+    window.addEventListener("keydown", press);
+    return () => window.removeEventListener("keydown", press);
+  });
 
   function go(next: Step) {
     setStep(next);
@@ -236,6 +255,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
             result={result}
             stamp={result ? { text: solved ? (clean ? "All correct" : "Found it!") : "Checked", good: solved } : null}
             ink
+            keys
             note={result && feedback.trim() ? { text: feedback, by: signature } : null}
             onSelect={step === "result" || busy ? undefined : (i) => { setLine(i); go(misconception ? "feedback" : "name"); }}
           />
@@ -247,7 +267,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
               {step === "line" && (
                 <>
                   <h1 className="text-3xl font-bold">Where does {name}&apos;s thinking go wrong?</h1>
-                  <p className="pt-3 text-lg text-soft">Pick that line on the paper. Some students get everything right.</p>
+                  <p className="pt-3 text-lg text-soft">Pick that line on the paper<span className="hidden pointer-fine:inline">, or press its number</span>. Some students get everything right.</p>
                   <div className="flex flex-wrap items-center gap-3 pt-6">
                     <button className="btn btn-quiet" disabled={busy} onClick={() => { setLine(null); setMisconception(""); go("feedback"); }}>There&apos;s no mistake</button>
                     {!hint.length && <button className="btn btn-quiet" disabled={busy} onClick={getHint}>Give me a hint</button>}
@@ -262,9 +282,11 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
                   <p className="font-bold text-soft">You picked line {line + 1}</p>
                   <h1 className="pt-1 text-3xl font-bold">What does {name} misunderstand?</h1>
                   <ul className="space-y-2 pt-5">
-                    {question.options.map((o) => (
+                    {question.options.map((o, k) => (
                       <li key={o}>
-                        <button onClick={() => { setMisconception(o); setOwnWords(false); go("feedback"); }} className="min-h-13 w-full rounded-xl border-2 border-ink px-4 py-3 text-left transition-colors hover:bg-mark">{o}</button>
+                        <button onClick={() => { setMisconception(o); setOwnWords(false); go("feedback"); }} aria-keyshortcuts={LETTERS[k]} className="flex min-h-13 w-full items-center gap-3 rounded-xl border-2 border-ink py-3 pr-4 pl-3 text-left transition-colors hover:bg-mark">
+                          <span className="keycap letter grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink text-sm font-bold" aria-hidden>{LETTERS[k]}</span>{o}
+                        </button>
                       </li>
                     ))}
                   </ul>
