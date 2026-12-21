@@ -252,6 +252,11 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* Today's student is a school photo clipped to the card, dated in the corner like a film print */
+.today-photo { position: relative; padding: 5px; border-radius: 3px; background: #fff; rotate: -3deg; box-shadow: -3px 4px 8px -3px rgb(28 29 59 / 0.45); }
+.today-photo > svg:first-child { display: block; }
+.film-date { position: absolute; right: 9px; bottom: 7px; color: #ff9a3c; font: 700 0.6rem/1 var(--font-mono); letter-spacing: 0.04em; text-shadow: 0 0 3px rgb(255 120 30 / 0.7); opacity: 0.92; }
+.today-clip { position: absolute; top: -17px; left: 12px; width: 17px; height: 43px; rotate: -6deg; filter: drop-shadow(-1px 2px 0 rgb(28 29 59 / 0.25)); }
 /* Crumbs from rubbing out words in a feedback box */
 .eraser-crumb { position: fixed; z-index: 60; pointer-events: none; border-radius: 2px; }
 /* Your pen color, for the marks on students' papers. Errors elsewhere stay red. */
