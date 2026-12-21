@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Fresh ink.** A new student's paper is written out one line at a time. The ink starts out blue and wet, then dries dark.
 - **Tidier missing-page screen.** The "Go home" button sits on the paper card now, so it no longer covers the school drawing on laptop screens.
 - **Notebook ribbon.** The notebook has a cloth bookmark hanging out of the bottom, swaying a little.
 - **Red pen marks.** Each mistake on the Mistakes to expect page has a small red cross beside it, like a marked paper.

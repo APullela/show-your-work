@@ -21,13 +21,15 @@ type Props = {
   result?: Pick<AnswerResult, "wrongLine" | "correction"> | null;
   /** A teacher's rubber stamp that lands on the paper once it's marked */
   stamp?: { text: string; good: boolean } | null;
+  /** The lines are written out one at a time, as if the student just handed it in */
+  ink?: boolean;
 };
 
 const handFor = (personality: Personality, isCode: boolean) =>
   isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
 
 /** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
-export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp }: Props) {
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false }: Props) {
   const { reading, button } = useReadAloud(studentName, lines);
   return (
     <article className="sheet" aria-label={`${studentName}'s work`}>
@@ -49,7 +51,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
               <span className="absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft" aria-hidden>{i + 1}</span>
               {reading === i && <span className="absolute inset-x-0 inset-y-1 rounded bg-goodwash" />}
               {selected === i && <span className="highlight absolute inset-x-0 inset-y-1 rounded bg-desk/70" />}
-              <span className={`relative ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`}>{mathText(line)}</span>
+              <span className={`relative ${ink ? "ink" : ""} ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`} style={ink ? { "--i": i } as React.CSSProperties : undefined}>{mathText(line)}</span>
               {fine && <span className="tick-in relative ml-auto grid size-7 shrink-0 place-items-center rounded-full bg-good text-white" aria-hidden><svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l5 5L19 7" /></svg></span>}
             </>
           );

@@ -209,12 +209,20 @@ main { overflow-x: clip; }
 @keyframes wipe { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
 @keyframes pulse-once { 40% { transform: scale(1.18); } }
 .wipe { animation: wipe 0.75s var(--ease-out) both; }
+/* A paper that was just handed in: each line is written out in turn, and the ink starts wet and blue, then dries dark. */
+.ink { animation: ink 0.6s calc(0.3s + var(--i) * 0.17s) var(--ease-out) both; }
+@keyframes ink {
+  from { clip-path: inset(-25% 100% -25% 0); color: #4a63e0; filter: blur(0.8px); }
+  55% { color: #3b4fbf; filter: none; }
+  to { clip-path: inset(-25% -4% -25% 0); }
+}
 .pulse-once { animation: pulse-once 0.45s var(--ease-out); }
 .btn-progress {
   position: absolute; inset: auto 0 0; height: 5px; background: var(--color-desk);
   transform-origin: left; animation: fill 12s cubic-bezier(0.1, 0.7, 0.3, 1) both;
 }
 
+@media (prefers-reduced-motion: reduce) { .ink { animation: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
