@@ -250,6 +250,12 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* A gold star stuck on the corner of the paper. It lands with a little bounce, then light runs across the foil. */
+.gold-star { rotate: 14deg; filter: drop-shadow(-2px 3px 1.5px rgb(28 29 59 / 0.3)); animation: star-stick 0.5s 0.3s cubic-bezier(0.3, 1.5, 0.6, 1) both; }
+@keyframes star-stick { from { opacity: 0; scale: 2.3; rotate: 50deg; } }
+.gold-star .glint { animation: glint 1.2s 0.95s ease-in-out both; }
+@keyframes glint { from { translate: -64px 0; } to { translate: 64px 0; } }
+@media (prefers-reduced-motion: reduce) { .gold-star { animation: none; } .gold-star .glint { display: none; } }
 /* A signature is written out from left to right, a little slower than a correction. */
 .signature { animation: wipe 1.3s 0.5s cubic-bezier(0.45, 0.1, 0.4, 1) both; }
 .seal { filter: drop-shadow(-3px 4px 0 rgb(28 29 59 / 0.25)); }

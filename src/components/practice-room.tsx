@@ -257,6 +257,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
             stamp={result ? { text: solved ? (clean ? "All correct" : "Found it!") : "Checked", good: solved } : null}
             ink
             keys
+            star={Boolean(coaching && Object.values((retry?.coaching ?? coaching).rubric).every((r) => r.met))}
             note={result && feedback.trim() ? { text: feedback, by: signature } : null}
             onSelect={step === "result" || busy ? undefined : (i) => { setLine(i); go(misconception ? "feedback" : "name"); }}
           />

@@ -103,7 +103,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
                 <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="no-print shrink-0 transition-transform group-open:rotate-180" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
               </summary>
               <div className="grid gap-8 pt-3 pb-10 lg:grid-cols-2 print:grid-cols-2 print:gap-5 print:pb-5 print:[zoom:0.7]">
-                <WorkSheet {...q} personality={q.personality as Personality} isCode={q.courseId.includes("computer-science")} result={q} />
+                <WorkSheet {...q} personality={q.personality as Personality} isCode={q.courseId.includes("computer-science")} result={q} star={Boolean(a.coaching && Object.values(a.coaching.rubric).every((r) => r.met))} />
                 <div className="space-y-5">
                   <p>{q.explanation}</p>
                   <p><b>Your answer:</b> {a.lineGuess === null ? "No mistake" : `Line ${a.lineGuess + 1}. ${a.misconceptionGuess}`}{a.hintUsed && <span className="text-soft"> (used a hint)</span>}</p>

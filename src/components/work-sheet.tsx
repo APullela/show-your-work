@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { mathText } from "@/lib/math-text";
 import type { AnswerResult, Mood, Personality } from "@/lib/types";
 import { Scribble } from "./scribble";
@@ -28,6 +28,8 @@ type Props = {
   note?: { text: string; by: string } | null;
   /** The number keys pick lines, and the line numbers look like keys */
   keys?: boolean;
+  /** A gold star stuck on the corner, for feedback that met every goal */
+  star?: boolean;
 };
 
 /** Keys pressed while typing in a box belong to the box. */
@@ -37,7 +39,7 @@ const handFor = (personality: Personality, isCode: boolean) =>
   isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
 
 /** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
-export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false, note, keys = false }: Props) {
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false, note, keys = false, star = false }: Props) {
   const { reading, button } = useReadAloud(studentName, lines);
   const [down, setDown] = useState<number | null>(null);
   useEffect(() => {
@@ -60,6 +62,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
   }, [keys, onSelect, lines.length]);
   return (
     <article className="sheet" aria-label={`${studentName}'s work`}>
+      {star && <GoldStar />}
       <header className="flex items-start gap-3 pb-4 max-sm:flex-wrap max-sm:items-center">
         <Avatar name={studentName} mood={mood} />
         {/* On a phone the question gets its own row, so it isn't squeezed between the face and the button. */}
@@ -107,6 +110,39 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
         </span>
       )}
     </article>
+  );
+}
+
+const STAR = Array.from({ length: 10 }, (_, k) => {
+  const a = -Math.PI / 2 + (k * Math.PI) / 5;
+  const r = k % 2 ? 12.8 : 28;
+  return `${(32 + r * Math.cos(a)).toFixed(1)},${(33 + r * Math.sin(a)).toFixed(1)}`;
+}).join(" ");
+
+/** A teacher's gold foil star. It lands on the corner of the paper, then light runs across it. */
+function GoldStar() {
+  const id = useId();
+  return (
+    <span className="gold-star pointer-events-none absolute -top-6 -right-5 z-10 size-17" role="img" aria-label="Gold star: your feedback met every goal">
+      <svg viewBox="0 0 64 64" className="size-full overflow-visible" aria-hidden>
+        <defs>
+          <linearGradient id={`${id}f`} x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff6b0" />
+            <stop offset="0.45" stopColor="#ffd23f" />
+            <stop offset="1" stopColor="#d99a00" />
+          </linearGradient>
+          <linearGradient id={`${id}g`} x1="0" x2="1">
+            <stop offset="0.3" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff" stopOpacity="0.95" />
+            <stop offset="0.7" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <clipPath id={`${id}c`}><polygon points={STAR} /></clipPath>
+        </defs>
+        <polygon points={STAR} fill="#fff" stroke="#fff" strokeWidth="9" strokeLinejoin="round" />
+        <polygon points={STAR} fill={`url(#${id}f)`} stroke="#c48a00" strokeWidth="1.5" strokeLinejoin="round" />
+        <g clipPath={`url(#${id}c)`}><rect className="glint" x="14" y="-12" width="22" height="90" fill={`url(#${id}g)`} transform="rotate(24 32 32)" /></g>
+      </svg>
+    </span>
   );
 }
 
