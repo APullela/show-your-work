@@ -11,7 +11,7 @@ import { useSubjectFilter } from "./subject-filter";
 
 type Course = {
   id: string; name: string; category: string; unitLabel: string;
-  units: { number: number; title: string; summary: string }[];
+  units: { number: number; title: string; summary: string; examWeight: string | null }[];
 };
 
 export function CoursePicker({ courses, today, signedIn }: { courses: Course[]; today: React.ReactNode; signedIn: boolean }) {
@@ -60,7 +60,7 @@ export function CoursePicker({ courses, today, signedIn }: { courses: Course[]; 
             <legend className="pb-3 text-xl font-bold">What should we work on?</legend>
             <Choice checked={unit === null} onChange={() => setUnit(null)} title="Whole course" text="Focuses on your weak spots as it learns them" />
             {course.units.map((u) => (
-              <Choice key={u.number} checked={unit === u.number} onChange={() => setUnit(u.number)} title={u.title.startsWith("Period") ? u.title : `${u.number}. ${u.title}`} text={u.summary} />
+              <Choice key={u.number} checked={unit === u.number} onChange={() => setUnit(u.number)} title={u.title.startsWith("Period") ? u.title : `${u.number}. ${u.title}`} text={u.summary} weight={u.examWeight} />
             ))}
           </fieldset>
           <div className="sticky bottom-0 bg-white py-4">
@@ -73,13 +73,17 @@ export function CoursePicker({ courses, today, signedIn }: { courses: Course[]; 
   );
 }
 
-function Choice({ checked, onChange, title, text }: { checked: boolean; onChange: () => void; title: string; text: string }) {
+/** `weight` is the unit's share of the AP exam, like "8-11%", when College Board lists one. */
+function Choice({ checked, onChange, title, text, weight }: { checked: boolean; onChange: () => void; title: string; text: string; weight?: string | null }) {
   return (
     <label className="relative my-2 block rounded-xl border-2 border-ink px-4 py-3 transition-colors hover:bg-mark has-focus-visible:outline-3 has-focus-visible:outline-[#3346d3]">
       {checked && <motion.span layoutId="choice" className="absolute inset-0 rounded-[10px] bg-desk" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
       <input type="radio" name="unit" checked={checked} onChange={onChange} className="sr-only" />
+      {/* The unit's share of the exam sits in the corner, or under the summary on a phone */}
+      {weight && <span className="relative float-right mt-0.5 ml-3 rounded-full border-2 border-ink/25 bg-white/70 px-2.5 text-sm font-bold whitespace-nowrap max-sm:hidden">{weight} of the exam</span>}
       <span className="relative block font-bold">{title}</span>
       <span className={`relative block text-base ${checked ? "" : "text-soft"}`}>{text}</span>
+      {weight && <span className="relative mt-1.5 block w-fit rounded-full border-2 border-ink/25 bg-white/70 px-2.5 text-sm font-bold sm:hidden">{weight} of the exam</span>}
     </label>
   );
 }

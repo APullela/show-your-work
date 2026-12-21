@@ -15,7 +15,7 @@ export default async function Setup() {
   const list = courses
     .map(({ id, name, category, unitLabel, units }) => ({
       id, name, category, unitLabel,
-      units: units.map(({ number, title, summary }) => ({ number, title, summary })),
+      units: units.map(({ number, title, summary, examWeight }) => ({ number, title, summary, examWeight })),
     }));
   return (
     <>
