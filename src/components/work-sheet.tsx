@@ -23,13 +23,15 @@ type Props = {
   stamp?: { text: string; good: boolean } | null;
   /** The lines are written out one at a time, as if the student just handed it in */
   ink?: boolean;
+  /** The teacher's feedback, written on the paper in red pen and signed */
+  note?: { text: string; by: string } | null;
 };
 
 const handFor = (personality: Personality, isCode: boolean) =>
   isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
 
 /** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
-export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false }: Props) {
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp, ink = false, note }: Props) {
   const { reading, button } = useReadAloud(studentName, lines);
   return (
     <article className="sheet" aria-label={`${studentName}'s work`}>
@@ -73,12 +75,34 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
         })}
       </ol>
       {result && result.wrongLine === null && <p className="wipe pt-4 text-lg font-bold text-right">No mistake here. This work is correct.</p>}
+      {note && <TeacherNote key={note.text} {...note} />}
       {stamp && (
-        <span aria-hidden className={`stamp pointer-events-none relative z-10 mt-4 ml-auto block w-fit sm:absolute sm:right-5 sm:bottom-3 sm:mt-0 font-display text-xl sm:text-3xl font-bold tracking-wider uppercase ${stamp.good ? "text-pen" : "text-[#3346d3]"}`}>
+        <span aria-hidden className={`stamp pointer-events-none relative z-10 mt-4 ml-auto block w-fit ${note ? "" : "sm:absolute sm:right-5 sm:bottom-3 sm:mt-0"} font-display text-xl sm:text-3xl font-bold tracking-wider uppercase ${stamp.good ? "text-pen" : "text-[#3346d3]"}`}>
           <span className="block rounded-xl border-[3px] border-current p-[3px]"><span className="block rounded-lg border-2 border-current px-4 py-1">{stamp.text}</span></span>
         </span>
       )}
     </article>
+  );
+}
+
+/** The teacher's words go onto the paper one after another in red pen, then get signed with a flourish. */
+function TeacherNote({ text, by }: { text: string; by: string }) {
+  const parts = text.trim().split(/(\s+)/);
+  const step = Math.min(45, 1600 / Math.max(1, parts.filter((p) => p.trim()).length));
+  let n = 0;
+  const words = parts.map((p, i) => (p.trim() ? <span key={i} className="ink-word" style={{ "--d": `${800 + n++ * step}ms` } as React.CSSProperties}>{p}</span> : p));
+  const end = 800 + n * step;
+  return (
+    <p className="hand-quick mt-6 -rotate-1 text-[1.2rem] leading-snug whitespace-pre-wrap wrap-break-word text-pen">
+      <span className="sr-only">Your note: </span>{words}
+      {by && (
+        <span className="fade-late relative ml-2 inline-block whitespace-nowrap" style={{ animationDelay: `${end}ms` }}>&ndash; {by}
+          <svg viewBox="0 0 100 12" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-3 w-full overflow-visible" aria-hidden>
+            <path pathLength={1} className="draw-on" style={{ animationDelay: `${end + 300}ms` }} d="M3 8c16-5 34-7 52-4s30 3 42-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </span>
+      )}
+    </p>
   );
 }
 

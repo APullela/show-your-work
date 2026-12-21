@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Your note on their paper.** After you send feedback, it's written at the bottom of the student's paper in red pen, a word at a time, and signed with your initials.
 - **Fresh ink.** A new student's paper is written out one line at a time. The ink starts out blue and wet, then dries dark.
 - **Tidier missing-page screen.** The "Go home" button sits on the paper card now, so it no longer covers the school drawing on laptop screens.
 - **Notebook ribbon.** The notebook has a cloth bookmark hanging out of the bottom, swaying a little.

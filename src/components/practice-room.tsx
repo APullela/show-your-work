@@ -38,7 +38,7 @@ const STARTERS = ["I like how you ", "Walk me through how you ", "What would hap
 
 type Step = "line" | "name" | "feedback" | "result";
 
-export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: string; aiEnabled: boolean; isGuest: boolean }) {
+export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }: { practiceId: string; aiEnabled: boolean; isGuest: boolean; /** How the teacher signs a note, like "S.R." */ signature?: string }) {
   const router = useRouter();
   const [question, setQuestion] = useState<PublicQuestion | null>(null);
   const [step, setStep] = useState<Step>("line");
@@ -236,6 +236,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
             result={result}
             stamp={result ? { text: solved ? (clean ? "All correct" : "Found it!") : "Checked", good: solved } : null}
             ink
+            note={result && feedback.trim() ? { text: feedback, by: signature } : null}
             onSelect={step === "result" || busy ? undefined : (i) => { setLine(i); go(misconception ? "feedback" : "name"); }}
           />
         </motion.div>

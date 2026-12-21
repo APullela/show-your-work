@@ -222,7 +222,10 @@ main { overflow-x: clip; }
   transform-origin: left; animation: fill 12s cubic-bezier(0.1, 0.7, 0.3, 1) both;
 }
 
-@media (prefers-reduced-motion: reduce) { .ink { animation: none; } }
+/* The teacher's note in red pen goes down a word at a time, each word starting pale and wet. */
+.ink-word { animation: ink-word 0.4s var(--d) var(--ease-out) both; }
+@keyframes ink-word { from { opacity: 0; color: #f27d96; filter: blur(1px); } }
+@media (prefers-reduced-motion: reduce) { .ink, .ink-word { animation: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
