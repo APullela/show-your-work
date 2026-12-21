@@ -29,11 +29,14 @@ export function CoursePicker({ courses, today, signedIn }: { courses: Course[]; 
           {today}
           <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5"><h1 className="text-5xl font-bold">What do you teach?</h1>{search}</div>
           {pills}
-          <ul className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {shown.map((c) => (
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-7 pt-9 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4">
+            {shown.map((c, i) => (
                 <motion.li key={c.id} layout="position" transition={{ duration: 0.25 }}>
-                  <Tilt className="h-full">
-                    <button onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className="group flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl border-2 border-ink lift raised p-4 text-left sm:p-5" style={{ background: CATEGORY_COLOR[c.category] }}>
+                  {/* Each course is a file folder. Its tab sits left, middle or right like third-cut folders, and a worksheet slides up out of it when you point at it. */}
+                  <Tilt className="folder h-full">
+                    <span className="folder-tab" style={{ background: CATEGORY_COLOR[c.category], left: `${(i % 3) * 31}%` }} aria-hidden />
+                    <span className="folder-paper" aria-hidden />
+                    <button onClick={() => { setCourse(c); setUnit(null); window.scrollTo({ top: 0 }); }} className={`group relative z-[1] flex h-full min-h-44 w-full flex-col justify-between gap-4 rounded-2xl border-2 border-ink raised p-4 text-left sm:p-5 ${["rounded-tl-sm", "", "rounded-tr-sm"][i % 3]}`} style={{ background: CATEGORY_COLOR[c.category] }}>
                       <span className="origin-left font-display text-5xl leading-none font-extrabold whitespace-nowrap transition-transform duration-300 ease-out group-hover:scale-115 group-hover:-rotate-4" aria-hidden>{COURSE_SIGN[c.id]}</span>
                       <b className="leading-tight">{c.name}</b>
                     </button>

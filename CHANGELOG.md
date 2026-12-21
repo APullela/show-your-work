@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **File folders.** Each course on the practice page is a file folder with its tab on the left, middle or right, and a worksheet slides up out of it when you point at it.
 - **A bulletin board.** Your badges hang on a classroom bulletin board, with a scalloped border, cut-out letters and a push pin in each one you've earned. The ones still to earn are empty spots.
 - **Rolling numbers.** The big numbers at the top of a score report roll into place like an odometer when the page opens.
 - **Plotted by hand.** The first time you scroll to your score chart, a blue colored pencil draws the line and each session's dot lands as the pencil reaches it.
