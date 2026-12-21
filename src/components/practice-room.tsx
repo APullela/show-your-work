@@ -234,6 +234,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest }: { practiceId: s
             selected={line}
             cleared={result ? [] : hint}
             result={result}
+            stamp={result ? { text: solved ? (clean ? "All correct" : "Found it!") : "Checked", good: solved } : null}
             onSelect={step === "result" || busy ? undefined : (i) => { setLine(i); go(misconception ? "feedback" : "name"); }}
           />
         </motion.div>

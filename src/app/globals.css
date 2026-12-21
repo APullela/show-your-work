@@ -176,6 +176,14 @@ main { overflow-x: clip; }
 .grow-line { animation: grow-line 0.8s 0.2s var(--ease-out) both; }
 @keyframes grow-line { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .grow-line { animation: none; } }
+/* A rubber stamp: it comes down from above, lands with a little bounce, and the ink is a bit worn. */
+.stamp {
+  rotate: -9deg; opacity: 0.92;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 1.32'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: stamp-down 0.45s 0.25s cubic-bezier(0.3, 0, 0.5, 1.4) both;
+}
+@keyframes stamp-down { 0% { opacity: 0; scale: 1.9; translate: 0 -24px; } 70% { opacity: 0.92; scale: 0.94; } 100% { opacity: 0.92; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
 /* A red pen line that draws itself (give the path pathLength="1"), then a note that fades in after it. */
 .draw-on { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-on 0.9s 0.7s var(--ease-out) forwards; }
 @keyframes draw-on { to { stroke-dashoffset: 0; } }

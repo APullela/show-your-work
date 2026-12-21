@@ -19,13 +19,15 @@ type Props = {
   cleared?: number[];
   onSelect?: (line: number) => void;
   result?: Pick<AnswerResult, "wrongLine" | "correction"> | null;
+  /** A teacher's rubber stamp that lands on the paper once it's marked */
+  stamp?: { text: string; good: boolean } | null;
 };
 
 const handFor = (personality: Personality, isCode: boolean) =>
   isCode ? "hand-code" : personality === "rushed" || personality === "overconfident" ? "hand-quick" : "hand-neat";
 
 /** One student's paper. Lines are buttons until the answer is in, then the correction is written on it. */
-export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result }: Props) {
+export function WorkSheet({ studentName, personality, prompt, lines, isCode, canRead = false, mood, selected = null, cleared = [], onSelect, result, stamp }: Props) {
   const { reading, button } = useReadAloud(studentName, lines);
   return (
     <article className="sheet" aria-label={`${studentName}'s work`}>
@@ -69,6 +71,11 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
         })}
       </ol>
       {result && result.wrongLine === null && <p className="wipe pt-4 text-lg font-bold text-right">No mistake here. This work is correct.</p>}
+      {stamp && (
+        <span aria-hidden className={`stamp pointer-events-none absolute right-5 bottom-3 z-10 font-display text-xl sm:text-3xl font-bold tracking-wider uppercase ${stamp.good ? "text-pen" : "text-[#3346d3]"}`}>
+          <span className="block rounded-xl border-[3px] border-current p-[3px]"><span className="block rounded-lg border-2 border-current px-4 py-1">{stamp.text}</span></span>
+        </span>
+      )}
     </article>
   );
 }
