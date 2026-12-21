@@ -7,6 +7,7 @@ import { badges, byUnit, feedbackHabits, growth, minutesOf, missedMisconceptions
 import { classScoreOf } from "@/lib/score";
 import { AgainButton } from "./again-button";
 import { Attendance } from "./attendance";
+import { ScoreDial } from "./score-dial";
 import { Badges } from "./badges";
 import { EmailReport } from "./email-report";
 import { PrintButton } from "./print-button";
@@ -60,7 +61,8 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
                 <Stat label="Streak" value={`${days} ${days === 1 ? "day" : "days"}`} />
               </dl>
             </div>
-            <div className="no-print flex flex-wrap items-center gap-3">
+            <ScoreDial score={total.score} />
+            <div className="no-print flex basis-full flex-wrap items-center gap-3">
               {sample ? <Link href={sample} className="btn text-lg">{sample === "/setup" ? "Practice now" : "Make your own"}</Link> : (
                 <>
                   {units[0].value < 80 ? (

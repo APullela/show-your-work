@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A score dial.** The top of the score report has a dial, and its needle swings up to your average score when the page opens.
 - **Drawings for how it picks.** The three cards about choosing your next student each have a small drawing: a missed card coming back around, steps getting taller, and a checked paper.
 - **The 100 points as one bar.** How it works shows the score split in a single bar, with brackets marking the 70 points from the answer key and the 30 coached by AI.
 - **A rubber stamp.** When a student's work is marked, a teacher's stamp comes down on the paper. It says "Found it!" in red when you got the line and the idea, and "Checked" in blue when you didn't.

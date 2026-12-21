@@ -176,6 +176,10 @@ main { overflow-x: clip; }
 .grow-line { animation: grow-line 0.8s 0.2s var(--ease-out) both; }
 @keyframes grow-line { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .grow-line { animation: none; } }
+/* The score dial's needle swings from zero to the score, with a small overshoot. */
+.dial-needle { transform-origin: 110px 112px; transform: rotate(var(--to)); animation: dial-swing 1.3s 0.3s cubic-bezier(0.25, 1.4, 0.4, 1) both; }
+@keyframes dial-swing { from { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { .dial-needle { animation: none; } }
 /* A rubber stamp: it comes down from above, lands with a little bounce, and the ink is a bit worn. */
 .stamp {
   rotate: -9deg; opacity: 0.92;
