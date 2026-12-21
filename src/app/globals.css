@@ -257,6 +257,28 @@ main { overflow-x: clip; }
 /* A coaching tip is a sticky note, taped on and curling at one corner */
 .sticky-tip { position: relative; padding: 1rem 1.15rem 1.1rem; border-radius: 2px 2px 18px 2px / 2px 2px 8px 2px; background: linear-gradient(170deg, #fff6b8, #ffeb85 70%, #ffe270); box-shadow: -3px 6px 7px -4px rgb(28 29 59 / 0.35); rotate: -1deg; }
 .sticky-tip::before { content: ""; position: absolute; top: -10px; left: 50%; width: 4.2rem; height: 1.15rem; translate: -50% 0; rotate: -4deg; background: rgb(232 226 204 / 0.82); box-shadow: 0 1px 2px rgb(28 29 59 / 0.16); }
+/* The score chart plots itself the first time you scroll to it: a blue colored pencil draws the line, each dot lands as the pencil reaches it, then the pencil lifts off */
+.plot .plot-line { stroke-dasharray: 1 1; }
+.plot:not([data-go]) .plot-line { stroke-dashoffset: 1.001; }
+.plot:not([data-go]) :is(.plot-dot, .plot-fill, .plot-end) { opacity: 0; }
+.plot .plot-dot { transform-box: fill-box; transform-origin: center; }
+.plot[data-go] .plot-line { animation: plot-draw var(--dur) cubic-bezier(0.45, 0.05, 0.55, 0.95) both; }
+.plot[data-go] .plot-dot { animation: plot-dot 0.4s var(--d) cubic-bezier(0.34, 1.7, 0.6, 1) both; }
+.plot[data-go] :is(.plot-fill, .plot-end) { animation: plot-fade 0.6s calc(var(--dur) - 0.2s) both; }
+.plot-pencil { display: none; }
+@supports (offset-path: path("M0 0")) {
+  .plot-pencil { display: block; position: absolute; top: 0; left: 0; width: 0; height: 0; offset-anchor: 0 0; offset-rotate: 0deg; offset-distance: 0%; pointer-events: none; }
+  .plot-pencil > svg { position: absolute; left: -4px; top: -36px; overflow: visible; opacity: 0; filter: drop-shadow(-1.5px 2px 0 rgb(28 29 59 / 0.16)); }
+  .plot[data-go] .plot-pencil { animation: plot-ride var(--dur) cubic-bezier(0.45, 0.05, 0.55, 0.95) both; }
+  .plot[data-go] .plot-pencil > svg { animation: plot-fade 0.15s both, plot-lift 0.45s var(--dur) ease-in forwards; }
+}
+@keyframes plot-draw { from { stroke-dashoffset: 1.001; } to { stroke-dashoffset: 0; } }
+@keyframes plot-dot { from { scale: 0; } to { scale: 1; } }
+@keyframes plot-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes plot-ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes plot-lift { from { opacity: 1; } to { opacity: 0; translate: 7px -12px; } }
+@media (prefers-reduced-motion: reduce) { .plot-pencil { display: none !important; } .plot .plot-line, .plot .plot-dot, .plot .plot-fill, .plot .plot-end { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }
+@media print { .plot-pencil { display: none !important; } .plot .plot-line, .plot .plot-dot, .plot .plot-fill, .plot .plot-end { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }
 /* Line numbers on a student's paper. Drawn by CSS, so a line's spoken name ("Line 2: ...") still holds all the words you can see. */
 .line-num::before { content: attr(data-n); }
 /* Today's student is a school photo clipped to the card, dated in the corner like a film print */
