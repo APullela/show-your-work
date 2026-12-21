@@ -279,6 +279,15 @@ main { overflow-x: clip; }
 @keyframes plot-lift { from { opacity: 1; } to { opacity: 0; translate: 7px -12px; } }
 @media (prefers-reduced-motion: reduce) { .plot-pencil { display: none !important; } .plot .plot-line, .plot .plot-dot, .plot .plot-fill, .plot .plot-end { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }
 @media print { .plot-pencil { display: none !important; } .plot .plot-line, .plot .plot-dot, .plot .plot-fill, .plot .plot-end { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }
+/* The big numbers on a report roll into place like an odometer, one wheel after another */
+.odometer { display: inline-flex; height: 1lh; vertical-align: top; font-variant-numeric: tabular-nums; user-select: none; }
+.odometer > span { display: block; }
+.odometer-still { white-space: pre; }
+.odometer-window { height: 1lh; overflow: hidden; mask: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.odometer-wheel { display: flex; flex-direction: column; translate: 0 calc(var(--n) * -1lh); animation: odometer 1.15s calc(0.2s + var(--i) * 0.1s) cubic-bezier(0.25, 0.8, 0.25, 1) backwards; }
+.odometer-wheel > span { display: block; height: 1lh; }
+@keyframes odometer { from { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .odometer-wheel { animation: none; } }
 /* Line numbers on a student's paper. Drawn by CSS, so a line's spoken name ("Line 2: ...") still holds all the words you can see. */
 .line-num::before { content: attr(data-n); }
 /* Today's student is a school photo clipped to the card, dated in the corner like a film print */

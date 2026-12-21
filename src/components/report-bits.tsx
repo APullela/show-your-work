@@ -1,10 +1,32 @@
+import type { CSSProperties } from "react";
 import type { Bar } from "@/lib/report";
 
+const DIGITS = [..."0123456789"];
+
+/** A number on the report. Its digits roll into place like an odometer when the page opens; screen readers get the plain text. */
 export function Stat({ label, value }: { label: string; value: string }) {
+  const chars = [...value];
+  // Which digit each character is (0 for the first digit), so the wheels can start one after another.
+  const nth = chars.map((_, i) => chars.slice(0, i).filter((c) => /\d/.test(c)).length);
   return (
     <div>
       <dt>{label}</dt>
-      <dd className={`font-display font-bold whitespace-nowrap ${value.length > 7 ? "text-3xl leading-tight" : "text-4xl"}`}>{value}</dd>
+      <dd className={`font-display font-bold whitespace-nowrap ${value.length > 7 ? "text-3xl leading-tight" : "text-4xl"}`}>
+        <span className="sr-only">{value}</span>
+        <span className="odometer" aria-hidden>
+          {chars.map((ch, i) =>
+            /\d/.test(ch) ? (
+              <span key={i} className="odometer-window">
+                <span className="odometer-wheel" style={{ "--n": Number(ch), "--i": nth[i] } as CSSProperties}>
+                  {DIGITS.map((d) => <span key={d}>{d}</span>)}
+                </span>
+              </span>
+            ) : (
+              <span key={i} className="odometer-still">{ch}</span>
+            ),
+          )}
+        </span>
+      </dd>
     </div>
   );
 }

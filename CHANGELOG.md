@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Rolling numbers.** The big numbers at the top of a score report roll into place like an odometer when the page opens.
 - **Plotted by hand.** The first time you scroll to your score chart, a blue colored pencil draws the line and each session's dot lands as the pencil reaches it.
 - **A real ID photo.** The badge on Your account shows a school photo, like the ones on the yearbook page.
 - **Notes, not bubbles.** When a student writes back, their reply is a handwritten note on notebook paper. Coaching tips are sticky notes taped to the card.
