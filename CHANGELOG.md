@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Passing a note.** When you email yourself a report, a paper plane folds out of the button, loops once and flies off, leaving a dotted pencil trail.
 - **Picture day.** How it works has a yearbook page of the five kinds of student you'll meet, each with a school photo, a "most likely to" line and a sample of how they write. Point at a photo and it gets circled in red grease pencil.
 - **Highlighter.** Selected text turns highlighter yellow.
 - **A pencil while pages load.** If the next page takes a moment, a small pencil draws a line across the top of the screen until it arrives.
