@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A real clock.** The clock on the school in the scenery at the bottom of the pages shows the real time where you are.
 - **Solid gray buttons.** A button you can't press yet is solid pencil gray now. Before, it was see-through, so clouds and shapes behind it showed through.
 - **A grade book.** The practice log on your score report is a page from a teacher's grade book, with green rules and a red line before the scores. Each score is written in pen: green when it's strong, blue in the middle, red when it's worth another look.
 - **Crayons.** The subject filters above the courses are crayons now, each in its subject's color, so they match the folders below. The one you pick is pulled up out of the box.

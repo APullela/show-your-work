@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 /** `cut` is the outline the paper is cut along, and `art` is what's printed on it. Everything stands on the bottom edge. */
 export type Piece = { w: number; h: number; cut: string; art: ReactNode };
@@ -75,7 +75,7 @@ export const PIECES = {
     art: <>
       <path d={box(0, 96, 280, 134)} fill="#ff8f7a" /><path d={box(0, 96, 280, 12)} fill="#b93a52" /><path d="M134 0h5v40h-5z" fill={INK} /><path d="M139 0h39l-9 12l9 12h-39z" fill={YELLOW} />
       <path d="M92 230V74L140 36L188 74V230z" fill="#ffd9a0" /><path d="M84 80L140 34L196 80L188 88L140 49L92 88z" fill="#b93a52" />
-      <circle cx="140" cy="94" r="19" fill={WHITE} stroke={INK} strokeWidth="4" /><path d="M140 83V94L148 99" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" />
+      <circle cx="140" cy="94" r="19" fill={WHITE} stroke={INK} strokeWidth="4" /><SchoolClock />
       <path d="M114 230v-62a26 26 0 0 1 52 0v62z" fill={DEEP} /><path d="M140 143V230" stroke={WHITE} strokeWidth="3" /><circle cx="133" cy="192" r="3.500" fill={YELLOW} /><circle cx="147" cy="192" r="3.500" fill={YELLOW} />
       {[14, 52, 202, 240].map((x) => <g key={x}><path d={box(x, 122, 26, 34) + box(x, 176, 26, 34)} fill="#d4ecff" /><path d={`M${x + 13} 122v34M${x} 139h26M${x + 13} 176v34M${x} 193h26`} stroke={WHITE} strokeWidth="3" />{shade(box(x, 122, 26, 6) + box(x, 176, 26, 6), 0.25)}</g>)}
       {shade(box(84, 108, 8, 122) + box(0, 222, 280, 8))}
@@ -177,3 +177,23 @@ export const PIECES = {
 } satisfies Record<string, Piece>;
 
 export type PieceName = keyof typeof PIECES;
+
+/** The hands on the school's clock show the real time where you are, to the minute. */
+function SchoolClock() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const first = setTimeout(tick, 0);
+    const every = setInterval(tick, 20000);
+    return () => { clearTimeout(first); clearInterval(every); };
+  }, []);
+  // Until the page knows the time, it shows four o'clock, when school lets out
+  const minutes = now ? now.getMinutes() + now.getSeconds() / 60 : 0;
+  const hours = now ? (now.getHours() % 12) + minutes / 60 : 4;
+  return (
+    <g stroke={INK} strokeWidth="4" strokeLinecap="round">
+      <path d="M140 94V83" transform={`rotate(${(minutes * 6).toFixed(1)} 140 94)`} />
+      <path d="M140 94V86.5" transform={`rotate(${(hours * 30).toFixed(1)} 140 94)`} />
+    </g>
+  );
+}
