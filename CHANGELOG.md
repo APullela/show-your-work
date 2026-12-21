@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A smaller apple.** The account apple in the navbar fits inside the bar now.
 - **A chalkboard.** The live round's join code is written in chalk on a small board with a chalk tray and faint leftovers from old lessons.
 - **Scores in pen.** Each student's score on a session report is written in the same green, blue or red pen as the grade book.
 - **Circled in red.** On a session report, once the big score counts up, a red pen circles it, like the grade at the top of a test.
