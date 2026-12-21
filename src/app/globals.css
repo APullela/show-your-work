@@ -252,6 +252,8 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* Crumbs from rubbing out words in a feedback box */
+.eraser-crumb { position: fixed; z-index: 60; pointer-events: none; border-radius: 2px; }
 /* Your pen color, for the marks on students' papers. Errors elsewhere stay red. */
 html[data-pen="purple"] :is(.sheet, .grading-pile) { --color-pen: #7a35c9; --color-penwash: #f3ebfd; }
 html[data-pen="green"] :is(.sheet, .grading-pile) { --color-pen: #137a45; --color-penwash: #e5f5ec; }

@@ -5,6 +5,7 @@ import { Motion } from "@/components/motion";
 import { Nav } from "@/components/nav";
 import { ClickSparks } from "@/components/click-sparks";
 import { PagePencil } from "@/components/page-pencil";
+import { EraserCrumbs } from "@/components/eraser-crumbs";
 import { PencilCursor } from "@/components/pencil-cursor";
 import { getTeacher } from "@/lib/auth";
 import { unstable_rethrow } from "next/navigation";
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <PencilCursor />
         <ClickSparks />
         <PagePencil />
+        <EraserCrumbs />
         <Motion>
           {/* Here and not in each page, so it stays put while pages change under it. */}
           <Nav teacher={teacher && { name: teacher.name, isGuest: teacher.isGuest, isAdmin: teacher.isAdmin }} />
