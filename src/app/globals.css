@@ -252,6 +252,14 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* A teacher's account button is an apple with their initial on it. Pointing at it tips the apple and the leaf wiggles. */
+.teacher-apple { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; flex-shrink: 0; padding-top: 0.2rem; border-radius: 48% 48% 50% 50% / 54% 54% 46% 46%; background: radial-gradient(circle at 34% 30%, #ff6f7f, #d8213f 55%, #a5142d); color: #fff; font-weight: 700; box-shadow: inset -3px -4px 0 rgb(80 0 20 / 0.18); transition: rotate 0.3s var(--ease-out); }
+.apple-stem { position: absolute; top: -4px; left: 50%; width: 3px; height: 9px; border-radius: 2px; background: #6b3f1d; rotate: 14deg; }
+.apple-leaf { position: absolute; top: -6px; left: calc(50% + 3px); width: 14px; height: 8px; border-radius: 0 100% 0 100%; background: #2fa866; box-shadow: inset 0 -1.5px 0 rgb(0 60 30 / 0.25); rotate: -16deg; transform-origin: 0 100%; }
+.apple-shine { position: absolute; top: 10px; left: 9px; width: 9px; height: 13px; border-radius: 50%; border-left: 2.5px solid rgb(255 255 255 / 0.7); rotate: 28deg; }
+@media (hover: hover) { .teacher-apple:hover { rotate: -7deg; } .teacher-apple:hover .apple-leaf { animation: leaf-wiggle 0.7s var(--ease-out); } }
+@keyframes leaf-wiggle { 30% { rotate: -40deg; } 65% { rotate: -6deg; } }
+@media (prefers-reduced-motion: reduce) { .teacher-apple { transition: none; } .teacher-apple:hover .apple-leaf { animation: none; } }
 /* Progress through a practice set: a small pile of papers. The one you're on is lifted, and the ones you've finished get a red tick. */
 .grading-pile { display: flex; align-items: flex-end; gap: 0.45rem; padding-top: 0.35rem; }
 .grading-pile > span { display: block; width: 1.3rem; height: 1.6rem; border: 2px solid rgb(28 29 59 / 0.4); border-radius: 3px; background: #fff; rotate: var(--r); transition: translate 0.35s var(--ease-out), scale 0.35s var(--ease-out), border-color 0.35s, box-shadow 0.35s; }

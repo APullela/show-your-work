@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **An apple for the teacher.** Your account button is a red apple with your initial on it. Point at it and the leaf wiggles.
 - **A grading pile.** The dots that showed your place in a practice set are now a small pile of papers. The one you're on is lifted, and each one you finish gets a red tick.
 - **Passing a note.** When you email yourself a report, a paper plane folds out of the button, loops once and flies off, leaving a dotted pencil trail.
 - **Picture day.** How it works has a yearbook page of the five kinds of student you'll meet, each with a school photo, a "most likely to" line and a sample of how they write. Point at a photo and it gets circled in red grease pencil.
