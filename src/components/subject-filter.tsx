@@ -1,6 +1,6 @@
 "use client";
-import { motion } from "motion/react";
 import { useMemo, useState } from "react";
+import { CATEGORY_COLOR } from "@/lib/looks";
 
 const SHORT: Record<string, string> = {
   "AP Capstone": "Capstone",
@@ -25,11 +25,12 @@ export function useSubjectFilter<T extends { name: string; category: string }>(c
       <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`Search all ${courses.length} courses`} aria-label="Search courses" className="field max-w-sm text-lg" />
   );
   const pills = (
-      <div className="flex flex-wrap gap-1.5 pt-5" role="group" aria-label="Filter by subject">
+      // The subjects are crayons in the same colors as their courses. The one you pick is pulled up out of the box.
+      <div className="flex flex-wrap gap-x-2 gap-y-3 pt-6" role="group" aria-label="Filter by subject">
         {["All", ...new Set(courses.map((c) => c.category))].map((name) => (
-          <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className="relative min-h-11 rounded-full border-2 border-ink bg-white px-3.5 font-bold">
-            {category === name && <motion.span layoutId="subject" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-            <span className={`relative transition-colors ${category === name ? "text-white" : ""}`}>{SHORT[name] ?? name}</span>
+          <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className="crayon" style={{ "--c": CATEGORY_COLOR[name] ?? "#fff" } as React.CSSProperties}>
+            {SHORT[name] ?? name}
+            <svg className="crayon-tip" viewBox="0 0 17 40" preserveAspectRatio="none" aria-hidden><path d="M0 1C2.4 1 3.8 2.6 4.8 4.5L13.4 13.6C16.6 16.4 16.6 23.6 13.4 26.4L4.8 35.5C3.8 37.4 2.4 39 0 39" /><path d="M5.6 8.4 11.2 14.2" /></svg>
           </button>
         ))}
       </div>

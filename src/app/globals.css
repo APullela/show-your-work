@@ -331,6 +331,20 @@ main { overflow-x: clip; }
 }
 .clipboard-clip { position: absolute; z-index: 1; top: -12px; left: 50%; width: 150px; height: 56px; translate: -50% 0; filter: drop-shadow(-2px 3px 0 rgb(28 29 59 / 0.25)); pointer-events: none; }
 .clipboard-paper { border-radius: 0.45rem; background: #fff; padding: 1.5rem; box-shadow: -2px 2px 0 rgb(28 29 59 / 0.2); }
+/* Subject filters are crayons: a wax body with the paper wrapper’s two bands and a worn, blunt tip. The picked one is pulled up out of the box. */
+.crayon {
+  position: relative; display: inline-flex; align-items: center; min-height: 2.5rem; margin-right: 16px; padding: 0.15rem 0.55rem 0.15rem 0.8rem; font-size: 0.93rem;
+  border: 2px solid var(--color-ink); border-right: 0; border-radius: 0.45rem 0 0 0.45rem; font-weight: 700; text-align: left;
+  background-color: var(--c);
+  background-image: linear-gradient(90deg, transparent 0.38rem, rgb(28 29 59 / 0.4) 0.38rem 0.52rem, transparent 0.52rem calc(100% - 0.45rem), rgb(28 29 59 / 0.4) calc(100% - 0.45rem) calc(100% - 0.31rem), transparent 0), linear-gradient(rgb(255 255 255 / 0.35), transparent 45%);
+  transition: translate 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+}
+.crayon-tip { position: absolute; top: -2px; right: -16px; width: 17px; height: calc(100% + 4px); overflow: visible; }
+.crayon-tip path { fill: color-mix(in oklab, var(--c) 86%, #1c1d3b); stroke: var(--color-ink); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.crayon-tip path + path { fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 1.5px; stroke-linecap: round; }
+.crayon[aria-pressed="true"] { translate: 0 -6px; filter: drop-shadow(-3px 5px 0 var(--color-ink)); }
+@media (hover: hover) { .crayon:hover:not([aria-pressed="true"]) { translate: 0 -2px; } }
+@media (prefers-reduced-motion: reduce) { .crayon { transition: none; } }
 /* The big numbers on a report roll into place like an odometer, one wheel after another */
 .odometer { display: inline-flex; height: 1lh; vertical-align: top; font-variant-numeric: tabular-nums; user-select: none; }
 .odometer > span { display: block; }

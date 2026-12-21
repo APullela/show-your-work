@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Crayons.** The subject filters above the courses are crayons now, each in its subject's color, so they match the folders below. The one you pick is pulled up out of the box.
 - **The copier button.** On Make a worksheet, the print button is the green Start button from the school copier, diamond and all.
 - **A sign-in clipboard.** The login and sign-up form is a sheet on a clipboard, like the sign-in sheet at a school's front office.
 - **Easier credits.** The React Bits Pro credit is now grouped by where each touch lives, instead of one long sentence. The credits PDF matches.
