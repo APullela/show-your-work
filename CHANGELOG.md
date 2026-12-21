@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Fresh credits PDF.** The downloadable credits now list the newest touches too.
 - **A clean code check.** The lint check now passes with no warnings, and the long credits list reads better.
 - **A new student's photo.** Today's student is a school photo clipped to the card, with today's date in the corner the way old film cameras printed it.
 - **Eraser crumbs.** Deleting words in a feedback box leaves a few eraser crumbs that fall from where you erased.
