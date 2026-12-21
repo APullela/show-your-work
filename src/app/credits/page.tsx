@@ -4,7 +4,14 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Credits", description: `Who and what helped make ${NAME}.` };
 
-type Credit = { name: string; url?: string; what: string };
+/** groups: what it inspired, by where in the app it is */
+type Credit = { name: string; url?: string; what: string; groups?: [string, string[]][] };
+
+/** "a, b and c", starting with a capital letter */
+const sentence = (items: string[]) => {
+  const text = items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items.at(-1)}` : items[0];
+  return `${text[0].toUpperCase()}${text.slice(1)}.`;
+};
 
 // After changing this page, run `npm run credits:pdf` to update the download.
 const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
@@ -59,7 +66,13 @@ const SECTIONS: { title: string; color: string; items: Credit[] }[] = [
       { name: "Tailwind CSS", url: "https://tailwindcss.com", what: "Styling. MIT License." },
       { name: "Matter.js", url: "https://brm.io/matter-js/", what: "The physics for the pile of notes on the front page. By Liam Brummitt. MIT License." },
       { name: "ReactDrops", url: "https://reactdrops.dev", what: "Inspired the glossy buttons and the 3D logo. The code for both was written for this app." },
-      { name: "React Bits Pro", url: "https://pro.reactbits.dev", what: "Inspired the cut-paper backgrounds, the stacking cards on the front page, the click sparks, the pop-up letters, the pile of falling notes, the crumpled paper, the paper plane, the code boxes, the peel-off badges, the printed exit ticket, the notebook's turning pages, the ink that writes out each student's paper, your signed note on it, the keys beside each line, the pencil that writes while a student answers, the scratch-off quiz ticket, the signed, sealed report, the gold star, the pencil that draws while a page loads, the yearbook page, the paper plane that carries an emailed report, the grading pile, the apple for the teacher, the eraser crumbs, the dated photo of today's student, the notebook-paper replies, the sticky-note tips, the score chart that a colored pencil plots, the report numbers that roll in like an odometer, the bulletin board of badges and the course folders with a worksheet inside. The code for all of them was written for this app." },
+      { name: "React Bits Pro", url: "https://pro.reactbits.dev", what: "Inspired the touches below. The code for all of them was written for this app.", groups: [
+        ["Across the app", ["the cut-paper backgrounds", "the click sparks", "the pencil that draws while a page loads", "the apple for the teacher", "the boxes you type an email code into"]],
+        ["On the front page", ["the stacking cards", "the pop-up letters", "the pile of falling notes", "the crumpled paper"]],
+        ["While you practice", ["the course folders with a worksheet inside", "the dated photo of today's student", "the grading pile", "the ink that writes out each student's paper", "the keys beside each line", "the paper plane that carries your feedback", "the eraser crumbs", "your signed note", "the gold star", "the pencil that writes while a student answers", "the notebook-paper replies", "the sticky-note tips", "the scratch-off quiz ticket"]],
+        ["On your reports", ["the score chart that a colored pencil plots", "the numbers that roll in like an odometer", "the peel-off badges on a bulletin board", "the paper plane that carries an emailed report", "the printed exit ticket", "the signed, sealed report"]],
+        ["Elsewhere", ["the notebook's turning pages", "the yearbook page"]],
+      ] },
       { name: "qrcode", url: "https://github.com/soldair/node-qrcode", what: "The code to scan in a live round. MIT License." },
       { name: "Motion", url: "https://motion.dev", what: "Animation. MIT License." },
       { name: "Better Auth and node-rs/argon2", url: "https://better-auth.com", what: "Secure login and password hashing. MIT License." },
@@ -108,6 +121,7 @@ export default function Credits() {
                   <li key={c.name} className="py-4 first:pt-0 md:first:pt-3 print:py-2">
                     {c.url ? <a href={c.url} className="link" target="_blank" rel="noreferrer">{c.name}</a> : <b>{c.name}</b>}
                     <p className="pt-1 text-soft">{c.what}</p>
+                    {c.groups?.map(([where, things]) => <p key={where} className="pt-2 text-soft"><b className="text-ink">{where}.</b> {sentence(things)}</p>)}
                   </li>
                 ))}
               </ul>
