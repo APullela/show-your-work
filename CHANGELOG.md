@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Signed and sealed.** A session report ends with your name signed in blue pen and a red foil seal with the app's name around its edge, like a certificate.
 - **Scratch to see the quiz.** In "One week later", the student's quiz result sits under silver scratch-off foil. Rub it off with the mouse or a finger, or press Enter.
 - **A pencil while they write.** When a student is writing back, a small pencil writes a line of loops where the three dots used to be.
 - **Keys for lines and answers.** With a keyboard, the line numbers on a student's paper look like keys. Press a number to pick that line, and press A, B or C to pick a misconception.

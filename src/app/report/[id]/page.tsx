@@ -12,6 +12,7 @@ import { EmailReport } from "@/components/email-report";
 import { ExitTicket } from "@/components/exit-ticket";
 import { PrintButton } from "@/components/print-button";
 import { Bars, Missed } from "@/components/report-bits";
+import { Seal } from "@/components/seal";
 import { SendStudent } from "@/components/send-student";
 import { WorkSheet } from "@/components/work-sheet";
 import { requireTeacher } from "@/lib/auth";
@@ -56,7 +57,13 @@ export default async function Report({ params }: { params: Promise<{ id: string 
               <ul className="flex flex-wrap gap-2 pt-3 pb-4" aria-hidden>
                 {results.map(({ attempt: a, question: q }, i) => <li key={a.id} className="slap rounded-full border-2 border-ink" style={{ animationDelay: `${0.5 + i * 0.12}s` }}><Avatar name={q.studentName} size={54} mood={a.lineCorrect && a.misconceptionCorrect ? "happy" : "confused"} /></li>)}
               </ul>
-              <p>{teacher.name} · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" })}</p>
+              <div className="flex items-end gap-4 pt-2">
+                <span className="slap shrink-0" style={{ animationDelay: "1.1s" }}><Seal className="size-22" /></span>
+                <div className="min-w-0 pb-1">
+                  <p className="signature hand-quick -rotate-2 pr-3 text-[2.1rem] leading-tight text-[#2a3cc4]">{teacher.name}</p>
+                  <p className="mt-0.5 border-t-2 border-ink/35 pt-1 text-base">Teacher · {run.createdAt.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" })}</p>
+                </div>
+              </div>
             </div>
             <ExitTicket
               earned={newBadges(all, id)}

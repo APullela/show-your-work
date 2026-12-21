@@ -235,6 +235,10 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* A signature is written out from left to right, a little slower than a correction. */
+.signature { animation: wipe 1.3s 0.5s cubic-bezier(0.45, 0.1, 0.4, 1) both; }
+.seal { filter: drop-shadow(-3px 4px 0 rgb(28 29 59 / 0.25)); }
+@media (prefers-reduced-motion: reduce) { .signature { animation: none; } }
 /* Bits of scratch-off foil fall where the ticket is rubbed. */
 .foil-flake { position: absolute; width: 6px; height: 4px; margin: -2px -3px; border-radius: 1px; background: #b4b8c9; animation: foil-flake 0.75s ease-in forwards; }
 @keyframes foil-flake { to { translate: var(--dx) 52px; rotate: 200deg; opacity: 0; } }
