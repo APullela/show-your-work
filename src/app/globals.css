@@ -250,6 +250,10 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* A paper clip slides onto a student's paper when it joins a group. */
+.clip-on { rotate: 7deg; filter: drop-shadow(-1px 2px 0 rgb(28 29 59 / 0.25)); animation: clip-on 0.3s var(--ease-out) both; }
+@keyframes clip-on { from { translate: 0 -14px; rotate: -6deg; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .clip-on { animation: none; } }
 /* The warm-up clock: a pencil that gets shorter from the point as the seconds run out. */
 .pencil-clock { --f: 1; position: relative; border: 2px solid var(--color-ink); border-radius: 999px 10px 10px 999px; background: #fff; overflow: hidden; }
 .pencil-clock > span { position: absolute; inset-block: 0; }

@@ -110,8 +110,10 @@ export function ClassRoom({ question, isGuest }: { question: PublicClass; isGues
                 aria-pressed={on}
                 disabled={step !== "sort"}
                 onClick={() => setPicked((all) => (all.includes(i) ? all.filter((x) => x !== i) : [...all, i]))}
-                className={`flex w-full flex-col gap-3 rounded-2xl border-2 border-ink p-5 text-left transition-[background-color,box-shadow,transform] duration-200 disabled:cursor-default ${(result ? inGroup(i) : on) ? "bg-mark shadow-[0_0_0_4px_var(--color-desk)]" : "bg-white"} ${step === "sort" ? "hover:-translate-y-0.5 hover:shadow-lg" : ""}`}
+                className={`relative flex w-full flex-col gap-3 rounded-2xl border-2 border-ink p-5 text-left transition-[background-color,box-shadow,transform] duration-200 disabled:cursor-default ${(result ? inGroup(i) : on) ? "bg-mark shadow-[0_0_0_4px_var(--color-desk)]" : "bg-white"} ${step === "sort" ? "hover:-translate-y-0.5 hover:shadow-lg" : ""}`}
               >
+                {/* Papers that share a mistake get clipped together */}
+                {on && <svg viewBox="0 0 24 60" className="clip-on pointer-events-none absolute -top-5 right-16 h-15 w-6" fill="none" stroke="#3346d3" strokeWidth="3.4" strokeLinecap="round" aria-hidden><path d="M8 18V8a4 4 0 0 1 8 0v38a7 7 0 0 1-14 0V14" /></svg>}
                 <span className="flex w-full items-center gap-3">
                   <span data-student={i} className="rounded-full border-2 border-white"><Avatar name={nameOf(i)} size={44} mood={reaction?.mood ?? (result ? (issue === null ? "happy" : "confused") : "neutral")} /></span>
                   <b className="grow text-lg">{nameOf(i)}</b>
