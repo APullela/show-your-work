@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Filled unit scores.** On the weak spots page, each unit's box fills up to its score, pink when it's low and green when it's high.
 - **A thank-you note.** The credits page has a handwritten thank-you note on a sticky note by the PDF button.
 - **A filled score chart.** The score per session chart has a soft blue fill under the line, so the trend is easier to read.
 - **A score dial.** The top of the score report has a dial, and its needle swings up to your average score when the page opens.

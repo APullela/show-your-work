@@ -104,7 +104,7 @@ export default async function WeakSpots() {
                         <li key={id} className="pop-card" style={{ background: CATEGORY_COLOR[course.category] }}>
                           <h3 className="text-xl font-bold">{course.name}</h3>
                           <ul className="space-y-2 pt-3 pb-5">
-                            {weakest.map((u) => <li key={u.key} className="flex items-baseline justify-between gap-4 rounded-xl border-2 border-ink bg-white px-4 py-2"><span>{u.label}</span><b>{u.value}</b></li>)}
+                            {weakest.map((u) => <li key={u.key} className="flex items-baseline justify-between gap-4 rounded-xl border-2 border-ink px-4 py-2" style={{ background: `linear-gradient(90deg, ${u.value < 60 ? "#ffd0dc" : u.value < 85 ? "#ffe7a3" : "#c9f2dd"} ${u.value}%, #fff ${u.value}%)` }}><span>{u.label}</span><b>{u.value}</b></li>)}
                           </ul>
                           <AgainButton courseId={id} unitNumber={null} mode="fresh" label={`Write new questions for ${course.name}`}>Write me new ones</AgainButton>
                         </li>
