@@ -31,7 +31,7 @@ export function IdBadge({ name, id, joined, confirmed }: { name: string; id: str
             <span className="rounded-full border-2 border-ink bg-white px-2 text-sm font-bold">Staff</span>
           </div>
           <div className="flex flex-col items-center gap-2 px-5 pt-5 pb-4 text-center">
-            <span className="rounded-xl border-2 border-ink bg-[#bfe0ff] p-2"><Avatar name={name} mood="happy" size={88} /></span>
+            <span className="overflow-hidden rounded-md border-2 border-ink"><Avatar name={name} mood="happy" size={92} photo /></span>
             <b className="pt-1 text-xl leading-tight wrap-anywhere">{name}</b>
             <span className="text-soft">Teacher in training</span>
             <span className="text-sm text-soft">Joined {joined}</span>
