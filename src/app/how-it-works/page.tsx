@@ -22,6 +22,28 @@ const NEXT = [
   { title: "Some work is perfect", text: "Now and then nothing is wrong, so you don't start seeing mistakes that aren't there." },
 ];
 
+/** Small drawings for the three cards, in the same ink and colors as the rest of the site. */
+const S = { fill: "none", stroke: "#1c1d3b", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const NEXT_ART = [
+  <svg key="back" viewBox="0 0 96 64" width="96" height="64" aria-hidden>
+    <rect x="34" y="16" width="28" height="32" rx="4" {...S} fill="#fff" />
+    <path d="M42 26l12 12M54 26L42 38" {...S} stroke="#d6283b" />
+    <path d="M22 30a26 22 0 0 1 46-17" {...S} stroke="#3346d3" />
+    <path d="M61 6l8 7-9 4" {...S} stroke="#3346d3" />
+    <path d="M74 34a26 22 0 0 1-46 17" {...S} stroke="#3346d3" />
+    <path d="M35 58l-8-7 9-4" {...S} stroke="#3346d3" />
+  </svg>,
+  <svg key="harder" viewBox="0 0 96 64" width="96" height="64" aria-hidden>
+    {[0, 1, 2, 3].map((i) => <rect key={i} x={8 + i * 21} y={50 - i * 12} width="17" height={10 + i * 12} rx="3" {...S} fill={["#7fdfae", "#8ec5ff", "#ffab73", "#ff8fab"][i]} />)}
+  </svg>,
+  <svg key="perfect" viewBox="0 0 96 64" width="96" height="64" aria-hidden>
+    <rect x="22" y="4" width="46" height="56" rx="5" {...S} fill="#fff" />
+    <path d="M30 18h24M30 28h28M30 38h18" {...S} stroke="#bcd6f2" />
+    <circle cx="68" cy="44" r="14" {...S} fill="#7fdfae" />
+    <path d="M61 44l5 5 9-10" {...S} />
+  </svg>,
+];
+
 export default async function HowItWorks() {
   const [teacher, checks] = await Promise.all([getTeacher(), checkTotals()]);
   const start = teacher ? "/setup" : "/today";
@@ -66,7 +88,7 @@ export default async function HowItWorks() {
         <div className="wrap py-16 lg:py-20">
           <h2 className="text-4xl font-bold">How it picks your next student</h2>
           <ol className="grid gap-6 pt-9 md:grid-cols-3">
-            {NEXT.map((n) => <li key={n.title} className="panel"><h3 className="text-2xl font-bold">{n.title}</h3><p className="pt-2">{n.text}</p></li>)}
+            {NEXT.map((n, i) => <li key={n.title} className="panel">{NEXT_ART[i]}<h3 className="pt-3 text-2xl font-bold">{n.title}</h3><p className="pt-2">{n.text}</p></li>)}
           </ol>
         </div>
       </section>
