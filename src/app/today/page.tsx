@@ -10,6 +10,9 @@ import { crowdFor, getToday, getWeek } from "@/lib/practice";
 export const metadata: Metadata = { title: "Today's student", description: "One new student every day, the same for every teacher. Can you find the mistake?" };
 
 /** The page a copied result links to. It works without an account. */
+/** How far each day's card tips on the line, so they don't hang in a perfectly straight row. */
+const TILT = [-2.4, 1.6, -1.1, 2.1, -1.7, 1.2, -2];
+
 export default async function Today() {
   const teacher = await getTeacher();
   const today = await getToday(teacher?.id);
@@ -23,13 +26,18 @@ export default async function Today() {
         <TodayCard today={today} signedIn={Boolean(teacher)} here />
         {crowd && <div className="panel mb-12"><CrowdChart crowd={crowd} /></div>}
         <h2 className="text-2xl font-bold">This week</h2>
-        <ol className="grid grid-cols-4 gap-3 pt-5 sm:grid-cols-7">
-          {week.map((d) => (
-            <li key={d.day} className={`rounded-2xl px-2 py-3 shadow-md text-center ${d.met ? "bg-[#7fdfae]" : "bg-white"}`}>
-              <span className="block text-base">{d.day}</span>
-              <span className="flex justify-center py-1.5" aria-hidden><Avatar name={d.name} size={48} mood={d.met ? "happy" : "neutral"} /></span>
-              <b className="block text-base">{d.name}</b>
-              <span className="block text-base">{d.met ? "Met" : d.isToday ? "Waiting" : "Not met"}</span>
+        {/* The week hangs on a classroom clothesline, each day pinned up with a clothespin */}
+        <ol className="grid grid-cols-4 gap-x-3 gap-y-5 pt-4 sm:grid-cols-7">
+          {week.map((d, i) => (
+            <li key={d.day} className="hang">
+              <svg className="hang-rope" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden><path d="M0 2Q50 14 100 2" /></svg>
+              <div className={`hang-card rounded-2xl px-2 py-3 shadow-md text-center ${d.met ? "bg-[#7fdfae]" : "bg-white"}`} style={{ "--r": `${TILT[i % TILT.length]}deg` } as React.CSSProperties}>
+                <span className="clothespin" aria-hidden />
+                <span className="block text-base">{d.day}</span>
+                <span className="flex justify-center py-1.5" aria-hidden><Avatar name={d.name} size={48} mood={d.met ? "happy" : "neutral"} /></span>
+                <b className="block text-base">{d.name}</b>
+                <span className="block text-base">{d.met ? "Met" : d.isToday ? "Waiting" : "Not met"}</span>
+              </div>
             </li>
           ))}
         </ol>

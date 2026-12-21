@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A clothesline.** On the One student a day page, the week's students hang from a classroom clothesline with wooden clothespins. Each card tips a little and swings when you point at it.
 - **Exam weights.** When you pick a unit in an AP course, each unit shows its share of the AP exam, like "8-11% of the exam", so you can see which ones count most.
 - **Index cards.** Each unit on the Mistakes to expect page is an index card, with a stripe in the subject's color, a red line under the title and a blue line under each mistake.
 - **The right paper.** Students hand in work on the paper their subject uses. Math and physics come on graph paper, the other sciences on green engineering paper, and everything else on lined notebook paper. Jordan's calculus on the front page is on graph paper too.
