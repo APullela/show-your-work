@@ -250,6 +250,17 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* A guest's account button is a "Hello" visitor sticker, stuck on a little crooked. Very small phones keep the round "G". */
+.visitor-tag { display: grid; grid-template-rows: auto 1fr; width: 4.75rem; height: 3rem; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 9px; background: #fff; rotate: -4deg; box-shadow: -3px 3px 0 var(--color-ink); transition: rotate 0.2s var(--ease-out), translate 0.2s var(--ease-out); }
+.visitor-tag:hover { rotate: 0deg; translate: 0 -1px; }
+.visitor-hello { background: var(--color-pen); color: #fff; font-size: 0.62rem; font-weight: 800; line-height: 1.45; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
+.visitor-name { display: grid; place-items: center; font-size: 1.05rem; line-height: 1; color: var(--color-ink); }
+.visitor-g { display: none; }
+@media (max-width: 419px) {
+  .visitor-tag { display: grid; grid-template-rows: none; place-items: center; width: 3rem; border: 0; border-radius: 999px; background: var(--color-ink); color: #fff; font-weight: 700; rotate: none; box-shadow: none; }
+  .visitor-hello, .visitor-name { display: none; }
+  .visitor-g { display: block; }
+}
 /* A paper clip slides onto a student's paper when it joins a group. */
 .clip-on { rotate: 7deg; filter: drop-shadow(-1px 2px 0 rgb(28 29 59 / 0.25)); animation: clip-on 0.3s var(--ease-out) both; }
 @keyframes clip-on { from { translate: 0 -14px; rotate: -6deg; opacity: 0; } }

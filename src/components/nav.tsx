@@ -93,9 +93,12 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-label="Account menu"
-              className="grid size-12 shrink-0 place-items-center rounded-full bg-ink font-bold text-white"
+              className={teacher.isGuest ? "visitor-tag" : "grid size-12 shrink-0 place-items-center rounded-full bg-ink font-bold text-white"}
             >
-              {teacher.isGuest ? "G" : teacher.name.trim().charAt(0).toUpperCase()}
+              {teacher.isGuest ? (
+                // Guests wear a visitor sticker, like the ones from a school's front office
+                <><span className="visitor-hello" aria-hidden>Hello</span><span className="visitor-name hand-quick" aria-hidden>Guest</span><span className="visitor-g" aria-hidden>G</span></>
+              ) : teacher.name.trim().charAt(0).toUpperCase()}
             </button>
             <AnimatePresence>
               {open && (
