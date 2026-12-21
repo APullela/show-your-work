@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Stamp on phones.** On small screens the "Found it!" stamp sits below the student's lines so it no longer covers the last one.
 - **Badge progress rings.** Badges you haven't earned yet have a colored ring that fills as you get closer.
 - **Filled unit scores.** On the weak spots page, each unit's box fills up to its score, pink when it's low and green when it's high.
 - **A thank-you note.** The credits page has a handwritten thank-you note on a sticky note by the PDF button.
