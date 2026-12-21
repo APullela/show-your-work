@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **The 100 points as one bar.** How it works shows the score split in a single bar, with brackets marking the 70 points from the answer key and the 30 coached by AI.
 - **A rubber stamp.** When a student's work is marked, a teacher's stamp comes down on the paper. It says "Found it!" in red when you got the line and the idea, and "Checked" in blue when you didn't.
 - **Homework on the login page.** A student's sheet sits next to the sign-in form, and a red pen circles the wrong line before writing a short note. The guest card is pinned on top.
 - **A staff badge.** The account page shows your name on a school ID badge that hangs from the menu and swings a little when you point at it.

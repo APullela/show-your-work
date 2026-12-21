@@ -38,7 +38,17 @@ export default async function HowItWorks() {
       </section>
       <section className="torn dots bg-mark"><Paper /><div className="wrap py-16 lg:py-20">
         <h2 className="text-4xl font-bold">70 of 100 points come from the answer key</h2>
-        <ul className="grid gap-5 pt-9 md:grid-cols-[35fr_35fr_30fr]">
+        {/* The 100 points as one bar, so the split is easy to see at a glance */}
+        <div aria-hidden className="rise-in hidden pt-8 md:block">
+          <div className="grid grid-cols-[35fr_35fr_30fr] gap-1.5 overflow-hidden rounded-full border-2 border-ink bg-white p-1">
+            {POINTS.map((p) => <span key={p.title} className="h-5 rounded-full" style={{ background: p.color }} />)}
+          </div>
+          <div className="grid grid-cols-[35fr_35fr_30fr] gap-1.5 px-1 pt-2 text-center font-bold">
+            <span className="col-span-2 mx-2 rounded-b-xl border-2 border-t-0 border-ink pt-1 pb-0.5">From the answer key, saved ahead of time</span>
+            <span className="mx-2 rounded-b-xl border-2 border-t-0 border-ink pt-1 pb-0.5">Coached by AI</span>
+          </div>
+        </div>
+        <ul className="grid gap-5 pt-6 md:grid-cols-[35fr_35fr_30fr]">
           {POINTS.map((p) => (
             <li key={p.title} className="rounded-2xl p-5 shadow-md" style={{ background: p.color }}>
               <span className="font-display text-5xl font-extrabold">{p.points}</span>
