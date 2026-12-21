@@ -8,6 +8,7 @@ import { speak } from "@/lib/voice";
 import { Avatar } from "./avatar";
 import { BusyButton } from "./busy-button";
 import { MicButton } from "./mic-button";
+import { Writing } from "./writing";
 
 /** The conversation after the teacher's first feedback. */
 export function ChatLog({ name, messages }: { name: string; messages: ChatMessage[] }) {
@@ -60,7 +61,7 @@ export function Chat({ attemptId, name, messages, onChange, outLoud = false }: {
       {busy && (
         <div className="flex items-center gap-3" role="status" aria-label={`${name} is writing back`}>
           <Avatar name={name} size={44} />
-          <span className="flex gap-1.5 rounded-2xl rounded-tl-sm bg-wash px-4 py-4" aria-hidden>{[0, 1, 2].map((i) => <span key={i} className="dot" style={{ animationDelay: `${i * 0.15}s` }} />)}</span>
+          <span className="rounded-2xl rounded-tl-sm bg-wash px-4 py-2" aria-hidden><Writing /></span>
         </div>
       )}
       {left > 0 || busy ? (

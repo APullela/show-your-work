@@ -157,7 +157,7 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .tiles > div:nth-child(4) { background: #ff9fb8; }
   .tiles dt { color: var(--color-ink); line-height: 1.25; padding-bottom: 0.25rem; }
 
-  .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--color-soft); animation: hop 0.9s ease-in-out infinite; }
+  
   .skeleton { border-radius: 6px; background: #e6e7f0; animation: breathe 1.4s ease-in-out infinite; }
 }
 
@@ -202,7 +202,6 @@ main { overflow-x: clip; }
 .sound-bar { transform-origin: center; animation: sound 0.8s ease-in-out infinite; }
 @keyframes sound { 50% { transform: scaleY(0.3); } }
 @media (prefers-reduced-motion: reduce) { .sound-bar { animation: none; } }
-@keyframes hop { 30% { transform: translateY(-5px); } 60% { transform: none; } }
 @keyframes breathe { 50% { opacity: 0.45; } }
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(0.92); } }
 /* The correction is written across the page from left to right */
@@ -230,6 +229,12 @@ main { overflow-x: clip; }
   .keycap.letter:is([data-down], button:active > *) { box-shadow: 0 0.5px 0 var(--color-ink); }
   button[aria-pressed="true"] > .keycap { background: var(--color-ink); border-color: var(--color-ink); color: #fff; box-shadow: 0 2.5px 0 #000; }
 }
+/* A student writing back: a pencil writes a line of loops, lifts off, and starts again. The line and the pencil share one timing, so the tip stays on the ink. */
+.writing-line { stroke-dasharray: 1; animation: writing-line 2.2s ease-in-out infinite; }
+@keyframes writing-line { 0% { stroke-dashoffset: 1; } 72% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
+@keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
 /* The teacher's note in red pen goes down a word at a time, each word starting pale and wet. */
 .ink-word { animation: ink-word 0.4s var(--d) var(--ease-out) both; }
 @keyframes ink-word { from { opacity: 0; color: #f27d96; filter: blur(1px); } }

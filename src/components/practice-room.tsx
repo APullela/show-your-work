@@ -22,6 +22,7 @@ import { CrowdFor } from "./crowd-chart";
 import { MicButton } from "./mic-button";
 import { FlagButton } from "./flag-button";
 import { TryAgain } from "./try-again";
+import { Writing } from "./writing";
 import { SheetSkeleton, typingIn, WorkSheet } from "./work-sheet";
 
 const NOTES: Record<QuestionNote, string> = {
@@ -385,7 +386,7 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
               ) : (
                 <div className="flex items-start gap-3">
                   <Avatar name={name} size={44} />
-                  <p className="rounded-2xl rounded-tl-sm bg-wash px-4 py-3 text-soft">{name} is {coaching ? "writing back" : "reading your message"}…</p>
+                  <p className="flex flex-wrap items-center gap-x-3 rounded-2xl rounded-tl-sm bg-wash px-4 py-3 text-soft">{name} is {coaching ? "writing back" : "reading your message"}…{coaching && <Writing />}</p>
                 </div>
               )}
             </div>
