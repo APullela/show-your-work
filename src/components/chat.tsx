@@ -17,7 +17,7 @@ export function ChatLog({ name, messages }: { name: string; messages: ChatMessag
       {messages.map((m, i) => (
         <motion.li key={i} initial={{ opacity: 0, y: 8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 380, damping: 28 }} className={`flex items-start gap-3 ${m.from === "teacher" ? "justify-end pl-10" : ""}`}>
           {m.from === "student" && <Avatar name={name} size={44} mood={m.understood ? "happy" : "confused"} />}
-          <p className={`min-w-0 rounded-2xl px-4 py-3 wrap-break-word ${m.from === "teacher" ? "rounded-tr-sm bg-blue text-white" : "rounded-tl-sm bg-wash"}`}>
+          <p className={`min-w-0 wrap-break-word ${m.from === "teacher" ? "rounded-2xl rounded-tr-sm bg-blue px-4 py-3 text-white" : "note-scrap hand-neat"}`} style={m.from === "student" ? { "--r": `${i % 4 === 0 ? -0.8 : 0.6}deg` } as React.CSSProperties : undefined}>
             <b className="sr-only">{m.from === "teacher" ? "You said: " : `${name} says: `}</b>{m.text}
           </p>
         </motion.li>
@@ -61,7 +61,7 @@ export function Chat({ attemptId, name, messages, onChange, outLoud = false }: {
       {busy && (
         <div className="flex items-center gap-3" role="status" aria-label={`${name} is writing back`}>
           <Avatar name={name} size={44} />
-          <span className="rounded-2xl rounded-tl-sm bg-wash px-4 py-2" aria-hidden><Writing /></span>
+          <span className="note-scrap py-1!" aria-hidden><Writing /></span>
         </div>
       )}
       {left > 0 || busy ? (

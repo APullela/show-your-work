@@ -117,7 +117,7 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
                   </li>
                 ))}
               </ul>
-              {habits.tip && <p className="mt-5 rounded-xl bg-mark px-4 py-3"><b>Try this next:</b> {habits.tip}</p>}
+              {habits.tip && <p className="sticky-tip mt-7"><b>Try this next:</b> {habits.tip}</p>}
             </section>
           )}
           <section className="panel no-print md:col-span-2">

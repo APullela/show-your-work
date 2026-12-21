@@ -252,6 +252,11 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* A student's chat reply is a note on notebook paper, in their handwriting. Your replies stay blue speech bubbles. */
+.note-scrap { position: relative; padding: 0.45rem 1rem 0.55rem 1.35rem; border-radius: 3px; background-color: #fff; background-image: linear-gradient(90deg, transparent 0.7rem, #f3a9b9 0.7rem calc(0.7rem + 1.5px), transparent 0), repeating-linear-gradient(transparent 0 calc(1.75rem - 1.5px), #c7dbf3 calc(1.75rem - 1.5px) 1.75rem); background-origin: border-box, content-box; line-height: 1.75rem; box-shadow: -2px 3px 0 rgb(28 29 59 / 0.12), 0 0 0 1px rgb(28 29 59 / 0.1); rotate: var(--r, -0.6deg); }
+/* A coaching tip is a sticky note, taped on and curling at one corner */
+.sticky-tip { position: relative; padding: 1rem 1.15rem 1.1rem; border-radius: 2px 2px 18px 2px / 2px 2px 8px 2px; background: linear-gradient(170deg, #fff6b8, #ffeb85 70%, #ffe270); box-shadow: -3px 6px 7px -4px rgb(28 29 59 / 0.35); rotate: -1deg; }
+.sticky-tip::before { content: ""; position: absolute; top: -10px; left: 50%; width: 4.2rem; height: 1.15rem; translate: -50% 0; rotate: -4deg; background: rgb(232 226 204 / 0.82); box-shadow: 0 1px 2px rgb(28 29 59 / 0.16); }
 /* Line numbers on a student's paper. Drawn by CSS, so a line's spoken name ("Line 2: ...") still holds all the words you can see. */
 .line-num::before { content: attr(data-n); }
 /* Today's student is a school photo clipped to the card, dated in the corner like a film print */
