@@ -64,6 +64,8 @@ After five students you get a report.
 
 **Your account.** Confirm your email with a code, reset your password, or delete the account and everything in it. Guests can use all the starter questions, and their practice comes along if they sign up later.
 
+**Small touches.** You can mark papers in red, purple or green from the account menu, since some teachers skip red pen. Press a line's number or a choice's letter instead of clicking. Your message shows up on the student's paper signed with your initials, and a gold star sticks on when it meets every goal. The week-later quiz is a scratch-off card. A small pile of papers shows how far along you are in a set.
+
 ![A live round, with results on the big screen and one person's phone next to it](docs/live.png)
 
 ![A score report with units to work on and mix-ups to review](docs/report.png)
