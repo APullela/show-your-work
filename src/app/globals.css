@@ -250,6 +250,17 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* While the next page loads, a pencil draws a line across the top of the screen. It slows as it goes, then rushes to the end when the page arrives. */
+.page-pencil { position: fixed; inset: 0 0 auto; z-index: 100; height: 0; pointer-events: none; transition: opacity 0.3s 0.2s; }
+.page-pencil-line { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--color-ink); transform-origin: left; transform: scaleX(0); animation: page-line 7s cubic-bezier(0.08, 0.7, 0.2, 1) forwards; }
+.page-pencil-ride { position: absolute; top: 0; left: 0; width: 100%; height: 0; animation: page-ride 7s cubic-bezier(0.08, 0.7, 0.2, 1) forwards; }
+.page-pencil-tip { position: absolute; top: -1px; left: -2px; overflow: visible; filter: drop-shadow(-1px 2px 1px rgb(28 29 59 / 0.25)); }
+@keyframes page-line { to { transform: scaleX(0.9); } }
+@keyframes page-ride { to { transform: translateX(90%); } }
+.page-pencil-done { opacity: 0; }
+.page-pencil-done .page-pencil-line { animation: none; transform: scaleX(1); transition: transform 0.3s var(--ease-out); }
+.page-pencil-done .page-pencil-ride { animation: none; transform: translateX(100%); transition: transform 0.3s var(--ease-out); }
+@media print { .page-pencil { display: none; } }
 /* A guest's account button is a "Hello" visitor sticker, stuck on a little crooked. Very small phones keep the round "G". */
 .visitor-tag { display: grid; grid-template-rows: auto 1fr; width: 4.75rem; height: 3rem; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 9px; background: #fff; rotate: -4deg; box-shadow: -3px 3px 0 var(--color-ink); transition: rotate 0.2s var(--ease-out), translate 0.2s var(--ease-out); }
 .visitor-tag:hover { rotate: 0deg; translate: 0 -1px; }

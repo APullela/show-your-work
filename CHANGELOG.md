@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A pencil while pages load.** If the next page takes a moment, a small pencil draws a line across the top of the screen until it arrives.
 - **A visitor sticker.** When you try the app without an account, your menu button is a "Hello, Guest" sticker like the ones from a school's front office.
 - **Clipped together.** In Whole class, each student you put in the group gets a blue paper clip on their paper.
 - **A pencil for a clock.** In the 60-second warm-up, the timer is a yellow pencil that gets shorter as the seconds go by. It turns red for the last ten.

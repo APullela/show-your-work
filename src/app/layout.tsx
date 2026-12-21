@@ -4,6 +4,7 @@ import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Gabarito, Kalam
 import { Motion } from "@/components/motion";
 import { Nav } from "@/components/nav";
 import { ClickSparks } from "@/components/click-sparks";
+import { PagePencil } from "@/components/page-pencil";
 import { PencilCursor } from "@/components/pencil-cursor";
 import { getTeacher } from "@/lib/auth";
 import { unstable_rethrow } from "next/navigation";
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.print)document.documentElement.dataset.print=""}catch{}` }} />
         <PencilCursor />
         <ClickSparks />
+        <PagePencil />
         <Motion>
           {/* Here and not in each page, so it stays put while pages change under it. */}
           <Nav teacher={teacher && { name: teacher.name, isGuest: teacher.isGuest, isAdmin: teacher.isAdmin }} />
