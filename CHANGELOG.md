@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Scratch to see the quiz.** In "One week later", the student's quiz result sits under silver scratch-off foil. Rub it off with the mouse or a finger, or press Enter.
 - **A pencil while they write.** When a student is writing back, a small pencil writes a line of loops where the three dots used to be.
 - **Keys for lines and answers.** With a keyboard, the line numbers on a student's paper look like keys. Press a number to pick that line, and press A, B or C to pick a misconception.
 - **Your note on their paper.** After you send feedback, it's written at the bottom of the student's paper in red pen, a word at a time, and signed with your initials.

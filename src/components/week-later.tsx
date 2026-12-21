@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { post } from "@/lib/client";
 import { whyOf } from "@/lib/later";
 import type { Later, Personality } from "@/lib/types";
+import { ScratchCard } from "./scratch-card";
 import { WorkSheet } from "./work-sheet";
 
 /** A desk calendar, with the days of the week to come. Its pages fly off while the new question is being written. */
@@ -31,21 +32,29 @@ export function WeekLater({ attemptId, name, personality, isCode }: { attemptId:
   const [busy, setBusy] = useState(false);
   const [later, setLater] = useState<Later | null>(null);
   const [error, setError] = useState("");
+  /** The quiz result is under scratch-off foil until the teacher rubs it off */
+  const [shown, setShown] = useState(false);
   const stuck = later?.outcome === "stuck";
+  const open = later && shown;
   return (
-    <section className={`pop-card transition-colors ${later ? (stuck ? "bg-[#7fdfae]" : "bg-[#ffab73]") : "bg-[#c0aaff]"}`}>
+    <section className={`pop-card transition-colors duration-500 ${open ? (stuck ? "bg-[#7fdfae]" : "bg-[#ffab73]") : "bg-[#c0aaff]"}`}>
       <div className="flex items-center gap-4">
         <Calendar running={busy} done={Boolean(later)} />
         <div>
-          <h2 className="text-xl font-bold">{later ? (stuck ? "One week later: it stuck" : "One week later: it's back") : "Did it stick?"}</h2>
-          <p className="pt-0.5 leading-snug">{later ? whyOf(later.outcome, name) : `Give ${name} a new question on the same idea, a week from now.`}</p>
+          <h2 className="text-xl font-bold">{open ? (stuck ? "One week later: it stuck" : "One week later: it's back") : later ? "One week later" : "Did it stick?"}</h2>
+          <p className="pt-0.5 leading-snug">{open ? whyOf(later.outcome, name) : later ? `${name} took a short quiz on the same idea.` : `Give ${name} a new question on the same idea, a week from now.`}</p>
         </div>
       </div>
-      {later ? (
+      {later && !shown && (
+        <ScratchCard label="Scratch to see the quiz" hint="Rub the silver with your mouse or finger" onReveal={() => setShown(true)}>
+          <p className="font-display text-2xl font-bold">{stuck ? `It stuck! ${name} got it right.` : `${name} made the same mistake.`}</p>
+        </ScratchCard>
+      )}
+      {open ? (
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="pt-4">
           <WorkSheet studentName={name} personality={personality} prompt={later.prompt} lines={later.lines} isCode={isCode} mood={stuck ? "happy" : "neutral"} result={{ wrongLine: later.wrongLine, correction: later.correction }} />
         </motion.div>
-      ) : (
+      ) : later ? null : (
         <button className="btn btn-quiet mt-4 w-full" disabled={busy} aria-busy={busy} onClick={async () => {
           setBusy(true);
           setError("");
