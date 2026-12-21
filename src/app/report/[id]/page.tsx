@@ -53,7 +53,7 @@ export default async function Report({ params }: { params: Promise<{ id: string 
           <div className="wrap grid gap-8 py-10 sm:py-14 md:grid-cols-[auto_1fr] md:items-center md:gap-16 print:grid-cols-[1fr_auto] print:items-start print:py-0">
             <div>
               <h1 className="text-2xl font-bold">{course.name}: session report</h1>
-              <p className="pt-3 font-display text-[clamp(7rem,15vw,11rem)] leading-[0.85] font-extrabold print:text-8xl"><CountUp to={total.score} /><span className="text-3xl font-bold"> / 100</span></p>
+              <p className="pt-3 font-display text-[clamp(7rem,15vw,11rem)] leading-[0.85] font-extrabold print:text-8xl"><span className="relative inline-block"><CountUp to={total.score} /><GradeCircle /></span><span className="pl-2 text-3xl font-bold"> / 100</span></p>
               <p className="pt-6 text-xl font-bold">You got {fixed} of {results.length} right</p>
               <ul className="flex flex-wrap gap-2 pt-3 pb-4" aria-hidden>
                 {results.map(({ attempt: a, question: q }, i) => <li key={a.id} className="slap rounded-full border-2 border-ink" style={{ animationDelay: `${0.5 + i * 0.12}s` }}><Avatar name={q.studentName} size={54} mood={a.lineCorrect && a.misconceptionCorrect ? "happy" : "confused"} /></li>)}
@@ -122,5 +122,14 @@ export default async function Report({ params }: { params: Promise<{ id: string 
         </div></div>
       </main>
     </>
+  );
+}
+
+/** A red pen circle around the big score, drawn once the number has counted up, like the grade at the top of a test. */
+function GradeCircle() {
+  return (
+    <svg className="grade-circle" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden>
+      <path pathLength={1} d="M150 14C95 2 22 18 12 58C4 96 70 116 128 110C186 104 198 62 180 34C168 16 128 8 96 12" />
+    </svg>
   );
 }
