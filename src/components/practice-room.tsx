@@ -36,6 +36,8 @@ const NOTES: Record<QuestionNote, string> = {
 
 /** Answer choices are lettered like a quiz, and the letter keys pick them. */
 const LETTERS = "ABCDEFGH";
+/** How crooked each paper in the grading pile sits */
+const TILTS = [-4, 3, -2, 5, -3];
 
 /** Ways to begin, offered while the box is empty. None of them says where the mistake is. */
 const STARTERS = ["I like how you ", "Walk me through how you ", "What would happen if "];
@@ -239,10 +241,18 @@ export function PracticeRoom({ practiceId, aiEnabled, isGuest, signature = "" }:
           <p className="font-bold">{question.context}</p>
           {question.note && <p className="rounded-full bg-white px-3 py-1 shadow-sm text-base font-bold">{NOTES[question.note]}</p>}
         </div>
-        {question.total > 1 && <div className="flex items-center gap-1.5" role="img" aria-label={`Question ${question.position} of ${question.total}`}>
-          {Array.from({ length: question.total }, (_, i) => (
-            <span key={i} className={`h-2.5 rounded-full transition-all duration-300 ${i + 1 === question.position ? "w-8 bg-ink" : i + 1 < question.position ? "w-2.5 bg-ink" : "w-2.5 bg-white"}`} />
-          ))}
+        {question.total > 1 && <div className="grading-pile" role="img" aria-label={`Question ${question.position} of ${question.total}`}>
+          {Array.from({ length: question.total }, (_, i) => {
+            const done = i + 1 < question.position;
+            return (
+              <span key={i} data-now={i + 1 === question.position || undefined} data-done={done || undefined} style={{ "--r": `${TILTS[i % TILTS.length]}deg` } as React.CSSProperties}>
+                <svg viewBox="0 0 20 24" aria-hidden>
+                  <path d="M5 8h10M5 12h8M5 16h9" className="pile-lines" />
+                  {done && <path pathLength={1} d="M4.5 12.5l4.5 4.5 7.5-11" className="pile-tick" />}
+                </svg>
+              </span>
+            );
+          })}
         </div>}
       </div>
 

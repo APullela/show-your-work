@@ -252,6 +252,15 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* Progress through a practice set: a small pile of papers. The one you're on is lifted, and the ones you've finished get a red tick. */
+.grading-pile { display: flex; align-items: flex-end; gap: 0.45rem; padding-top: 0.35rem; }
+.grading-pile > span { display: block; width: 1.3rem; height: 1.6rem; border: 2px solid rgb(28 29 59 / 0.4); border-radius: 3px; background: #fff; rotate: var(--r); transition: translate 0.35s var(--ease-out), scale 0.35s var(--ease-out), border-color 0.35s, box-shadow 0.35s; }
+.grading-pile svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.grading-pile .pile-lines { fill: none; stroke: #9fbde3; stroke-width: 1.6; stroke-linecap: round; }
+.grading-pile [data-done], .grading-pile [data-now] { border-color: var(--color-ink); }
+.grading-pile [data-now] { translate: 0 -0.3rem; scale: 1.2; background: var(--color-mark); box-shadow: -2px 2px 0 var(--color-ink); }
+.pile-tick { fill: none; stroke: var(--color-pen); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-on 0.45s 0.3s var(--ease-out) forwards; }
+@media (prefers-reduced-motion: reduce) { .grading-pile > span { transition: none; } .pile-tick { animation: none; stroke-dashoffset: 0; } }
 /* A sent report flies off as a paper plane, leaving a dotted pencil trail that fades */
 .paper-plane { position: absolute; bottom: 50%; left: 70%; z-index: 20; width: 300px; height: 180px; overflow: visible; pointer-events: none; animation: plane-gone 0.7s 2s ease-in forwards; }
 .paper-plane-trail { fill: none; stroke: rgb(28 29 59 / 0.45); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.1 7; }
