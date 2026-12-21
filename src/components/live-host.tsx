@@ -2,7 +2,7 @@
 import { Paper } from "./paper";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { post } from "@/lib/client";
 import type { LiveState } from "@/lib/live-types";
 import { Avatar } from "./avatar";
@@ -25,6 +25,29 @@ function Faces({ faces, joined, size = 52 }: { faces: string[]; joined: number; 
         {faces.map((f, i) => <motion.li key={from + i} initial={{ scale: 0, rotate: -25 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 420, damping: 15 }} className="rounded-full border-2 border-ink"><Avatar name={f} mood="happy" size={size} /></motion.li>)}
       </AnimatePresence>
     </ul>
+  );
+}
+
+/** The join code, chalked on a little board with a tray, the way a teacher would write it up. */
+function ChalkCode({ code }: { code: string }) {
+  return (
+    <div className="chalkboard">
+      <p className="chalkboard-face">
+        <span className="chalk-ghost" style={{ top: "0.45rem", left: "0.8rem", rotate: "-5deg" }} aria-hidden>y = mx + b</span>
+        <span className="chalk-ghost" style={{ bottom: "0.5rem", left: "38%", rotate: "3deg" }} aria-hidden>mitosis</span>
+        <span className="sr-only">Code {code.split("").join(" ")}</span>
+        <span className="chalk" aria-hidden>{code.split("").map((c, i) => <span key={i} className="chalk-char" style={{ "--i": i } as CSSProperties}>{c}</span>)}</span>
+      </p>
+      <span className="chalkboard-tray" aria-hidden>
+        <svg viewBox="0 0 90 20">
+          <circle cx="7" cy="18.4" r="1.1" fill="#fff" opacity=".85" />
+          <circle cx="11.5" cy="19" r=".7" fill="#fff" opacity=".7" />
+          <rect x="14" y="12" width="26" height="7" rx="3.5" fill="#fbf8ef" stroke="#1c1d3b" strokeWidth="1.6" />
+          <rect x="48" y="2.5" width="38" height="11" rx="3" fill="#3346d3" stroke="#1c1d3b" strokeWidth="1.6" />
+          <rect x="48" y="12.5" width="38" height="6.5" rx="1.5" fill="#d8d2c4" stroke="#1c1d3b" strokeWidth="1.6" />
+        </svg>
+      </span>
+    </div>
   );
 }
 
@@ -82,8 +105,8 @@ export function LiveHost({ first, qr, address }: { first: LiveState; qr: { d: st
           <div>
             <h1 className="text-4xl font-bold sm:text-5xl">Scan to join</h1>
             <p className="pt-4 text-xl">Or go to <b className="break-words">{address}</b> and type</p>
-            <p className="mt-3 inline-block rounded-2xl border-2 border-ink bg-desk px-7 py-2 font-mono text-6xl font-bold tracking-[0.2em] sm:text-7xl" aria-label={`Code ${code.split("").join(" ")}`}>{code}</p>
-            <p className="pt-7 pb-3 text-xl font-bold" aria-live="polite">{joined ? `${people(joined)} here` : "Waiting for the first phone…"}</p>
+            <ChalkCode code={code} />
+            <p className="pt-8 pb-3 text-xl font-bold" aria-live="polite">{joined ? `${people(joined)} here` : "Waiting for the first phone…"}</p>
             <div className="min-h-14"><Faces faces={faces} joined={joined} /></div>
             <div className="max-w-sm pt-7">{main("Meet the first student")}<p className="pt-5">You can also use the right arrow key or a clicker.</p></div>
           </div>

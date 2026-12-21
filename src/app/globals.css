@@ -431,10 +431,10 @@ html[data-pen="green"] :is(.sheet, .grading-pile) { --color-pen: #137a45; --colo
 .pen-swatch:has(:checked) { box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px var(--color-ink); }
 .pen-swatch:has(:focus-visible) { outline: 3px solid var(--color-blue); outline-offset: 5px; }
 /* A teacher's account button is an apple with their initial on it. Pointing at it tips the apple and the leaf wiggles. */
-.teacher-apple { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; flex-shrink: 0; padding-top: 0.2rem; border-radius: 48% 48% 50% 50% / 54% 54% 46% 46%; background: radial-gradient(circle at 34% 30%, #ff6f7f, #d8213f 55%, #a5142d); color: #fff; font-weight: 700; box-shadow: inset -3px -4px 0 rgb(80 0 20 / 0.18); transition: rotate 0.3s var(--ease-out); }
+.teacher-apple { position: relative; display: grid; place-items: center; width: 2.55rem; height: 2.55rem; flex-shrink: 0; padding-top: 0.15rem; font-size: 0.95rem; border-radius: 48% 48% 50% 50% / 54% 54% 46% 46%; background: radial-gradient(circle at 34% 30%, #ff6f7f, #d8213f 55%, #a5142d); color: #fff; font-weight: 700; box-shadow: inset -3px -4px 0 rgb(80 0 20 / 0.18); transition: rotate 0.3s var(--ease-out); }
 .apple-stem { position: absolute; top: -4px; left: 50%; width: 3px; height: 9px; border-radius: 2px; background: #6b3f1d; rotate: 14deg; }
-.apple-leaf { position: absolute; top: -6px; left: calc(50% + 3px); width: 14px; height: 8px; border-radius: 0 100% 0 100%; background: #2fa866; box-shadow: inset 0 -1.5px 0 rgb(0 60 30 / 0.25); rotate: -16deg; transform-origin: 0 100%; }
-.apple-shine { position: absolute; top: 10px; left: 9px; width: 9px; height: 13px; border-radius: 50%; border-left: 2.5px solid rgb(255 255 255 / 0.7); rotate: 28deg; }
+.apple-leaf { position: absolute; top: -5px; left: calc(50% + 3px); width: 12px; height: 7px; border-radius: 0 100% 0 100%; background: #2fa866; box-shadow: inset 0 -1.5px 0 rgb(0 60 30 / 0.25); rotate: -16deg; transform-origin: 0 100%; }
+.apple-shine { position: absolute; top: 8px; left: 7px; width: 8px; height: 11px; border-radius: 50%; border-left: 2.5px solid rgb(255 255 255 / 0.7); rotate: 28deg; }
 @media (hover: hover) { .teacher-apple:hover { rotate: -7deg; } .teacher-apple:hover .apple-leaf { animation: leaf-wiggle 0.7s var(--ease-out); } }
 @keyframes leaf-wiggle { 30% { rotate: -40deg; } 65% { rotate: -6deg; } }
 @media (prefers-reduced-motion: reduce) { .teacher-apple { transition: none; } .teacher-apple:hover .apple-leaf { animation: none; } }
@@ -740,3 +740,17 @@ html[data-pen="green"] :is(.sheet, .grading-pile) { --color-pen: #137a45; --colo
   .scenery-hill, .scenery-cloud { transform: none; transition: none; }
 }
 @media print { .dots:has(> .paper[data-scene]) { padding-bottom: 0; } }
+
+/* The live round's join code, chalked on a little board. Faint ghosts of old lessons were never quite erased. */
+.chalkboard { position: relative; display: inline-block; margin: 1rem 0 0.75rem; padding: 0.65rem; border: 2px solid var(--color-ink); border-radius: 0.85rem; background: repeating-linear-gradient(93deg, rgb(255 255 255 / 0.08) 0 2px, transparent 2px 11px), linear-gradient(#c88d52, #a46c39); box-shadow: -6px 7px 0 var(--color-ink); }
+.chalkboard-face { position: relative; overflow: hidden; margin: 0; padding: 0.3rem 2.4rem 0.85rem; border: 2px solid var(--color-ink); border-radius: 0.35rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round' stroke-width='34' opacity='.07' filter='url(%23b)'%3E%3Cpath d='M-20 130C80 80 200 72 310 106'/%3E%3Cpath d='M120 24C210 2 310 16 430 60'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat, radial-gradient(ellipse 55% 50% at 25% 30%, rgb(255 255 255 / 0.06), transparent 70%), #2e4b40; box-shadow: inset -3px 4px 9px rgb(0 0 0 / 0.45); }
+.chalk { position: relative; display: block; font-family: var(--font-neat), cursive; font-size: 4.6rem; line-height: 1.15; letter-spacing: 0.16em; color: #f6f3ea; text-shadow: 0 0 2px rgb(255 255 255 / 0.4); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (min-width: 640px) { .chalk { font-size: 5.75rem; } }
+.chalk-char { display: inline-block; animation: chalk-write 0.4s ease-out calc(0.35s + var(--i) * 0.26s) backwards; }
+.chalk-char:last-child { margin-right: -0.16em; }
+@keyframes chalk-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.chalk-ghost { position: absolute; font-family: var(--font-quick), cursive; font-size: 1.3rem; color: #fff; opacity: 0.11; filter: blur(0.7px); white-space: nowrap; pointer-events: none; }
+.chalkboard-tray { position: absolute; left: -0.85rem; right: -0.85rem; bottom: -0.75rem; height: 0.95rem; border: 2px solid var(--color-ink); border-radius: 0.3rem; background: linear-gradient(#d29a5d, #a9713d); box-shadow: -4px 4px 0 var(--color-ink); }
+.chalkboard-tray svg { position: absolute; right: 1.6rem; bottom: calc(100% - 2px); width: 5.6rem; height: 1.25rem; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .chalk-char { animation: none; } }
+@media (forced-colors: active) { .chalk { -webkit-mask-image: none; mask-image: none; } }
