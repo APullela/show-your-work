@@ -252,6 +252,8 @@ main { overflow-x: clip; }
 .writing-pencil { offset-rotate: 0deg; animation: writing-pencil 2.2s ease-in-out infinite; }
 @keyframes writing-pencil { 0% { offset-distance: 0%; } 72% { offset-distance: 100%; opacity: 1; } 84% { offset-distance: 100%; opacity: 0; } 85%, 100% { offset-distance: 0%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .writing-line { animation: none; } .writing-pencil { display: none; } }
+/* Line numbers on a student's paper. Drawn by CSS, so a line's spoken name ("Line 2: ...") still holds all the words you can see. */
+.line-num::before { content: attr(data-n); }
 /* Today's student is a school photo clipped to the card, dated in the corner like a film print */
 .today-photo { position: relative; padding: 5px; border-radius: 3px; background: #fff; rotate: -3deg; box-shadow: -3px 4px 8px -3px rgb(28 29 59 / 0.45); }
 .today-photo > svg:first-child { display: block; }

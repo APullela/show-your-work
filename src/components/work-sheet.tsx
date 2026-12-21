@@ -78,7 +78,7 @@ export function WorkSheet({ studentName, personality, prompt, lines, isCode, can
           const wrong = result?.wrongLine === i;
           const text = (
             <>
-              <span className={`absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft ${keys && onSelect && i < 9 ? "keycap" : ""}`} data-down={down === i || undefined} aria-hidden>{i + 1}</span>
+              <span className={`line-num absolute top-3 -left-9 w-6 text-center font-sans text-base text-soft ${keys && onSelect && i < 9 ? "keycap" : ""}`} data-n={i + 1} data-down={down === i || undefined} aria-hidden />
               {reading === i && <span className="absolute inset-x-0 inset-y-1 rounded bg-goodwash" />}
               {selected === i && <span className="highlight absolute inset-x-0 inset-y-1 rounded bg-desk/70" />}
               <span className={`relative ${ink ? "ink" : ""} ${wrong ? "line-through decoration-pen decoration-[3px]" : ""}`} style={ink ? { "--i": i } as React.CSSProperties : undefined}>{mathText(line)}</span>

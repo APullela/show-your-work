@@ -21,6 +21,11 @@ const EXAMPLE: [idea: string, note: string, isFixed: boolean][] = [
   ["Gives the topic instead of the theme", "Fixed. You spotted it the second time", true],
 ];
 
+/** What the fix button says. Its spoken label starts with the same words, so voice control finds it. */
+function fixText(size: number, shown: number) {
+  return size === 1 ? "Fix this one" : shown === size ? `Fix these ${size}` : `Fix ${size} of these`;
+}
+
 export default async function WeakSpots() {
   const teacher = await getTeacher();
   const [results, all] = teacher ? await Promise.all([getResults(teacher.id), getMistakes(teacher.id)]) : [[], []];
@@ -72,7 +77,7 @@ export default async function WeakSpots() {
                             ))}
                             {rows.length > SHOWN && <li className="pt-3 text-soft">and {rows.length - SHOWN} more</li>}
                           </ul>
-                          <AgainButton courseId={id} unitNumber={null} mode="fix" label={`Fix ${size} in ${course.name}`}>{size === 1 ? "Fix this one" : rows.length === size ? `Fix these ${size}` : `Fix ${size} of these`}</AgainButton>
+                          <AgainButton courseId={id} unitNumber={null} mode="fix" label={`${fixText(size, rows.length)} in ${course.name}`}>{fixText(size, rows.length)}</AgainButton>
                         </li>
                       );
                     })}
@@ -106,7 +111,7 @@ export default async function WeakSpots() {
                           <ul className="space-y-2 pt-3 pb-5">
                             {weakest.map((u) => <li key={u.key} className="flex items-baseline justify-between gap-4 rounded-xl border-2 border-ink px-4 py-2" style={{ background: `linear-gradient(90deg, ${u.value < 60 ? "#ffd0dc" : u.value < 85 ? "#ffe7a3" : "#c9f2dd"} ${u.value}%, #fff ${u.value}%)` }}><span>{u.label}</span><b>{u.value}</b></li>)}
                           </ul>
-                          <AgainButton courseId={id} unitNumber={null} mode="fresh" label={`Write new questions for ${course.name}`}>Write me new ones</AgainButton>
+                          <AgainButton courseId={id} unitNumber={null} mode="fresh" label={`Write me new ones for ${course.name}`}>Write me new ones</AgainButton>
                         </li>
                       );
                     })}

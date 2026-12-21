@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Easier with voice control.** The buttons on Weak spots and the lines on a student's paper now have spoken names that hold the words you see, so voice control can find them. The axe accessibility checker passes on every page and every step of a practice round.
 - **README.** It now mentions the small touches, like picking your pen color.
 - **Fresh credits PDF.** The downloadable credits now list the newest touches too.
 - **A clean code check.** The lint check now passes with no warnings, and the long credits list reads better.
