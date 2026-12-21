@@ -30,7 +30,6 @@ type Props = {
   sample?: string;
 };
 
-const ROW = "flex min-h-14 items-center justify-between gap-4 rounded-xl border-2 px-4 py-2";
 const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
 
 /** Everything about one teacher's practice so far. */
@@ -130,13 +129,19 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
               <div><h2 className="text-2xl font-bold">Practice log</h2><p className="pt-1 text-soft">Each student counts for up to 10 minutes.</p></div>
               <span className="no-print"><PrintButton /></span>
             </div>
-            <ul className="print:grid print:grid-cols-2 print:gap-x-4">
-              {[...sessions].reverse().map((s, i) => (
-                <li key={s.id} className={`pb-3 ${i >= 10 ? "hidden print:block" : ""}`}>
-                  {sample ? <div className={`${ROW} border-line`}><Session s={s} /></div> : <Link href={`/report/${s.id}`} className={`${ROW} border-ink hover:bg-mark`}><Session s={s} /></Link>}
-                </li>
-              ))}
-            </ul>
+            {/* A page from a teacher's grade book: green rules, a red margin before the scores, and each score written in pen */}
+            <div className="gradebook">
+              <p className="gradebook-head" aria-hidden>
+                <span>Date</span><span>Course</span><span>Students</span><span>Time</span><span>Score</span>
+              </p>
+              <ul>
+                {[...sessions].reverse().map((s, i) => (
+                  <li key={s.id} className={i >= 10 ? "hidden print:block" : ""}>
+                    {sample ? <div className="gradebook-row"><Session s={s} /></div> : <Link href={`/report/${s.id}`} className="gradebook-row"><Session s={s} /></Link>}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </div>
         </div>
@@ -146,9 +151,16 @@ export function ScoreReport({ name, results, classes = [], fixed = 0, toFix = 0,
 }
 
 function Session({ s }: { s: ReturnType<typeof trend>[number] }) {
+  const students = `${s.count} ${s.count === 1 ? "student" : "students"}`;
+  // Green pen for strong scores, blue for middling ones, red for the ones to look at again
+  const ink = s.score < 60 ? "var(--color-pen)" : s.score < 85 ? "var(--color-blue)" : "var(--color-good)";
   return (
     <>
-      <span><b>{s.course}</b><span className="block text-base text-soft">{day(s.date)} · {s.count} {s.count === 1 ? "student" : "students"} · {timeText(s.minutes)}</span></span><b className="min-w-14 rounded-full border-2 border-ink px-3 py-0.5 text-center tabular-nums" style={{ background: s.score < 60 ? "#ffd0dc" : s.score < 85 ? "#ffe7a3" : "#c9f2dd" }}>{s.score}</b>
+      <span className="tabular-nums">{day(s.date)}</span>
+      <span><b>{s.course}</b><span className="block text-sm text-soft sm:hidden">{students} · {timeText(s.minutes)}</span></span>
+      <span><span className="sr-only">, </span>{s.count}<span className="sr-only"> {s.count === 1 ? "student" : "students"}</span></span>
+      <span><span className="sr-only">, </span>{timeText(s.minutes)}</span>
+      <span><span className="sr-only">, score </span><span className="gradebook-score hand-quick" style={{ color: ink }}>{s.score}</span></span>
     </>
   );
 }

@@ -345,6 +345,25 @@ main { overflow-x: clip; }
 .crayon[aria-pressed="true"] { translate: 0 -6px; filter: drop-shadow(-3px 5px 0 var(--color-ink)); }
 @media (hover: hover) { .crayon:hover:not([aria-pressed="true"]) { translate: 0 -2px; } }
 @media (prefers-reduced-motion: reduce) { .crayon { transition: none; } }
+/* The practice log is a page from a teacher's grade book: pale green paper, green rules, a red double rule before the scores, and each score written in pen */
+.gradebook { --rule: #a9d3b3; --cols: 6rem minmax(0, 1fr) 7rem 6rem 6rem; overflow: hidden; border: 2px solid var(--color-ink); border-radius: 0.9rem; background: #f7fbf1; }
+@media (max-width: 639px) { .gradebook { --cols: 4.9rem minmax(0, 1fr) 4.4rem; } }
+.gradebook-head, .gradebook-row { display: grid; grid-template-columns: var(--cols); }
+.gradebook-head { border-bottom: 2px solid var(--color-ink); background: #def0dc; color: #24563a; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+.gradebook-head > span, .gradebook-row > * { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0.6rem 0.9rem; border-left: 1px solid var(--rule); }
+.gradebook-head > :first-child, .gradebook-row > :first-child { border-left: 0; white-space: nowrap; }
+.gradebook-head > :nth-child(n+3), .gradebook-row > :nth-child(n+3) { align-items: center; text-align: center; }
+.gradebook-head > :last-child, .gradebook-row > :last-child { border-left: 4px double var(--color-pen); }
+.gradebook-row { min-height: 3.1rem; border-bottom: 1px solid var(--rule); transition: background-color 0.15s; }
+.gradebook li:last-child .gradebook-row { border-bottom: 0; }
+a.gradebook-row:hover { background: var(--color-mark); }
+a.gradebook-row:focus-visible { outline-offset: -4px; }
+.gradebook-score { display: inline-block; font-size: 1.5rem; line-height: 1; rotate: -5deg; }
+/* On a phone the students and time move under the course name */
+@media (max-width: 639px) {
+  .gradebook-head > span, .gradebook-row > * { padding: 0.55rem 0.6rem; }
+  .gradebook-head > :nth-child(3), .gradebook-head > :nth-child(4), .gradebook-row > :nth-child(3), .gradebook-row > :nth-child(4) { display: none; }
+}
 /* The big numbers on a report roll into place like an odometer, one wheel after another */
 .odometer { display: inline-flex; height: 1lh; vertical-align: top; font-variant-numeric: tabular-nums; user-select: none; }
 .odometer > span { display: block; }

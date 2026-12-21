@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **A grade book.** The practice log on your score report is a page from a teacher's grade book, with green rules and a red line before the scores. Each score is written in pen: green when it's strong, blue in the middle, red when it's worth another look.
 - **Crayons.** The subject filters above the courses are crayons now, each in its subject's color, so they match the folders below. The one you pick is pulled up out of the box.
 - **The copier button.** On Make a worksheet, the print button is the green Start button from the school copier, diamond and all.
 - **A sign-in clipboard.** The login and sign-up form is a sheet on a clipboard, like the sign-in sheet at a school's front office.
