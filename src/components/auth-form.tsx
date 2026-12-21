@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { JUST_CHOSE_GUEST } from "./account-prompt";
+import { HomeworkPeek } from "./homework-peek";
 import { BusyButton } from "./busy-button";
 import { ConfirmEmail, ResetPassword } from "./code-forms";
 
@@ -90,12 +91,16 @@ export function AuthForm({ saving, next, start, emailOn }: { saving: boolean; ne
       </p>
     </div>
       {!saving && (
-        <div className="pop-card w-full max-w-md bg-[#8ec5ff] sm:p-9 lg:max-w-xs">
+        <div className="flex w-full max-w-md flex-col items-center lg:max-w-xs">
+        <HomeworkPeek />
+        <div className="pop-card relative w-full bg-[#8ec5ff] sm:p-9 lg:-mt-6 lg:rotate-2">
+          <span aria-hidden className="absolute -top-3 left-1/2 hidden size-6 -translate-x-1/2 rounded-full border-2 border-ink bg-[#ff6f91] shadow-[-2px_2px_0_var(--color-ink)] lg:block" />
           <h2 className="text-2xl font-bold">Just looking?</h2>
           <p className="pt-2 pb-5">Help a student right now. We can&apos;t make or save a score report without a free account, though.</p>
           <BusyButton busy={busy === "guest"} disabled={busy !== null} className="w-full" onClick={() => finish("guest", authClient.signIn.anonymous())}>
             Try it as a guest
           </BusyButton>
+        </div>
         </div>
       )}
     </div>

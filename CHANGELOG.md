@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Homework on the login page.** A student's sheet sits next to the sign-in form, and a red pen circles the wrong line before writing a short note. The guest card is pinned on top.
 - **A staff badge.** The account page shows your name on a school ID badge that hangs from the menu and swings a little when you point at it.
 - **A new README.** It covers every feature in plain words, and the moving picture at the top is a real recording of the app.
 - **The question comes first.** The front page opens with the problem the app solves: where do new teachers practice saying something better than "wrong"?

@@ -176,6 +176,12 @@ main { overflow-x: clip; }
 .grow-line { animation: grow-line 0.8s 0.2s var(--ease-out) both; }
 @keyframes grow-line { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .grow-line { animation: none; } }
+/* A red pen line that draws itself (give the path pathLength="1"), then a note that fades in after it. */
+.draw-on { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-on 0.9s 0.7s var(--ease-out) forwards; }
+@keyframes draw-on { to { stroke-dashoffset: 0; } }
+.fade-late { animation: fade-late 0.5s 1.5s both; }
+@keyframes fade-late { from { opacity: 0; translate: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .draw-on { animation: none; stroke-dashoffset: 0; } .fade-late { animation: none; } }
 @media print { .grow-line { animation: none; } }
 .sound-bar { transform-origin: center; animation: sound 0.8s ease-in-out infinite; }
 @keyframes sound { 50% { transform: scaleY(0.3); } }
