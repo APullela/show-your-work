@@ -72,7 +72,8 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .btn:hover:not(:disabled) { background: #2638b8; transform: translate(1px, -2px); box-shadow: -4px 6px 0 var(--color-ink); }
   .btn:active:not(:disabled) { transform: translate(-3px, 4px); box-shadow: 0 0 0 var(--color-ink); }
   .btn:disabled, button:disabled { cursor: not-allowed; }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  /* Disabled buttons fade to pencil gray but stay solid, so the scenery behind never shows through them */
+  .btn:disabled:not([data-busy="true"]) { border-color: #a3a5bd; background: #ecedf5; color: #6f7190; box-shadow: -3px 4px 0 #c3c5d6; cursor: not-allowed; }
   .btn[data-busy="true"] { opacity: 1; cursor: progress; }
   /* The page's yellow in warm shades, drifting under a glossy top. The text stays dark, so it's easy to read on all of them. */
   .glow { isolation: isolate; overflow: hidden; background: #ffc21f; color: var(--color-ink); animation: glow-in 0.7s var(--ease-out) both; }
