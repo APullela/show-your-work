@@ -38,8 +38,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${body.variable} ${title.variable} ${code.variable} ${quick.variable} ${neat.variable} antialiased`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col font-sans">
-        {/* Before anything shows, so the handwriting doesn't flash first for teachers who chose print. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.print)document.documentElement.dataset.print=""}catch{}` }} />
+        {/* Before anything shows, so the handwriting and pen color don't flash first for teachers who changed them. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.print)document.documentElement.dataset.print="";if(localStorage.pen)document.documentElement.dataset.pen=localStorage.pen}catch{}` }} />
         <PencilCursor />
         <ClickSparks />
         <PagePencil />

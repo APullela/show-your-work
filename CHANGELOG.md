@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Pick your pen.** The account menu lets you mark papers in red, purple or green. Some teachers skip red pen because it can feel harsh to students.
 - **An apple for the teacher.** Your account button is a red apple with your initial on it. Point at it and the leaf wiggles.
 - **A grading pile.** The dots that showed your place in a practice set are now a small pile of papers. The one you're on is lifted, and each one you finish gets a red tick.
 - **Passing a note.** When you email yourself a report, a paper plane folds out of the button, loops once and flies off, leaving a dotted pencil trail.

@@ -8,6 +8,7 @@ import { HoldButton } from "./effects";
 import { Logo3D } from "./logo-3d";
 import { clearDraft } from "@/lib/draft";
 import { authClient } from "@/lib/auth-client";
+import { PenPicker } from "./pen-picker";
 
 /** On every page, and it stays at the top while scrolling. `null` means nobody is signed in. */
 export function Nav({ teacher }: { teacher: null | { name: string; isGuest: boolean; isAdmin: boolean } }) {
@@ -113,6 +114,7 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
                   className="absolute right-0 z-30 mt-4 w-60 origin-top-right rounded-xl border-2 border-line bg-white p-2 shadow-xl space-y-2"
                 >
                   <p className="truncate px-3 py-2 text-soft">{teacher.name}</p>
+                  <PenPicker />
                   <Link href="/how-it-works" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark min-[901px]:hidden">How it works</Link>
                   <Link href="/credits" className="block rounded-lg border-2 border-ink px-3 py-2 font-bold hover:bg-mark min-[601px]:hidden">Credits</Link>
                   {teacher.isGuest && (
