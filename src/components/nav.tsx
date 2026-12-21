@@ -26,6 +26,8 @@ export function Nav({ teacher }: { teacher: null | { name: string; isGuest: bool
   const leave = async () => {
     clearDraft();
     await authClient.signOut();
+    // A full reload, so nothing from the old session stays in memory
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign("/");
   };
   const tabs = [

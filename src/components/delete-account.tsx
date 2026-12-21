@@ -15,6 +15,8 @@ export function DeleteAccount() {
     const { error: problem } = await authClient.deleteUser({ password });
     if (problem) return setError(problem.status === 429 ? "Too many tries. Wait a minute and try again." : problem.code === "INVALID_PASSWORD" ? "That password isn't right." : "We couldn't delete your account. Please try again.");
     document.cookie = "has_account=; path=/; max-age=0";
+    // A full reload, so nothing from the deleted account stays in memory
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign("/");
   }
 
