@@ -78,7 +78,8 @@ export function LessonForm({ courses, lessons, recent }: { courses: Course[]; le
           <BusyButton busy={busy !== null} disabled={question.trim().length < 8 || !unit} className="mt-5 w-full text-lg">Hand it to a student</BusyButton>
           <p className="pt-3 text-base text-soft">Only you will see this question. Please leave out real students&apos; names.</p>
         </form>
-        <div className="sheet" aria-hidden={!busy} role={busy ? "status" : undefined}>
+        <div className="sheet relative" aria-hidden={!busy} role={busy ? "status" : undefined}>
+          <svg viewBox="0 0 24 60" className="pointer-events-none absolute -top-5 right-10 h-16 w-6 rotate-6" fill="none" stroke="#6b7089" strokeWidth="3" strokeLinecap="round"><path d="M8 18V8a4 4 0 0 1 8 0v38a7 7 0 0 1-14 0V14" /></svg>
           {busy ? (
             <>
               <p className="pb-2 text-lg leading-snug font-bold wrap-anywhere">{busy}</p>
@@ -87,7 +88,7 @@ export function LessonForm({ courses, lessons, recent }: { courses: Course[]; le
             </>
           ) : (
             <>
-              <p className="pb-3 text-lg leading-snug font-bold wrap-anywhere">{question || "Your question goes here"}</p>
+              <p className={`pb-3 text-lg leading-snug font-bold wrap-anywhere ${question ? "" : "text-soft"}`}>{question || "Your question goes here"}</p>
               {[78, 64, 86, 52].map((w) => <div key={w} className="flex min-h-13 items-center border-b-2 border-rule"><span className="h-3 rounded bg-line" style={{ width: `${w}%` }} /></div>)}
             </>
           )}

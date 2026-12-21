@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **Paper-clipped preview.** On My lesson, the preview paper is clipped on like a handout, and its placeholder stays gray until you type.
 - **Class cards make room.** Hover over a class and its five students spread out and look up.
 - **Stamp on phones.** On small screens the "Found it!" stamp sits below the student's lines so it no longer covers the last one.
 - **Badge progress rings.** Badges you haven't earned yet have a colored ring that fills as you get closer.
