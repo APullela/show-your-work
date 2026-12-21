@@ -43,6 +43,8 @@ export function TrendChart({ points }: { points: Point[] }) {
           {[0, 50, 100].map((v) => (
             <g key={v}><line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} stroke="#dcdde8" /><text x={PAD.left - 8} y={y(v) + 5} textAnchor="end" fill="#55567a">{v}</text></g>
           ))}
+          <defs><linearGradient id="trend-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#8ec5ff" stopOpacity="0.55" /><stop offset="1" stopColor="#8ec5ff" stopOpacity="0" /></linearGradient></defs>
+          <path d={`M${x(0)},${y(0)}${points.map((p, i) => `L${x(i)},${y(p.score)}`).join("")}L${x(last)},${y(0)}Z`} fill="url(#trend-fill)" />
           {active !== null && <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={H - PAD.bottom} stroke="#55567a" />}
           <polyline points={points.map((p, i) => `${x(i)},${y(p.score)}`).join(" ")} fill="none" stroke="#3346d3" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           {points.map((p, i) => <circle key={p.id} cx={x(i)} cy={y(p.score)} r={i === active ? 6 : 4.5} fill="#3346d3" stroke="#fff" strokeWidth="2" />)}
