@@ -95,6 +95,9 @@ a, button, [role="button"], summary, label:has(input[type="radio"]), input[type=
   .btn.glow { border-radius: 50px; }
   .btn.glow:hover:not(:disabled) { background: #ffc21f; filter: brightness(1.06) saturate(1.1); }
   .btn-quiet { background: #fff; color: var(--color-ink); }
+  /* The print button on a worksheet is the green Start button on the school copier, with its diamond */
+  .btn.copier { background: #0b7d55; }
+  .btn.copier:hover:not(:disabled) { background: #08683f; }
   .btn-quiet:hover:not(:disabled) { background: var(--color-mark); }
   /* Text links sit in a box, so it's clear they can be clicked */
   .link {

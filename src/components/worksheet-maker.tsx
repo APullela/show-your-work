@@ -41,7 +41,7 @@ export function WorksheetMaker({ students }: { students: Student[] }) {
             })}
           </ul>
         </fieldset>
-        {chosen.length > 0 && <div className="pt-5"><PrintButton className="btn w-full" /></div>}
+        {chosen.length > 0 && <div className="pt-5"><PrintButton className="btn w-full" copier /></div>}
       </section>
       <div>
         <article className="rounded-lg bg-white p-6 shadow-xl sm:p-9 print:p-0 print:shadow-none" aria-label="Worksheet">

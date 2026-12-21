@@ -2,6 +2,7 @@
 
 Each change is one commit, so any of them can be undone without touching the rest (`git log --oneline` shows the commits, `git revert <commit>` undoes one).
 
+- **The copier button.** On Make a worksheet, the print button is the green Start button from the school copier, diamond and all.
 - **A sign-in clipboard.** The login and sign-up form is a sheet on a clipboard, like the sign-in sheet at a school's front office.
 - **Easier credits.** The React Bits Pro credit is now grouped by where each touch lives, instead of one long sentence. The credits PDF matches.
 - **File folders.** Each course on the practice page is a file folder with its tab on the left, middle or right, and a worksheet slides up out of it when you point at it.
